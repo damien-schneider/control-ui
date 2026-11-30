@@ -954,6 +954,20 @@ export const componentEntries = [
     preview: preview(() =>
       import("@/src/registry/examples/control-ui/primitives/toggle").then((mod) => ({ default: mod.PrimitiveToggleExample })),
     ),
+    additionalPreviews: [
+      {
+        id: "sliding-selection",
+        title: "Sliding selection",
+        description:
+          'indicator="slide" draws the selection as one thumb that slides to the pressed item, and the pressed item drops its own fill. The thumb follows resizes and moves instantly under reduced motion. Style it with the --cui-track-highlight-* knobs. A group with multiple keeps painting each pressed item itself. Set indicators: { "toggle-group": "slide" } in a skin to make it the default.',
+        source: sourceFile("Toggle sliding selection preview", "src/registry/examples/control-ui/primitives/toggle-slide.tsx", "example"),
+        preview: preview(() =>
+          import("@/src/registry/examples/control-ui/primitives/toggle-slide").then((mod) => ({
+            default: mod.PrimitiveToggleSlideExample,
+          })),
+        ),
+      },
+    ],
   },
   {
     id: "switch",

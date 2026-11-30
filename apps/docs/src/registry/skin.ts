@@ -19,7 +19,7 @@ export type SkinIndicators = {
   sidebar?: SelectionIndicator | HoverIndicator;
   tree?: SelectionIndicator;
   "button-group"?: HoverIndicator;
-  "toggle-group"?: HoverIndicator;
+  "toggle-group"?: SelectionIndicator | HoverIndicator;
   "checkbox-group"?: HoverIndicator;
   "radio-group"?: HoverIndicator;
 };

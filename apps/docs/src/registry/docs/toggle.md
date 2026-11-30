@@ -26,7 +26,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ## Exports
 
-- `@/components/control-ui/ui/toggle`: `Toggle`, `ToggleGroup`, types `ToggleProps`, `ToggleGroupProps`
+- `@/components/control-ui/ui/toggle`: `Toggle`, `ToggleGroup`, types `ToggleProps`, `ToggleGroupIndicator`, `ToggleGroupProps`
 
 ## Composition
 
@@ -118,7 +118,7 @@ Scopes, their parts, and the state attributes each part carries. Selector patter
 - `toggle`
   - `check`
   - `content`
-  - `group`: `data-disabled`, `data-multiple`, `data-orientation` (`horizontal` | `vertical`), `data-track` (`hover` | `none`)
+  - `group`: `data-disabled`, `data-multiple`, `data-orientation` (`horizontal` | `vertical`), `data-track` (`hover` | `none` | `slide`)
   - `root`: `data-active`, `data-icon-only`, `data-layout` (`inline` | `tile`), `data-shape` (`circle` | `default`), `data-size` (`lg` | `md` | `sm` | `xs`), `data-tone` (`danger` | `neutral` | `primary`), `data-variant` (`dashed` | `ghost` | `link` | `quiet` | `scrim` | `solid` | `surface`)
 
 ## Knobs

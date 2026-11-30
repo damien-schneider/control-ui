@@ -683,7 +683,8 @@
             "valueKind": "enum",
             "values": [
               "hover",
-              "none"
+              "none",
+              "slide"
             ]
           }
         ]

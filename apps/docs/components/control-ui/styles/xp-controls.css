@@ -81,6 +81,16 @@
     ) {
     --cui-button-background-image: var(--xp-button-pressed);
   }
+  [data-skin="xp"]
+    :where(
+      [data-control-family="button"][data-slot="group"][data-track="slide"]
+        > [data-control-family="button"][data-control="true"][data-pressed]:not(:active):is(
+          [data-variant="surface"],
+          [data-variant="solid"]
+        ):has(~ [data-control-family="track-highlight"][data-visible])
+    ) {
+    --cui-button-background-image: var(--xp-button);
+  }
   [data-skin="xp"] :where([data-control-family="button"][data-control="true"][data-tone="danger"]:not([data-variant="scrim"])) {
     --cui-button-foreground: var(--destructive-text);
     --cui-button-hover-foreground: var(--destructive-text);

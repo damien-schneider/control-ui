@@ -3,7 +3,7 @@
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import { type ComponentProps, useContext } from "react";
-import type { ControlledMultiChoice, HoverIndicator } from "@/components/control-ui/control-props";
+import type { ControlledMultiChoice, HoverIndicator, SelectionIndicator } from "@/components/control-ui/control-props";
 import { TrackHighlight } from "@/components/control-ui/extensions/track-highlight";
 import { cn } from "@/components/control-ui/lib/cn";
 import { type SkinIconProps, skinAdornment } from "@/components/control-ui/skin";
@@ -25,13 +25,18 @@ export type ToggleProps = Omit<ButtonProps, "render" | "nativeButton" | "value" 
   showCheck?: boolean;
 };
 
+export type ToggleGroupIndicator = SelectionIndicator | HoverIndicator;
+
 export type ToggleGroupProps<TValue extends string = string> = Omit<ComponentProps<"div">, "defaultValue" | "onChange"> &
   ControlledMultiChoice<TValue> & {
     multiple?: boolean;
     disabled?: boolean;
     orientation?: "horizontal" | "vertical";
-    indicator?: HoverIndicator;
+    indicator?: ToggleGroupIndicator;
   };
+
+const toggleItemSelector = '[data-control-ui="toggle"][data-slot="root"]';
+const pressedToggleSelector = '[data-control-ui="toggle"][data-slot="root"][data-active="true"]';
 
 function ToggleCheckIcon(props: SkinIconProps) {
   return (
@@ -112,13 +117,16 @@ export function Toggle({
 export function ToggleGroup<TValue extends string = string>({
   className,
   orientation = "horizontal",
+  multiple = false,
   indicator,
   children,
   ...props
 }: ToggleGroupProps<TValue>) {
   const skin = useSkin();
-  const resolvedIndicator = indicator ?? skin.indicators?.["toggle-group"] ?? "none";
+  const requestedIndicator = indicator ?? skin.indicators?.["toggle-group"] ?? "none";
+  const resolvedIndicator = multiple && requestedIndicator === "slide" ? "none" : requestedIndicator;
   const tracksHover = resolvedIndicator === "hover";
+  const slides = resolvedIndicator === "slide";
   return (
     <ButtonTrackContext value={tracksHover}>
       <ToggleGroupPrimitive
@@ -128,11 +136,21 @@ export function ToggleGroup<TValue extends string = string>({
         data-orientation={orientation}
         data-track={resolvedIndicator}
         orientation={orientation}
-        className={cn(buttonTrackStructureClasses, "inline-flex items-center", orientation === "vertical" && "flex-col", className)}
+        multiple={multiple}
+        className={cn(
+          buttonTrackStructureClasses,
+          "inline-flex items-center",
+          orientation === "vertical" && "flex-col",
+          slides && "relative isolate [&_[data-control-ui=toggle][data-slot=root]]:isolation-auto",
+          className,
+        )}
         {...props}
       >
         {children}
         {tracksHover ? <TrackHighlight className="z-0" /> : null}
+        {slides ? (
+          <TrackHighlight className="z-0" itemSelector={toggleItemSelector} activeSelector={pressedToggleSelector} followHover={false} />
+        ) : null}
       </ToggleGroupPrimitive>
     </ButtonTrackContext>
   );

@@ -370,6 +370,13 @@ export function stateShapeFromType(
     const values = [...normalized.matchAll(/["']([^"']+)["']/g)].map((match) => match[1]);
     return { valueKind: "enum", values: [...new Set(values)].sort() };
   }
+  const members = normalized.split("|").map((member) => member.trim());
+  if (members.length > 1) {
+    const shapes = members.map((member) => stateShapeFromType(member, aliases, seen));
+    if (shapes.every((shape) => shape.valueKind === "enum")) {
+      return { valueKind: "enum", values: [...new Set(shapes.flatMap((shape) => shape.values))].sort() };
+    }
+  }
   return { valueKind: "open", values: [] };
 }
 

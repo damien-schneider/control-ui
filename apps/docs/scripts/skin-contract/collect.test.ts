@@ -164,4 +164,14 @@ describe("skin contract generation", () => {
     expect(stateShapeFromType('"solid" | "quiet"', aliases)).toEqual({ valueKind: "enum", values: ["quiet", "solid"] });
     expect(stateShapeFromType('["default", "outline"]', aliases)).toEqual({ valueKind: "enum", values: ["default", "outline"] });
   });
+
+  test("merges a union of enum aliases and keeps a union with an open member open", () => {
+    const aliases = new Map([
+      ["SelectionIndicator", '"none" | "slide"'],
+      ["HoverIndicator", '"none" | "hover"'],
+      ["ToggleGroupIndicator", "SelectionIndicator | HoverIndicator"],
+    ]);
+    expect(stateShapeFromType("ToggleGroupIndicator", aliases)).toEqual({ valueKind: "enum", values: ["hover", "none", "slide"] });
+    expect(stateShapeFromType("HoverIndicator | string", aliases)).toEqual({ valueKind: "open", values: [] });
+  });
 });

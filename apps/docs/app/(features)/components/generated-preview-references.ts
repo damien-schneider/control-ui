@@ -187,6 +187,7 @@ import { PrimitiveTextareaExample } from "@/src/registry/examples/control-ui/pri
 import { PrimitiveTimelineExample } from "@/src/registry/examples/control-ui/primitives/timeline";
 import { PrimitiveToastExample } from "@/src/registry/examples/control-ui/primitives/toast";
 import { PrimitiveToggleExample } from "@/src/registry/examples/control-ui/primitives/toggle";
+import { PrimitiveToggleSlideExample } from "@/src/registry/examples/control-ui/primitives/toggle-slide";
 import { PrimitiveToolbarExample } from "@/src/registry/examples/control-ui/primitives/toolbar";
 import { PrimitiveFloatingToolbarExample } from "@/src/registry/examples/control-ui/primitives/toolbar-floating";
 import { PrimitiveTooltipExample } from "@/src/registry/examples/control-ui/primitives/tooltip";
@@ -258,6 +259,7 @@ export const previewReferences: LoadedPreviews = {
   "component/dropdown-menu": PrimitiveDropdownMenuExample,
   "component/context-menu": PrimitiveContextMenuExample,
   "component/toggle": PrimitiveToggleExample,
+  "component/toggle/sliding-selection": PrimitiveToggleSlideExample,
   "component/switch": PrimitiveSwitchExample,
   "component/dialog": PrimitiveDialogExample,
   "component/popover": PrimitivePopoverExample,

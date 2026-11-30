@@ -2,6 +2,12 @@
 
 Changes to the components, skins, and the `@ctrl-ui/react` package. While Control UI is on 0.x, a minor version can break an API or a skin contract; those changes are listed under **Breaking**. Docs-site-only changes are left out.
 
+## 0.16.0 (2026-11-29)
+
+- `ToggleGroup`: `indicator="slide"` draws the selection as one thumb that slides to the pressed item, like `Tabs`. The pressed item drops its own fill and keeps its pressed text colour. The thumb follows resizes, does not animate on first paint, and moves instantly under reduced motion. A group with `multiple` keeps painting each pressed item itself.
+- Skins: `indicators: { "toggle-group": "slide" }` makes the slide the default for every toggle group. The `ToggleGroupIndicator` type (`"none" | "hover" | "slide"`) is exported from `toggle`.
+- The toggle thumb takes its paint from the existing `--cui-track-highlight-*` knobs on `[data-control-family="track-highlight"]`.
+
 ## 0.15.0 (2026-11-27)
 
 - `Tree`: `expandOnClick={false}` lets a row that has children open on click or Enter without expanding. The chevron and arrow keys still expand it. The default stays `true`, so existing trees behave as before.

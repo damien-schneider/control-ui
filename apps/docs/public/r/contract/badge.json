@@ -73,8 +73,18 @@
           {
             "attribute": "data-color",
             "source": "control-ui",
-            "valueKind": "open",
-            "values": []
+            "valueKind": "enum",
+            "values": [
+              "blue",
+              "green",
+              "neutral",
+              "orange",
+              "pink",
+              "primary",
+              "purple",
+              "red",
+              "yellow"
+            ]
           },
           {
             "attribute": "data-size",

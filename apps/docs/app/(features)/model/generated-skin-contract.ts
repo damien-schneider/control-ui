@@ -1404,8 +1404,8 @@ export const generatedSkinContract: SkinContract = {
             {
               attribute: "data-color",
               source: "control-ui",
-              valueKind: "open",
-              values: [],
+              valueKind: "enum",
+              values: ["blue", "green", "neutral", "orange", "pink", "primary", "purple", "red", "yellow"],
             },
             {
               attribute: "data-size",
@@ -12241,8 +12241,8 @@ export const generatedSkinContract: SkinContract = {
             {
               attribute: "data-indicator",
               source: "control-ui",
-              valueKind: "open",
-              values: [],
+              valueKind: "enum",
+              values: ["hover", "none", "slide"],
             },
           ],
         },
@@ -12282,8 +12282,8 @@ export const generatedSkinContract: SkinContract = {
             {
               attribute: "data-indicator",
               source: "control-ui",
-              valueKind: "open",
-              values: [],
+              valueKind: "enum",
+              values: ["hover", "none", "slide"],
             },
             {
               attribute: "data-size",
@@ -12317,14 +12317,14 @@ export const generatedSkinContract: SkinContract = {
             {
               attribute: "data-indicator",
               source: "control-ui",
-              valueKind: "open",
-              values: [],
+              valueKind: "enum",
+              values: ["hover", "none", "slide"],
             },
             {
               attribute: "data-track",
               source: "control-ui",
-              valueKind: "open",
-              values: [],
+              valueKind: "enum",
+              values: ["hover", "none", "slide"],
             },
           ],
         },
@@ -14307,7 +14307,7 @@ export const generatedSkinContract: SkinContract = {
               attribute: "data-track",
               source: "control-ui",
               valueKind: "enum",
-              values: ["hover", "none"],
+              values: ["hover", "none", "slide"],
             },
           ],
         },

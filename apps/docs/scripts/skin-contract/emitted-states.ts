@@ -79,6 +79,7 @@ import type { SwapItemState } from "../../src/registry/sources/control-ui/ui/swa
 import type { TableOfContentsVariant } from "../../src/registry/sources/control-ui/ui/table-of-contents";
 import type { TabsListVariant } from "../../src/registry/sources/control-ui/ui/tabs";
 import type { TimelineState } from "../../src/registry/sources/control-ui/ui/timeline";
+import type { ToggleGroupIndicator } from "../../src/registry/sources/control-ui/ui/toggle";
 import type { ToolbarChrome, ToolbarLinkVariant, ToolbarVariant } from "../../src/registry/sources/control-ui/ui/toolbar";
 import type { TreeSelectionIndicator } from "../../src/registry/sources/control-ui/ui/tree";
 
@@ -373,7 +374,7 @@ export type EmittedStateContract = {
   "toggle:root:data-icon-only": true;
   "toggle:root:data-layout": ButtonLayout;
   "toggle:root:data-shape": ButtonShape;
-  "toggle:group:data-track": HoverIndicator;
+  "toggle:group:data-track": ToggleGroupIndicator;
   "toggle:root:data-tone": ButtonTone;
   "toggle:root:data-variant": ButtonVariant;
   "tree:root:data-indicator": TreeSelectionIndicator;

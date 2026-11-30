@@ -84,7 +84,7 @@ export function PrimitiveBadgeExample() {
 Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
 
 - `badge`
-  - `root`: `data-color` (any value), `data-size` (`md` | `sm`), `data-variant` (`default` | `ghost` | `outline`)
+  - `root`: `data-color` (`blue` | `green` | `neutral` | `orange` | `pink` | `primary` | `purple` | `red` | `yellow`), `data-size` (`md` | `sm`), `data-variant` (`default` | `ghost` | `outline`)
 
 ## Knobs
 

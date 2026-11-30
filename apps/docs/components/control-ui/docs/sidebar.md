@@ -564,12 +564,12 @@ Scopes, their parts, and the state attributes each part carries. Selector patter
   - `icon-rail`: `data-collapsible` (`icon`), `data-layer` (`raised` | `sidebar`)
   - `inner`
   - `inset`
-  - `menu`: `data-indicator` (any value)
+  - `menu`: `data-indicator` (`hover` | `none` | `slide`)
   - `menu-action`: `data-show-on-hover`
   - `menu-badge`
-  - `menu-button`: `data-active`, `data-icon-tone` (`danger` | `default` | `muted` | `success` | `warning`), `data-indicator` (any value), `data-size` (`default` | `lg` | `sm`), `data-track-item`, `data-variant` (`default` | `outline`)
+  - `menu-button`: `data-active`, `data-icon-tone` (`danger` | `default` | `muted` | `success` | `warning`), `data-indicator` (`hover` | `none` | `slide`), `data-size` (`default` | `lg` | `sm`), `data-track-item`, `data-variant` (`default` | `outline`)
   - `menu-item`
-  - `menu-track`: `data-indicator` (any value), `data-track` (any value)
+  - `menu-track`: `data-indicator` (`hover` | `none` | `slide`), `data-track` (`hover` | `none` | `slide`)
   - `mobile-nav`: `data-variant` (`bar` | `floating`)
   - `mobile-nav-container`: `data-layout` (`contained` | `viewport`), `data-variant` (`bar` | `floating`)
   - `mobile-trigger`: `data-mobile-nav-item`, `data-sidebar-trigger`
