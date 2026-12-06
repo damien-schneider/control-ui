@@ -34,7 +34,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/lib/infinite-canvas-camera-store`: `infiniteCanvasTransformCss`, `infiniteCanvasGridStyle`, `createInfiniteCanvasCamera`, types `InfiniteCanvasMoveReason`, `InfiniteCanvasMoveDetails`, `InfiniteCanvasMoveOptions`, `InfiniteCanvasZoomOptions`, `InfiniteCanvasRevealOptions`, `InfiniteCanvasFitOptions`, `InfiniteCanvasTransformUpdate`, `InfiniteCanvasClientPoint`, `InfiniteCanvasCamera`, `InfiniteCanvasCameraOptions`, `InfiniteCanvasCameraStore`
 - `@/components/control-ui/lib/infinite-canvas-camera`: `clampScale`, `sameTransform`, `boundedTransform`, `toWorldPoint`, `zoomAroundPoint`, `pinchTransform`, `wheelDeltaMultiplier`, `wheelDeltaPixels`, `unionBounds`, `fitTransform`, `revealOffset`, types `InfiniteCanvasTransform`, `InfiniteCanvasPoint`, `InfiniteCanvasBounds`, `CanvasWheelInput`
 - `@/components/control-ui/lib/infinite-canvas-navigation`: `INFINITE_CANVAS_KEY_SHORTCUTS`, `ARROW_KEY_DIRECTIONS`, `keyboardStep`, `runInfiniteCanvasKeyCommand`, `attachInfiniteCanvasNavigation`, types `InfiniteCanvasPanOnDrag`, `InfiniteCanvasNavigationOptions`, `InfiniteCanvasNavigation`
-- `@/components/control-ui/ui/infinite-canvas`: `useInfiniteCanvas`, `useInfiniteCanvasTransform`, `useInfiniteCanvasTransform`, `useInfiniteCanvasTransform`, `InfiniteCanvas`, `InfiniteCanvasContent`, `InfiniteCanvasItem`, `InfiniteCanvasItemHandle`, `InfiniteCanvasControls`, types `InfiniteCanvasBounds`, `InfiniteCanvasPoint`, `InfiniteCanvasTransform`, `InfiniteCanvasCamera`, `InfiniteCanvasFitOptions`, `InfiniteCanvasMoveDetails`, `InfiniteCanvasMoveOptions`, `InfiniteCanvasMoveReason`, `InfiniteCanvasRevealOptions`, `InfiniteCanvasTransformUpdate`, `InfiniteCanvasZoomOptions`, `InfiniteCanvasPanOnDrag`, `InfiniteCanvasChrome`, `InfiniteCanvasProps`, `InfiniteCanvasContentProps`, `InfiniteCanvasItemProps`, `InfiniteCanvasItemHandleProps`, `InfiniteCanvasControlsProps`, `InfiniteCanvasContextValue`
+- `@/components/control-ui/ui/infinite-canvas`: `useInfiniteCanvas`, `useInfiniteCanvasTransform`, `useInfiniteCanvasTransform`, `useInfiniteCanvasTransform`, `InfiniteCanvas`, `InfiniteCanvasContent`, `InfiniteCanvasItem`, `InfiniteCanvasItemHandle`, `InfiniteCanvasControls`, types `InfiniteCanvasBounds`, `InfiniteCanvasPoint`, `InfiniteCanvasTransform`, `InfiniteCanvasCamera`, `InfiniteCanvasFitOptions`, `InfiniteCanvasMoveDetails`, `InfiniteCanvasMoveOptions`, `InfiniteCanvasMoveReason`, `InfiniteCanvasRevealOptions`, `InfiniteCanvasTransformUpdate`, `InfiniteCanvasZoomOptions`, `InfiniteCanvasPanOnDrag`, `InfiniteCanvasChrome`, `InfiniteCanvasGrid`, `InfiniteCanvasProps`, `InfiniteCanvasContentProps`, `InfiniteCanvasItemProps`, `InfiniteCanvasItemHandleProps`, `InfiniteCanvasControlsProps`, `InfiniteCanvasContextValue`
 
 ## Composition
 
@@ -161,7 +161,7 @@ Scopes, their parts, and the state attributes each part carries. Selector patter
   - `content`: `data-scale` (any value)
   - `controls`
   - `item`: `data-dragging`
-  - `root`: `data-chrome` (`embedded` | `standalone`), `data-easing`, `data-moving`, `data-pan-ready`, `data-panning`
+  - `root`: `data-chrome` (`embedded` | `standalone`), `data-easing`, `data-grid` (`dots` | `none`), `data-moving`, `data-pan-ready`, `data-panning`
 
 ## Knobs
 

@@ -60,6 +60,7 @@ export type {
 export type { InfiniteCanvasPanOnDrag } from "@/components/control-ui/lib/infinite-canvas-navigation";
 
 export type InfiniteCanvasChrome = "standalone" | "embedded";
+export type InfiniteCanvasGrid = "dots" | "none";
 
 export type InfiniteCanvasProps = Omit<ComponentProps<"section">, "onChange" | "onWheel" | "style"> & {
   transform?: InfiniteCanvasTransform;
@@ -72,6 +73,8 @@ export type InfiniteCanvasProps = Omit<ComponentProps<"section">, "onChange" | "
   panOnWheel?: boolean;
   /** `embedded` drops the radius and rim so the canvas sits flush inside another surface. */
   chrome?: InfiniteCanvasChrome;
+  /** `none` paints a plain surface, for editors that draw their own artboards. */
+  grid?: InfiniteCanvasGrid;
   keyboardNavigation?: boolean;
   onWheel?: (event: WheelEvent) => void;
   style?: CSSProperties & InfiniteCanvasKnobStyle;
@@ -165,6 +168,7 @@ export function InfiniteCanvas({
   panOnDrag = "background",
   panOnWheel = true,
   chrome = "standalone",
+  grid = "dots",
   keyboardNavigation = true,
   ref,
   className,
@@ -179,7 +183,14 @@ export function InfiniteCanvas({
 }: InfiniteCanvasProps) {
   const minScale = minScaleProp > 0 ? minScaleProp : DEFAULT_MIN_SCALE;
   const maxScale = Math.max(minScale, maxScaleProp > 0 ? maxScaleProp : DEFAULT_MAX_SCALE);
-  const cameraOptions = { minScale, maxScale, defaultTransform, controlled: transform !== undefined, onTransformChange };
+  const cameraOptions = {
+    minScale,
+    maxScale,
+    defaultTransform,
+    controlled: transform !== undefined,
+    paintsGrid: grid === "dots",
+    onTransformChange,
+  };
   const [initialTransform] = useState(
     () =>
       boundedTransform(transform ?? defaultTransform, minScale, maxScale) ?? {
@@ -247,11 +258,12 @@ export function InfiniteCanvas({
       "data-control-family": "infinite-canvas",
       "data-slot": "root",
       "data-chrome": chrome,
+      "data-grid": grid,
       "aria-label": ariaLabel,
       role: "application",
       "aria-keyshortcuts": keyShortcuts || undefined,
       className: cn("relative isolate overflow-hidden touch-none data-panning:select-none", panOnWheel && "overscroll-none", className),
-      style: { ...style, ...infiniteCanvasGridStyle(initialTransform) },
+      style: grid === "dots" ? { ...style, ...infiniteCanvasGridStyle(initialTransform) } : style,
       onPointerDown: beginBackgroundPan,
       onKeyDown: navigateWithKeyboard,
       children,

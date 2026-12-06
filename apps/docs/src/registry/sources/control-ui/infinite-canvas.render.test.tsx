@@ -23,6 +23,15 @@ describe("InfiniteCanvas", () => {
     expect(html).toContain("Spatial node");
   });
 
+  test("paints no grid when grid is none", () => {
+    const dotted = renderToString(<InfiniteCanvas transform={{ x: 5, y: 6, scale: 1 }} />);
+    const plain = renderToString(<InfiniteCanvas grid="none" transform={{ x: 5, y: 6, scale: 1 }} />);
+
+    expect(dotted).toContain("background-position:5px 6px");
+    expect(plain).toContain('data-grid="none"');
+    expect(plain).not.toContain("background-position");
+  });
+
   test("zooms below ten percent when minScale allows it", () => {
     const html = renderToString(
       <InfiniteCanvas transform={{ x: 0, y: 0, scale: 0.05 }} minScale={0.01}>

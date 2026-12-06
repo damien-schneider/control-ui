@@ -25,6 +25,10 @@
     box-shadow: 0 0 0 var(--_infinite-canvas-rim-width) var(--cui-infinite-canvas-border-color);
   }
 
+  :where([data-control-family="infinite-canvas"][data-slot="root"][data-grid="none"]) {
+    background-image: none;
+  }
+
   :where([data-control-family="infinite-canvas"][data-slot="root"][data-chrome="embedded"]) {
     --_infinite-canvas-radius: 0px;
     --_infinite-canvas-rim-width: 0px;

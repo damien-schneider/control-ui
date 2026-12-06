@@ -42,7 +42,7 @@ import type { DropdownMenuTriggerVariant } from "../../src/registry/sources/cont
 import type { DropzoneOverlayScope, DropzoneSize } from "../../src/registry/sources/control-ui/ui/dropzone";
 import type { EmptyVariant } from "../../src/registry/sources/control-ui/ui/empty";
 import type { FieldGroupVariant, FieldLabelVariant, FieldLegendVariant } from "../../src/registry/sources/control-ui/ui/field";
-import type { InfiniteCanvasChrome } from "../../src/registry/sources/control-ui/ui/infinite-canvas";
+import type { InfiniteCanvasChrome, InfiniteCanvasGrid } from "../../src/registry/sources/control-ui/ui/infinite-canvas";
 import type { KbdVariant } from "../../src/registry/sources/control-ui/ui/kbd";
 import type { LevelMeterOrientation } from "../../src/registry/sources/control-ui/ui/level-meter";
 import type { MorphingPanelAnchor, MorphingPanelBodyPadding } from "../../src/registry/sources/control-ui/ui/morphing-panel";
@@ -192,6 +192,7 @@ export type EmittedStateContract = {
   "dockable-panel:root:data-placement": DockablePanelPlacement;
   "dockable-panel:drop-zone:data-side": DockablePanelPlacement;
   "infinite-canvas:root:data-chrome": InfiniteCanvasChrome;
+  "infinite-canvas:root:data-grid": InfiniteCanvasGrid;
   "infinite-canvas:root:data-panning": true;
   "infinite-canvas:root:data-easing": true;
   "infinite-canvas:root:data-moving": true;

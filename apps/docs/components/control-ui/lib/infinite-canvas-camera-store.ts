@@ -47,6 +47,7 @@ export type InfiniteCanvasCameraOptions = {
   maxScale: number;
   defaultTransform: InfiniteCanvasTransform;
   controlled: boolean;
+  paintsGrid?: boolean;
   onTransformChange?: (transform: InfiniteCanvasTransform, details: InfiniteCanvasMoveDetails) => void;
 };
 
@@ -110,7 +111,7 @@ export function createInfiniteCanvasCamera(
       content.style.transform = infiniteCanvasTransformCss(committed);
       content.dataset.scale = String(committed.scale);
     }
-    if (root) Object.assign(root.style, infiniteCanvasGridStyle(committed));
+    if (root && options.paintsGrid !== false) Object.assign(root.style, infiniteCanvasGridStyle(committed));
   }
 
   function markMotion(eased: boolean) {

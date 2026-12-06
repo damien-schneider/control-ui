@@ -7471,6 +7471,12 @@ export const generatedSkinContract: SkinContract = {
               values: [],
             },
             {
+              attribute: "data-grid",
+              source: "control-ui",
+              valueKind: "enum",
+              values: ["dots", "none"],
+            },
+            {
               attribute: "data-moving",
               source: "control-ui",
               valueKind: "presence",
