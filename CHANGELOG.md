@@ -2,6 +2,10 @@
 
 Changes to the components, skins, and the `@ctrl-ui/react` package. While Control UI is on 0.x, a minor version can break an API or a skin contract; those changes are listed under **Breaking**. Docs-site-only changes are left out.
 
+## 0.17.0 (2026-12-06)
+
+- `InfiniteCanvas`: `grid="none"` paints a plain surface for editors whose content draws its own backdrop. The camera then skips the per-frame background writes while panning and zooming. The default stays `"dots"`. The root emits `data-grid`.
+
 ## 0.16.0 (2026-11-29)
 
 - `ToggleGroup`: `indicator="slide"` draws the selection as one thumb that slides to the pressed item, like `Tabs`. The pressed item drops its own fill and keeps its pressed text colour. The thumb follows resizes, does not animate on first paint, and moves instantly under reduced motion. A group with `multiple` keeps painting each pressed item itself.
