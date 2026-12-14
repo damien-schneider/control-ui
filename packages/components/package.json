@@ -56,7 +56,7 @@
   },
   "scripts": {
     "build": "bun registry-closure.ts && tsdown",
-    "typecheck": "tsc -p tsconfig.checks.json",
+    "typecheck": "tsc -p tsconfig.checks.json --checkers 2",
     "validate": "bun test",
     "lint": "biome lint ."
   },
