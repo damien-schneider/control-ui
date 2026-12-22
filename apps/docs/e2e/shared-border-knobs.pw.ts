@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY, THEME_STORAGE_KEY } from "../components/theme";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { waitForReactHydration, waitForThemeEditor } from "./browser-test-helpers";
 
 for (const skin of ["none", "sketch"]) {
   test(`${skin}: shared border width reaches docs surfaces and respects local overrides`, async ({ page }) => {
@@ -12,7 +12,7 @@ for (const skin of ["none", "sketch"]) {
       { skinKey: THEME_EDITOR_STORAGE_KEY, modeKey: THEME_STORAGE_KEY, selectedSkin: skin },
     );
     await page.goto("/get-started", { waitUntil: "domcontentloaded" });
-    await waitForReactHydration(page.getByRole("combobox", { name: "Skin", exact: true }));
+    await waitForThemeEditor(page);
 
     const code = page.locator('[data-control-family="code"][data-chrome="standalone"]').first();
     const surfaces = [
@@ -78,10 +78,10 @@ test("Sketch leaves embedded code, dashed borders, and dividers unoutlined", asy
   await page.evaluate(() => {
     const fixture = document.createElement("div");
     fixture.innerHTML = `
-      <div id="outlined-card" data-control-family="card" data-slot="root">Outlined</div>
-      <div id="embedded-code" data-control-family="code" data-slot="root" data-chrome="embedded">Embedded</div>
-      <div id="dashed-card" data-control-family="card" data-slot="root" style="border-style: dashed">Dashed</div>
-      <div id="card-divider" data-control-family="card" data-slot="header" style="border-bottom: 1px solid">Divider</div>
+      <div id="outlined-card" class="cui-card" data-control-family="card" data-slot="root">Outlined</div>
+      <div id="embedded-code" class="cui-code" data-control-family="code" data-slot="root" data-chrome="embedded">Embedded</div>
+      <div id="dashed-card" class="cui-card" data-control-family="card" data-slot="root" style="border-style: dashed">Dashed</div>
+      <div id="card-divider" class="cui-card" data-control-family="card" data-slot="header" style="border-bottom: 1px solid">Divider</div>
     `;
     document.body.append(fixture);
   });

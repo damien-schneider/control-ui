@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="markdown-block"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-markdown-block:where([data-control-family="markdown-block"][data-slot="root"]) {
     margin-block: calc(var(--spacing) * 4);
     --cui-markdown-block-radius: var(--radius-panel);
     --cui-markdown-block-background: var(--background);
@@ -16,7 +16,7 @@
     box-shadow: var(--cui-markdown-block-shadow);
   }
 
-  :where([data-control-family="markdown-block"][data-slot="header"]) {
+  .cui-markdown-block:where([data-control-family="markdown-block"][data-slot="header"]) {
     gap: calc(var(--spacing) * 3);
     min-block-size: var(--control-h-lg);
     --nest-radius: max(
@@ -28,19 +28,20 @@
     border-block-end: var(--cui-markdown-block-header-border-width) solid var(--cui-markdown-block-header-border-color);
   }
 
-  :where([data-control-family="markdown-block"][data-slot="title"]) {
+  .cui-markdown-block:where([data-control-family="markdown-block"][data-slot="title"]) {
+    overflow-wrap: anywhere;
     gap: calc(var(--spacing) * 2);
     font-size: var(--text-body);
     font-weight: var(--font-weight-semibold);
     text-wrap: balance;
   }
 
-  :where([data-control-family="markdown-block"][data-slot="content"]) {
+  .cui-markdown-block:where([data-control-family="markdown-block"][data-slot="content"]) {
     padding: calc(var(--spacing) * 4);
     overflow-wrap: break-word;
   }
 
-  :where([data-control-family="markdown-block"][data-slot="title-icon"]) {
+  .cui-markdown-block:where([data-control-family="markdown-block"][data-slot="title-icon"]) {
     inline-size: calc(var(--spacing) * 5);
     block-size: calc(var(--spacing) * 5);
     background: var(--cui-markdown-block-icon-background);

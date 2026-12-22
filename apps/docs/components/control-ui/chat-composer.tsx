@@ -10,7 +10,6 @@ import type {
   MouseEvent,
   PointerEvent,
   ReactNode,
-  Ref,
   RefObject,
   SetStateAction,
 } from "react";
@@ -20,6 +19,7 @@ import { useChatComposer } from "@/components/control-ui/hooks/use-chat-composer
 import type { ChatComposerKnobStyle } from "@/components/control-ui/knob-contracts/chat-composer-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { attachComposerEngagement, claimComposerPress } from "@/components/control-ui/lib/composer-engagement";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { focusTextControlOnPress } from "@/components/control-ui/lib/press-focus";
 import { hasSkinAdornment, skinAdornment } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
@@ -87,11 +87,6 @@ export function ChatComposer({
     if (layout === "auto" && root) return attachComposerEngagement(root);
   }, [layout]);
 
-  function attachRoot(node: HTMLFormElement | null) {
-    rootRef.current = node;
-    assignRef(ref, node);
-  }
-
   function handlePointerDown(event: PointerEvent<HTMLFormElement>) {
     onPointerDown?.(event);
     claimComposerPress(event);
@@ -101,7 +96,7 @@ export function ChatComposer({
     <ChatComposerContext.Provider value={input}>
       <ChatComposerHoldContext.Provider value={setHolds}>
         <form
-          ref={attachRoot}
+          ref={useMergedRefs(rootRef, ref)}
           data-control-ui="chat-composer"
           data-control-family="chat-composer"
           data-slot="root"
@@ -111,7 +106,7 @@ export function ChatComposer({
           data-draft={input.value.length > 0 || holds > 0 ? "" : undefined}
           onSubmit={input.handleSubmit}
           onPointerDown={handlePointerDown}
-          className={cn("relative min-w-0 w-full", className)}
+          className={cn("cui-chat-composer relative min-w-0 w-full", className)}
           {...props}
         >
           {sendLayer !== undefined && sendLayer !== null ? (
@@ -153,7 +148,7 @@ export function ChatComposerShell({ className, onMouseDown, ...props }: ChatComp
         data-slot="shell"
         data-state={input.state}
         data-surface="panel"
-        className={cn("relative overflow-hidden", className)}
+        className={cn("cui-chat-composer relative overflow-hidden", className)}
         onMouseDown={handleMouseDown}
         {...props}
       />
@@ -170,7 +165,7 @@ export function ChatComposerAccent({ className, ...props }: ChatComposerAccentPr
       data-control-family="chat-composer"
       data-slot="accent"
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-x-5 top-0", className)}
+      className={cn("cui-chat-composer pointer-events-none absolute inset-x-5 top-0", className)}
       {...props}
     />
   );
@@ -179,7 +174,15 @@ export function ChatComposerAccent({ className, ...props }: ChatComposerAccentPr
 export type ChatComposerHeaderProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & ChatComposerKnobStyle };
 
 export function ChatComposerHeader({ className, ...props }: ChatComposerHeaderProps) {
-  return <div data-control-ui="chat-composer" data-control-family="chat-composer" data-slot="header" className={className} {...props} />;
+  return (
+    <div
+      data-control-ui="chat-composer"
+      data-control-family="chat-composer"
+      data-slot="header"
+      className={cn("cui-chat-composer", className)}
+      {...props}
+    />
+  );
 }
 
 export type ChatComposerTextareaProps = Omit<ComponentProps<"textarea">, "style"> & {
@@ -224,15 +227,9 @@ export function ChatComposerTextarea({
     input.handleKeyDown(event);
   }
 
-  function attachTextarea(node: HTMLTextAreaElement | null) {
-    textareaRef.current = node;
-    if (messageRef) messageRef.current = node;
-    assignRef(ref, node);
-  }
-
   return (
     <textarea
-      ref={attachTextarea}
+      ref={useMergedRefs(textareaRef, messageRef, ref)}
       data-control-ui="chat-composer"
       data-control-family="chat-composer"
       data-slot="textarea"
@@ -245,7 +242,7 @@ export function ChatComposerTextarea({
       readOnly={readOnly || input.isLocked}
       aria-busy={input.isLocked || undefined}
       rows={rows ?? input.rows}
-      className={className}
+      className={cn("cui-chat-composer", className)}
     />
   );
 }
@@ -253,7 +250,15 @@ export function ChatComposerTextarea({
 export type ChatComposerToolbarProps = ComponentProps<"div"> & { style?: CSSProperties & ChatComposerKnobStyle };
 
 export function ChatComposerToolbar({ className, ...props }: ChatComposerToolbarProps) {
-  return <div data-control-ui="chat-composer" data-control-family="chat-composer" data-slot="toolbar" className={className} {...props} />;
+  return (
+    <div
+      data-control-ui="chat-composer"
+      data-control-family="chat-composer"
+      data-slot="toolbar"
+      className={cn("cui-chat-composer", className)}
+      {...props}
+    />
+  );
 }
 
 export type ChatComposerToolsProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & ChatComposerKnobStyle };
@@ -264,7 +269,7 @@ export function ChatComposerTools({ className, ...props }: ChatComposerToolsProp
       data-control-ui="chat-composer"
       data-control-family="chat-composer"
       data-slot="tools"
-      className={cn("flex min-w-0 flex-wrap items-center", className)}
+      className={cn("cui-chat-composer flex min-w-0 flex-wrap items-center", className)}
       {...props}
     />
   );
@@ -273,7 +278,15 @@ export function ChatComposerTools({ className, ...props }: ChatComposerToolsProp
 export type ChatComposerFooterProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & ChatComposerKnobStyle };
 
 export function ChatComposerFooter({ className, ...props }: ChatComposerFooterProps) {
-  return <div data-control-ui="chat-composer" data-control-family="chat-composer" data-slot="footer" className={className} {...props} />;
+  return (
+    <div
+      data-control-ui="chat-composer"
+      data-control-family="chat-composer"
+      data-slot="footer"
+      className={cn("cui-chat-composer", className)}
+      {...props}
+    />
+  );
 }
 
 export type ChatComposerSubmitProps = ComponentProps<typeof Button> & {
@@ -333,7 +346,8 @@ export function ChatComposerSubmit({
       size="xs"
       iconOnly={iconOnly}
       disabled={isStop ? disabled : disabled || !input.canSubmit}
-      focusableWhenDisabled={isBusy}
+      // Sending empties the message, which disables this button under the finger or key that pressed it.
+      focusableWhenDisabled={!(disabled || input.isDisabled)}
       aria-busy={isBusy || undefined}
       aria-label={isStop ? stopName : ariaLabel}
       onClick={handleClick}
@@ -343,9 +357,4 @@ export function ChatComposerSubmit({
       {content()}
     </Button>
   );
-}
-
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
 }

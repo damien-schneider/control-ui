@@ -79,7 +79,7 @@ export function TrackHighlight({
         data-positioning={usesAnchorAnatomy ? "anchor" : undefined}
         aria-hidden
         style={style}
-        className={cn(trackHighlightStructureClasses, className)}
+        className={cn("cui-track-highlight", trackHighlightStructureClasses, className)}
       >
         {children}
       </div>
@@ -91,7 +91,7 @@ export function TrackHighlight({
           data-slot="hover"
           aria-hidden
           style={style}
-          className={cn(trackHighlightStructureClasses, hoverClassName)}
+          className={cn("cui-track-highlight", trackHighlightStructureClasses, hoverClassName)}
         />
       ) : null}
     </>

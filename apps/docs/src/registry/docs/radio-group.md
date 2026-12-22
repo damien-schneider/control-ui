@@ -21,6 +21,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `track-highlight`
 
 ## Exports
@@ -81,7 +83,7 @@ export function PrimitiveRadioGroupExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `radio-group`
   - `indicator`: `data-checked`, `data-choice-kind` (`radio-group`), `data-dirty`, `data-disabled`, `data-ending-style`, `data-filled`, `data-focused`, `data-invalid`, `data-readonly`, `data-required`, `data-starting-style`, `data-touched`, `data-unchecked`, `data-valid`
@@ -103,6 +105,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-choice-background`: `var(--control-fill)`
 - `--cui-choice-checked-background`: `var(--primary)`
 - `--cui-choice-checked-border-color`: `var(--primary)`
+- `--cui-choice-checked-foreground`: `var(--primary-foreground)`
 - `--cui-choice-shadow`: `var(--shadow-sm)`
 
 ## Links

@@ -23,13 +23,12 @@ import {
   WebDesign01Icon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
-import type { TemplateKindId } from "@/app/(features)/catalog/blocks";
 import { referenceGroupTitle, referenceOverview } from "@/app/(features)/catalog/guides";
 import { catalogOverview } from "@/app/(features)/catalog/overviews";
-import { skillPageIds } from "@/app/(features)/model/page-ids";
+import type { TemplateKindId } from "@/app/(features)/catalog/template-kinds";
 import type { DocsSkillConcern } from "@/app/(features)/model/types";
 import { THEME_EDITOR_PATH } from "@/components/theme-drawer/theme-categories";
-import type { CatalogNavGroupId, SidebarDoor } from "./types";
+import type { CatalogNavGroupId, DocsNavCatalog, SidebarDoor } from "./types";
 
 export const skillConcernSidebarIcons = {
   "css-first": WebDesign01Icon,
@@ -58,11 +57,19 @@ export const catalogNavGroupIcons = {
 
 const templatesOverview = catalogOverview("templates");
 
-export const sidebarDoors = [
-  { id: "templates", title: templatesOverview.name, icon: BlocksIcon, href: templatesOverview.href, overviewId: templatesOverview.id },
-  { id: "practices", title: "Practices", icon: Book04Icon, href: `/skills/${skillPageIds[0]}` },
-  { id: "reference", title: referenceGroupTitle, icon: HierarchyIcon, href: `/${referenceOverview.id}`, overviewId: referenceOverview.id },
-] as const satisfies readonly SidebarDoor[];
+export function sidebarDoors(skills: DocsNavCatalog["skills"]): SidebarDoor[] {
+  return [
+    { id: "templates", title: templatesOverview.name, icon: BlocksIcon, href: templatesOverview.href, overviewId: templatesOverview.id },
+    { id: "practices", title: "Practices", icon: Book04Icon, href: `/skills/${skills[0]?.id ?? ""}` },
+    {
+      id: "reference",
+      title: referenceGroupTitle,
+      icon: HierarchyIcon,
+      href: `/${referenceOverview.id}`,
+      overviewId: referenceOverview.id,
+    },
+  ];
+}
 
 export const themeEditorDoor = {
   id: "theme-editor",

@@ -36,12 +36,12 @@ export function PrimitiveInputGroupExample() {
         <Text size="caption" weight="medium" tone="muted">
           Render prop — the group renders as a button
         </Text>
-        <InputGroup render={<button type="button" aria-label="Search documentation" />} size="sm">
+        <InputGroup render={<button type="button" aria-keyshortcuts="Meta+K" />} size="sm">
           <InputGroupAddon>
             <SearchIcon aria-hidden="true" />
           </InputGroupAddon>
-          <span className="min-w-0 flex-1 truncate">Search documentation...</span>
-          <Kbd>⌘K</Kbd>
+          <span className="min-w-0 flex-1 truncate">Search documentation</span>
+          <Kbd aria-hidden="true">⌘K</Kbd>
         </InputGroup>
       </div>
     </div>

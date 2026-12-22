@@ -25,6 +25,8 @@ import {
   diffRunEnd,
   hiddenContext,
 } from "@/components/control-ui/lib/diff";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { SkinIcon, useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import type { CodeOverflow } from "@/components/control-ui/ui/code";
@@ -363,7 +365,7 @@ function DiffCode({
         data-slot="no-newline"
         title={noNewlineLabel}
         aria-hidden="true"
-        className="select-none"
+        className="cui-code-diff select-none"
       >
         <SkinIcon name="noNewline" fallback={CircleSlash} className="inline size-[1em] align-[-0.125em]" aria-hidden="true" />
       </span>
@@ -380,6 +382,7 @@ function DiffCode({
                 key={run.start}
                 data-control-ui="code-diff"
                 data-control-family="code-diff"
+                className="cui-code-diff"
                 data-slot="emphasis"
                 data-line-type={line.type}
                 style={style}
@@ -427,7 +430,7 @@ function Gutter({
       data-selected={selected ? "true" : undefined}
       data-selectable={selectable ? "true" : undefined}
       aria-hidden="true"
-      className="shrink-0 select-none"
+      className="cui-code-diff shrink-0 select-none"
     >
       {children}
     </span>
@@ -455,7 +458,7 @@ function LineButton({
       data-slot="line-button"
       aria-label={label}
       {...selection.buttonProps(target)}
-      className="flex shrink-0 select-none"
+      className="cui-code-diff flex shrink-0 select-none"
     >
       {children}
     </button>
@@ -470,7 +473,7 @@ function Marker({ type }: { type: DiffLine["type"] }) {
       data-slot="marker"
       data-line-type={type}
       aria-hidden="true"
-      className="shrink-0 select-none"
+      className="cui-code-diff shrink-0 select-none"
     >
       {markerFor[type] || " "}
     </span>
@@ -498,7 +501,7 @@ function UnifiedRow({ line, tokens, indicators, overflow, noNewlineLabel, label,
       data-line-type={line.type}
       data-indicators={indicators}
       data-selected={selected ? "true" : undefined}
-      className="flex w-full"
+      className="cui-code-diff flex w-full"
     >
       <LineButton target={target} selection={selection} label={label}>
         <Gutter type={line.type} selected={selected} selectable={selection.enabled}>
@@ -533,7 +536,7 @@ function SplitHalf({
         data-slot="empty-half"
         data-side={side}
         aria-hidden="true"
-        className="flex min-w-0"
+        className="cui-code-diff flex min-w-0"
       />
     );
   const selected = selection.isSelected(line);
@@ -547,7 +550,7 @@ function SplitHalf({
       data-indicators={indicators}
       data-side={side}
       data-selected={selected ? "true" : undefined}
-      className="flex min-w-0"
+      className="cui-code-diff flex min-w-0"
     >
       <LineButton target={target} selection={selection} label={label}>
         <Gutter type={line.type} selected={selected} selectable={selection.enabled}>
@@ -566,11 +569,23 @@ function fileTitle(file: DiffFile): string {
 
 function DiffStats({ additions, deletions, label }: { additions: number; deletions: number; label: string }) {
   return (
-    <span data-control-ui="code-diff" data-control-family="code-diff" data-slot="stat" className="flex items-center">
-      <span data-control-ui="code-diff" data-control-family="code-diff" data-slot="stat-additions" aria-hidden="true">
+    <span data-control-ui="code-diff" data-control-family="code-diff" data-slot="stat" className="cui-code-diff flex items-center">
+      <span
+        data-control-ui="code-diff"
+        data-control-family="code-diff"
+        className="cui-code-diff"
+        data-slot="stat-additions"
+        aria-hidden="true"
+      >
         +{additions}
       </span>
-      <span data-control-ui="code-diff" data-control-family="code-diff" data-slot="stat-deletions" aria-hidden="true">
+      <span
+        data-control-ui="code-diff"
+        data-control-family="code-diff"
+        className="cui-code-diff"
+        data-slot="stat-deletions"
+        aria-hidden="true"
+      >
         −{deletions}
       </span>
       <span className="sr-only">{label}</span>
@@ -634,7 +649,7 @@ function DiffSeparator({
   const MoreGlyph = useSkinIcon("more", MoreHorizontal);
   const label = row.label || (row.hidden > 0 ? labels.hidden(row.hidden) : "");
   return (
-    <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="expander" className="flex items-center">
+    <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="expander" className="cui-code-diff flex items-center">
       {row.canExpand ? (
         <button
           type="button"
@@ -643,7 +658,7 @@ function DiffSeparator({
           data-slot="expand-button"
           data-control="true"
           onClick={onExpand}
-          className="inline-flex cursor-pointer items-center"
+          className="cui-code-diff inline-flex cursor-pointer items-center"
           aria-label={labels.expand}
         >
           <MoreGlyph className="size-3.5" aria-hidden="true" />
@@ -654,7 +669,13 @@ function DiffSeparator({
         </span>
       )}
       {label ? (
-        <span data-control-ui="code-diff" data-control-family="code-diff" data-slot="expander-label" title={label} className="truncate">
+        <span
+          data-control-ui="code-diff"
+          data-control-family="code-diff"
+          data-slot="expander-label"
+          title={label}
+          className="cui-code-diff truncate"
+        >
           {label}
         </span>
       ) : null}
@@ -759,7 +780,13 @@ function CodeDiffFileSection({
 
   function rowFrameProps(id: string) {
     if (id !== revealedRowId) return {};
-    return { tabIndex: -1, "data-control-ui": "code-diff", "data-control-family": "code-diff", "data-slot": "revealed-row" };
+    return {
+      tabIndex: -1,
+      "data-control-ui": "code-diff",
+      "data-control-family": "code-diff",
+      "data-slot": "revealed-row",
+      className: "cui-code-diff",
+    };
   }
 
   function measureRevealedRow(node: HTMLDivElement | null) {
@@ -776,7 +803,7 @@ function CodeDiffFileSection({
     }
     if (row.kind === "annotation") {
       return (
-        <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="annotation">
+        <div data-control-ui="code-diff" data-control-family="code-diff" className="cui-code-diff" data-slot="annotation">
           {renderAnnotation(row.index)}
         </div>
       );
@@ -794,7 +821,7 @@ function CodeDiffFileSection({
       );
     }
     return (
-      <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="row" className="grid w-full grid-cols-2">
+      <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="row" className="cui-code-diff grid w-full grid-cols-2">
         <SplitHalf
           {...lineProps}
           line={row.left}
@@ -816,32 +843,39 @@ function CodeDiffFileSection({
   }
 
   return (
-    <section data-control-ui="code-diff" data-control-family="code-diff" data-slot="file" data-file-name={file.name}>
+    <section
+      data-control-ui="code-diff"
+      data-control-family="code-diff"
+      className="cui-code-diff"
+      data-slot="file"
+      data-file-name={file.name}
+    >
       {showFileHeader ? (
         <div
           data-control-ui="code-diff"
           data-control-family="code-diff"
           data-slot="file-header"
-          className="flex items-center justify-between"
+          className="cui-code-diff flex items-center justify-between"
         >
           <span
             data-control-ui="code-diff"
             data-control-family="code-diff"
             data-slot="file-title"
             title={fileTitle(file)}
-            className="min-w-0 truncate"
+            className="cui-code-diff min-w-0 truncate"
           >
             {fileTitle(file)}
           </span>
           <DiffStats additions={file.additions} deletions={file.deletions} label={labels.stats(file.additions, file.deletions)} />
         </div>
       ) : null}
-      <pre data-control-ui="code-diff" data-control-family="code-diff" data-slot="accessible-source" className="sr-only">
+      <pre data-control-ui="code-diff" data-control-family="code-diff" data-slot="accessible-source" className="cui-code-diff sr-only">
         <code>{accessibleDiffText(labels, file, rows)}</code>
       </pre>
       <ScrollArea
         maxHeight={bodyMaxHeight}
         aria-label={fileTitle(file)}
+        viewportClassName="cui-code-diff"
         viewportProps={{
           "data-control-ui": "code-diff",
           "data-control-family": "code-diff",
@@ -875,7 +909,7 @@ function CodeDiffFileSection({
         ) : (
           <div className={gridClassName} style={gridStyle}>
             {rows.length === 0 ? (
-              <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="empty">
+              <div data-control-ui="code-diff" data-control-family="code-diff" className="cui-code-diff" data-slot="empty">
                 {labels.empty}
               </div>
             ) : null}
@@ -926,8 +960,10 @@ export function CodeDiff<T = unknown>({
   ignoreWhitespace,
   className,
   style,
+  ref,
   ...props
 }: CodeDiffProps<T>) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const ChevronsDownUpGlyph = useSkinIcon("chevronsDownUp", ChevronsDownUp);
   const ChevronsUpDownGlyph = useSkinIcon("chevronsUpDown", ChevronsUpDown);
   const files = useMemo(() => {
@@ -956,6 +992,7 @@ export function CodeDiff<T = unknown>({
 
   return (
     <figure
+      ref={groupRef}
       data-control-ui="code-diff"
       data-control-family="code-diff"
       data-slot="root"
@@ -964,7 +1001,7 @@ export function CodeDiff<T = unknown>({
       data-diff-style={diffStyle}
       data-file-count={files.length}
       data-header={header ? "true" : undefined}
-      className={cn("overflow-hidden", className)}
+      className={cn("cui-code-diff flow-root min-h-0 min-w-0 overflow-clip", className)}
       style={style}
       {...props}
     >
@@ -973,12 +1010,23 @@ export function CodeDiff<T = unknown>({
           data-control-ui="code-diff"
           data-control-family="code-diff"
           data-slot="header"
-          className="flex items-center justify-between"
+          className="cui-code-diff flex items-center justify-between"
         >
-          <span data-control-ui="code-diff" data-control-family="code-diff" data-slot="title" title={title} className="min-w-0 truncate">
+          <span
+            data-control-ui="code-diff"
+            data-control-family="code-diff"
+            data-slot="title"
+            title={title}
+            className="cui-code-diff min-w-0 truncate"
+          >
             {title}
           </span>
-          <div data-control-ui="code-diff" data-control-family="code-diff" data-slot="actions" className="flex shrink-0 items-center">
+          <div
+            data-control-ui="code-diff"
+            data-control-family="code-diff"
+            data-slot="actions"
+            className="cui-code-diff flex shrink-0 items-center"
+          >
             <DiffStats additions={additions} deletions={deletions} label={getStatsLabel(additions, deletions)} />
             {open || overflowing > 0 ? (
               <Tooltip>

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 import { createContext, useContext, useState, useSyncExternalStore } from "react";
 import type { OpenChangeEventDetails } from "@/components/control-ui/control-props";
 import { cn } from "@/components/control-ui/lib/cn";
@@ -10,14 +10,20 @@ import type { DialogContentProps, DialogProps } from "@/components/control-ui/ui
 import {
   Dialog,
   DialogBody,
+  type DialogBodyProps,
   DialogClose,
   type DialogCloseProps,
   DialogContent,
   DialogDescription,
+  type DialogDescriptionProps,
   DialogFooter,
+  type DialogFooterProps,
   DialogHeader,
+  type DialogHeaderProps,
   DialogTitle,
+  type DialogTitleProps,
   DialogTrigger,
+  type DialogTriggerProps,
 } from "@/components/control-ui/ui/dialog";
 import {
   Drawer,
@@ -31,7 +37,13 @@ import {
   DrawerTrigger,
 } from "@/components/control-ui/ui/drawer";
 
-export type ResponsiveDialogProps = DialogProps;
+export type ResponsiveDialogProps = Pick<
+  DialogProps,
+  "modal" | "open" | "defaultOpen" | "onOpenChangeComplete" | "disablePointerDismissal"
+> & {
+  children?: ReactNode;
+  onOpenChange?: (open: boolean, eventDetails: OpenChangeEventDetails) => void;
+};
 
 export type ResponsiveDialogContentProps = DialogContentProps & {
   dialogClassName?: string;
@@ -76,8 +88,8 @@ export function ResponsiveDialog({
   const open = controlledOpen ?? uncontrolledOpen;
 
   function handleOpenChange(nextOpen: boolean, eventDetails: OpenChangeEventDetails) {
-    if (controlledOpen === undefined) setUncontrolledOpen(nextOpen);
     onOpenChange?.(nextOpen, eventDetails);
+    if (controlledOpen === undefined && !eventDetails.isCanceled) setUncontrolledOpen(nextOpen);
   }
 
   return (
@@ -109,47 +121,30 @@ export function ResponsiveDialog({
 }
 
 // handle brands to one primitive — a Dialog handle cannot address a Drawer
-export function ResponsiveDialogTrigger(props: Omit<ComponentProps<typeof DialogTrigger>, "handle">) {
+export type ResponsiveDialogTriggerProps = Omit<DialogTriggerProps, "handle">;
+
+export function ResponsiveDialogTrigger(props: ResponsiveDialogTriggerProps) {
   const isMobile = useResponsiveDialogContext();
   return isMobile ? <DrawerTrigger {...props} /> : <DialogTrigger {...props} />;
 }
 
+export type ResponsiveDialogCloseProps = DialogCloseProps;
+
 export function ResponsiveDialogClose({
-  className,
-  children,
   variant = "surface",
   size = "sm",
   tone = "neutral",
   iconOnly,
   ...props
-}: DialogCloseProps) {
+}: ResponsiveDialogCloseProps) {
   const isMobile = useResponsiveDialogContext();
 
   if (!isMobile) {
-    return (
-      <DialogClose className={className} variant={variant} size={size} tone={tone} iconOnly={iconOnly} {...props}>
-        {children}
-      </DialogClose>
-    );
+    return <DialogClose variant={variant} size={size} tone={tone} iconOnly={iconOnly} {...props} />;
   }
 
   return (
-    <DrawerClose
-      {...props}
-      render={(renderProps) => (
-        <Button
-          {...renderProps}
-          data-popup-part="close"
-          variant={variant}
-          size={size}
-          tone={tone}
-          iconOnly={iconOnly}
-          className={cn(renderProps.className, className)}
-        >
-          {children}
-        </Button>
-      )}
-    />
+    <DrawerClose render={<Button data-popup-part="close" variant={variant} size={size} tone={tone} iconOnly={iconOnly} />} {...props} />
   );
 }
 
@@ -180,26 +175,36 @@ export function ResponsiveDialogContent({
   );
 }
 
-export function ResponsiveDialogHeader(props: ComponentProps<typeof DialogHeader>) {
+export type ResponsiveDialogHeaderProps = DialogHeaderProps;
+
+export function ResponsiveDialogHeader(props: ResponsiveDialogHeaderProps) {
   const isMobile = useResponsiveDialogContext();
   return isMobile ? <DrawerHeader {...props} /> : <DialogHeader {...props} />;
 }
 
-export function ResponsiveDialogBody(props: ComponentProps<typeof DialogBody>) {
+export type ResponsiveDialogBodyProps = DialogBodyProps;
+
+export function ResponsiveDialogBody(props: ResponsiveDialogBodyProps) {
   return <DialogBody {...props} />;
 }
 
-export function ResponsiveDialogFooter(props: ComponentProps<typeof DialogFooter>) {
+export type ResponsiveDialogFooterProps = DialogFooterProps;
+
+export function ResponsiveDialogFooter(props: ResponsiveDialogFooterProps) {
   const isMobile = useResponsiveDialogContext();
   return isMobile ? <DrawerFooter {...props} /> : <DialogFooter {...props} />;
 }
 
-export function ResponsiveDialogTitle(props: ComponentProps<typeof DialogTitle>) {
+export type ResponsiveDialogTitleProps = DialogTitleProps;
+
+export function ResponsiveDialogTitle(props: ResponsiveDialogTitleProps) {
   const isMobile = useResponsiveDialogContext();
   return isMobile ? <DrawerTitle {...props} /> : <DialogTitle {...props} />;
 }
 
-export function ResponsiveDialogDescription(props: ComponentProps<typeof DialogDescription>) {
+export type ResponsiveDialogDescriptionProps = DialogDescriptionProps;
+
+export function ResponsiveDialogDescription(props: ResponsiveDialogDescriptionProps) {
   const isMobile = useResponsiveDialogContext();
   return isMobile ? <DrawerDescription {...props} /> : <DialogDescription {...props} />;
 }

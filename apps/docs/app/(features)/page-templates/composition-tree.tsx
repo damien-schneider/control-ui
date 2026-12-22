@@ -1,27 +1,23 @@
 import type { CompositionNode } from "@/app/(features)/catalog/compositions/types";
 import { Card, CardContent } from "@/components/control-ui/ui/card";
+import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 import { Text } from "@/components/control-ui/ui/typography";
 
 const TAG = "w-fit leading-7";
 const NESTED_ROW =
   "relative grid pl-3 before:absolute before:top-0 before:bottom-0 before:left-0 before:w-px before:bg-border last:before:bottom-auto last:before:h-[0.95rem] after:absolute after:top-[0.95rem] after:left-0 after:w-3 after:border-border after:border-t";
 
-export function CompositionTree({ tree, ownParts }: { tree: CompositionNode; ownParts?: readonly string[] }) {
+export function CompositionTree({ label, tree, ownParts }: { label: string; tree: CompositionNode; ownParts?: readonly string[] }) {
   const owned = new Set(ownParts ?? []);
 
   return (
     <Card size="sm" className="min-w-0">
       <CardContent>
-        <section
-          aria-label="Composition tree"
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: Overflowing trees must support keyboard scrolling.
-          tabIndex={0}
-          className="overflow-x-auto"
-        >
+        <ScrollArea lockAxis="y" aria-label={label}>
           <ul className="grid min-w-max">
             <TreeNode node={tree} owned={owned} />
           </ul>
-        </section>
+        </ScrollArea>
       </CardContent>
     </Card>
   );

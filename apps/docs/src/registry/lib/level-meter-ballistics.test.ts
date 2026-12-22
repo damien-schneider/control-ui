@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { advanceLevelMeterReading, levelMeterFraction, levelMeterReadingSettled } from "./level-meter-ballistics";
+import { advanceLevelMeterReading, levelMeterFraction, levelMeterReadingSettled, levelMeterTickRooms } from "./level-meter-ballistics";
 
 const scale = { minDb: -60, maxDb: 0 };
 const silence = { levelDb: -60, peakDb: -60, peakHeldUntilMs: 0 };
@@ -11,6 +11,22 @@ describe("level meter ballistics", () => {
     expect(levelMeterFraction(Number.NaN, scale)).toBe(0);
     expect(levelMeterFraction(6, scale)).toBe(1);
     expect(levelMeterFraction(-30, { minDb: 0, maxDb: 0 })).toBe(0);
+  });
+
+  test("ranks tick labels so the ones drawn at any length keep their distance", () => {
+    const positions = [0, -6, -12, -18, -24, -36, -48, -60].map((db) => levelMeterFraction(db, scale));
+    const rooms = levelMeterTickRooms(positions);
+    const drawnWithin = (labelRoom: number) => positions.filter((_, index) => (rooms[index] ?? 0) >= labelRoom).sort((a, b) => a - b);
+
+    expect(drawnWithin(0)).toHaveLength(positions.length);
+    expect(drawnWithin(0.6)).toEqual([0, 1]);
+    for (const labelRoom of [0.05, 0.15, 0.3, 0.5]) {
+      const drawn = drawnWithin(labelRoom);
+      const gaps = drawn.slice(1).map((position, index) => position - (drawn[index] ?? 0));
+      expect(Math.min(...gaps)).toBeGreaterThanOrEqual(labelRoom);
+    }
+    expect(levelMeterTickRooms([])).toEqual([]);
+    expect(levelMeterTickRooms([0.4])).toEqual([1]);
   });
 
   test("rises to a louder level at once and falls at the release rate", () => {

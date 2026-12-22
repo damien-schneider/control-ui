@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-mobile",
+  "type": "registry:item",
+  "title": "useIsMobile",
+  "description": "True below a breakpoint, given in pixels or as a theme breakpoint token.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://control-ui.dev/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/hooks/use-mobile.ts",
+      "target": "@components/control-ui/hooks/use-mobile.ts",
+      "type": "registry:hook",
+      "content": "import { useSyncExternalStore } from \"react\";\n\nconst MOBILE_BREAKPOINT = 768;\n\ntype Breakpoint = number | `--${string}`;\n\n// module-scoped because useSyncExternalStore re-subscribes on identity change — per-call closure would rebuild listener every render\nconst viewportStores = new Map<Breakpoint, { subscribe: (onChange: () => void) => () => void; getSnapshot: () => boolean }>();\n\nfunction viewportStore(breakpoint: Breakpoint) {\n  const cached = viewportStores.get(breakpoint);\n  if (cached) return cached;\n\n  let resolvedQuery: string | undefined;\n  function mobileQuery() {\n    resolvedQuery ??=\n      typeof breakpoint === \"number\"\n        ? `(width < ${breakpoint}px)`\n        : `(width < ${getComputedStyle(document.documentElement).getPropertyValue(breakpoint).trim()})`;\n    return resolvedQuery;\n  }\n  const store = {\n    subscribe(onChange: () => void) {\n      const query = window.matchMedia(mobileQuery());\n      query.addEventListener(\"change\", onChange);\n      return () => query.removeEventListener(\"change\", onChange);\n    },\n    getSnapshot: () => window.matchMedia(mobileQuery()).matches,\n  };\n  viewportStores.set(breakpoint, store);\n  return store;\n}\n\nfunction getServerViewportSnapshot() {\n  return false;\n}\n\n/** True below `breakpoint`: px (Tailwind `md` by default) or a theme breakpoint token such as `--breakpoint-sidebar`, so JS and the matching Tailwind variant share one value. */\nexport function useIsMobile(breakpoint: Breakpoint = MOBILE_BREAKPOINT) {\n  const store = viewportStore(breakpoint);\n  return useSyncExternalStore(store.subscribe, store.getSnapshot, getServerViewportSnapshot);\n}\n"
+    }
+  ],
+  "meta": {
+    "internal": true
+  }
+}

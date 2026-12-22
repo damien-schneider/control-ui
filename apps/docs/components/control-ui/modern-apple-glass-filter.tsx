@@ -22,7 +22,9 @@ const edgeDisplacementMap = `<svg xmlns="http://www.w3.org/2000/svg" width="256"
 </svg>`;
 
 const sharedRefractionFilterId = "cui-modern-apple-refraction";
-const refractionSwitch = `@supports (backdrop-filter: url("")) { [data-skin="modern-apple"] { --apple-glass-refraction: url("#${sharedRefractionFilterId}"); } }`;
+/* Firefox and WebKit accept url() in backdrop-filter and then paint none of the filter, blur included, so a query for the value alone cannot tell. */
+const paintsBackdropUrl = '(backdrop-filter: url("")) and (not (-moz-appearance: none)) and (not (-webkit-hyphens: none))';
+const refractionSwitch = `@supports ${paintsBackdropUrl} { [data-skin="modern-apple"] { --apple-glass-refraction: url("#${sharedRefractionFilterId}"); } }`;
 
 export function ModernAppleGlassFilter() {
   return (

@@ -36,7 +36,7 @@ const MAX_EDGE = 1024;
 
 export type ThemeImage = { mediaType: "image/jpeg"; data: string; name: string; aspect: number; palette: ImagePalette | null };
 
-type ThemeAttachment = { file: File; image: ThemeImage | null; error: string | null };
+type ThemeAttachment = { file: File; reading: Promise<ThemeImage | null>; image: ThemeImage | null; error: string | null };
 
 async function readThemeImage(file: File): Promise<ThemeImage> {
   const bitmap = await createImageBitmap(file);
@@ -70,7 +70,7 @@ async function readThemeImage(file: File): Promise<ThemeImage> {
 
 type ThemePromptComposerProps = {
   isRunning: boolean;
-  onGenerate: (prompt: string, image: ThemeImage | null) => Promise<void>;
+  onGenerate: (prompt: string, image: Promise<ThemeImage | null> | null) => Promise<void>;
   onStop: () => void;
 };
 
@@ -78,13 +78,12 @@ export function ThemePromptComposer(props: ThemePromptComposerProps) {
   const [attachment, setAttachment] = useState<ThemeAttachment | null>(null);
 
   async function attach(file: File) {
-    setAttachment({ file, image: null, error: null });
     // A truncated or mislabelled file passes the type check and only rejects once decoded.
-    const settled = await readThemeImage(file).then(
-      (image) => ({ file, image, error: null }),
-      () => ({ file, image: null, error: "Could not be read as an image" }),
-    );
-    setAttachment((current) => (current?.file === file ? settled : current));
+    const reading = readThemeImage(file).catch(() => null);
+    setAttachment({ file, reading, image: null, error: null });
+    const image = await reading;
+    const error = image ? null : "Could not be read as an image";
+    setAttachment((current) => (current?.reading === reading ? { file, reading, image, error } : current));
   }
 
   return (
@@ -109,10 +108,9 @@ function ThemePromptArea({ attachment, isRunning, onGenerate, onStop }: ThemePro
         state={isRunning ? "submitting" : "idle"}
         allowEmptySubmit={attachment?.image != null}
         onSubmit={async ({ value, clear }) => {
-          const image = attachment?.image ?? null;
           clear();
           dropzone.reset();
-          await onGenerate(value, image);
+          await onGenerate(value, attachment?.reading ?? null);
         }}
       >
         <ChatComposerShell>

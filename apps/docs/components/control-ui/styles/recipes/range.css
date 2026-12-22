@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="range"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-range:where([data-control-family="range"][data-slot="root"]) {
     --cui-range-track-radius: 9999px;
     --cui-range-track-size: calc(var(--spacing) * 2);
     --cui-range-track-background: var(--muted);
@@ -11,22 +11,29 @@
     --cui-range-thumb-background: var(--background);
     --cui-range-thumb-border-color: var(--control-rim);
     --cui-range-thumb-shadow: var(--shadow-sm);
+    --cui-range-label-foreground: var(--foreground);
+    --cui-range-value-foreground: var(--muted-foreground);
     --cui-range-indeterminate-size: 40%;
     --cui-range-indeterminate-animation-duration: calc(var(--duration-loop) * 1.5);
   }
 
-  :where([data-control-family="range"][data-range-kind="slider"][data-slot="root"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="slider"][data-slot="root"]) {
     --cui-range-track-size: calc(var(--spacing) * 1.5);
     --cui-range-track-dragging-background: var(--active-fill);
     --cui-range-indicator-dragging-background: var(--primary);
     --cui-range-thumb-hover-background: var(--cui-range-thumb-background);
     --cui-range-thumb-dragging-background: var(--cui-range-thumb-background);
     --cui-range-thumb-dragging-shadow: var(--shadow-md);
+    --cui-range-tick-background: oklch(from var(--foreground) l c h / 0.15);
+    --cui-range-tick-dragging-background: oklch(from var(--foreground) l c h / 0.25);
+    --cui-range-label-foreground: oklch(from var(--foreground) l c h / 0.8);
+    --cui-range-value-foreground: oklch(from var(--foreground) l c h / 0.8);
+    --cui-range-value-dragging-foreground: var(--foreground);
     --_range-thumb-border-width: var(--control-rim-width);
     cursor: pointer;
   }
 
-  :where([data-control-family="range"][data-range-kind="slider"][data-slot="root"][data-variant="plain"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="slider"][data-slot="root"][data-variant="plain"]) {
     --cui-range-track-radius: var(--nest-radius, min(var(--radius-sm), 3px));
     --cui-range-indicator-radius: min(var(--cui-range-track-radius), var(--radius-sm), 3px);
     --cui-range-track-background: var(--hover-fill);
@@ -41,100 +48,112 @@
     --_range-thumb-border-width: 0px;
   }
 
-  :where([data-control-family="range"][data-range-kind="slider"][data-slot="root"][data-disabled]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="slider"][data-slot="root"][data-disabled]) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="root"]),
-  :where([data-control-family="range"][data-range-kind="meter"][data-slot="root"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="root"]),
+  .cui-range:where([data-control-family="range"][data-range-kind="meter"][data-slot="root"]) {
     gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="track"]),
-  :where([data-control-family="range"][data-range-kind="meter"][data-slot="track"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="track"]),
+  .cui-range:where([data-control-family="range"][data-range-kind="meter"][data-slot="track"]) {
     block-size: var(--cui-range-track-size);
     border-radius: var(--cui-range-track-radius);
     background: var(--cui-range-track-background);
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"]),
-  :where([data-control-family="range"][data-range-kind="meter"][data-slot="indicator"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"]),
+  .cui-range:where([data-control-family="range"][data-range-kind="meter"][data-slot="indicator"]) {
     block-size: 100%;
     border-radius: var(--cui-range-indicator-radius);
     background: var(--cui-range-indicator-background);
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"]) {
     transition-property: width;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"][data-indeterminate]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="track"][data-indeterminate]) {
+    --_range-inline-sign: 1;
+    container-type: inline-size;
+  }
+
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="track"][data-indeterminate]:dir(rtl)) {
+    --_range-inline-sign: -1;
+  }
+
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"][data-indeterminate]) {
     inline-size: var(--cui-range-indeterminate-size);
     animation: cui-range-indeterminate var(--cui-range-indeterminate-animation-duration) var(--ease-standard) infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"][data-indeterminate]) {
+    .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"][data-indeterminate]) {
       animation: none;
       opacity: 0.6;
     }
   }
 
-  :where([data-motion="reduced"] [data-control-family="range"][data-range-kind="progress"][data-slot="indicator"][data-indeterminate]) {
+  :where([data-motion="reduced"])
+    .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="indicator"][data-indeterminate]) {
     animation: none;
     opacity: 0.6;
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="value"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="value"]) {
     font-size: var(--text-label);
-    color: var(--muted-foreground);
+    color: var(--cui-range-value-foreground);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="range"][data-range-kind="progress"][data-slot="label"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="progress"][data-slot="label"]) {
+    overflow-wrap: anywhere;
     font-size: var(--text-label);
     font-weight: var(--font-weight-medium);
-    color: var(--foreground);
+    color: var(--cui-range-label-foreground);
   }
 
-  :where([data-control-family="range"][data-range-kind="meter"][data-slot="indicator"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="meter"][data-slot="indicator"]) {
     transition-property: width;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="range"][data-range-kind="meter"][data-slot="value"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="meter"][data-slot="value"]) {
     font-size: var(--text-label);
-    color: var(--muted-foreground);
+    color: var(--cui-range-value-foreground);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="range"][data-range-kind="meter"][data-slot="label"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="meter"][data-slot="label"]) {
+    overflow-wrap: anywhere;
     font-size: var(--text-label);
     font-weight: var(--font-weight-medium);
-    color: var(--foreground);
+    color: var(--cui-range-label-foreground);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="range"][data-slot="track"]) {
+    .cui-range:where([data-control-family="range"][data-slot="track"]) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
 
-    :where([data-control-family="range"][data-slot="indicator"]) {
+    .cui-range:where([data-control-family="range"][data-slot="indicator"]) {
       background: Highlight;
     }
   }
 
   @keyframes cui-range-indeterminate {
     from {
-      margin-inline-start: calc(var(--cui-range-indeterminate-size) * -1);
+      translate: calc(-100% * var(--_range-inline-sign, 1)) 0;
     }
     to {
-      margin-inline-start: 100%;
+      translate: calc(100cqi * var(--_range-inline-sign, 1)) 0;
     }
   }
 }
@@ -216,6 +235,24 @@
   inherits: true;
 }
 
+@property --cui-range-label-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-range-value-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-range-value-dragging-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
 @property --cui-range-track-dragging-background {
   syntax: "<color>";
   inherits: true;
@@ -243,4 +280,16 @@
 @property --cui-range-thumb-dragging-shadow {
   syntax: "*";
   inherits: true;
+}
+
+@property --cui-range-tick-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-range-tick-dragging-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }

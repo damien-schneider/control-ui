@@ -26,6 +26,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `core`
 - `icon-picker`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `popover`
 - `scroll-area`
 - `spinner`
@@ -141,7 +143,7 @@ export function PrimitiveEmojiPickerExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `emoji-icon-picker`
   - `root`
@@ -185,6 +187,12 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-emoji-picker-header-foreground`: `var(--muted-foreground)`
 - `--cui-emoji-picker-header-font-size`: `var(--text-caption)`
 - `--cui-emoji-picker-search-font-size`: `var(--text-label)`
+- `--cui-emoji-picker-search-background`: `var(--control-fill)`
+- `--cui-emoji-picker-search-foreground`: `var(--foreground)`
+- `--cui-emoji-picker-search-border-color`: `var(--control-rim)`
+- `--cui-emoji-picker-search-radius`: `var(--nest-radius, var(--radius-control))`
+- `--cui-emoji-picker-skin-tone-radius`: `var(--nest-radius, var(--radius-control))`
+- `--cui-emoji-picker-search-shadow`: `var(--shadow-inset)`
 
 ## Links
 

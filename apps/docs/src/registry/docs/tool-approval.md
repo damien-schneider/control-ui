@@ -26,6 +26,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `core`
 - `kbd`
 - `live-status`
+- `merge-refs`
 
 ## Exports
 
@@ -126,7 +127,7 @@ export function ToolApprovalExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `tool-approval`
   - `approve`

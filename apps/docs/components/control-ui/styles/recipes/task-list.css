@@ -1,10 +1,10 @@
-@layer components {
-  :where([data-control-family="task-list"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="root"]) {
     --cui-task-list-background: oklch(from var(--card) l c h / 0.9);
     --cui-task-list-border-color: var(--border);
     --cui-task-list-border-width: var(--control-rim-width);
     --cui-task-list-foreground: var(--foreground);
-    --cui-task-list-radius: var(--radius-field);
+    --cui-task-list-radius: min(var(--radius-field), var(--radius-panel));
     --cui-task-list-ring-color: oklch(from var(--foreground) l c h / 0.04);
     --cui-task-list-shadow: var(--shadow-md);
     --cui-task-list-indicator-active-foreground: var(--primary-text);
@@ -28,7 +28,7 @@
     font-size: var(--text-body);
   }
 
-  :where([data-control-family="task-list"][data-slot="trigger"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="trigger"]) {
     /* The root clips its overflow, so an outset ring on this edge-to-edge trigger would never paint. */
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
     gap: calc(var(--spacing) * 2);
@@ -38,25 +38,25 @@
   }
 
   @media (hover: hover) {
-    :where([data-control-family="task-list"][data-slot="trigger"]:not(:disabled, [data-disabled]):hover) {
+    .cui-task-list:where([data-control-family="task-list"][data-slot="trigger"]:not(:disabled, [data-disabled]):hover) {
       background: var(--cui-task-list-trigger-hover-background);
     }
   }
 
-  :where([data-control-family="task-list"][data-slot="trigger"]:focus-visible) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="trigger"]:focus-visible) {
     background: var(--cui-task-list-trigger-hover-background);
   }
 
-  :where([data-control-family="task-list"][data-slot="trigger"]:is(:disabled, [data-disabled])) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="trigger"]:is(:disabled, [data-disabled])) {
     opacity: var(--disabled-opacity);
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="task-list"][data-slot="trigger"]) {
+    .cui-task-list:where([data-control-family="task-list"][data-slot="trigger"]) {
       position: relative;
     }
 
-    :where([data-control-family="task-list"][data-slot="trigger"])::after {
+    .cui-task-list:where([data-control-family="task-list"][data-slot="trigger"])::after {
       content: "";
       position: absolute;
       inset-inline: 0;
@@ -66,35 +66,35 @@
     }
   }
 
-  :where([data-control-family="task-list"]:is([data-slot="progress"], [data-slot="chevron"])) {
+  .cui-task-list:where([data-control-family="task-list"]:is([data-slot="progress"], [data-slot="chevron"])) {
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="task-list"][data-slot="label"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="label"]) {
     color: var(--cui-task-list-foreground);
   }
 
-  :where([data-control-family="task-list"][data-slot="chevron"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="chevron"]) {
     inline-size: calc(var(--spacing) * 3.5);
     block-size: calc(var(--spacing) * 3.5);
     transition: rotate var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="task-list"][data-slot="trigger"][data-state="open"] [data-slot="chevron"]) {
+  :where([data-control-family="task-list"][data-slot="trigger"][data-state="open"]) [data-slot="chevron"] {
     rotate: 90deg;
   }
 
-  :where([data-control-family="task-list"][data-slot="trigger"][data-state="open"] [data-slot="chevron"]:dir(rtl)) {
+  :where([data-control-family="task-list"][data-slot="trigger"][data-state="open"]) [data-slot="chevron"]:where(:dir(rtl)) {
     rotate: -90deg;
   }
 
-  :where([data-control-family="task-list"][data-slot="items"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="items"]) {
     gap: calc(var(--spacing) * 0.5);
     padding-inline: var(--cui-task-list-items-padding);
     padding-block-end: var(--cui-task-list-items-padding);
   }
 
-  :where([data-control-family="task-list"][data-slot="item"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="item"]) {
     gap: calc(var(--spacing) * 2);
     padding-inline: calc(var(--spacing) * 1.5);
     padding-block: calc(var(--spacing) * 1);
@@ -102,28 +102,30 @@
     color: var(--cui-task-list-item-foreground);
   }
 
-  :where([data-control-family="task-list"][data-slot="item"][data-status="pending"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="item"][data-status="pending"]) {
     color: var(--cui-task-list-item-pending-foreground);
   }
 
-  :where([data-control-family="task-list"][data-slot="item-indicator"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="item-indicator"]) {
     color: var(--cui-task-list-indicator-foreground);
   }
 
-  :where([data-control-family="task-list"][data-slot="item-indicator"]:is([data-status="active"], [data-status="completed"])) {
+  .cui-task-list:where(
+    [data-control-family="task-list"][data-slot="item-indicator"]:is([data-status="active"], [data-status="completed"])
+  ) {
     color: var(--cui-task-list-indicator-active-foreground);
   }
 
-  :where([data-control-family="task-list"][data-slot="item-indicator"] > svg) {
+  [data-control-family="task-list"]:where([data-slot="item-indicator"]) > :where(svg) {
     inline-size: calc(var(--spacing) * 3.5);
     block-size: calc(var(--spacing) * 3.5);
   }
 
-  :where([data-control-family="task-list"][data-slot="item-indicator"][data-status="active"] > svg) {
+  [data-control-family="task-list"]:where([data-slot="item-indicator"][data-status="active"]) > :where(svg) {
     animation: cui-spin var(--duration-loop) linear infinite;
   }
 
-  :where([data-control-family="task-list"][data-slot="progress"]) {
+  .cui-task-list:where([data-control-family="task-list"][data-slot="progress"]) {
     font-weight: var(--font-weight-medium);
     font-variant-numeric: tabular-nums;
   }

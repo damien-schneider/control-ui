@@ -32,6 +32,11 @@ export type MarkdownEditorSnapshot = {
   sourceRequired: boolean;
 };
 
+/** Most caret moves and keystrokes change nothing a toolbar shows: the same object then stands, and no toolbar redraws. */
+export function keepSnapshot(current: MarkdownEditorSnapshot | undefined, next: MarkdownEditorSnapshot) {
+  return current && JSON.stringify(current) === JSON.stringify(next) ? current : next;
+}
+
 export type MarkdownTextBeforeCaret = { text: string; from: number; to: number };
 
 export type MarkdownBlockDrag = { preview: DragPreview | null; origin: DOMRect };
@@ -68,10 +73,10 @@ export type MarkdownTables = {
 
 /** Upload placeholders live beside the Markdown, never in it, until their image arrives. */
 export type MarkdownUploadPlaceholders = {
-  insert: (id: string, name: string, at?: number) => void;
+  insert: (id: string, label: string, at?: number) => void;
   complete: (id: string, image: Required<Pick<MarkdownImage, "url" | "alt">> & Pick<MarkdownImage, "title">) => void;
   remove: (id: string) => void;
-  has: (id: string) => boolean;
+  ids: () => readonly string[];
 };
 
 /** Parts reach editors only through this contract, so every part works with every alternative; commands focus the editor first. */

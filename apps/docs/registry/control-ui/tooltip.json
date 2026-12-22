@@ -9,7 +9,7 @@
   ],
   "registryDependencies": [
     "core",
-    "dialog"
+    "popup-parts"
   ],
   "files": [
     {

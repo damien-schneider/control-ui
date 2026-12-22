@@ -14,12 +14,8 @@ function partOf(probe: ContrastProbe): string {
   return leaf?.attributes["data-slot"] ?? leaf?.attributes["data-popup-part"] ?? "root";
 }
 
-/**
- * What a measurement depends on: the knobs the part reads and the ancestors that can re-value them.
- * The leaf's own variants pick which knob applies, and the knobs are already in the key, so probes
- * that differ only there measure the same pixel twice.
- */
-const measured = (probe: ContrastProbe) => JSON.stringify([probe.knobs, probe.anatomy.slice(0, -1)]);
+/** What a measurement depends on: the knobs the part reads, and the variants and ancestors that can re-value them. */
+const measured = (probe: ContrastProbe) => JSON.stringify([probe.knobs, probe.anatomy]);
 
 const distinctProbes = generatedContrastAnatomy.probes.reduce<Map<string, ContrastProbe>>((distinct, probe) => {
   const key = measured(probe);

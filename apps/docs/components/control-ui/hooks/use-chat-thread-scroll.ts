@@ -6,8 +6,14 @@ const GLIDE_LIMIT = 240;
 
 type ScrollAnchor = { element: HTMLElement; offset: number };
 
+/** A lone `display: contents` wrapper has no box to measure; the turns it holds are the ones laid out in the list. */
+function laidOutChildren(list: HTMLElement): HTMLCollection {
+  const only = list.childElementCount === 1 ? list.firstElementChild : null;
+  return only instanceof HTMLElement && getComputedStyle(only).display === "contents" ? laidOutChildren(only) : list.children;
+}
+
 function firstVisibleChild(list: HTMLElement, scrollTop: number) {
-  const children = list.children;
+  const children = laidOutChildren(list);
   let low = 0;
   let high = children.length - 1;
   let found: HTMLElement | undefined;
@@ -28,7 +34,8 @@ function distanceToEnd(viewport: HTMLElement) {
   return viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
 }
 
-export function useChatThreadScroll() {
+/** `docked` tells the hook a composer sits in the dock, so one that mounts later is measured too. */
+export function useChatThreadScroll(docked = true) {
   const rootRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -126,7 +133,7 @@ export function useChatThreadScroll() {
     const observer = new ResizeObserver(handleResize);
     observer.observe(content);
     observer.observe(viewport);
-    if (dockRef.current) observer.observe(dockRef.current);
+    if (docked && dockRef.current) observer.observe(dockRef.current);
     viewport.addEventListener("scroll", handleScroll, { passive: true });
     viewport.addEventListener("scrollend", settleTravel);
     handleResize();
@@ -139,7 +146,7 @@ export function useChatThreadScroll() {
       viewport.removeEventListener("scrollend", settleTravel);
       content.removeAttribute("data-settled");
     };
-  }, []);
+  }, [docked]);
 
   return { rootRef, viewportRef, contentRef, dockRef, atBottom, scrollToBottom, followFromDock };
 }

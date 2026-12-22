@@ -1,4 +1,5 @@
 import {
+  compileShader,
   createNotificationCanvasLoop,
   createNotificationMotion,
   type NotificationCanvasFrame,
@@ -173,18 +174,6 @@ type LiquidProgram = {
   ribbonHorizon: WebGLUniformLocation | null;
 };
 
-function compileShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
-
 function createSceneTexture(gl: WebGLRenderingContext): WebGLTexture | null {
   const texture = gl.createTexture();
   if (!texture) return null;
@@ -251,23 +240,23 @@ type EmbeddedImages = ReadonlyMap<string, string>;
 
 function cssImageUrls(value: string): string[] {
   return Array.from(value.matchAll(/url\((["']?)(.*?)\1\)/g), (match) => match[2]?.trim()).filter((url): url is string =>
-    Boolean(url && !url.startsWith("data:") && !url.startsWith("#")),
+    Boolean(url && !url.startsWith("#")),
   );
 }
+
+const isEmbedded = (url: string) => url.startsWith("data:");
 
 function sceneImageUrls(scene: HTMLElement): Set<string> {
   const urls = new Set<string>();
   for (const element of [scene, ...scene.querySelectorAll("*")]) {
     if (element.closest(EXCLUDE_SELECTOR)) continue;
-    if (element instanceof HTMLImageElement && element.currentSrc && !element.currentSrc.startsWith("data:")) {
-      urls.add(element.currentSrc);
-    }
+    if (element instanceof HTMLImageElement && element.currentSrc) urls.add(element.currentSrc);
     const computed = getComputedStyle(element);
     for (let index = 0; index < computed.length; index += 1) {
       for (const url of cssImageUrls(computed.getPropertyValue(computed.item(index)))) urls.add(url);
     }
   }
-  return urls;
+  return new Set([...urls].filter((url) => !isEmbedded(url)));
 }
 
 function blobDataUrl(blob: Blob): Promise<string | null> {
@@ -318,6 +307,7 @@ function embedCssImages(value: string, images: EmbeddedImages): string {
 function cloneCanvas(source: HTMLCanvasElement): HTMLImageElement | null {
   try {
     const snapshot = document.createElement("img");
+    snapshot.decoding = "sync";
     snapshot.src = source.toDataURL();
     snapshot.setAttribute("style", getComputedStyle(source).cssText);
     return snapshot;
@@ -361,6 +351,7 @@ function cloneTree(source: Element, images: EmbeddedImages): Element | null {
   if (source instanceof HTMLImageElement && node instanceof HTMLImageElement) {
     const embedded = images.get(source.currentSrc);
     if (embedded) node.src = embedded;
+    node.decoding = "sync";
     node.removeAttribute("srcset");
     node.removeAttribute("sizes");
   }
@@ -416,10 +407,23 @@ function prepareSceneClone(scene: HTMLElement, dimensions: SceneCaptureDimension
   return clone;
 }
 
+/* Safari leaves a CSS image out of the first paint unless an <img> that decodes while painting showed it before. */
+function cssImageDecoders(clone: HTMLElement): string {
+  const urls = new Set([clone, ...clone.querySelectorAll("*")].flatMap((element) => cssImageUrls(element.getAttribute("style") ?? "")));
+  return Array.from(urls, (url) => {
+    const image = document.createElement("img");
+    image.decoding = "sync";
+    image.src = url;
+    image.setAttribute("style", "display: block; width: 1px; height: 1px;");
+    return `<foreignObject width="1" height="1" opacity="0.01">${new XMLSerializer().serializeToString(image)}</foreignObject>`;
+  }).join("");
+}
+
 async function decodeSceneImage(clone: HTMLElement, dimensions: SceneCaptureDimensions): Promise<HTMLImageElement | null> {
   const markup = new XMLSerializer().serializeToString(clone);
-  const { width, height, rasterWidth, rasterHeight } = dimensions;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${rasterWidth}" height="${rasterHeight}" viewBox="0 0 ${width} ${height}"><foreignObject width="${width}" height="${height}">${markup}</foreignObject></svg>`;
+  const { width, height } = dimensions;
+  /* Drawn at its own size and enlarged by the canvas: Safari leaves HTML in a scaled foreignObject at its original size. */
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${cssImageDecoders(clone)}<foreignObject width="${width}" height="${height}">${markup}</foreignObject></svg>`;
   const image = new Image();
   image.decoding = "async";
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -576,20 +580,31 @@ export function createDynamicNotificationLiquid(canvas: HTMLCanvasElement, optio
     /* Supersample beyond dpr so sub-pixel edge optics stay clean without unbounded texture memory. */
     const rect = scene.getBoundingClientRect();
     const supersample = Math.min((window.devicePixelRatio || 1) * 1.5, 3, 4096 / Math.max(rect.width, rect.height, 1));
-    void captureScene(scene, Math.max(1, supersample), frost).then((result) => {
-      if (destroyed || token !== captureToken) return;
-      if (!result) {
-        captured = null;
-        textureFresh = false;
-        delete canvas.dataset.glassReady;
-        canvas.dataset.glassFailed = "capture";
-        return;
-      }
-      captured = result;
-      delete canvas.dataset.glassFailed;
+    void captureScene(scene, Math.max(1, supersample), frost)
+      .catch(() => null)
+      .then((result) => {
+        if (destroyed || token !== captureToken) return;
+        if (!result || !adoptCapture(result)) {
+          captured = null;
+          textureFresh = false;
+          delete canvas.dataset.glassReady;
+          canvas.dataset.glassFailed = "capture";
+          return;
+        }
+        delete canvas.dataset.glassFailed;
+        loop.invalidate();
+      });
+  }
+
+  /* Safari taints a canvas that drew an SVG with foreignObject, and WebGL throws on tainted pixels. */
+  function adoptCapture(capture: SceneCapture): boolean {
+    captured = capture;
+    try {
       uploadTexture();
-      loop.invalidate();
-    });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function scheduleRecapture(): void {

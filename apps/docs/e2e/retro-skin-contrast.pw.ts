@@ -1,33 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
-import { contrastRatio } from "../src/registry/sources/control-ui/scripts/contrast-eval.mjs";
-import { waitForReactHydration } from "./browser-test-helpers";
-
-async function renderedContrast(page: Page, foregroundSelector: string, backgroundSelector: string) {
-  const colors = await page.evaluate(
-    ({ foreground, background }) => {
-      const foregroundElement = document.querySelector(foreground);
-      const backgroundElement = document.querySelector(background);
-      if (!foregroundElement || !backgroundElement) throw new Error("Contrast surface is missing");
-      const context = document.createElement("canvas").getContext("2d");
-      if (!context) throw new Error("Canvas color conversion is unavailable");
-      const resolveCanvasColor = (color: string) => {
-        context.clearRect(0, 0, 1, 1);
-        context.fillStyle = color;
-        context.fillRect(0, 0, 1, 1);
-        const pixel = context.getImageData(0, 0, 1, 1).data;
-        return { r: pixel[0], g: pixel[1], b: pixel[2], a: pixel[3] / 255 };
-      };
-      return {
-        text: resolveCanvasColor(getComputedStyle(foregroundElement).color),
-        surface: resolveCanvasColor(getComputedStyle(backgroundElement).backgroundColor),
-      };
-    },
-    { foreground: foregroundSelector, background: backgroundSelector },
-  );
-  expect(colors.text.a).toBe(1);
-  expect(colors.surface.a).toBe(1);
-  return contrastRatio(colors.text, colors.surface);
-}
+import { expect, test } from "@playwright/test";
+import { renderedContrast, waitForReactHydration } from "./browser-test-helpers";
 
 for (const [skin, mode] of [
   ["xp", "light"],

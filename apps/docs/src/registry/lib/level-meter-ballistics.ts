@@ -16,6 +16,28 @@ export function levelMeterFraction(levelDb: number, scale: LevelMeterRange) {
   return (clampLevelDb(levelDb, scale) - scale.minDb) / span;
 }
 
+/**
+ * How far each tick is from every tick that matters more: both ends first, then whichever splits the widest gap left.
+ * Labels that need more room than that stay hidden, and the ones still drawn never touch.
+ */
+export function levelMeterTickRooms(positions: readonly number[]): number[] {
+  const rooms = positions.map(() => 1);
+  const drawn: number[] = [];
+  const roomAt = (position: number) => Math.min(1, ...drawn.map((other) => Math.abs(position - other)));
+  const loudestFirst = positions.map((position, index) => ({ position, index })).sort((a, b) => b.position - a.position);
+  const waiting = new Set(loudestFirst);
+
+  for (const end of [loudestFirst[0], loudestFirst.at(-1)]) draw(end);
+  while (waiting.size > 0) draw([...waiting].reduce((best, tick) => (roomAt(tick.position) > roomAt(best.position) ? tick : best)));
+  return rooms;
+
+  function draw(tick: (typeof loudestFirst)[number] | undefined) {
+    if (!tick || !waiting.delete(tick)) return;
+    rooms[tick.index] = roomAt(tick.position);
+    drawn.push(tick.position);
+  }
+}
+
 export function advanceLevelMeterReading(
   reading: LevelMeterReading,
   targetDb: number,

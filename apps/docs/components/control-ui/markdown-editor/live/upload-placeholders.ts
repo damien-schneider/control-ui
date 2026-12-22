@@ -4,26 +4,25 @@ import type { MarkdownUploadPlaceholders } from "../engine";
 import { enclosingNode } from "./format/inline";
 import { imageMarkdown } from "./format/links";
 
-type Placeholder = { id: string; name: string; pos: number };
+type Placeholder = { id: string; label: string; pos: number };
 
 const addPlaceholder = StateEffect.define<Placeholder>();
 const dropPlaceholder = StateEffect.define<string>();
-export const clearPlaceholders = StateEffect.define<null>();
 
 class PlaceholderWidget extends WidgetType {
-  constructor(readonly name: string) {
+  constructor(readonly label: string) {
     super();
   }
 
   eq(other: PlaceholderWidget) {
-    return other.name === this.name;
+    return other.label === this.label;
   }
 
   toDOM() {
     const element = document.createElement("div");
     element.dataset.imageUpload = "";
     element.setAttribute("role", "status");
-    element.textContent = `Image: ${this.name}`;
+    element.textContent = this.label;
     return element;
   }
 }
@@ -33,7 +32,7 @@ function placeholderDecorations(state: EditorState, placeholders: readonly Place
     placeholders.map((placeholder) => {
       const line = state.doc.lineAt(placeholder.pos);
       const before = placeholder.pos === line.from;
-      return Decoration.widget({ widget: new PlaceholderWidget(placeholder.name), block: true, side: before ? -1 : 1 }).range(
+      return Decoration.widget({ widget: new PlaceholderWidget(placeholder.label), block: true, side: before ? -1 : 1 }).range(
         before ? line.from : line.to,
       );
     }),
@@ -51,7 +50,6 @@ export const uploadPlaceholders = StateField.define<readonly Placeholder[]>({
     for (const effect of transaction.effects) {
       if (effect.is(addPlaceholder)) next = [...next, effect.value];
       else if (effect.is(dropPlaceholder)) next = next.filter((placeholder) => placeholder.id !== effect.value);
-      else if (effect.is(clearPlaceholders)) next = [];
     }
     return next;
   },
@@ -80,11 +78,11 @@ function blockInsertion(doc: Text, pos: number, text: string) {
 export function createLiveUploads(view: EditorView): MarkdownUploadPlaceholders {
   const find = (id: string) => view.state.field(uploadPlaceholders).find((placeholder) => placeholder.id === id);
   return {
-    insert(id, name, at) {
+    insert(id, label, at) {
       const target = at ?? view.state.selection.main.to;
       const table = enclosingNode(view.state, { from: target, to: target }, "Table");
       const pos = anchorAt(view.state.doc, table ? table.to : target);
-      view.dispatch({ effects: addPlaceholder.of({ id, name, pos }) });
+      view.dispatch({ effects: addPlaceholder.of({ id, label, pos }) });
     },
     complete(id, image) {
       const placeholder = find(id);
@@ -99,6 +97,6 @@ export function createLiveUploads(view: EditorView): MarkdownUploadPlaceholders 
     remove(id) {
       if (find(id)) view.dispatch({ effects: dropPlaceholder.of(id) });
     },
-    has: (id) => find(id) !== undefined,
+    ids: () => view.state.field(uploadPlaceholders).map((placeholder) => placeholder.id),
   };
 }

@@ -6,10 +6,11 @@ import { cn } from "@/components/control-ui/lib/cn";
 
 export type FormErrors = Record<string, string | string[]>;
 
-export type FormProps = ComponentProps<"form"> & {
-  errors?: FormErrors;
-  validationMode?: "onSubmit" | "onBlur" | "onChange";
-};
+export type FormProps = ComponentProps<"form"> &
+  Pick<FormPrimitive.Props, "actionsRef" | "onFormSubmit"> & {
+    errors?: FormErrors;
+    validationMode?: "onSubmit" | "onBlur" | "onChange";
+  };
 
 // Merges externally-returned errors, keyed by Field name, onto matching FieldError.
 export function Form({ className, ...props }: FormProps) {
@@ -19,7 +20,7 @@ export function Form({ className, ...props }: FormProps) {
       data-control-family="field"
       data-field-kind="form"
       data-slot="root"
-      className={cn("flex w-full flex-col", className)}
+      className={cn("cui-field flex w-full flex-col", className)}
       {...props}
     />
   );

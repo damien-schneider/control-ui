@@ -4,18 +4,17 @@ import type { ReactNode } from "react";
 import { IntentLink } from "@/app/(features)/client/intent-link";
 import { CodeBlock } from "@/app/(features)/components/source";
 import { guideCodeForKind, languageForGuideCode } from "@/app/(features)/model/registry";
-import type { GuideSection as GuideSectionData, IntegrationId } from "@/app/(features)/model/types";
+import type { GuideSection as GuideSectionData } from "@/app/(features)/model/types";
 import { ButtonLink } from "@/components/control-ui/ui/button";
 import { Card, CardContent } from "@/components/control-ui/ui/card";
 import { Item, ItemContent, ItemGroup } from "@/components/control-ui/ui/item";
 import { MarkdownFlow } from "@/components/control-ui/ui/markdown-elements";
 import { Heading, Text } from "@/components/control-ui/ui/typography";
-import { IntegrationSelect, integrationChangesCode } from "./integration";
+import { IntegrationSelect, integrationChangesCode, useDocsIntegration } from "./integration";
 
 type GuideCodeKind = NonNullable<GuideSectionData["code"]>;
-export type GuideCodeMdxProps = { kind: GuideCodeKind; lang?: string };
-
-export function GuideCode({ kind, lang, integration }: GuideCodeMdxProps & { integration: IntegrationId }) {
+export function GuideCode({ kind, lang }: { kind: GuideCodeKind; lang?: string }) {
+  const integration = useDocsIntegration();
   const code = guideCodeForKind(kind, integration);
   if (!code) return null;
   const codeChangesWithIntegration = integrationChangesCode((id) => guideCodeForKind(kind, id));

@@ -39,6 +39,8 @@ import {
 } from "react";
 import type { EmojiPickerKnobStyle } from "@/components/control-ui/knob-contracts/emoji-picker-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import type { SkinIconComponent, SkinIconName } from "@/components/control-ui/skin";
 import { SkinIcon, useSkinIcon } from "@/components/control-ui/skin-provider";
 import { IconPicker } from "@/components/control-ui/ui/icon-picker";
@@ -112,7 +114,7 @@ export function EmojiPicker({
         data-control-family="emoji-picker"
         data-slot="root"
         columns={columns}
-        className={cn("isolate flex flex-col", className)}
+        className={cn("cui-emoji-picker isolate flex flex-col", className)}
         {...props}
         ref={rootRef}
         style={pickerStyle}
@@ -154,7 +156,14 @@ function emojiCategoryRows(emojiData: EmojiData, columns: number) {
   });
 }
 
-export function EmojiPickerCategories({ "aria-label": ariaLabel = "Emoji categories", onKeyDown, ...props }: ComponentProps<"div">) {
+export function EmojiPickerCategories({
+  "aria-label": ariaLabel = "Emoji categories",
+  className,
+  onKeyDown,
+  ref,
+  ...props
+}: ComponentProps<"div">) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const { columns, loadState, rootRef, viewportRef, listRef } = useEmojiPicker();
   if (loadState.status !== "ready") return null;
   const categories = emojiCategoryRows(loadState.data, columns);
@@ -170,9 +179,11 @@ export function EmojiPickerCategories({ "aria-label": ariaLabel = "Emoji categor
   };
   return (
     <ToolbarPrimitive.Root
+      ref={groupRef}
       data-control-ui="emoji-picker"
       data-control-family="emoji-picker"
       data-slot="categories"
+      className={cn("cui-emoji-picker", className)}
       aria-label={ariaLabel}
       {...props}
       onKeyDown={(event) => {
@@ -189,6 +200,7 @@ export function EmojiPickerCategories({ "aria-label": ariaLabel = "Emoji categor
             aria-label={category.label}
             data-control-ui="emoji-picker"
             data-control-family="emoji-picker"
+            className="cui-emoji-picker"
             data-slot="category"
             onClick={() => scrollToCategory(category.startRow, categoryIndex)}
           >
@@ -208,16 +220,21 @@ export function EmojiPickerReactions({
   emojis,
   onEmojiSelect,
   "aria-label": ariaLabel = "Reactions",
+  className,
   onKeyDown,
+  ref,
   ...props
 }: EmojiPickerReactionsProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   return (
     <ToolbarPrimitive.Root
+      ref={groupRef}
       aria-label={ariaLabel}
       data-control-ui="emoji-picker"
       data-control-family="emoji-picker"
       data-slot="root"
       data-variant="reactions"
+      className={cn("cui-emoji-picker", className)}
       {...props}
       onKeyDown={(event) => {
         onKeyDown?.(event);
@@ -231,6 +248,7 @@ export function EmojiPickerReactions({
           aria-label={emoji.label}
           data-control-ui="emoji-picker"
           data-control-family="emoji-picker"
+          className="cui-emoji-picker"
           data-slot="emoji"
           onClick={() => onEmojiSelect(emoji)}
         >
@@ -241,12 +259,18 @@ export function EmojiPickerReactions({
   );
 }
 
-export function EmojiPickerRecent({ emojis, label = "Recently used", ...props }: EmojiPickerRecentProps) {
+export function EmojiPickerRecent({ emojis, label = "Recently used", className, ...props }: EmojiPickerRecentProps) {
   const picker = useEmojiPicker();
   if (emojis.length === 0) return null;
   return (
-    <div data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="recent" {...props}>
-      <div data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="recent-label">
+    <div
+      data-control-ui="emoji-picker"
+      data-control-family="emoji-picker"
+      data-slot="recent"
+      className={cn("cui-emoji-picker", className)}
+      {...props}
+    >
+      <div data-control-ui="emoji-picker" data-control-family="emoji-picker" className="cui-emoji-picker" data-slot="recent-label">
         {label}
       </div>
       <EmojiPickerReactions
@@ -270,15 +294,26 @@ export function EmojiPickerSearch({
 }: EmojiPickerSearchProps) {
   const SearchGlyph = useSkinIcon("search", SearchIcon);
   return (
-    <div data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="search" className="flex items-center">
-      <SearchGlyph aria-hidden="true" data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="search-icon" />
+    <div
+      data-control-ui="emoji-picker"
+      data-control-family="emoji-picker"
+      data-slot="search"
+      className="cui-emoji-picker flex items-center"
+    >
+      <SearchGlyph
+        aria-hidden="true"
+        data-control-ui="emoji-picker"
+        data-control-family="emoji-picker"
+        className="cui-emoji-picker"
+        data-slot="search-icon"
+      />
       <EmojiPickerPrimitive.Search
         data-control-ui="emoji-picker"
         data-control-family="emoji-picker"
         data-slot="search-input"
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className={cn("min-w-0 flex-1", className)}
+        className={cn("cui-emoji-picker min-w-0 flex-1", className)}
         {...props}
       />
     </div>
@@ -287,7 +322,13 @@ export function EmojiPickerSearch({
 
 function EmojiPickerRow({ children, className, ...props }: EmojiPickerListRowProps) {
   return (
-    <div data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="row" className={className} {...props}>
+    <div
+      data-control-ui="emoji-picker"
+      data-control-family="emoji-picker"
+      data-slot="row"
+      className={cn("cui-emoji-picker", className)}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -301,7 +342,7 @@ function EmojiPickerEmoji({ emoji, className, ...props }: EmojiPickerListEmojiPr
       data-control-family="emoji-picker"
       data-slot="emoji"
       data-active={emoji.isActive ? "" : undefined}
-      className={cn("flex items-center justify-center", className)}
+      className={cn("cui-emoji-picker flex items-center justify-center", className)}
       {...props}
     >
       {emoji.emoji}
@@ -311,7 +352,13 @@ function EmojiPickerEmoji({ emoji, className, ...props }: EmojiPickerListEmojiPr
 
 function EmojiPickerCategoryHeader({ category, className, ...props }: EmojiPickerListCategoryHeaderProps) {
   return (
-    <div data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="category-header" className={className} {...props}>
+    <div
+      data-control-ui="emoji-picker"
+      data-control-family="emoji-picker"
+      data-slot="category-header"
+      className={cn("cui-emoji-picker", className)}
+      {...props}
+    >
       {category.label}
     </div>
   );
@@ -339,6 +386,7 @@ export function EmojiPickerContent({
     <ScrollArea
       lockAxis="x"
       className={cn("min-h-0 flex-1", className)}
+      viewportClassName="cui-emoji-picker"
       viewportRef={viewportRef}
       viewportProps={{
         "data-control-ui": "emoji-picker",
@@ -349,12 +397,13 @@ export function EmojiPickerContent({
       }}
     >
       {loadState.status === "error" ? (
-        <div data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="error" role="alert">
+        <div data-control-ui="emoji-picker" data-control-family="emoji-picker" className="cui-emoji-picker" data-slot="error" role="alert">
           <span>{errorLabel}</span>
           <button
             type="button"
             data-control-ui="emoji-picker"
             data-control-family="emoji-picker"
+            className="cui-emoji-picker"
             data-slot="error-retry"
             onClick={retryEmojiData}
           >
@@ -368,7 +417,7 @@ export function EmojiPickerContent({
             data-control-ui="emoji-picker"
             data-control-family="emoji-picker"
             data-slot="loading"
-            className="absolute inset-0 flex items-center justify-center"
+            className="cui-emoji-picker absolute inset-0 flex items-center justify-center"
           >
             <Spinner label={loadingLabel} />
           </EmojiPickerPrimitive.Loading>
@@ -376,7 +425,7 @@ export function EmojiPickerContent({
             data-control-ui="emoji-picker"
             data-control-family="emoji-picker"
             data-slot="empty"
-            className="absolute inset-0 flex items-center justify-center"
+            className="cui-emoji-picker absolute inset-0 flex items-center justify-center"
           >
             {empty}
           </EmojiPickerPrimitive.Empty>
@@ -384,7 +433,7 @@ export function EmojiPickerContent({
             data-control-ui="emoji-picker"
             data-control-family="emoji-picker"
             data-slot="list"
-            className="select-none"
+            className="cui-emoji-picker select-none"
             ref={listRef}
             components={{ Row: EmojiPickerRow, Emoji: EmojiPickerEmoji, CategoryHeader: EmojiPickerCategoryHeader }}
           />
@@ -406,22 +455,37 @@ export function EmojiPickerFooter({ className, placeholder = "Pick an emoji…",
       data-control-ui="emoji-picker"
       data-control-family="emoji-picker"
       data-slot="footer"
-      className={cn("flex min-w-0 items-center", className)}
+      className={cn("cui-emoji-picker flex min-w-0 items-center", className)}
       {...props}
     >
       <EmojiPickerPrimitive.ActiveEmoji>
         {({ emoji }) =>
           emoji ? (
             <>
-              <span data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="footer-emoji" className="flex-none">
+              <span
+                data-control-ui="emoji-picker"
+                data-control-family="emoji-picker"
+                data-slot="footer-emoji"
+                className="cui-emoji-picker flex-none"
+              >
                 {emoji.emoji}
               </span>
-              <span data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="footer-label" className="truncate">
+              <span
+                data-control-ui="emoji-picker"
+                data-control-family="emoji-picker"
+                data-slot="footer-label"
+                className="cui-emoji-picker truncate"
+              >
                 {emoji.label}
               </span>
             </>
           ) : (
-            <span data-control-ui="emoji-picker" data-control-family="emoji-picker" data-slot="footer-placeholder" className="truncate">
+            <span
+              data-control-ui="emoji-picker"
+              data-control-family="emoji-picker"
+              data-slot="footer-placeholder"
+              className="cui-emoji-picker truncate"
+            >
               {placeholder}
             </span>
           )
@@ -440,15 +504,22 @@ export function EmojiPickerSkinTone({ className, ...props }: EmojiPickerSkinTone
       data-control-ui="emoji-picker"
       data-control-family="emoji-picker"
       data-slot="skin-tone"
-      className={cn("flex flex-none items-center justify-center", className)}
+      className={cn("cui-emoji-picker flex flex-none items-center justify-center", className)}
       {...props}
     />
   );
 }
 
-export function EmojiIconPicker({ children, defaultValue = "emoji", ...props }: ComponentProps<typeof Tabs<"emoji" | "icons">>) {
+export function EmojiIconPicker({ className, children, defaultValue = "emoji", ...props }: ComponentProps<typeof Tabs<"emoji" | "icons">>) {
   return (
-    <Tabs data-control-ui="emoji-icon-picker" data-control-family="tabs" data-slot="root" defaultValue={defaultValue} {...props}>
+    <Tabs
+      data-control-ui="emoji-icon-picker"
+      data-control-family="tabs"
+      data-slot="root"
+      className={cn("cui-tabs", className)}
+      defaultValue={defaultValue}
+      {...props}
+    >
       <PopoverViewport>{children}</PopoverViewport>
     </Tabs>
   );

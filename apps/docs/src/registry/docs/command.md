@@ -126,7 +126,9 @@ export function PrimitiveCommandExample() {
           <CommandSeparator />
           <CommandGroup heading="Pages">
             <CommandItem value="settings profile">
-              <Text tone="muted">Settings</Text>
+              <Text size="inherit" tone="muted">
+                Settings
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
               <span>Profile</span>
               <CommandShortcut>
@@ -136,17 +138,25 @@ export function PrimitiveCommandExample() {
                 </KbdGroup>
               </CommandShortcut>
             </CommandItem>
-            <CommandItem value="settings workspace members">
-              <Text tone="muted">Settings</Text>
+            <CommandItem value="settings team members">
+              <Text size="inherit" tone="muted">
+                Settings
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
-              <Text tone="muted">Workspace</Text>
+              <Text size="inherit" tone="muted">
+                Team
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
               <span>Members</span>
             </CommandItem>
             <CommandItem value="settings billing invoices">
-              <Text tone="muted">Settings</Text>
+              <Text size="inherit" tone="muted">
+                Settings
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
-              <Text tone="muted">Billing</Text>
+              <Text size="inherit" tone="muted">
+                Billing
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
               <span>Invoices</span>
             </CommandItem>
@@ -160,7 +170,7 @@ export function PrimitiveCommandExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `command`
   - `dialog-root`: `data-popup-kind` (`command`)
@@ -193,6 +203,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

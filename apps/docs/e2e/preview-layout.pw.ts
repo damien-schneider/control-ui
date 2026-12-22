@@ -38,7 +38,7 @@ for (const width of [390, 795, 1440]) {
       await expect(visualizer).toBeVisible();
       await expectCentered(panel, content);
       await preview.getByRole("tab", { name: "Code", exact: true }).press("Enter");
-      const code = preview.getByRole("region", { name: "tsx code" });
+      const code = preview.getByRole("group", { name: "tsx code" });
       await expect(code).toContainText("@/components/control-ui/audio-visualizer");
       await expect(code).not.toContainText("justify-center");
       await preview.getByRole("tab", { name: "Preview", exact: true }).press("Enter");
@@ -83,7 +83,7 @@ test("the preview frame contains the app shell through loading and tab changes",
   expect(await shell.evaluate((element) => element.getBoundingClientRect().height)).toBe(height);
 
   await preview.getByRole("tab", { name: "Code", exact: true }).click();
-  const code = preview.getByRole("region", { name: "tsx code" });
+  const code = preview.getByRole("group", { name: "tsx code" });
   await expect(code).toContainText('<AppShell layout="contained"');
   await expect(code).not.toContainText("h-104 w-full overflow-hidden rounded-xl border");
   await preview.getByRole("tab", { name: "Preview", exact: true }).click();
@@ -127,7 +127,7 @@ for (const width of [390, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     await example.getByRole("tab", { name: "Code", exact: true }).click();
-    const code = example.getByRole("region", { name: "tsx code" });
+    const code = example.getByRole("group", { name: "tsx code" });
     await expect(code).toContainText("<AspectRatio ratio={ratio}");
     await expect(code).not.toContainText("flex w-64 flex-col gap-3");
     await expect(code).not.toContainText("grid w-full max-w-md grid-cols-2 gap-4");

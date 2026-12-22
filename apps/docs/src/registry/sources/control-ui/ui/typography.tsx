@@ -2,6 +2,7 @@ import type { ComponentProps, HTMLAttributes, ReactElement, Ref } from "react";
 import { cloneElement } from "react";
 
 import { cn } from "@/components/control-ui/lib/cn";
+import { mergeRefs } from "@/components/control-ui/lib/merge-refs";
 
 const sizeClassNames = {
   hero: "text-hero",
@@ -15,6 +16,7 @@ const sizeClassNames = {
   label: "text-label",
   caption: "text-caption",
   micro: "text-micro",
+  inherit: undefined,
 } as const;
 
 const toneClassNames = {
@@ -88,7 +90,10 @@ export function Heading({ level, size, weight, tone, mono, numeric, className, .
       data-control-ui="typography"
       data-control-family="typography"
       data-slot="heading"
-      className={headingClassName({ level, size, weight, tone, mono, numeric, className: cn(programmaticFocusTarget, className) })}
+      className={cn(
+        "cui-typography",
+        headingClassName({ level, size, weight, tone, mono, numeric, className: cn(programmaticFocusTarget, className) }),
+      )}
       {...props}
     />
   );
@@ -113,25 +118,22 @@ export type TextProps = HTMLAttributes<HTMLElement> &
   TypeFace & {
     ref?: Ref<HTMLElement>;
     as?: TextTag;
+    /** `"inherit"` follows the text around it, such as a menu item whose size the skin sets. */
     size?: TypeSize;
     weight?: TextWeight;
     tone?: TypeTone;
   };
 
-// Each tag's element type narrows the ref type; a callback ref is contravariant so it fits every tag in the union.
-function attachRef(ref: Ref<HTMLElement> | undefined, node: HTMLElement | null) {
-  if (typeof ref === "function") return ref(node);
-  if (ref) ref.current = node;
-}
-
 export function Text({ as: Tag = "span", size = "body", weight, tone = "default", mono, numeric, className, ref, ...props }: TextProps) {
   return (
     <Tag
-      ref={ref ? (node: HTMLElement | null) => attachRef(ref, node) : undefined}
+      // each tag narrows the ref type, and a callback ref is contravariant, so it fits every tag in the union
+      ref={ref ? mergeRefs(ref) : undefined}
       data-control-ui="typography"
       data-control-family="typography"
       data-slot="text"
       className={cn(
+        "cui-typography",
         sizeClassNames[size],
         weight ? weightClassNames[weight] : undefined,
         toneClassNames[tone],
@@ -153,7 +155,7 @@ export function TextLink({ render, className, ...props }: TextLinkProps) {
     "data-control-family": "typography",
     "data-slot": "link",
     ...props,
-    className: cn(textLinkClassName, render?.props.className, className),
+    className: cn("cui-typography", textLinkClassName, render?.props.className, className),
   };
   return render ? cloneElement(render, linkProps) : <a {...linkProps} />;
 }

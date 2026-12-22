@@ -79,6 +79,7 @@ import type { SwapItemState } from "../../src/registry/sources/control-ui/ui/swa
 import type { TableOfContentsVariant } from "../../src/registry/sources/control-ui/ui/table-of-contents";
 import type { TabsListVariant } from "../../src/registry/sources/control-ui/ui/tabs";
 import type { TimelineState } from "../../src/registry/sources/control-ui/ui/timeline";
+import type { ToasterProps } from "../../src/registry/sources/control-ui/ui/toast";
 import type { ToggleGroupIndicator } from "../../src/registry/sources/control-ui/ui/toggle";
 import type { ToolbarChrome, ToolbarLinkVariant, ToolbarVariant } from "../../src/registry/sources/control-ui/ui/toolbar";
 import type { TreeSelectionIndicator } from "../../src/registry/sources/control-ui/ui/tree";
@@ -292,6 +293,9 @@ export type EmittedStateContract = {
   "radio-group:root:data-orientation": "horizontal" | "vertical";
   "radio-group:root:data-track": HoverIndicator;
   "select:trigger:data-size": ControlSize;
+  "spinner:root:data-size": ControlSize;
+  "toast:viewport:data-align": NonNullable<ToasterProps["align"]>;
+  "toast:viewport:data-side": NonNullable<ToasterProps["side"]>;
   "spinner:indicator:data-size": ControlSize;
   "scroll-area:scrollbar:data-visibility": ScrollAreaScrollbarVisibility;
   "scroll-area:scrollbar:data-buttons": true;

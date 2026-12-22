@@ -52,29 +52,27 @@ export type CodingAgentProject = {
   open?: boolean;
 };
 
-export type CodingAgentBlockProps = Omit<ComponentProps<"div">, "children"> &
-  Pick<SidebarProviderProps, "persistOpen" | "keyboardShortcut"> & {
-    appName?: string;
-    brand?: ReactNode;
-    sidebarTop?: ReactNode;
-    navigation?: readonly CodingAgentNavigationItem[];
-    projects: readonly CodingAgentProject[];
-    activeNavigationId?: string;
-    activeTaskId?: string;
-    activeTaskTitle?: string;
-    searchLabel?: string;
-    newTaskLabel?: string;
-    projectsLabel?: string;
-    emptyProjectsLabel?: string;
-    onNavigationSelect?: (item: CodingAgentNavigationItem) => void;
-    onTaskSelect?: (task: CodingAgentTask, project: CodingAgentProject) => void;
-    onNewTask?: () => void;
-    onSearch?: () => void;
-    headerActions?: ReactNode;
-    sidebarFooter?: ReactNode;
-    children: ReactNode;
-    layout?: "viewport" | "contained";
-  };
+export type CodingAgentBlockProps = Omit<SidebarProviderProps, "children"> & {
+  appName?: string;
+  brand?: ReactNode;
+  sidebarTop?: ReactNode;
+  navigation?: readonly CodingAgentNavigationItem[];
+  projects: readonly CodingAgentProject[];
+  activeNavigationId?: string;
+  activeTaskId?: string;
+  activeTaskTitle?: string;
+  searchLabel?: string;
+  newTaskLabel?: string;
+  projectsLabel?: string;
+  emptyProjectsLabel?: string;
+  onNavigationSelect?: (item: CodingAgentNavigationItem) => void;
+  onTaskSelect?: (task: CodingAgentTask, project: CodingAgentProject) => void;
+  onNewTask?: () => void;
+  onSearch?: () => void;
+  headerActions?: ReactNode;
+  sidebarFooter?: ReactNode;
+  children: ReactNode;
+};
 
 export function CodingAgentBlock({
   appName = "Agent",
@@ -98,7 +96,6 @@ export function CodingAgentBlock({
   children,
   layout = "viewport",
   className,
-  style,
   ...props
 }: CodingAgentBlockProps) {
   return (
@@ -107,7 +104,6 @@ export function CodingAgentBlock({
       surface="background"
       defaultWidth={280}
       className={cn(layout === "viewport" && "h-svh overflow-hidden", className)}
-      style={style}
       {...props}
     >
       <CodingAgentSidebar
@@ -202,7 +198,7 @@ function CodingAgentSidebar({
     <Sidebar collapsible="offcanvas">
       <SidebarHeader divider className="gap-1.5">
         {sidebarTop}
-        <div className="flex min-w-0 items-center gap-2 px-1 py-1">
+        <div className="flex min-h-10 min-w-0 items-center gap-2 px-1">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {brand ?? (
               <Avatar size="xs" aria-hidden="true">
@@ -350,14 +346,14 @@ export function CodingAgentEmptyState({
 }: CodingAgentEmptyStateProps) {
   const AgentGlyph = useSkinIcon("agent", BotIcon);
   return (
-    <Empty className={cn("my-auto w-full", className)} {...props}>
+    <Empty className={cn("@container/coding-agent my-auto w-full", className)} {...props}>
       <EmptyHeader>
         <EmptyMedia>{icon ?? <AgentGlyph aria-hidden="true" />}</EmptyMedia>
         <EmptyTitle render={(titleProps) => <h2 {...titleProps} />}>{title}</EmptyTitle>
         {description ? <EmptyDescription>{description}</EmptyDescription> : null}
       </EmptyHeader>
       {suggestions.length > 0 ? (
-        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid w-full grid-cols-1 gap-3 @lg/coding-agent:grid-cols-2 @3xl/coding-agent:grid-cols-4">
           {suggestions.map((suggestion) => (
             <Item
               key={suggestion.id}
@@ -365,7 +361,7 @@ export function CodingAgentEmptyState({
               render={<button type="button" onClick={() => onSuggestionSelect?.(suggestion.prompt ?? suggestion.title, suggestion)} />}
               className="min-h-28 w-full flex-col items-start text-start"
             >
-              <ItemMedia>{suggestion.icon}</ItemMedia>
+              {suggestion.icon ? <ItemMedia>{suggestion.icon}</ItemMedia> : null}
               <ItemContent>
                 <ItemTitle>{suggestion.title}</ItemTitle>
                 {suggestion.description ? <ItemDescription>{suggestion.description}</ItemDescription> : null}

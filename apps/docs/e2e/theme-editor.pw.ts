@@ -263,7 +263,7 @@ for (const width of [360, 1280]) {
     await expect
       .poll(() =>
         source
-          .getByRole("region", { name: "css code", exact: true })
+          .getByRole("group", { name: "css code", exact: true })
           .locator('[data-slot="line"] code')
           .first()
           .evaluate((element) => getComputedStyle(element).whiteSpace),

@@ -56,7 +56,9 @@
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/swap.json",
         "https://control-ui.dev/r/use-copy-to-clipboard.json"
       ],
@@ -229,7 +231,7 @@
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
-        "https://control-ui.dev/r/dialog.json",
+        "https://control-ui.dev/r/popup-parts.json",
         "https://control-ui.dev/r/surface-variants.json"
       ],
       "files": [
@@ -1924,7 +1926,8 @@
         "https://control-ui.dev/r/audio-visualizer.json",
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
-        "https://control-ui.dev/r/live-status.json"
+        "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -2091,6 +2094,7 @@
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/input-group.json",
         "https://control-ui.dev/r/listbox-name.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/popup-item-focus.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/surface-variants.json"
@@ -2369,7 +2373,8 @@
         "react-day-picker@^10.0.2"
       ],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json"
       ],
       "files": [
         {
@@ -2614,15 +2619,16 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
-        "https://control-ui.dev/r/chat-message.json",
         "https://control-ui.dev/r/composer-engagement.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/file-paste.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/motion.json",
         "https://control-ui.dev/r/press-focus.json",
         "https://control-ui.dev/r/spinner.json",
-        "https://control-ui.dev/r/trigger-menu.json"
+        "https://control-ui.dev/r/trigger-menu.json",
+        "https://control-ui.dev/r/use-chat-message.json"
       ],
       "files": [
         {
@@ -2757,11 +2763,12 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
-        "https://control-ui.dev/r/chat-message.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/motion.json",
-        "https://control-ui.dev/r/scroll-area.json"
+        "https://control-ui.dev/r/scroll-area.json",
+        "https://control-ui.dev/r/use-chat-message.json"
       ],
       "files": [
         {
@@ -2805,18 +2812,14 @@
         "https://control-ui.dev/r/action-bar.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/effects.json",
-        "https://control-ui.dev/r/live-status.json"
+        "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/use-chat-message.json"
       ],
       "files": [
         {
           "path": "src/registry/docs/chat-message.md",
           "target": "@components/control-ui/docs/chat-message.md",
           "type": "registry:file"
-        },
-        {
-          "path": "src/registry/hooks/use-chat-message.ts",
-          "target": "@components/control-ui/hooks/use-chat-message.ts",
-          "type": "registry:hook"
         },
         {
           "path": "src/registry/knob-contracts/chat-message-knobs.ts",
@@ -2867,7 +2870,10 @@
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/motion.json",
+        "https://control-ui.dev/r/offscreen-branches.json",
+        "https://control-ui.dev/r/pointer-capture.json",
         "https://control-ui.dev/r/view-transition.json"
       ],
       "files": [
@@ -2985,6 +2991,7 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/swap.json",
         "https://control-ui.dev/r/tooltip.json",
@@ -3042,6 +3049,8 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/code.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/tooltip.json"
       ],
@@ -3166,6 +3175,8 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/input.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/number-field.json",
         "https://control-ui.dev/r/select.json",
         "https://control-ui.dev/r/surface-variants.json"
@@ -3326,6 +3337,7 @@
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/input-group.json",
         "https://control-ui.dev/r/listbox-name.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/popup-item-focus.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/surface-variants.json"
@@ -3530,6 +3542,7 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/menu-parts.json",
         "https://control-ui.dev/r/popup-item-focus.json",
         "https://control-ui.dev/r/surface-variants.json"
       ],
@@ -3664,7 +3677,8 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/popup-parts.json"
       ],
       "files": [
         {
@@ -3675,11 +3689,6 @@
         {
           "path": "src/registry/knob-contracts/popup-knobs.ts",
           "target": "@components/control-ui/knob-contracts/popup-knobs.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "src/registry/sources/control-ui/popup-parts.tsx",
-          "target": "@components/control-ui/popup-parts.tsx",
           "type": "registry:component"
         },
         {
@@ -3759,15 +3768,19 @@
       "type": "registry:ui",
       "title": "Dockable Panel",
       "description": "Non-modal workspace panel that moves between two explicit edge slots with a mobile Drawer fallback.",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.78.0"
+      ],
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/drawer.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
+        "https://control-ui.dev/r/pointer-capture.json",
         "https://control-ui.dev/r/scroll-area.json",
-        "https://control-ui.dev/r/sidebar.json",
-        "https://control-ui.dev/r/typography.json"
+        "https://control-ui.dev/r/typography.json",
+        "https://control-ui.dev/r/use-mobile.json"
       ],
       "files": [
         {
@@ -3816,7 +3829,7 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
-        "https://control-ui.dev/r/dialog.json"
+        "https://control-ui.dev/r/popup-parts.json"
       ],
       "files": [
         {
@@ -3879,6 +3892,7 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/menu-parts.json",
         "https://control-ui.dev/r/popup-item-focus.json",
         "https://control-ui.dev/r/surface-variants.json"
       ],
@@ -3957,7 +3971,9 @@
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/effects.json",
         "https://control-ui.dev/r/file-paste.json",
-        "https://control-ui.dev/r/item.json"
+        "https://control-ui.dev/r/item.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -4007,6 +4023,7 @@
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/liquid-glass-optics.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/motion.json"
       ],
       "files": [
@@ -4079,6 +4096,8 @@
       "title": "Email",
       "description": "React Email compositions with Control UI colors and typography: contained or plain surfaces, column layouts, themed markdown and code, and a footer with social icons, address, and unsubscribe parts.",
       "dependencies": [
+        "@lezer/common@1.5.6",
+        "@lezer/markdown@1.8.1",
         "react-email@^6.11.16"
       ],
       "registryDependencies": [
@@ -4121,6 +4140,11 @@
           "type": "registry:component"
         },
         {
+          "path": "src/registry/sources/control-ui/email/markdown-links.ts",
+          "target": "@components/control-ui/email/markdown-links.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/registry/sources/control-ui/email/templates.tsx",
           "target": "@components/control-ui/email/templates.tsx",
           "type": "registry:component"
@@ -4146,6 +4170,8 @@
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/icon-picker.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/popover.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/spinner.json",
@@ -4286,7 +4312,9 @@
         "https://control-ui.dev/r/input.json",
         "https://control-ui.dev/r/input-group.json",
         "https://control-ui.dev/r/item.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/resizable.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/sidebar.json",
@@ -4324,7 +4352,9 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/combobox.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/motion.json",
         "https://control-ui.dev/r/typography.json"
       ],
@@ -4520,6 +4550,8 @@
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/input.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/scroll-area.json"
       ],
       "files": [
@@ -4562,6 +4594,7 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/canvas-grid.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/pointer-capture.json",
         "https://control-ui.dev/r/toolbar.json"
       ],
       "files": [
@@ -4655,6 +4688,7 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/popover.json",
         "https://control-ui.dev/r/source-badge.json"
       ],
@@ -4746,6 +4780,7 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/press-focus.json"
       ],
       "files": [
@@ -4997,6 +5032,7 @@
         "https://control-ui.dev/r/code.json",
         "https://control-ui.dev/r/code-diff.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/markdown-heading.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/typography.json"
       ],
@@ -5084,6 +5120,8 @@
       "description": "Compose Markdown with draggable blocks, tables, slash commands, people mentions, formatting, and application-owned image uploads. Choose a rich-text or live-preview engine.",
       "dependencies": [
         "@base-ui/react@^1.9.0",
+        "@lezer/common@1.5.6",
+        "@lezer/markdown@1.8.1",
         "@tiptap/core@3.35.0",
         "@tiptap/extension-image@3.35.0",
         "@tiptap/extension-list@3.35.0",
@@ -5098,7 +5136,7 @@
         "https://control-ui.dev/r/checkbox.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/markdown-editor-parts.json",
-        "https://control-ui.dev/r/typography.json"
+        "https://control-ui.dev/r/markdown-heading.json"
       ],
       "files": [
         {
@@ -5127,8 +5165,38 @@
           "type": "registry:component"
         },
         {
+          "path": "src/registry/sources/control-ui/markdown-editor/rich/lists.ts",
+          "target": "@components/control-ui/markdown-editor/rich/lists.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/sources/control-ui/markdown-editor/rich/meaning.ts",
+          "target": "@components/control-ui/markdown-editor/rich/meaning.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/sources/control-ui/markdown-editor/rich/outline.ts",
+          "target": "@components/control-ui/markdown-editor/rich/outline.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/sources/control-ui/markdown-editor/rich/placeholder.ts",
+          "target": "@components/control-ui/markdown-editor/rich/placeholder.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/sources/control-ui/markdown-editor/rich/table-markdown.ts",
+          "target": "@components/control-ui/markdown-editor/rich/table-markdown.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/registry/sources/control-ui/markdown-editor/rich/tables.ts",
           "target": "@components/control-ui/markdown-editor/rich/tables.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/registry/sources/control-ui/markdown-editor/rich/tabs.ts",
+          "target": "@components/control-ui/markdown-editor/rich/tabs.ts",
           "type": "registry:component"
         },
         {
@@ -5177,7 +5245,7 @@
         "https://control-ui.dev/r/checkbox.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/markdown-editor-parts.json",
-        "https://control-ui.dev/r/typography.json"
+        "https://control-ui.dev/r/markdown-heading.json"
       ],
       "files": [
         {
@@ -5307,6 +5375,9 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/menu-parts.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/popup-item-focus.json",
         "https://control-ui.dev/r/surface-variants.json"
       ],
@@ -5509,7 +5580,9 @@
         "@base-ui/react@^1.9.0"
       ],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -5658,6 +5731,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/scroll-area.json"
       ],
       "files": [
@@ -5750,6 +5824,11 @@
           "type": "registry:file"
         },
         {
+          "path": "src/registry/knob-contracts/field-knobs.ts",
+          "target": "@components/control-ui/knob-contracts/field-knobs.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/registry/knob-contracts/phone-input-knobs.ts",
           "target": "@components/control-ui/knob-contracts/phone-input-knobs.ts",
           "type": "registry:component"
@@ -5789,7 +5868,8 @@
         "@base-ui/react@^1.9.0"
       ],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -5920,6 +6000,8 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/track-highlight.json"
       ],
       "files": [
@@ -5958,7 +6040,9 @@
         "react-resizable-panels@^4.24.1"
       ],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json",
+        "https://control-ui.dev/r/offscreen-branches.json"
       ],
       "files": [
         {
@@ -6033,7 +6117,8 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/dialog.json",
-        "https://control-ui.dev/r/drawer.json"
+        "https://control-ui.dev/r/drawer.json",
+        "https://control-ui.dev/r/popup-parts.json"
       ],
       "files": [
         {
@@ -6098,8 +6183,9 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
-        "https://control-ui.dev/r/dialog.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/motion.json",
+        "https://control-ui.dev/r/popup-parts.json",
         "https://control-ui.dev/r/surface-variants.json"
       ],
       "files": [
@@ -6173,6 +6259,7 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/progressive-blur.json"
       ],
       "files": [
@@ -6214,6 +6301,7 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/listbox-name.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/popup-item-focus.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/surface-variants.json"
@@ -6364,6 +6452,7 @@
         "lucide-react@^1.78.0"
       ],
       "registryDependencies": [
+        "https://control-ui.dev/r/app-shell.json",
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/empty.json",
@@ -6408,21 +6497,19 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/drawer.json",
+        "https://control-ui.dev/r/offscreen-branches.json",
+        "https://control-ui.dev/r/pointer-capture.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/sheet.json",
         "https://control-ui.dev/r/tooltip.json",
-        "https://control-ui.dev/r/track-highlight.json"
+        "https://control-ui.dev/r/track-highlight.json",
+        "https://control-ui.dev/r/use-mobile.json"
       ],
       "files": [
         {
           "path": "src/registry/docs/sidebar.md",
           "target": "@components/control-ui/docs/sidebar.md",
           "type": "registry:file"
-        },
-        {
-          "path": "src/registry/hooks/use-mobile.ts",
-          "target": "@components/control-ui/hooks/use-mobile.ts",
-          "type": "registry:hook"
         },
         {
           "path": "src/registry/knob-contracts/sidebar-knobs.ts",
@@ -6626,6 +6713,7 @@
       "type": "registry:style",
       "title": "Liquid metal skin",
       "description": "Polished metal skin with a WebGL shader control surface.",
+      "docs": "Import skin-theme.css and skin.css in your global CSS, then mount <LiquidMetalSkinRuntime /> once in your root layout from \"@/components/control-ui/liquid-metal-runtime\". It draws the metal rim on a shader canvas inside each control. Without WebGL2, controls keep the plain skin.",
       "dependencies": [
         "metal-fx@^2.0.11"
       ],
@@ -7132,7 +7220,8 @@
       "description": "Animated hand-off between the states of a button or label: copied, pending, done.",
       "dependencies": [],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -7170,7 +7259,8 @@
         "@base-ui/react@^1.9.0"
       ],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/pointer-capture.json"
       ],
       "files": [
         {
@@ -7290,7 +7380,9 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -7343,7 +7435,8 @@
         "https://control-ui.dev/r/collapsible.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/effects.json",
-        "https://control-ui.dev/r/live-status.json"
+        "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -7490,8 +7583,10 @@
       "description": "Conversation minimap for scanning and jumping between chat turns.",
       "dependencies": [],
       "registryDependencies": [
-        "https://control-ui.dev/r/chat-message.json",
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
+        "https://control-ui.dev/r/use-chat-message.json"
       ],
       "files": [
         {
@@ -7570,7 +7665,7 @@
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
-        "https://control-ui.dev/r/dialog.json",
+        "https://control-ui.dev/r/popup-parts.json",
         "https://control-ui.dev/r/spinner.json"
       ],
       "files": [
@@ -7635,6 +7730,8 @@
       "registryDependencies": [
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/track-highlight.json"
       ],
       "files": [
@@ -7679,7 +7776,8 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/kbd.json",
-        "https://control-ui.dev/r/live-status.json"
+        "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -7717,7 +7815,9 @@
         "@base-ui/react@^1.9.0"
       ],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
@@ -7780,7 +7880,7 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
-        "https://control-ui.dev/r/dialog.json"
+        "https://control-ui.dev/r/popup-parts.json"
       ],
       "files": [
         {
@@ -7920,6 +8020,8 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/track-highlight.json"
       ],
       "files": [
@@ -7959,6 +8061,8 @@
       ],
       "registryDependencies": [
         "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/listbox-name.json",
+        "https://control-ui.dev/r/merge-refs.json",
         "https://control-ui.dev/r/scroll-area.json",
         "https://control-ui.dev/r/surface-variants.json"
       ],
@@ -8029,18 +8133,14 @@
       "description": "Heading and Text over the token-driven type scale: level is the document outline, size is the rung, tone is the color role, className stays layout-only. TextLink is the underlined link inside prose. A bare text-* rung is for HTML React doesn't render as components, such as email HTML; MDX maps its tags to Heading and Text.",
       "dependencies": [],
       "registryDependencies": [
-        "https://control-ui.dev/r/core.json"
+        "https://control-ui.dev/r/core.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {
           "path": "src/registry/docs/typography.md",
           "target": "@components/control-ui/docs/typography.md",
           "type": "registry:file"
-        },
-        {
-          "path": "src/registry/sources/control-ui/ui/markdown-heading.ts",
-          "target": "@components/control-ui/ui/markdown-heading.ts",
-          "type": "registry:ui"
         },
         {
           "path": "src/registry/sources/control-ui/ui/typography.tsx",
@@ -8195,7 +8295,9 @@
         "https://control-ui.dev/r/button.json",
         "https://control-ui.dev/r/core.json",
         "https://control-ui.dev/r/kbd.json",
-        "https://control-ui.dev/r/live-status.json"
+        "https://control-ui.dev/r/keyboard-focus-ring.json",
+        "https://control-ui.dev/r/live-status.json",
+        "https://control-ui.dev/r/merge-refs.json"
       ],
       "files": [
         {

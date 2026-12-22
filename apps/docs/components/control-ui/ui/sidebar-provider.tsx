@@ -41,6 +41,7 @@ type SidebarContextProps = {
   keyboardShortcut: string | null;
   sidebarId: string;
   contentId: string;
+  labels: SidebarLabels;
 };
 
 type SidebarElements = {
@@ -57,6 +58,7 @@ export const SidebarSurfaceContext = createContext<{
   side: "left" | "right";
   collapsible: "offcanvas" | "icon" | "none";
   railContainer: HTMLDivElement | null;
+  movingPartsRef: RefObject<Set<HTMLElement>>;
 } | null>(null);
 export const SidebarIconRailContext = createContext(false);
 
@@ -102,6 +104,25 @@ export function useSidebar() {
   return context;
 }
 
+export type SidebarLabels = {
+  /** Names the desktop landmark and titles the mobile sheet or drawer. */
+  navigation: string;
+  mobileNavigation: string;
+  menu: string;
+  close: string;
+  toggle: string;
+  resize: string;
+};
+
+const defaultSidebarLabels: SidebarLabels = {
+  navigation: "Navigation",
+  mobileNavigation: "Mobile navigation",
+  menu: "Menu",
+  close: "Close menu",
+  toggle: "Toggle sidebar",
+  resize: "Resize sidebar",
+};
+
 export type SidebarProviderProps = Omit<ComponentProps<"div">, "style"> & {
   defaultOpen?: boolean;
   open?: boolean;
@@ -116,6 +137,8 @@ export type SidebarProviderProps = Omit<ComponentProps<"div">, "style"> & {
   layout?: SidebarLayoutMode;
   surface?: SidebarWrapperSurface;
   skipLinkLabel?: string;
+  /** Default names for every sidebar part inside, to translate them in one place. A part's own label still wins. */
+  labels?: Partial<SidebarLabels>;
   contentId?: string;
   style?: SidebarStyle;
 };
@@ -134,6 +157,7 @@ export function SidebarProvider({
   layout = "viewport",
   surface = "transparent",
   skipLinkLabel = "Skip to content",
+  labels,
   contentId: contentIdProp,
   ref,
   className,
@@ -222,6 +246,7 @@ export function SidebarProvider({
     keyboardShortcut,
     sidebarId,
     contentId,
+    labels: { ...defaultSidebarLabels, ...labels },
   };
 
   const wrapperStyle: SidebarStyle = {
@@ -248,13 +273,20 @@ export function SidebarProvider({
       "data-surface": surface,
       style: wrapperStyle,
       className: cn(
-        "group/sidebar-wrapper relative flex w-full",
+        "cui-sidebar group/sidebar-wrapper relative flex w-full",
         layout === "contained" ? "h-full min-h-0 overflow-hidden" : "min-h-svh",
         className,
       ),
       children: (
         <>
-          <a href={`#${contentId}`} data-control-ui="sidebar" data-control-family="sidebar" data-slot="skip-link" onClick={skipToContent}>
+          <a
+            href={`#${contentId}`}
+            data-control-ui="sidebar"
+            data-control-family="sidebar"
+            className="cui-sidebar"
+            data-slot="skip-link"
+            onClick={skipToContent}
+          >
             {skipLinkLabel}
           </a>
           {children}

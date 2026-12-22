@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-
 import { ChatLayout, ChatThread } from "@/components/control-ui/chat-layout";
 import type { ContrastAdjustment, GeneratedFont, GeneratedTheme } from "@/mastra/theme-generator-contract";
-import { nameCustomSkin, writeCustomSkinConversation } from "./custom-skins";
-import { beginTurn, generationState, linkConversation, setRunning, updateGeneration } from "./generation-store";
+import { beginTurn, finishRun, generationState, linkConversation, startRun, stopRun, updateGeneration } from "./generation-store";
+import { nameCustomSkin, writeCustomSkinConversation } from "./saved-custom-skins";
 import { type Generation, paintedTokensOf, ThemeGeneration } from "./theme-generation";
 import { type ThemeImage, ThemePromptComposer } from "./theme-prompt-composer";
 import { useThemeRuntime } from "./theme-runtime-context";
@@ -132,12 +130,11 @@ function conversationSoFar(generations: readonly Generation[]) {
 export function ThemeGenerator() {
   const { t, applyGeneratedTheme, applyGeneratedKnobs, selectSkin, snapshotTheme, restoreTheme, isDark } = useThemeRuntime();
   const { generations, isRunning } = useThemeConversation();
-  const abortRef = useRef<AbortController | null>(null);
 
   // The first finished palette saves the conversation as a skin under the model's name; follow-ups rename it.
   function saveCompletedSkin(skinId: string | null, chunk: Extract<StreamLine, { type: "complete" }>) {
     const savedSkinId = skinId ?? crypto.randomUUID();
-    nameCustomSkin(savedSkinId, chunk.name);
+    void nameCustomSkin(savedSkinId, chunk.name);
     linkConversation(savedSkinId);
     return savedSkinId;
   }
@@ -196,14 +193,12 @@ export function ThemeGenerator() {
     reasoning.flush();
   }
 
-  async function generate(prompt: string, attachment: ThemeImage | null) {
+  async function generate(prompt: string, reading: Promise<ThemeImage | null> | null) {
+    const signal = startRun();
+    const attachment = await reading;
     const id = crypto.randomUUID();
     let skinId = t.customSkinId;
     beginTurn(skinId, generations, startedGeneration(id, prompt, attachment));
-
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setRunning(true);
 
     const previousTheme = snapshotTheme();
     // Knobs stream behind the finished palette, so a stop or a dropped connection after "complete" only
@@ -212,7 +207,7 @@ export function ThemeGenerator() {
     let stopped = false;
 
     try {
-      await runGeneration(id, prompt, attachment, controller.signal, (chunk) => {
+      await runGeneration(id, prompt, attachment, signal, (chunk) => {
         completed = true;
         skinId = saveCompletedSkin(skinId, chunk);
         return skinId;
@@ -229,8 +224,7 @@ export function ThemeGenerator() {
       }
     }
 
-    setRunning(false);
-    abortRef.current = null;
+    finishRun();
 
     // A stream can close after only partial objects, which leaves no completion line to settle on.
     updateGeneration(id, (generation) =>
@@ -238,7 +232,7 @@ export function ThemeGenerator() {
         ? { ...generation, state: "error", error: "The generator did not return a complete palette." }
         : generation,
     );
-    if (skinId) writeCustomSkinConversation(skinId, generationState().generations);
+    if (skinId) void writeCustomSkinConversation(skinId, generationState().generations);
 
     // Every run clears the active mode before repainting it, so a failed one leaves a theme that is
     // neither the old one nor a new one. Put back what the user had.
@@ -248,7 +242,7 @@ export function ThemeGenerator() {
 
   return (
     <ChatLayout chrome="embedded">
-      <ChatThread composer={<ThemePromptComposer isRunning={isRunning} onGenerate={generate} onStop={() => abortRef.current?.abort()} />}>
+      <ChatThread composer={<ThemePromptComposer isRunning={isRunning} onGenerate={generate} onStop={stopRun} />}>
         {generations.map((generation) => (
           <ThemeGeneration key={generation.id} generation={generation} />
         ))}

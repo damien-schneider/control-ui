@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "choice",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "checkbox",
     "radio-group"
@@ -54,6 +54,12 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--primary)"
+    },
+    {
+      "name": "--cui-choice-checked-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--primary-foreground)"
     },
     {
       "name": "--cui-choice-shadow",

@@ -5,23 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
-          "data-color": "neutral",
-          "data-control-family": "badge",
-          "data-control-ui": "source-badge",
-          "data-size": "md",
-          "data-slot": "root",
-          "data-source-badge": "",
-          "data-variant": "outline",
-          "href": "#"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -40,11 +27,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -89,8 +75,8 @@
     },
     {
       "knobs": {
-        "fill": "--cui-source-badge-hover-background",
-        "text": "--cui-source-badge-hover-foreground"
+        "text": "--cui-source-badge-hover-foreground",
+        "fill": "--cui-source-badge-hover-background"
       },
       "anatomy": 0,
       "rendersText": true,

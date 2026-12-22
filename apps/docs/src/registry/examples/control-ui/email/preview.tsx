@@ -42,6 +42,7 @@ function RenderedEmail({
   onRetry: () => void;
 }) {
   const [state, setState] = useState<PreviewState>({ status: "loading" });
+  const [painted, setPainted] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -84,15 +85,6 @@ function RenderedEmail({
           Plain text
         </Button>
       </div>
-      {state.status === "loading" && (
-        <div role="status" className="min-h-[580px] space-y-5 rounded-lg border border-border p-8">
-          <span className="sr-only">Rendering email</span>
-          <Skeleton className="h-5 w-24" />
-          <Skeleton className="h-52 w-full" />
-          <Skeleton className="h-8 w-3/4" />
-          <Skeleton className="h-16 w-full" />
-        </div>
-      )}
       {state.status === "error" && (
         <Alert tone="danger">
           <AlertDescription>{state.message}</AlertDescription>
@@ -103,14 +95,30 @@ function RenderedEmail({
           </AlertAction>
         </Alert>
       )}
-      {state.status === "ready" && (
-        <iframe
-          title={`${layout} email preview`}
-          sandbox="allow-same-origin"
-          srcDoc={state.result.html}
-          className="mx-auto block h-[640px] max-w-full rounded-lg border border-border bg-background transition-[width] duration-[var(--duration-base)]"
+      {state.status !== "error" && (
+        <div
+          className="mx-auto grid h-[640px] max-w-full overflow-hidden rounded-lg border border-border transition-[width] duration-[var(--duration-base)] *:col-start-1 *:row-start-1"
           style={{ width: mobile ? 375 : "100%" }}
-        />
+        >
+          {!painted && (
+            <div role="status" className="flex flex-col gap-5 p-8">
+              <span className="sr-only">Rendering email</span>
+              <Skeleton className="h-5 w-24" />
+              <Skeleton className="h-52 w-full" />
+              <Skeleton className="h-8 w-3/4" />
+              <Skeleton className="h-16 w-full" />
+            </div>
+          )}
+          {state.status === "ready" && (
+            <iframe
+              title={`${layout} email preview`}
+              sandbox="allow-same-origin"
+              srcDoc={state.result.html}
+              onLoad={() => setPainted(true)}
+              className={painted ? "size-full" : "invisible size-full"}
+            />
+          )}
+        </div>
       )}
     </div>
   );
@@ -130,7 +138,7 @@ export function EmailPreview({ layout }: { layout: EmailLayoutId }) {
   });
 
   return (
-    <div className="w-full min-w-0 space-y-4">
+    <div className="flex w-full min-w-0 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Text as="p" size="caption" tone="muted">
           React Email · current Control UI theme

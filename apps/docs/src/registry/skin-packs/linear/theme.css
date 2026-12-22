@@ -46,7 +46,7 @@
   --accent-foreground: oklch(0.2224 0 0);
   --destructive: oklch(0.5887 0.219 22.27);
   --destructive-foreground: oklch(1 0 0);
-  --destructive-text: oklch(0.58 0.219 22.27);
+  --destructive-text: oklch(0.535 0.219 22.27);
   --border: oklch(0.9124 0 0 / var(--ring-opacity));
   --input: oklch(0.8836 0 0);
   --ring: oklch(0.6083 0.1404 276.29);

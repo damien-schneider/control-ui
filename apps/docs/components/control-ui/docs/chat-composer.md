@@ -27,15 +27,16 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `button`
-- `chat-message`
 - `composer-engagement`
 - `core`
 - `file-paste`
 - `live-status`
+- `merge-refs`
 - `motion`
 - `press-focus`
 - `spinner`
 - `trigger-menu`
+- `use-chat-message`
 
 ## Exports
 
@@ -43,7 +44,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/knob-contracts/chat-composer-knobs`: `chatComposerKnobs`, types `ChatComposerKnobStyle`
 - `@/components/control-ui/chat-composer-editor`: `ChatComposerEditor`
 - `@/components/control-ui/chat-composer-editor/extensions/mention`: `deleteMentionBackward`, `deleteMentionForward`, `mentionExtension`, types `MentionExtensionConfig`
-- `@/components/control-ui/chat-composer-editor/ghost`: `spawnExitGhost`, `MESSAGE_GHOST_INHERIT`
+- `@/components/control-ui/chat-composer-editor/ghost`: `MESSAGE_GHOST_INHERIT`, `spawnExitGhost`
 - `@/components/control-ui/chat-composer-editor/schema`: `createEditorSchema`
 - `@/components/control-ui/chat-composer-editor/serialize`: `serializeDoc`, `docFromText`, `sliceFromText`, `serializeSlice`
 - `@/components/control-ui/chat-composer-editor/types`: types `ChatComposerEditorApi`, `ChatComposerEditorOverlayProps`, `ChatComposerEditorExtension`, `ChatComposerEditorProps`
@@ -144,7 +145,7 @@ export function ChatComposerExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `chat-composer`
   - `accent`

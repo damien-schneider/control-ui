@@ -15,14 +15,8 @@ export type SidebarMobileNavProps = Omit<ComponentProps<"nav">, "style"> & {
   style?: CSSProperties & SidebarKnobStyle;
 };
 
-export function SidebarMobileNav({
-  variant = "bar",
-  "aria-label": label = "Mobile navigation",
-  className,
-  style,
-  ...props
-}: SidebarMobileNavProps) {
-  const { layout } = useSidebar();
+export function SidebarMobileNav({ variant = "bar", "aria-label": label, className, style, ...props }: SidebarMobileNavProps) {
+  const { layout, labels } = useSidebar();
   return (
     <div
       data-control-ui="sidebar"
@@ -30,17 +24,17 @@ export function SidebarMobileNav({
       data-slot="mobile-nav-container"
       data-layout={layout}
       data-variant={variant}
-      className="shrink-0 sidebar:hidden"
+      className="cui-sidebar shrink-0 sidebar:hidden"
       style={style}
     >
       <nav
         {...props}
-        aria-label={label}
+        aria-label={label ?? labels.mobileNavigation}
         data-control-ui="sidebar"
         data-control-family="sidebar"
         data-slot="mobile-nav"
         data-variant={variant}
-        className={cn("flex items-center", className)}
+        className={cn("cui-sidebar flex items-center", className)}
       />
     </div>
   );
@@ -67,7 +61,7 @@ export type SidebarMobileTriggerProps = Omit<ComponentProps<"button">, "style"> 
 
 export function SidebarMobileTrigger({ render, children, onClick, ref, ...props }: SidebarMobileTriggerProps) {
   const MenuGlyph = useSkinIcon("menu", MenuIcon);
-  const { openMobile, setOpenMobile, sidebarId } = useSidebar();
+  const { openMobile, setOpenMobile, sidebarId, labels } = useSidebar();
   const { activeTriggerRef } = useSidebarElements();
   return useRender({
     defaultTagName: "button",
@@ -92,7 +86,7 @@ export function SidebarMobileTrigger({ render, children, onClick, ref, ...props 
       children: children ?? (
         <>
           <MenuGlyph aria-hidden="true" />
-          <span>Menu</span>
+          <span>{labels.menu}</span>
         </>
       ),
     },

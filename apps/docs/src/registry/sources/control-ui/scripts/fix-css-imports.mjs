@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 // the registry cannot know: the real prefix every re-appended canonical import must fold onto.
 const controlUiDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const marker = "components/control-ui/";
-const importPattern = /^@import\s+"(\.[^"]+)";?$/;
+const importPattern = /^@import\s+(["'])(\.[^"']+)\1;?$/;
 const themeSuffix = ".control-ui-theme.css";
 
 function findAppDir(start) {
@@ -41,8 +41,9 @@ let folded = 0;
 
 // A file saved without a trailing newline glues the next appended import onto the same line.
 function splitGluedImports(line) {
-  const statements = [...line.matchAll(/@import\s+"[^"]+";?/g)].map((match) => match[0]);
-  const rest = line.replaceAll(/@import\s+"[^"]+";?/g, "").trim();
+  const importStatement = /@import\s+(["'])[^"']+\1;?/g;
+  const statements = [...line.matchAll(importStatement)].map((match) => match[0]);
+  const rest = line.replaceAll(importStatement, "").trim();
   if (statements.length < 2 || rest !== "") return [line];
   return statements;
 }
@@ -53,7 +54,8 @@ const repairedLines = original
   .flatMap((line) => {
     const match = importPattern.exec(line.trim());
     if (!match) return [line];
-    let specifier = match[1];
+    const [, quote] = match;
+    let specifier = match[2];
     if (!existsSync(path.resolve(entryDir, specifier))) {
       const markerIndex = specifier.lastIndexOf(marker);
       const candidate = markerIndex === -1 ? null : realSpecifier(specifier.slice(markerIndex + marker.length));
@@ -69,7 +71,7 @@ const repairedLines = original
       return [];
     }
     seen.add(specifier);
-    return [`@import "${specifier}";`];
+    return [`@import ${quote}${specifier}${quote};`];
   });
 
 const isImportLine = (line) => importPattern.test(line.trim());

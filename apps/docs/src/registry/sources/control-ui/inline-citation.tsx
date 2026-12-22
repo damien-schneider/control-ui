@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import type { ComponentProps, CSSProperties, ReactNode, RefObject } from "react";
 import { createContext, useContext, useRef, useState } from "react";
 import type { InlineCitationKnobStyle } from "@/components/control-ui/knob-contracts/inline-citation-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { SourceFavicon, sourceHostname } from "@/components/control-ui/source-badge";
 import { Button } from "@/components/control-ui/ui/button";
@@ -160,7 +161,7 @@ export function InlineCitation({
         data-control-family="inline-citation"
         data-slot="root"
         {...props}
-        className={cn("not-prose inline-flex align-baseline", className)}
+        className={cn("cui-inline-citation not-prose inline-flex align-baseline", className)}
       >
         <Popover open={open} defaultOpen={defaultOpen} onOpenChange={handleOpenChange}>
           {children ?? (
@@ -202,7 +203,7 @@ export function InlineCitationTrigger({
       data-control-ui="inline-citation"
       data-control-family="inline-citation"
       data-slot="trigger"
-      className={cn("inline-flex items-center align-baseline", className)}
+      className={stateClassName("cui-inline-citation inline-flex items-center align-baseline", className)}
     >
       {children ?? (
         <>
@@ -227,7 +228,7 @@ export function InlineCitationFavicons({ limit = 3, className, ...props }: Inlin
       data-control-family="inline-citation"
       data-slot="favicons"
       {...props}
-      className={cn("flex shrink-0 -space-x-1", className)}
+      className={cn("cui-inline-citation flex shrink-0", className)}
     >
       {sources.slice(0, limit).map((source, index) => (
         <SourceFavicon
@@ -256,7 +257,7 @@ export function InlineCitationLabel({ emptyLabel, className, children, ...props 
       data-slot="label"
       title={children === undefined ? label : undefined}
       {...props}
-      className={cn("min-w-0 truncate", className)}
+      className={cn("cui-inline-citation min-w-0 truncate", className)}
     >
       {children ?? label}
     </span>
@@ -268,6 +269,7 @@ export type InlineCitationContentProps = ComponentProps<typeof PopoverContent>;
 export function InlineCitationContent({ className, children, align = "start", padding = "none", ...props }: InlineCitationContentProps) {
   return (
     <PopoverContent
+      aria-label="Sources"
       align={align}
       padding={padding}
       {...props}
@@ -275,7 +277,7 @@ export function InlineCitationContent({ className, children, align = "start", pa
       data-slot="content"
       data-slide="scope"
       // only the inline axis clips (sliding panels); the block axis keeps the popup's own scroll so a long quote stays reachable
-      className={cn("w-[min(24rem,calc(100vw-2rem))] overflow-x-hidden", className)}
+      className={stateClassName("w-[min(24rem,calc(100vw-2rem))] overflow-x-hidden", className)}
     >
       {children ?? (
         <>
@@ -296,7 +298,7 @@ export function InlineCitationNavigation({ className, children, ...props }: Inli
       data-control-family="inline-citation"
       data-slot="navigation"
       {...props}
-      className={cn("flex items-center", className)}
+      className={cn("cui-inline-citation flex items-center", className)}
     >
       {children ?? (
         <>
@@ -322,6 +324,7 @@ export function InlineCitationPrevious({ className, children, disabled, onClick,
       size="xs"
       variant="quiet"
       iconOnly
+      focusableWhenDisabled
       {...props}
       disabled={disabled || !hasPrevious}
       onClick={(event) => {
@@ -350,6 +353,7 @@ export function InlineCitationNext({ className, children, disabled, onClick, ...
       size="xs"
       variant="quiet"
       iconOnly
+      focusableWhenDisabled
       {...props}
       disabled={disabled || !hasNext}
       onClick={(event) => {
@@ -376,7 +380,7 @@ export function InlineCitationPosition({ className, children, ...props }: Inline
         data-control-family="inline-citation"
         data-slot="position"
         {...props}
-        className={cn(className)}
+        className={cn("cui-inline-citation", className)}
       >
         {children ?? `${sources.length === 0 ? 0 : currentIndex + 1}/${sources.length}`}
       </span>
@@ -394,19 +398,28 @@ type SourcePanelStyle = CSSProperties & {
   "--aui-slide-prev-height"?: string;
 };
 
+function markSlideViewport(panel: HTMLElement | null) {
+  panel?.parentElement?.toggleAttribute("data-slide-viewport", true);
+}
+
 function InlineCitationSourceDetails({ source }: { source: SourceReference }) {
   const hostname = sourceHostname(source.href);
   const ExternalLinkGlyph = useSkinIcon("externalLink", ExternalLink);
 
   return (
     <>
-      <div data-control-ui="inline-citation" data-control-family="inline-citation" data-slot="source-header" className="flex items-center">
+      <div
+        data-control-ui="inline-citation"
+        data-control-family="inline-citation"
+        data-slot="source-header"
+        className="cui-inline-citation flex items-center"
+      >
         <SourceFavicon data-control-ui="inline-citation" data-slot="source-favicon" href={source.href} faviconSrc={source.faviconSrc} />
         <span
           data-control-ui="inline-citation"
           data-control-family="inline-citation"
           data-slot="source-hostname"
-          className="min-w-0 truncate"
+          className="cui-inline-citation min-w-0 truncate"
         >
           {hostname}
         </span>
@@ -418,7 +431,7 @@ function InlineCitationSourceDetails({ source }: { source: SourceReference }) {
         href={source.href}
         target="_blank"
         rel="noreferrer noopener"
-        className="group/source-title flex min-w-0 items-start"
+        className="cui-inline-citation group/source-title flex min-w-0 items-start"
       >
         <span className="min-w-0 flex-1 wrap-anywhere">{source.title ?? hostname}</span>
         <ExternalLinkGlyph
@@ -426,16 +439,26 @@ function InlineCitationSourceDetails({ source }: { source: SourceReference }) {
           data-control-family="inline-citation"
           data-slot="source-external-icon"
           aria-hidden="true"
-          className="shrink-0"
+          className="cui-inline-citation shrink-0"
         />
       </a>
       {source.description ? (
-        <p data-control-ui="inline-citation" data-control-family="inline-citation" data-slot="source-description" className="line-clamp-3">
+        <p
+          data-control-ui="inline-citation"
+          data-control-family="inline-citation"
+          data-slot="source-description"
+          className="cui-inline-citation line-clamp-3"
+        >
           {source.description}
         </p>
       ) : null}
       {source.quote ? (
-        <blockquote data-control-ui="inline-citation" data-control-family="inline-citation" data-slot="source-quote">
+        <blockquote
+          data-control-ui="inline-citation"
+          data-control-family="inline-citation"
+          className="cui-inline-citation"
+          data-slot="source-quote"
+        >
           “{source.quote}”
         </blockquote>
       ) : null}
@@ -445,10 +468,11 @@ function InlineCitationSourceDetails({ source }: { source: SourceReference }) {
 
 export function InlineCitationSource({ source: sourceProp, className, children, style, ref, ...props }: InlineCitationSourceProps) {
   const { currentIndex, currentSource, entering, exiting, endExit, sourceRef } = useInlineCitation();
+  const panelRef = useMergedRefs(sourceRef, markSlideViewport, ref);
   const source = sourceProp ?? currentSource;
   // custom children read CURRENT source, so cloning them would send incoming content out instead of outgoing one
   const slides = !sourceProp && !children;
-  const panelClassName = cn("grid", className);
+  const panelClassName = cn("grid grid-cols-1", className);
   const sourceStyle = style;
   const enteringStyle: SourcePanelStyle | undefined =
     slides && entering?.previousHeight ? { "--aui-slide-prev-height": `${entering.previousHeight}px`, ...sourceStyle } : sourceStyle;
@@ -467,14 +491,9 @@ export function InlineCitationSource({ source: sourceProp, className, children, 
         data-activation-direction={slides ? entering?.direction : undefined}
         data-starting-style={slides && entering ? "" : undefined}
         {...props}
-        ref={(node) => {
-          sourceRef.current = node;
-          node?.parentElement?.toggleAttribute("data-slide-viewport", true);
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={panelRef}
         style={enteringStyle}
-        className={panelClassName}
+        className={cn("cui-inline-citation", panelClassName)}
       >
         {children ?? <InlineCitationSourceDetails source={source} />}
       </article>
@@ -491,7 +510,7 @@ export function InlineCitationSource({ source: sourceProp, className, children, 
           data-activation-direction={exiting.direction}
           onAnimationEnd={() => endExit(exiting.id)}
           style={sourceStyle}
-          className={panelClassName}
+          className={cn("cui-inline-citation", panelClassName)}
         >
           <InlineCitationSourceDetails source={exiting.source} />
         </article>

@@ -24,6 +24,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `core`
 - `effects`
 - `live-status`
+- `merge-refs`
 
 ## Exports
 
@@ -100,7 +101,7 @@ export function TaskListExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `task-list`
   - `chevron`: `data-icon-dir` (`inline`)
@@ -118,7 +119,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 
 ### task-list
 
-- `--cui-task-list-radius`: `var(--radius-field)`
+- `--cui-task-list-radius`: `min(var(--radius-field), var(--radius-panel))`
 - `--cui-task-list-ring-color`: `oklch(from var(--foreground) l c h / 0.04)`
 - `--cui-task-list-items-padding`: `calc(var(--spacing) * 2)`
 - `--cui-task-list-item-radius`: `max(

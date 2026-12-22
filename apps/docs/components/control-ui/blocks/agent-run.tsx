@@ -47,31 +47,27 @@ import {
 
 export type { AgentRunStatus, AgentRunSummary } from "./agent-run-status";
 
-type AgentRunLayout = "viewport" | "contained";
-
-const AgentRunLayoutContext = createContext<AgentRunLayout>("viewport");
+const AgentRunLayoutContext = createContext<SidebarProviderProps["layout"]>("viewport");
 
 function useHeadingLevels() {
   const layout = useContext(AgentRunLayoutContext);
   return layout === "contained" ? ({ title: 2, section: 3 } as const) : ({ title: 1, section: 2 } as const);
 }
 
-export type AgentRunBlockProps = Omit<ComponentProps<"div">, "children"> &
-  Pick<SidebarProviderProps, "persistOpen" | "keyboardShortcut"> & {
-    appName?: string;
-    brand?: ReactNode;
-    runs: readonly AgentRunSummary[];
-    activeRunId?: string;
-    onRunSelect?: (run: AgentRunSummary) => void;
-    onNewRun?: () => void;
-    sidebarFooter?: ReactNode;
-    newRunLabel?: string;
-    runsLabel?: string;
-    emptyRunsLabel?: string;
-    statusLabels?: Partial<Record<AgentRunStatus, string>>;
-    children: ReactNode;
-    layout?: AgentRunLayout;
-  };
+export type AgentRunBlockProps = Omit<SidebarProviderProps, "children"> & {
+  appName?: string;
+  brand?: ReactNode;
+  runs: readonly AgentRunSummary[];
+  activeRunId?: string;
+  onRunSelect?: (run: AgentRunSummary) => void;
+  onNewRun?: () => void;
+  sidebarFooter?: ReactNode;
+  newRunLabel?: string;
+  runsLabel?: string;
+  emptyRunsLabel?: string;
+  statusLabels?: Partial<Record<AgentRunStatus, string>>;
+  children: ReactNode;
+};
 
 export function AgentRunBlock({
   appName = "Agents",
@@ -88,7 +84,6 @@ export function AgentRunBlock({
   children,
   layout = "viewport",
   className,
-  style,
   ...props
 }: AgentRunBlockProps) {
   return (
@@ -97,7 +92,6 @@ export function AgentRunBlock({
       surface="background"
       defaultWidth={256}
       className={cn(layout === "viewport" && "h-svh overflow-hidden", className)}
-      style={style}
       {...props}
     >
       <AgentRunSidebar
@@ -164,14 +158,18 @@ export function AgentRunHeader({
   return (
     <AppShellHeader className={className} {...props}>
       <SidebarTrigger size="xs" className="sidebar:hidden" />
-      <Heading level={levels.title} size="label" weight="medium" className="min-w-0 truncate" title={title}>
-        {title}
-      </Heading>
-      <Badge size="sm" color={agentRunStatusColors[status]}>
-        {statusLabel}
-      </Badge>
-      {startedAt === undefined ? null : <AgentRunElapsed startedAt={startedAt} endedAt={endedAt} size="body" />}
-      <div className="ms-auto flex shrink-0 items-center gap-1">{actions}</div>
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5">
+        <Heading level={levels.title} size="label" weight="medium" className="min-w-0 truncate" title={title}>
+          {title}
+        </Heading>
+        <div className="flex shrink-0 items-center gap-2">
+          <Badge size="sm" color={agentRunStatusColors[status]}>
+            {statusLabel}
+          </Badge>
+          {startedAt === undefined ? null : <AgentRunElapsed startedAt={startedAt} endedAt={endedAt} />}
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-1">{actions}</div>
       <LiveStatus message={`${title}: ${statusLabel}`} />
     </AppShellHeader>
   );
@@ -244,7 +242,7 @@ export function AgentRunStep({
   children,
   ...props
 }: AgentRunStepProps) {
-  const hasMeta = startedAt !== undefined || actions !== undefined;
+  const hasMeta = startedAt !== undefined || Boolean(actions);
 
   return (
     <TimelineItem state={state} {...props}>
@@ -266,7 +264,12 @@ export function AgentRunStep({
 }
 
 function formatToolValue(value: unknown): string {
-  return typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  if (typeof value === "string") return value;
+  try {
+    return JSON.stringify(value, null, 2) ?? String(value);
+  } catch {
+    return String(value);
+  }
 }
 
 export type AgentRunToolCallProps = Omit<ActivityProps, "kind" | "name" | "children"> & {

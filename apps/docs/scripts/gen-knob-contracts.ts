@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { formatGeneratedTypeScript } from "./format-generated-typescript";
+import { formatGeneratedTypeScriptModules } from "./format-generated-typescript";
 import { collectKnobFamilies, knobContractsDir, recipesDir } from "./knob-contracts/collect";
 
 const checkOnly = process.argv.includes("--check");
@@ -14,17 +14,18 @@ function pascalCase(family: string): string {
 }
 
 const families = collectKnobFamilies();
-const generated = new Map(
-  families.map(({ id, knobs }) => {
-    const outputPath = path.join(knobContractsDir, `${id}-knobs.ts`);
-    const source = [
-      `// Generated from ${recipesDir}/${id}.css by scripts/gen-knob-contracts.ts — run \`bun run sync:knobs\`.`,
-      `export const ${camelCase(id)}Knobs = [${knobs.map((knob) => `"${knob.name}"`).join(", ")}] as const;`,
-      `export type ${pascalCase(id)}KnobStyle = Partial<Record<(typeof ${camelCase(id)}Knobs)[number], string>>;`,
-      "",
-    ].join("\n");
-    return [outputPath, formatGeneratedTypeScript(outputPath, source)];
-  }),
+const generated = formatGeneratedTypeScriptModules(
+  new Map(
+    families.map(({ id, knobs }) => [
+      path.join(knobContractsDir, `${id}-knobs.ts`),
+      [
+        `// Generated from ${recipesDir}/${id}.css by scripts/gen-knob-contracts.ts — run \`bun run sync:knobs\`.`,
+        `export const ${camelCase(id)}Knobs = [${knobs.map((knob) => `"${knob.name}"`).join(", ")}] as const;`,
+        `export type ${pascalCase(id)}KnobStyle = Partial<Record<(typeof ${camelCase(id)}Knobs)[number], string>>;`,
+        "",
+      ].join("\n"),
+    ]),
+  ),
 );
 
 mkdirSync(knobContractsDir, { recursive: true });

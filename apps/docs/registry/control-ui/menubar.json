@@ -9,6 +9,9 @@
   ],
   "registryDependencies": [
     "core",
+    "keyboard-focus-ring",
+    "menu-parts",
+    "merge-refs",
     "popup-item-focus",
     "surface-variants"
   ],

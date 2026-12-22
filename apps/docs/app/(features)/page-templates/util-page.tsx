@@ -23,14 +23,17 @@ export function UtilPage({ util }: { util: DocsUtil }) {
             </Card>
           </section>
         ) : null}
-        <Card id="install" className="min-w-0 scroll-mt-20">
-          <CardContent>
-            <Text as="p" tone="muted">
-              Installed to <code>{util.target}</code> with {util.install ?? "every Control UI component"}, so the shared helper stays in one
-              place.
-            </Text>
-          </CardContent>
-        </Card>
+        <section id="install" className="min-w-0 scroll-mt-20">
+          <SectionTitle title="Installation" />
+          <Card className="min-w-0">
+            <CardContent>
+              <Text as="p" tone="muted">
+                Installed to <code>{util.target}</code> with {util.install ?? "every Control UI component"}, so the shared helper stays in
+                one place.
+              </Text>
+            </CardContent>
+          </Card>
+        </section>
         <section id="source" className="min-w-0 scroll-mt-20">
           <SectionTitle title="Source" description="Installed util source" />
           <SourceTabs files={[util.source]} />

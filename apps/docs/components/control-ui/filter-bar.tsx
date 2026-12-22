@@ -5,6 +5,7 @@ import type { ComponentProps, CSSProperties, KeyboardEvent } from "react";
 import { useState } from "react";
 import type { FilterBarKnobStyle } from "@/components/control-ui/knob-contracts/filter-bar-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
 import { FilterBarContext, type FilterBarContextValue, type FilterBarExit } from "./filter-bar/context";
 import { defaultFilterBarLabels, describeFilter, fieldOperators, filterNavigationKeys } from "./filter-bar/model";
@@ -281,6 +282,8 @@ function FilterBarRoot({
     if (event.defaultPrevented) return;
     const removing = event.key === "Delete" || event.key === "Backspace";
     if (itemId && removing) return deleteFocusedFilter(event, itemId);
+    // Alt+Left is the browser's Back on Windows and Linux, Cmd+Left on macOS.
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") focusAdjacentFilter(event, itemId, part);
   }
 
@@ -316,7 +319,7 @@ function FilterBarRoot({
   const liveMessage = valueStatusMessage(draftField, text) ?? announcement.message;
 
   const rootElement = useRender({
-    ref: [rootRef, ref ?? null],
+    ref: [rootRef, keepRingOnKeyboardFocus, ref ?? null],
     render: (
       <fieldset
         aria-label={ariaLabel}
@@ -325,7 +328,7 @@ function FilterBarRoot({
         data-slot="root"
         data-disabled={disabled || undefined}
         data-readonly={readOnly || undefined}
-        className={cn("relative flex min-w-0 flex-wrap items-center", className)}
+        className={cn("cui-filter-bar relative flex min-w-0 flex-wrap items-center", className)}
         {...props}
       >
         {children}

@@ -42,9 +42,16 @@ const uploadImage: MarkdownImageUploader = async (file, { signal, onProgress }) 
 function Fixture() {
   const [draft, setDraft] = useState("");
   const [disabled, setDisabled] = useState(false);
+  const [uploads, setUploads] = useState(true);
   return (
     <main style={{ maxWidth: 700, margin: "40px auto" }}>
-      <MarkdownEditor value={draft} onValueChange={setDraft} onUploadImage={uploadImage} disabled={disabled} extensions={highlightProof}>
+      <MarkdownEditor
+        value={draft}
+        onValueChange={setDraft}
+        onUploadImage={uploads ? uploadImage : undefined}
+        disabled={disabled}
+        extensions={highlightProof}
+      >
         <MarkdownEditorToolbar />
         <MarkdownEditorContent label="Comment" />
         <MarkdownEditorSuggestions
@@ -65,6 +72,9 @@ function Fixture() {
       ))}
       <button type="button" onClick={() => setDisabled(!disabled)}>
         Toggle disabled
+      </button>
+      <button type="button" onClick={() => setUploads(!uploads)}>
+        Toggle uploads
       </button>
     </main>
   );

@@ -23,6 +23,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `core`
 - `input-group`
 - `listbox-name`
+- `merge-refs`
 - `popup-item-focus`
 - `scroll-area`
 - `surface-variants`
@@ -180,7 +181,7 @@ function RepositorySearchExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `combobox`
   - `content`: `data-align` (`center` | `end` | `start`), `data-anchor-hidden`, `data-closed`, `data-empty`, `data-ending-style`, `data-open`, `data-popup-kind` (`combobox`), `data-side` (`bottom` | `inline-end` | `inline-start` | `left` | `right` | `top`), `data-starting-style`
@@ -258,6 +259,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

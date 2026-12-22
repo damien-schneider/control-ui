@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { releaseBeforeRender } from "./browser-test-helpers";
 import { serveFixture } from "./fixtures/serve-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -91,6 +92,20 @@ test("dragging a column grip moves the whole column", async ({ page }) => {
   await drag(page, grip, { x: need.box.x + 2, y: need.y });
   await expect.poll(() => headerOrder(page)).toEqual(["Decision", "Need", "Start with"]);
   await expect.poll(() => rowOrder(page)).toEqual(["Decision", "Connect proof", "Return to UI", "Several proofs"]);
+});
+
+test("a column lands where the pointer let go, even when the page was too busy to follow it there", async ({ page }) => {
+  await cell(page, "Connect proof").hover();
+  const grip = page.getByRole("button", { name: "Column actions" });
+  const start = await center(grip);
+  const need = await center(header(page, "Need"));
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await releaseBeforeRender(grip, [
+    { x: start.x - 10, y: start.y },
+    { x: need.box.x + 2, y: need.y },
+  ]);
+  await expect.poll(() => headerOrder(page)).toEqual(["Decision", "Need", "Start with"]);
 });
 
 test("grip menus insert, align, move and delete, and protect the header row", async ({ page }) => {

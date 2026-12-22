@@ -38,7 +38,7 @@ function ClosableEditorTabs() {
 
   return (
     <Tabs value={activeFile} onValueChange={setActiveFile}>
-      <TabsList variant="browser" aria-label="Open files">
+      <TabsList variant="browser" scrollable aria-label="Open files">
         {openFiles.map((file) => (
           <TabsTab key={file.name} value={file.name} onClose={() => closeFile(file.name)} closeLabel={`Close ${file.name}`}>
             {file.name}

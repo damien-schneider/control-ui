@@ -23,6 +23,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `button`
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 
 ## Exports
 
@@ -111,7 +113,7 @@ function ClosableEditorTabs() {
 
   return (
     <Tabs value={activeFile} onValueChange={setActiveFile}>
-      <TabsList variant="browser" aria-label="Open files">
+      <TabsList variant="browser" scrollable aria-label="Open files">
         {openFiles.map((file) => (
           <TabsTab key={file.name} value={file.name} onClose={() => closeFile(file.name)} closeLabel={`Close ${file.name}`}>
             {file.name}
@@ -178,7 +180,7 @@ export function PrimitiveTabsExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `tabs`
   - `indicator`: `data-activation-direction` (`down` | `left` | `none` | `right` | `up`), `data-orientation` (`horizontal` | `vertical`)
@@ -214,8 +216,12 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-tabs-list-background`: `var(--hover-fill)`
 - `--cui-tabs-indicator-background`: `var(--background)`
 - `--cui-tabs-foreground`: `var(--muted-foreground)`
+- `--cui-tabs-xs-font-size`: `var(--text-caption)`
 - `--cui-tabs-font-size`: `var(--text-label)`
 - `--cui-tabs-font-weight`: `var(--font-weight-medium)`
+- `--cui-tabs-browser-list-background`: `transparent`
+- `--cui-tabs-browser-list-shadow`: `inset 0 calc(-1 * var(--cui-tabs-border-width)) 0 var(--cui-tabs-border-color)`
+- `--cui-tabs-browser-active-foreground`: `var(--foreground)`
 - `--cui-tabs-active-foreground`: `var(--foreground)`
 - `--cui-tabs-hover-foreground`: `var(--foreground)`
 - `--cui-tabs-border-color`: `var(--border)`

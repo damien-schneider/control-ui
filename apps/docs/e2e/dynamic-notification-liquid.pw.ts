@@ -1,4 +1,17 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
+
+/** The glass captures the scene behind it a moment after the scene changes. */
+async function repaintedGlass(canvas: Locator, before: Buffer) {
+  let latest = before;
+  await expect
+    .poll(async () => {
+      const previous = latest;
+      latest = await canvas.screenshot();
+      return latest.equals(previous) && !latest.equals(before);
+    })
+    .toBe(true);
+  return latest;
+}
 
 test("liquid notification initializes without a CSS backdrop-filter fallback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -13,6 +26,27 @@ test("liquid notification initializes without a CSS backdrop-filter fallback", a
   await island.getByRole("button", { name: "Assistant" }).click();
   await expect(island).toHaveAttribute("data-state", "expanded");
   await expect.poll(() => canvas.evaluate((element) => (element instanceof HTMLCanvasElement ? element.width : 0))).toBeGreaterThan(300);
+});
+
+test("liquid notification falls back to CSS when the browser refuses the captured pixels", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  // Safari taints a canvas that drew an SVG with foreignObject, and WebGL throws on it.
+  await page.addInitScript(() => {
+    WebGLRenderingContext.prototype.texImage2D = new Proxy(WebGLRenderingContext.prototype.texImage2D, {
+      apply(upload, context, uploadArguments) {
+        if (uploadArguments.at(-1) instanceof HTMLCanvasElement) throw new DOMException("Tainted canvas", "SecurityError");
+        return Reflect.apply(upload, context, uploadArguments);
+      },
+    });
+  });
+  await page.goto("/kits/dynamic-notification?variant=liquid");
+
+  await expect(page.locator('[data-control-ui="dynamic-notification"][data-slot="liquid"]').first()).toHaveAttribute(
+    "data-glass-failed",
+    "capture",
+  );
+  expect(errors).toEqual([]);
 });
 
 test("liquid notification transmits a PNG image beneath the surface", async ({ page }) => {
@@ -42,6 +76,7 @@ test("liquid notification transmits a PNG image beneath the surface", async ({ p
   const canvas = island.locator('[data-control-ui="dynamic-notification"][data-slot="liquid"]');
   await expect(canvas).toHaveAttribute("data-glass-ready", "true");
 
+  const restingGlass = await canvas.screenshot();
   await scene.evaluate(async (element) => {
     const backdrop = element.querySelector<HTMLElement>("[data-dn-capture-backdrop]");
     if (!backdrop) throw new Error("Missing notification backdrop");
@@ -62,7 +97,7 @@ test("liquid notification transmits a PNG image beneath the surface", async ({ p
     element.append(image);
   });
 
-  await page.waitForTimeout(500);
+  await repaintedGlass(canvas, restingGlass);
   await expect(canvas).toHaveAttribute("data-glass-ready", "true");
   await expect(canvas).not.toHaveAttribute("data-glass-failed");
   await island.getByRole("button", { name: "Assistant" }).click();
@@ -105,6 +140,7 @@ test("liquid notification keeps a visible lens field beyond the antialiased rim"
     element.style.visibility = "hidden";
   });
 
+  const restingGlass = await canvas.screenshot();
   await scene.evaluate(async (element) => {
     const liquidIsland = element.querySelector<HTMLElement>(
       '[data-control-ui="dynamic-notification"][data-slot="island"][data-variant="liquid"]',
@@ -122,7 +158,7 @@ test("liquid notification keeps a visible lens field beyond the antialiased rim"
     for (let y = 0; y < raster.height; y += 1) {
       const distanceFromBottom = raster.height - 1 - y;
       const phase = (2 * Math.PI * distanceFromBottom) / period;
-      const channel = (offset: number) => Math.round(255 * (0.3 + 0.12 * Math.cos(phase + offset)));
+      const channel = (offset: number) => Math.round(255 * (0.3 + 0.28 * Math.cos(phase + offset)));
       context.fillStyle = `rgb(${channel(0)}, ${channel((-2 * Math.PI) / 3)}, ${channel((2 * Math.PI) / 3)})`;
       context.fillRect(0, y, raster.width, 1);
     }
@@ -143,11 +179,9 @@ test("liquid notification keeps a visible lens field beyond the antialiased rim"
     element.append(image);
   });
 
-  await page.waitForTimeout(500);
+  const png = await repaintedGlass(canvas, restingGlass);
   await expect(canvas).toHaveAttribute("data-glass-ready", "true");
   await expect(canvas).not.toHaveAttribute("data-glass-failed");
-
-  const png = await canvas.screenshot();
   const lens = await page.evaluate(async (base64) => {
     const image = new Image();
     image.src = `data:image/png;base64,${base64}`;
@@ -225,7 +259,7 @@ test("liquid notification keeps a visible lens field beyond the antialiased rim"
 
     for (let x = 0; x < raster.width; x += 1) {
       const phase = (2 * Math.PI * x) / 64;
-      const channel = (offset: number) => Math.round(255 * (0.3 + 0.12 * Math.cos(phase + offset)));
+      const channel = (offset: number) => Math.round(255 * (0.3 + 0.28 * Math.cos(phase + offset)));
       context.fillStyle = `rgb(${channel(0)}, ${channel((-2 * Math.PI) / 3)}, ${channel((2 * Math.PI) / 3)})`;
       context.fillRect(x, 0, 1, raster.height);
     }
@@ -245,8 +279,7 @@ test("liquid notification keeps a visible lens field beyond the antialiased rim"
     };
   });
 
-  await page.waitForTimeout(500);
-  const horizontalPng = await canvas.screenshot();
+  const horizontalPng = await repaintedGlass(canvas, png);
   const corner = await page.evaluate(
     async ({ geometry: panel, horizontal, vertical }) => {
       const decodeImage = async (base64: string) => {

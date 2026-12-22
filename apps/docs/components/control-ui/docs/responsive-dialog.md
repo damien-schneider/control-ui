@@ -20,10 +20,11 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `core`
 - `dialog`
 - `drawer`
+- `popup-parts`
 
 ## Exports
 
-- `@/components/control-ui/ui/responsive-dialog`: `ResponsiveDialog`, `ResponsiveDialogTrigger`, `ResponsiveDialogClose`, `ResponsiveDialogContent`, `ResponsiveDialogHeader`, `ResponsiveDialogBody`, `ResponsiveDialogFooter`, `ResponsiveDialogTitle`, `ResponsiveDialogDescription`, types `ResponsiveDialogProps`, `ResponsiveDialogContentProps`
+- `@/components/control-ui/ui/responsive-dialog`: `ResponsiveDialog`, `ResponsiveDialogTrigger`, `ResponsiveDialogClose`, `ResponsiveDialogContent`, `ResponsiveDialogHeader`, `ResponsiveDialogBody`, `ResponsiveDialogFooter`, `ResponsiveDialogTitle`, `ResponsiveDialogDescription`, types `ResponsiveDialogProps`, `ResponsiveDialogContentProps`, `ResponsiveDialogTriggerProps`, `ResponsiveDialogCloseProps`, `ResponsiveDialogHeaderProps`, `ResponsiveDialogBodyProps`, `ResponsiveDialogFooterProps`, `ResponsiveDialogTitleProps`, `ResponsiveDialogDescriptionProps`
 
 ## Composition
 

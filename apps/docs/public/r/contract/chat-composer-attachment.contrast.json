@@ -5,11 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -47,11 +46,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -89,11 +87,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -127,6 +124,269 @@
           "data-variant": "file"
         }
       }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-density": "comfortable",
+          "data-draft": "",
+          "data-layout": "auto",
+          "data-slot": "root",
+          "data-state": "idle"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-slot": "shell",
+          "data-state": "idle",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-kind": "image",
+          "data-slot": "root",
+          "data-state": "uploading",
+          "data-surface": "panel",
+          "data-variant": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "preview"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-density": "comfortable",
+          "data-draft": "",
+          "data-layout": "auto",
+          "data-slot": "root",
+          "data-state": "idle"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-slot": "shell",
+          "data-state": "idle",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-kind": "pdf",
+          "data-slot": "root",
+          "data-state": "uploaded",
+          "data-surface": "panel",
+          "data-variant": "file"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "preview"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-density": "comfortable",
+          "data-draft": "",
+          "data-layout": "auto",
+          "data-slot": "root",
+          "data-state": "idle"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-slot": "shell",
+          "data-state": "idle",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-kind": "spreadsheet",
+          "data-slot": "root",
+          "data-state": "uploaded",
+          "data-surface": "panel",
+          "data-variant": "file"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "preview"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-density": "comfortable",
+          "data-draft": "",
+          "data-layout": "auto",
+          "data-slot": "root",
+          "data-state": "idle"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-slot": "shell",
+          "data-state": "idle",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-kind": "image",
+          "data-slot": "root",
+          "data-state": "uploading",
+          "data-surface": "panel",
+          "data-variant": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "progress",
+          "role": "progressbar"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-density": "comfortable",
+          "data-draft": "",
+          "data-layout": "auto",
+          "data-slot": "root",
+          "data-state": "idle"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-slot": "shell",
+          "data-state": "idle",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-kind": "image",
+          "data-slot": "root",
+          "data-state": "uploading",
+          "data-surface": "panel",
+          "data-variant": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "progress",
+          "role": "progressbar"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer-attachment",
+          "data-control-ui": "chat-composer-attachment",
+          "data-slot": "progress-indicator"
+        }
+      }
     ]
   ],
   "probes": [
@@ -152,6 +412,49 @@
       },
       "anatomy": 2,
       "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-chat-composer-attachment-preview-background",
+        "text": "--cui-chat-composer-attachment-preview-foreground"
+      },
+      "anatomy": 3,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-chat-composer-attachment-preview-background",
+        "text": "--cui-chat-composer-attachment-preview-foreground"
+      },
+      "anatomy": 4,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-chat-composer-attachment-preview-background",
+        "text": "--cui-chat-composer-attachment-preview-foreground"
+      },
+      "anatomy": 5,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-chat-composer-attachment-progress-background"
+      },
+      "anatomy": 6,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-chat-composer-attachment-progress-foreground"
+      },
+      "anatomy": 7,
+      "rendersText": false,
       "state": false
     }
   ]

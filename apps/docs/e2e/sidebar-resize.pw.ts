@@ -164,7 +164,9 @@ test("switching to the mobile sidebar aborts an active resize gesture", async ({
   await page.mouse.move(300, 450);
   await expect(resizeHandle).toHaveAttribute("data-resizing", "true");
   await expect(resizeShield).toHaveCSS("cursor", "col-resize");
-  await expect(sidebarRoot).toHaveCSS("--_sidebar-transition-duration", "0s");
+  for (const part of ["gap", "container", "inner"]) {
+    await expect(sidebarRoot.locator(`[data-control-ui="sidebar"][data-slot="${part}"]`)).toHaveCSS("transition-duration", "0s");
+  }
 
   await page.setViewportSize({ width: 800, height: 900 });
   await expect(resizeHandle).toHaveCount(0);

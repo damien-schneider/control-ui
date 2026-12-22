@@ -1,7 +1,7 @@
-@layer components {
-  :where([data-control-family="popup"][data-popup-part="surface"]),
-  :where([data-control-family="popup"][data-popup-part="list-surface"]),
-  :where([data-control-family="popup"][data-popup-part="bar"]) {
+@layer components.recipes {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="surface"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-part="list-surface"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-part="bar"]) {
     --cui-popup-radius: var(--radius-popover);
     --cui-popup-background: var(--popover);
     --cui-popup-foreground: var(--popover-foreground);
@@ -68,46 +68,46 @@
     backdrop-filter: var(--cui-popup-backdrop-filter, none);
     transform-origin: var(--transform-origin);
   }
-  :where([data-control-family="popup"][data-popup-kind="toolbar"][data-popup-part="surface"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="toolbar"][data-popup-part="surface"]) {
     border-radius: inherit;
   }
-  :where([data-control-family="popup"][data-popup-part="surface"]:not([data-popup-static]):not([data-slot="viewport"])),
-  :where([data-control-family="popup"][data-popup-part="list-surface"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="surface"]:not([data-popup-static]):not([data-slot="viewport"])),
+  .cui-popup:where([data-control-family="popup"][data-popup-part="list-surface"]) {
     transition-property: opacity, scale;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-emphasized);
     transition-behavior: allow-discrete;
   }
-  :where(
+  .cui-popup:where(
     [data-control-family="popup"][data-popup-part="surface"]:not(
       :is([data-popup-kind="sheet"], [data-popup-kind="drawer"], [data-popup-kind="toast"])
     ):not([data-slot="viewport"])[data-starting-style]
   ),
-  :where([data-control-family="popup"][data-popup-part="list-surface"][data-starting-style]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="list-surface"][data-starting-style]) {
     scale: 0.95;
     opacity: 0;
   }
-  :where(
+  .cui-popup:where(
     [data-control-family="popup"][data-popup-part="surface"]:not(
       :is([data-popup-kind="sheet"], [data-popup-kind="drawer"], [data-popup-kind="toast"])
     ):not([data-slot="viewport"])[data-ending-style]
   ),
-  :where([data-control-family="popup"][data-popup-part="list-surface"][data-ending-style]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="list-surface"][data-ending-style]) {
     opacity: 0;
     transition-duration: var(--duration-fast);
   }
   @starting-style {
-    :where(
+    .cui-popup:where(
         [data-control-family="popup"][data-popup-part="surface"]:not(
           :is([data-popup-kind="sheet"], [data-popup-kind="drawer"], [data-popup-kind="toast"])
         ):not([data-slot="viewport"])
       ),
-    :where([data-control-family="popup"][data-popup-part="list-surface"]) {
+    .cui-popup:where([data-control-family="popup"][data-popup-part="list-surface"]) {
       scale: 0.95;
       opacity: 0;
     }
   }
-  :where([data-control-family="popup"][data-popup-part="backdrop"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="backdrop"]) {
     --cui-popup-backdrop-background: oklch(from var(--foreground) l c h / var(--overlay-opacity));
     background-color: var(--cui-popup-backdrop-background);
     --cui-popup-backdrop-blur: var(--backdrop-blur-overlay);
@@ -115,32 +115,33 @@
     backdrop-filter: blur(var(--cui-popup-backdrop-blur));
     transition: opacity var(--duration-base) var(--ease-emphasized);
   }
-  :where(.dark [data-control-family="popup"][data-popup-part="backdrop"]) {
+  :where(.dark) .cui-popup:where([data-control-family="popup"][data-popup-part="backdrop"]) {
     --cui-popup-backdrop-background: oklch(from var(--background) l c h / var(--overlay-opacity));
   }
-  :where([data-control-family="popup"][data-popup-part="backdrop"]:is([data-starting-style], [data-ending-style])) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="backdrop"]:is([data-starting-style], [data-ending-style])) {
     opacity: 0;
   }
-  :where([data-control-family="popup"][data-popup-part="list-surface"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="list-surface"]) {
     max-block-size: var(--available-height);
+    --_scroll-area-curve: max(0px, calc(var(--cui-popup-radius) - var(--popover-padding)));
     padding: var(--popover-padding);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  :where([data-control-family="popup"][data-popup-part="surface"][data-surface="modal"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="surface"][data-surface="modal"]) {
     --cui-popup-radius: var(--radius-panel);
     --cui-popup-shadow: var(--shadow-modal);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="dialog"][data-popup-part="surface"]),
-  :where([data-control-family="popup"][data-popup-kind="alert-dialog"][data-popup-part="surface"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="dialog"][data-popup-part="surface"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="alert-dialog"][data-popup-part="surface"]) {
     max-block-size: calc(100dvh - 24vh);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="popover"][data-popup-part="surface"]),
-  :where([data-control-family="popup"][data-popup-kind="hover-card"][data-popup-part="surface"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="popover"][data-popup-part="surface"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="hover-card"][data-popup-part="surface"]) {
     --cui-popup-title-font-size: var(--text-body);
     --cui-popup-title-line-height: var(--leading-snug);
     --cui-popup-title-letter-spacing: -0.01em;
@@ -151,23 +152,30 @@
     overscroll-behavior: contain;
   }
 
-  :where([data-control-family="popup"][data-popup-part="item"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="item"]) {
     --_popup-shortcut-foreground: var(--cui-popup-shortcut-foreground);
     --_popup-submenu-indicator-foreground: var(--cui-popup-submenu-indicator-foreground);
     --_popup-item-description-foreground: var(--cui-popup-item-description-foreground);
+    position: relative;
     gap: calc(var(--spacing) * 2);
     min-block-size: var(--cui-popup-item-min-height);
+    overflow-wrap: anywhere;
   }
 
-  :where([data-control-family="popup"]:is([data-popup-part="item"], [data-slot="item-text"]) > svg) {
+  /* Texts that share a row give way at their spaces; only a text that has the row to itself may break inside a word. */
+  [data-control-family="popup"]:where([data-popup-part="item"]) > :where(span:nth-of-type(n + 2), span:nth-last-of-type(n + 2)) {
+    overflow-wrap: break-word;
+  }
+
+  [data-control-family="popup"]:where(:is([data-popup-part="item"], [data-slot="item-text"])) > :where(svg) {
     inline-size: var(--cui-popup-item-icon-size);
     block-size: var(--cui-popup-item-icon-size);
     flex-shrink: 0;
     pointer-events: none;
   }
 
-  :where([data-control-family="popup"][data-popup-part="item"]),
-  :where([data-control-family="popup"][data-popup-part="navigation-link"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="item"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-part="navigation-link"]) {
     cursor: pointer;
     border-radius: var(--cui-popup-item-radius);
     color: var(--cui-popup-item-foreground);
@@ -176,25 +184,25 @@
     padding-inline: var(--cui-popup-item-padding-inline);
   }
 
-  :where([data-control-family="popup"][data-popup-part="navigation-link"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="navigation-link"]) {
     transition-property: background-color, color;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="popup"][data-popup-part="navigation-link"]:where(:focus-visible, [data-active])) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="navigation-link"]:where(:focus-visible, [data-active])) {
     background-color: var(--cui-popup-item-highlight-background);
     color: var(--foreground);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="popup"][data-popup-part="navigation-link"]:hover) {
+    .cui-popup:where([data-control-family="popup"][data-popup-part="navigation-link"]:hover) {
       background-color: var(--cui-popup-item-highlight-background);
       color: var(--foreground);
     }
   }
 
-  :where(
+  .cui-popup:where(
     [data-control-family="popup"][data-popup-part="item"]:where(
       [data-highlighted],
       [data-popup-kind="command"][data-selected="true"],
@@ -209,7 +217,7 @@
     color: var(--cui-popup-item-highlight-foreground);
   }
 
-  :where(
+  .cui-popup:where(
     [data-control-family="popup"][data-popup-part="item"]:where([data-highlighted], [data-popup-kind="command"][data-selected="true"]):not(
       :focus
     )
@@ -218,45 +226,57 @@
   }
 
   @media (forced-colors: active) {
-    :where(
+    .cui-popup:where(
         [data-control-family="popup"][data-popup-part="item"]:where([data-highlighted], [data-popup-kind="command"][data-selected="true"])
       ) {
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: calc(var(--focus-ring-width) * -1);
     }
+
+    .cui-popup:where(
+        [data-control-family="popup"]:is([data-popup-part="surface"], [data-popup-part="list-surface"], [data-popup-part="bar"])
+      ) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+
+    .cui-popup:where([data-control-family="popup"][data-popup-part="separator"]),
+    .cui-popup:where([data-control-family="popup"][data-popup-kind="context-menu"][data-slot="radio-indicator"]) {
+      background-color: CanvasText;
+    }
   }
 
-  :where([data-control-family="popup"][data-popup-part="item"][data-disabled]:not([data-disabled="false"])) {
+  .cui-popup:where([data-control-family="popup"][data-popup-part="item"][data-disabled]:not([data-disabled="false"])) {
     cursor: not-allowed;
     opacity: var(--cui-popup-item-disabled-opacity);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"]) {
     color: var(--cui-field-affordance-foreground);
   }
 
-  :where([data-control-family="button"] > [data-control-family="popup"][data-popup-kind="select"][data-slot="icon"]),
-  :where([data-control-family="popup"][data-popup-kind="navigation-menu"][data-slot="icon"]) {
+  :where([data-control-family="button"]) > .cui-popup:where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="navigation-menu"][data-slot="icon"]) {
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"]),
-  :where([data-control-family="popup"][data-popup-kind="navigation-menu"][data-slot="icon"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="navigation-menu"][data-slot="icon"]) {
     transition-property: rotate;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"][data-popup-open]),
-  :where([data-control-family="popup"][data-popup-kind="navigation-menu"][data-slot="icon"][data-popup-open]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="select"][data-slot="icon"][data-popup-open]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="navigation-menu"][data-slot="icon"][data-popup-open]) {
     rotate: 180deg;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="select"][data-slot="item-indicator"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="select"][data-slot="item-indicator"]) {
     color: inherit;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="context-menu"][data-slot="radio-indicator"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="context-menu"][data-slot="radio-indicator"]) {
     border-radius: 9999px;
     background-color: currentColor;
   }

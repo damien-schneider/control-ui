@@ -5,11 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -25,11 +24,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -38,6 +36,16 @@
           "data-control-ui": "user-ask",
           "data-slot": "root",
           "data-surface": "panel",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
+          "data-freeform": "",
+          "data-slot": "option",
+          "role": "radio",
           "tabindex": "-1"
         }
       },
@@ -52,11 +60,45 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
+          "data-slot": "option",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
+          "data-slot": "option-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -91,11 +133,39 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
+          "data-freeform": "",
+          "data-slot": "option",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -122,11 +192,38 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
+          "data-slot": "option",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -160,11 +257,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -180,6 +276,15 @@
         "attributes": {
           "data-control-family": "user-ask",
           "data-control-ui": "user-ask",
+          "data-slot": "option",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "user-ask",
+          "data-control-ui": "user-ask",
           "data-slot": "option-label"
         }
       }
@@ -187,11 +292,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -233,32 +337,49 @@
     },
     {
       "knobs": {
+        "fill": "--cui-user-ask-indicator-background",
+        "text": "--cui-user-ask-indicator-foreground"
+      },
+      "anatomy": 2,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
         "fill": "--cui-user-ask-indicator-selected-background",
         "text": "--cui-user-ask-indicator-selected-foreground"
       },
-      "anatomy": 2,
+      "anatomy": 3,
       "rendersText": false,
       "state": false
     },
     {
       "knobs": {
-        "fill": "--cui-user-ask-option-selected-background"
-      },
-      "anatomy": 3,
-      "rendersText": true,
-      "state": false
-    },
-    {
-      "knobs": {
-        "text": "--cui-user-ask-foreground"
+        "fill": "--cui-user-ask-option-hover-background"
       },
       "anatomy": 4,
       "rendersText": true,
-      "state": false
+      "state": true
     },
     {
       "knobs": {
-        "text": "--cui-user-ask-foreground"
+        "fill": "--cui-user-ask-option-hover-background"
+      },
+      "anatomy": 5,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-user-ask-option-hover-background"
+      },
+      "anatomy": 6,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-user-ask-option-selected-background"
       },
       "anatomy": 5,
       "rendersText": true,
@@ -268,7 +389,23 @@
       "knobs": {
         "text": "--cui-user-ask-foreground"
       },
-      "anatomy": 6,
+      "anatomy": 7,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-user-ask-foreground"
+      },
+      "anatomy": 8,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-user-ask-foreground"
+      },
+      "anatomy": 9,
       "rendersText": true,
       "state": false
     }

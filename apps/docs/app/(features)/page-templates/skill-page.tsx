@@ -13,7 +13,7 @@ export function SkillPage({ skill, concern }: { skill: DocsSkill; concern?: Docs
   return (
     <section className="docs-article">
       <PageHeader label={label} title={skill.title} summary={skill.summary} actions={<AgentActions name={skill.title} />} />
-      <div className="grid min-w-0 gap-8">
+      <div className="grid min-w-0 grid-cols-1 gap-8">
         <Card className="min-w-0">
           <CardContent>
             <Text as="div" size="caption" weight="medium" tone="muted">
@@ -60,14 +60,16 @@ function SkillRuleList({ id, title, items, muted = false }: { id: string; title:
   return (
     <section id={id} className="min-w-0 scroll-mt-20">
       <SectionTitle title={title} />
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {items.map((item, index) => (
           <Card key={item} size="sm">
             <CardContent className="flex gap-3">
               <Badge variant="outline" size="sm" className="mt-px">
                 {index + 1}
               </Badge>
-              <Text tone={muted ? "muted" : "foreground"}>{item}</Text>
+              <Text tone={muted ? "muted" : "foreground"} className="min-w-0">
+                {item}
+              </Text>
             </CardContent>
           </Card>
         ))}

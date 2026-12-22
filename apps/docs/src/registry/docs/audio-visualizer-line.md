@@ -40,7 +40,7 @@ export function AudioVisualizerLineExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `audio-visualizer`
   - `baseline`
@@ -62,7 +62,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-audio-visualizer-bar-background`: `oklch(from var(--primary) l c h / 0.8)`
 - `--cui-audio-visualizer-line-fill`: `oklch(from var(--primary) l c h / 0.18)`
 - `--cui-audio-visualizer-line-stroke`: `oklch(from var(--primary) l c h / 0.8)`
-- `--cui-audio-visualizer-baseline-stroke`: `oklch(from var(--border) l c h / 0.55)`
+- `--cui-audio-visualizer-baseline-stroke`: `oklch(from var(--border) l c h / calc(alpha * 0.55))`
 - `--cui-audio-visualizer-animation-duration`: `calc(var(--duration-slow) * 4)`
 
 ## Links

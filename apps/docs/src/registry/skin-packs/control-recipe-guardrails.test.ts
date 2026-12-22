@@ -7,8 +7,8 @@ import selectorParser from "postcss-selector-parser";
 import { familyAttribute, identityAttribute, isFamilyQualifierAttribute, slotAttribute } from "../../../scripts/control-anatomy";
 import { knobsByFamily } from "../../../scripts/knob-contracts/collect";
 import { paintedStates } from "../../../scripts/painted-states";
-import { flattenCompound } from "../../../scripts/selector-bucketing";
-import { type AnatomyPair, pairSetKey, stampedAnatomyKeys } from "../../../scripts/stamped-anatomy";
+import { flattenCompound, isWrappedWhole } from "../../../scripts/selector-bucketing";
+import { type AnatomyPair, pairSetKey, stampedAnatomyKeys, stampedElements } from "../../../scripts/stamped-anatomy";
 
 const controlKnobContracts = knobsByFamily();
 
@@ -33,6 +33,18 @@ for (const recipePath of recipePaths) {
   recipes.append(postcss.parse(readFileSync(recipePath, "utf8"), { from: recipePath }).nodes);
 }
 const contractKnobs = Object.values(controlKnobContracts).flat();
+const SKIN_PACKS_DIR = fileURLToPath(new URL("./", import.meta.url));
+const skinStyles = readdirSync(SKIN_PACKS_DIR, { encoding: "utf8", recursive: true })
+  .filter((name) => name.endsWith(".css"))
+  .sort()
+  .map((name) => postcss.parse(readFileSync(path.join(SKIN_PACKS_DIR, name), "utf8"), { from: path.join(SKIN_PACKS_DIR, name) }));
+const themes = [
+  path.join(SOURCES_DIR, "theme.css"),
+  ...readdirSync(SKIN_PACKS_DIR, { encoding: "utf8", recursive: true })
+    .filter((name) => path.basename(name) === "theme.css")
+    .sort()
+    .map((name) => path.join(SKIN_PACKS_DIR, name)),
+].map((themePath) => postcss.parse(readFileSync(themePath, "utf8"), { from: themePath }));
 
 function knobReachesRenderedProperty(
   knob: string,
@@ -117,7 +129,7 @@ function isAllowedRecipeRootNode(node: Root["nodes"][number]): boolean {
   if (node.type === "comment") return true;
   if (node.type !== "atrule") return false;
   if (node.name === "property" || node.name === "keyframes") return true;
-  return node.name === "layer" && node.params.trim() === "components";
+  return node.name === "layer" && node.params.trim() === "components.recipes";
 }
 
 function unlayeredRecipeOffenders({ file, source }: RecipeSource): string[] {
@@ -165,7 +177,7 @@ function paletteReadOffenders({ file, source }: RecipeSource): string[] {
 }
 
 /**
- * A skin re-values a knob on the bare part at (0,1,0), above every zero-specificity recipe rule. A state rule that
+ * A skin re-values a knob on the bare part from the layer above every recipe rule. A state rule that
  * re-values the same knob is therefore masked the moment a skin touches the base value; the state has to travel through
  * a private property the base rule reads.
  */
@@ -232,14 +244,84 @@ function stalledInheritOffenders(root: Root): string[] {
   return offenders;
 }
 
+/** The alpha written after the channels of a color function's body, or undefined when the color states none. */
+function alphaOf(body: string): string | undefined {
+  let depth = 0;
+  let alpha: string | undefined;
+  for (const character of body) {
+    if (character === "(") depth += 1;
+    else if (character === ")") depth -= 1;
+    if (depth < 0) break;
+    if (character === "/" && depth === 0) alpha = "";
+    else if (alpha !== undefined) alpha += character;
+  }
+  return alpha?.trim();
+}
+
+function translucentTokens(sheets: readonly Root[]): Set<string> {
+  const translucent = new Set<string>();
+  const inherits: { token: string; source: string }[] = [];
+  for (const sheet of sheets) {
+    sheet.walkDecls(/^--/, ({ prop, value }) => {
+      if (value === "transparent" || /^color-mix\(.*\btransparent\b/s.test(value)) translucent.add(prop);
+      const alpha = alphaOf(/^(?:oklch|oklab|rgb|hsl|color)\((.*)$/s.exec(value)?.[1] ?? "");
+      if (alpha && alpha !== "1" && alpha !== "100%") translucent.add(prop);
+      const source = /^(?:var\(|\w+\(from var\()(--[\w-]+)\)/.exec(value)?.[1];
+      if (source && !alpha) inherits.push({ token: prop, source });
+    });
+  }
+  let previousSize = -1;
+  while (translucent.size !== previousSize) {
+    previousSize = translucent.size;
+    for (const { token, source } of inherits) if (translucent.has(source)) translucent.add(token);
+  }
+  return translucent;
+}
+
+/** A literal alpha replaces the token's own: refined's 10% white border would come back at 60%, as a near-white line. */
+function replacedAlphaOffenders(root: Root, translucent: ReadonlySet<string>): string[] {
+  const offenders: string[] = [];
+  root.walkDecls((declaration) => {
+    for (const match of declaration.value.matchAll(/from var\((--[\w-]+)\)/g)) {
+      const token = match[1];
+      const alpha = alphaOf(declaration.value.slice(match.index + match[0].length));
+      if (!token || !translucent.has(token) || !alpha || /\balpha\b/.test(alpha)) continue;
+      offenders.push(
+        `${path.basename(declaration.source?.input.file ?? "recipe.css")}:${declaration.source?.start?.line ?? "?"} ${token} / ${alpha}`,
+      );
+    }
+  });
+  return offenders;
+}
+
 const recipeSources = recipePaths.map((recipePath) => ({
   file: path.basename(recipePath),
   source: readFileSync(recipePath, "utf8"),
 }));
 
-const stampedAnatomiesInComponents = stampedAnatomyKeys(componentSources);
+const stampedAnatomiesInComponents = stampedAnatomyKeys(stampedElements(componentSources));
+
+/** Safari's engine files a rule by what its last compound names; one that is all :where() is tried on every element. */
+function wholeWrappedSkinRules(): string[] {
+  const offenders: string[] = [];
+  for (const root of skinStyles) {
+    root.walkRules((rule) => {
+      selectorParser((selectors) => {
+        for (const selector of selectors.nodes) {
+          if (isWrappedWhole(selector))
+            offenders.push(`${path.basename(rule.source?.input.file ?? "")}:${rule.source?.start?.line} ${selector}`);
+        }
+      }).processSync(rule.selector);
+    });
+  }
+  return offenders;
+}
 
 describe("recipe hygiene", () => {
+  test("skin rules keep the family outside :where()", () => {
+    expect(wholeWrappedSkinRules()).toEqual([]);
+  });
+
   test("knob defaults read only private variables declared in the same rule", () => {
     expect(knobReadingForeignPrivateOffenders(recipes)).toEqual([]);
   });
@@ -259,6 +341,24 @@ describe("recipe hygiene", () => {
   test("a value that changes reaches its readers by inheritance, never by inherit on a non-inheriting property", () => {
     expect(stalledInheritOffenders(recipes)).toEqual([]);
   });
+
+  test("a color derived from a token some theme declares translucent scales that alpha, never replaces it", () => {
+    expect(replacedAlphaOffenders(recipes, translucentTokens(themes))).toEqual([]);
+  });
+
+  test("the translucent tokens come from the themes, through aliases and relative colors", () => {
+    const translucent = translucentTokens([
+      postcss.parse(`.a { --line: oklch(1 0 0 / calc(0.1 * var(--k))); --solid: oklch(1 0 0 / 1); --edge: oklch(from var(--rule) l c 0); }
+        .b { --rule: var(--line); --line: oklch(0.5 0 0); --shadow: 0 1px oklch(0 0 0 / 0.2); }`),
+    ]);
+    expect([...translucent].sort()).toEqual(["--edge", "--line", "--rule"]);
+    const literal = postcss.parse(
+      ".a { border: 1px solid oklch(from var(--line) l c h / var(--k)); color: oklch(from var(--solid) l c h / 0.5); }",
+    );
+    expect(replacedAlphaOffenders(literal, translucent)).toEqual(["recipe.css:1 --line / var(--k)"]);
+    const scaled = postcss.parse(".a { border-color: oklch(from var(--line) l c h / calc(alpha * 0.6)); }");
+    expect(replacedAlphaOffenders(scaled, translucent)).toEqual([]);
+  });
 });
 
 describe("recipe reachability", () => {
@@ -270,7 +370,7 @@ describe("recipe reachability", () => {
     expect(deadSelectors(recipes, stampedAnatomiesInComponents)).toEqual([]);
   });
 
-  test("every recipe rule sits inside @layer components, below consumer utilities", () => {
+  test("every recipe rule sits inside @layer components.recipes, below every skin and app rule in @layer components", () => {
     expect(recipeSources.flatMap(unlayeredRecipeOffenders)).toEqual([]);
   });
 });

@@ -24,6 +24,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `core`
 - `live-status`
+- `merge-refs`
 
 ## Exports
 
@@ -124,7 +125,7 @@ export function AudioRecorderExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `audio-recorder`
   - `actions`

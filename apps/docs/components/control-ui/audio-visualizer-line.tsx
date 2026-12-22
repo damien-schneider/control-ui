@@ -8,7 +8,6 @@ const LINE_VIEWBOX_WIDTH = 100;
 const LINE_VIEWBOX_HEIGHT = 32;
 const LINE_CENTER = LINE_VIEWBOX_HEIGHT / 2;
 const LINE_PADDING = 3;
-const MIN_AMPLITUDE = 0;
 const CURVE_TENSION = 0.18;
 
 type Point = { x: number; y: number };
@@ -34,11 +33,11 @@ function envelopePath(levels: readonly number[]) {
   const maxAmplitude = LINE_CENTER - LINE_PADDING;
   const upper = envelope.map((level, index) => ({
     x: index * step,
-    y: LINE_CENTER - MIN_AMPLITUDE - Math.sqrt(level) * (maxAmplitude - MIN_AMPLITUDE),
+    y: LINE_CENTER - Math.sqrt(level) * maxAmplitude,
   }));
   const lower = envelope.map((level, index) => ({
     x: index * step,
-    y: LINE_CENTER + MIN_AMPLITUDE + Math.sqrt(level) * (maxAmplitude - MIN_AMPLITUDE),
+    y: LINE_CENTER + Math.sqrt(level) * maxAmplitude,
   }));
   const lowerReversed = [...lower].reverse();
 
@@ -60,7 +59,7 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
       data-active={active ? "true" : undefined}
       role={labelled ? "img" : undefined}
       aria-hidden={labelled ? undefined : true}
-      className={cn("shrink-0 overflow-hidden", className)}
+      className={cn("cui-audio-visualizer shrink-0 overflow-hidden", className)}
       style={style}
       {...props}
     >
@@ -72,11 +71,12 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
         viewBox={`0 0 ${LINE_VIEWBOX_WIDTH} ${LINE_VIEWBOX_HEIGHT}`}
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="size-full overflow-visible"
+        className="cui-audio-visualizer size-full overflow-visible"
       >
         <path
           data-control-ui="audio-visualizer"
           data-control-family="audio-visualizer"
+          className="cui-audio-visualizer"
           data-slot="baseline"
           d={`M 0 ${LINE_CENTER} H ${LINE_VIEWBOX_WIDTH}`}
           vectorEffect="non-scaling-stroke"
@@ -84,6 +84,7 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
         <path
           data-control-ui="audio-visualizer-line"
           data-control-family="audio-visualizer"
+          className="cui-audio-visualizer"
           data-slot="waveform"
           d={path}
           style={pathStyle}

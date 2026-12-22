@@ -1,16 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
+import { settleAnimations } from "./browser-test-helpers";
 import { serveFixture } from "./fixtures/serve-fixture";
 
 async function openFixture(page: Page, query = "", skin = "none") {
   await serveFixture(page, "chat-message-edit", { search: `?${query}`, skin });
   await expect(page.getByRole("button", { name: "Edit", exact: true })).toBeVisible();
-  await settle(page);
-}
-
-async function settle(page: Page) {
-  await page.evaluate(async () => {
-    await Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => {})));
-  });
+  await settleAnimations(page);
 }
 
 for (const skin of ["none", "mastra"]) {
@@ -29,13 +24,13 @@ for (const skin of ["none", "mastra"]) {
       await page.getByRole("button", { name: "Edit", exact: true }).click();
       const input = page.getByRole("textbox", { name: "Edit message" });
       await expect(input).toBeFocused();
-      await settle(page);
+      await settleAnimations(page);
       expect(await surface.boundingBox()).toEqual(before);
       expect(await following.boundingBox()).toEqual(followingBefore);
       await expect(surface).toHaveAttribute("data-retained", "true");
       expect(await textarea?.evaluate((element) => element.isConnected)).toBe(true);
       await input.press("Escape");
-      await settle(page);
+      await settleAnimations(page);
       expect(await surface.boundingBox()).toEqual(before);
       expect(await following.boundingBox()).toEqual(followingBefore);
       await expect(page.getByRole("button", { name: "Edit", exact: true })).toBeFocused();
@@ -55,7 +50,7 @@ test("edit takes over a short message's action row without resizing it or hiding
   await expect(surface).toHaveCSS("outline-style", "none");
   await following.click();
   await page.mouse.move(0, 0);
-  await settle(page);
+  await settleAnimations(page);
   await expect(page.getByText("5:04 PM")).toBeHidden();
   await expect(page.getByRole("button", { name: "Copy", exact: true })).toBeHidden();
   const editActions = page.getByRole("toolbar", { name: "Edit actions" });
@@ -118,6 +113,23 @@ test("async saves lock duplicate submissions and retain failed drafts for retry"
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
+test("a failed save leaves keyboard focus on Save, ready to retry", async ({ page }) => {
+  await openFixture(page, "async");
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await page.getByRole("textbox", { name: "Edit message" }).fill("Retry this message");
+  const save = page.getByRole("button", { name: "Save", exact: true });
+  await save.focus();
+  await page.keyboard.press("Enter");
+  await expect(save).toBeDisabled();
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Reject save" }).dispatchEvent("click");
+  await expect(page.getByRole("alert")).toContainText("Couldn't save");
+  await expect(save).toBeFocused();
+  await expect(page.getByLabel("Save count")).toHaveText("1");
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Save count")).toHaveText("2");
+});
+
 test("growing drafts keep the bubble width and cancel back to the original height", async ({ page }) => {
   await openFixture(page);
   const surface = page.locator('[data-slot="content"]');
@@ -125,12 +137,12 @@ test("growing drafts keep the bubble width and cancel back to the original heigh
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   const input = page.getByRole("textbox", { name: "Edit message" });
   await input.fill("A much longer draft. ".repeat(40));
-  await settle(page);
+  await settleAnimations(page);
   const expanded = await surface.boundingBox();
   expect(expanded?.width).toBe(before?.width);
   expect(expanded?.height).toBeGreaterThan(before?.height ?? 0);
   await input.press("Escape");
-  await settle(page);
+  await settleAnimations(page);
   expect(await surface.boundingBox()).toEqual(before);
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   await expect(input).toHaveValue("Summarize the latest deployment notes.");

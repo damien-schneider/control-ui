@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "scroll-area",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "scroll-area"
   ],
@@ -390,10 +390,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-scroll-area-button-background",
-    "--cui-scroll-area-button-foreground",
-    "--cui-scroll-area-button-hover-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/scroll-area.contrast.json"
 }

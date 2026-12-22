@@ -1,12 +1,13 @@
-@layer components {
-  :where([data-control-family="label"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-label:where([data-control-family="label"][data-slot="root"]) {
+    max-inline-size: 100%;
     --cui-label-root-foreground: var(--foreground);
     color: var(--cui-label-root-foreground);
     font-size: var(--text-label);
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="label"][data-slot="root"]:is([data-disabled], :has(:disabled, [data-disabled]))) {
+  .cui-label:where([data-control-family="label"][data-slot="root"]:is([data-disabled], :has(:disabled, [data-disabled]))) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }

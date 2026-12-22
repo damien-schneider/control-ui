@@ -53,9 +53,10 @@ function AttachmentComposer() {
         state={isRunning ? "submitting" : "idle"}
         allowEmptySubmit={dropzone.value.length > 0}
         onSubmit={async ({ value, clear }) => {
-          await sendWithFiles(value);
+          const reply = sendWithFiles(value);
           clear();
           dropzone.reset();
+          await reply;
         }}
       >
         <ChatComposerShell>

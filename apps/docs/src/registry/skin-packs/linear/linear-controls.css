@@ -1,5 +1,5 @@
 @layer components {
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"]) {
     --cui-button-radius: var(--nest-radius, 9999px);
     --cui-button-gap: 0.375rem;
     --cui-button-icon: 1rem;
@@ -9,7 +9,7 @@
     transition-property: scale, translate, background-color, color, box-shadow;
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"]:not([data-variant="scrim"])) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"]:not([data-variant="scrim"])) {
     --cui-button-foreground: var(--muted-foreground);
     --cui-button-hover-background: var(--linear-control-hover);
     --cui-button-hover-foreground: var(--secondary-foreground);
@@ -19,7 +19,7 @@
     --cui-button-open-background: var(--linear-control-hover);
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-size="xs"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-size="xs"]) {
     --cui-button-gap: 0.25rem;
     --cui-button-icon: 0.875rem;
     --cui-button-padding-inline: 0.5rem;
@@ -27,43 +27,45 @@
     --cui-button-font-size: var(--text-label);
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-size="sm"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-size="sm"]) {
     --cui-button-icon: 0.875rem;
     --cui-button-padding-inline: 0.625rem;
     --cui-button-icon-padding-inline: 0.5rem;
     --cui-button-font-size: var(--text-body);
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-size="lg"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-size="lg"]) {
     --cui-button-padding-inline: 0.875rem;
     --cui-button-icon-padding-inline: 0.75rem;
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-layout="tile"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-layout="tile"]) {
     --cui-button-radius: var(--nest-radius, var(--radius-panel));
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-variant="solid"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-variant="solid"]) {
     --cui-button-foreground: var(--primary-foreground);
     --cui-button-hover-background: var(--linear-primary-hover);
     --cui-button-hover-foreground: var(--primary-foreground);
     --cui-button-press-background: var(--linear-primary-hover);
+    --cui-button-open-background: var(--linear-primary-hover);
     --cui-button-active-background: var(--primary);
     --cui-button-active-foreground: var(--primary-foreground);
     --cui-button-active-hover-background: var(--linear-primary-hover);
     --cui-button-shadow: var(--linear-shadow-control);
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-tone="danger"][data-variant="solid"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-tone="danger"][data-variant="solid"]) {
     --cui-button-foreground: var(--destructive-foreground);
     --cui-button-hover-background: oklch(from var(--destructive) calc(l - 0.05) c h);
     --cui-button-hover-foreground: var(--destructive-foreground);
     --cui-button-press-background: oklch(from var(--destructive) calc(l - 0.05) c h);
+    --cui-button-open-background: oklch(from var(--destructive) calc(l - 0.05) c h);
     --cui-button-active-background: var(--destructive);
     --cui-button-active-hover-background: oklch(from var(--destructive) calc(l - 0.05) c h);
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-control="true"][data-variant="surface"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control="true"][data-variant="surface"]) {
     --cui-button-background: var(--linear-control-bg);
     --cui-button-foreground: var(--secondary-foreground);
     --cui-button-hover-background: var(--linear-control-hover);
@@ -76,13 +78,13 @@
   }
 
   [data-skin="linear"]
-    :where([data-control-family="button"][data-control="true"][data-tone="danger"]:not([data-variant="solid"], [data-variant="scrim"])) {
+    [data-control-family="button"]:where([data-control="true"][data-tone="danger"]:not([data-variant="solid"], [data-variant="scrim"])) {
     --cui-button-foreground: var(--destructive-text);
     --cui-button-hover-foreground: var(--destructive-text);
   }
 
   [data-skin="linear"]
-    :where([data-slot="root"][data-variant="inverse"][data-control-family="toolbar"] [data-control-family="button"][data-control="true"]) {
+    [data-control-family="button"]:where([data-slot="root"][data-variant="inverse"][data-control-family="toolbar"] [data-control="true"]) {
     --cui-button-background: transparent;
     --cui-button-foreground: oklch(from var(--background) l c h / 0.7);
     --cui-button-hover-background: oklch(from var(--background) l c h / 0.1);
@@ -96,13 +98,13 @@
     --cui-button-active-shadow: 0 0 transparent;
   }
 
-  [data-skin="linear"] :where([data-slot="root"][data-control-family="track-highlight"]) {
+  [data-skin="linear"] [data-control-family="track-highlight"]:where([data-slot="root"]) {
     --cui-track-highlight-background: var(--linear-menu-highlight);
     --cui-track-highlight-ring-color: transparent;
     --cui-track-highlight-shadow: 0 0 transparent;
   }
 
-  [data-skin="linear"] :where([data-control-family="button-group"][data-slot="root"][data-orientation="horizontal"]) {
+  [data-skin="linear"] [data-control-family="button-group"]:where([data-slot="root"][data-orientation="horizontal"]) {
     --cui-button-group-radius: var(--nest-radius, 9999px);
   }
 }

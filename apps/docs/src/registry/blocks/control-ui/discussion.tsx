@@ -23,7 +23,10 @@ import {
   ChatMessageTime,
 } from "@/components/control-ui/chat-message";
 import type { MarkdownEditorStatus } from "@/components/control-ui/markdown-editor";
+import { MarkdownEditorRoot } from "@/components/control-ui/markdown-editor/root";
+import { MarkdownEditorSourceView } from "@/components/control-ui/markdown-editor/source-view";
 import type { MarkdownEditorMention } from "@/components/control-ui/markdown-editor/suggestions";
+import { MarkdownEditorToolbar } from "@/components/control-ui/markdown-editor/toolbar";
 import type { MarkdownImageUploader } from "@/components/control-ui/markdown-editor/uploads";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
@@ -54,7 +57,7 @@ export function DiscussionComposer({
   hint = (
     <>
       <KbdGroup>
-        <Kbd>⌘</Kbd>
+        <Kbd>⌘/Ctrl</Kbd>
         <Kbd>Enter</Kbd>
       </KbdGroup>
       <span>to post</span>
@@ -73,6 +76,7 @@ export function DiscussionComposer({
   const [status, setStatus] = useState<MarkdownEditorStatus>({ isEmpty: false, hasPendingUploads: false });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [standInFocused, setStandInFocused] = useState(false);
   const blocked = format === "markdown" && (status.isEmpty || status.hasPendingUploads);
   return (
     <ChatComposer
@@ -100,11 +104,18 @@ export function DiscussionComposer({
     >
       <ChatComposerShell>
         {format === "markdown" ? (
-          <Suspense fallback={<ChatComposerTextarea aria-label={label} placeholder={placeholder} disabled />}>
+          <Suspense
+            fallback={
+              <MarkdownEditorRoot engine={null} value={value} readOnly>
+                <MarkdownEditorToolbar />
+                <MarkdownEditorSourceView label={label} placeholder={placeholder} autoFocus={autoFocus} onLeave={setStandInFocused} />
+              </MarkdownEditorRoot>
+            }
+          >
             <DiscussionMarkdownInput
               label={label}
               placeholder={placeholder}
-              autoFocus={autoFocus}
+              autoFocus={autoFocus || standInFocused}
               onUploadImage={onUploadImage}
               mentions={mentions}
               onStatusChange={setStatus}

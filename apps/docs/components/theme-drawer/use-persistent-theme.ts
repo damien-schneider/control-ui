@@ -2,9 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { type CustomSkin, writeCustomSkinTheme } from "./custom-skins";
+import type { CustomSkin } from "./custom-skin";
 import { DEFAULT_THEME, loadInitialTheme, readThemeState, store, themeForSkin } from "./presets";
 import { readContractTokens } from "./read-vars";
+import { writeCustomSkinTheme } from "./saved-custom-skins";
 import { isColorValuedToken } from "./token-metadata";
 import type { KnobRule, SkinId, ThemeState, TokenValues } from "./types";
 import { writeVars } from "./write-vars";
@@ -166,7 +167,7 @@ export function usePersistentTheme() {
 
   useEffect(() => {
     if (!runtime.hydrated || !runtime.theme) return;
-    writeCustomSkinTheme(runtime.theme);
+    void writeCustomSkinTheme(runtime.theme);
     publishStorageError(
       store(runtime.theme)
         ? null

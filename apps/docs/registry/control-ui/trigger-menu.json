@@ -9,6 +9,8 @@
   ],
   "registryDependencies": [
     "core",
+    "listbox-name",
+    "merge-refs",
     "scroll-area",
     "surface-variants"
   ],

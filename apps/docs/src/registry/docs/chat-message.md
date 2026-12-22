@@ -20,10 +20,10 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `core`
 - `effects`
 - `live-status`
+- `use-chat-message`
 
 ## Exports
 
-- `@/components/control-ui/hooks/use-chat-message`: `chatAuthorLabels`, `chatMessageStatusLabels`, `ChatThreadAnnounceContext`, `useChatThreadAnnounce`, `ChatThreadDockContext`, `useChatThreadDockSend`, `ChatMessageStateProvider`, `useChatMessageContext`, `chatMessageTransition`, `useChatMessage`, types `ChatRole`, `ChatDensity`, `ChatState`, `ChatMessageLayout`, `ChatMessageStatusLabels`, `ChatMessageProps`, `ChatMessageContext`
 - `@/components/control-ui/knob-contracts/chat-message-knobs`: `chatMessageKnobs`, types `ChatMessageKnobStyle`
 - `@/components/control-ui/chat-message`: `ChatMessageReaction`, `ChatMessageReactions`, `ChatMessageReplies`, `ChatMessageReplySummary`, `ChatTypingIndicator`, `ChatMessage`, `ChatMessageRow`, `ChatMessageAvatar`, `ChatMessageBody`, `ChatMessageHeader`, `ChatMessageAuthor`, `ChatMessageTime`, `ChatMessageContent`, `ChatMessageEditable`, `ChatMessagePending`, `ChatMessageFooter`, `ChatMessageActions`, types `ChatMessageReactionProps`, `ChatMessageReactionsProps`, `ChatMessageRepliesProps`, `ChatMessageReplySummaryProps`, `ChatTypingIndicatorProps`, `ChatMessagePartProps`, `ChatMessageRowProps`, `ChatMessageAvatarProps`, `ChatMessageBodyProps`, `ChatMessageHeaderProps`, `ChatMessageAuthorProps`, `ChatMessageTimeProps`, `ChatMessageContentProps`, `ChatMessageEditableProps`, `ChatMessagePendingProps`, `ChatMessageFooterProps`, `ChatMessageActionsProps`
 - `@/components/control-ui/chat-message/social`: `ChatMessageReactions`, `ChatMessageReaction`, `ChatMessageReplySummary`, `ChatMessageReplies`, `ChatTypingIndicator`, types `ChatMessageReactionsProps`, `ChatMessageReactionProps`, `ChatMessageReplySummaryProps`, `ChatMessageRepliesProps`, `ChatTypingIndicatorProps`
@@ -174,7 +174,7 @@ export function ChatMessageExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `chat-message`
   - `actions`: `data-layout` (`bubble` | `flat`)
@@ -224,6 +224,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-chat-message-pending-dot-color`: `var(--muted-foreground)`
 - `--cui-chat-message-pending-dot-size`: `calc(var(--spacing) * 1.5)`
 - `--cui-chat-message-pending-animation-duration`: `calc(var(--duration-slow) * 3)`
+- `--cui-chat-message-actions-radius`: `calc(var(--radius-control) + min(var(--radius-control), var(--spacing) * 0.5))`
 - `--cui-chat-message-row-hover-background`: `var(--hover-fill)`
 - `--cui-chat-message-reaction-radius`: `9999px`
 - `--cui-chat-message-reaction-background`: `oklch(from var(--muted) l c h / 0.7)`

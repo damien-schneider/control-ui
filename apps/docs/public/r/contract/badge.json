@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "badge",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "badge",
     "source-badge"
@@ -24,6 +24,12 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--_badge-color-background)"
+    },
+    {
+      "name": "--cui-badge-hover-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--_badge-color-background-hover)"
     },
     {
       "name": "--cui-badge-foreground",
@@ -57,7 +63,7 @@
     },
     {
       "name": "--cui-badge-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     }

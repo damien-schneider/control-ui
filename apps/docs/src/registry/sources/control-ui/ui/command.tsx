@@ -7,7 +7,14 @@ import { cn } from "@/components/control-ui/lib/cn";
 import type { SkinIconProps } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { popupItemStructureClasses } from "@/components/control-ui/surface-variants";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/control-ui/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  type DialogContentProps,
+  DialogDescription,
+  type DialogProps,
+  DialogTitle,
+} from "@/components/control-ui/ui/dialog";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/control-ui/ui/empty";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
 import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
@@ -31,16 +38,19 @@ export function Command({ chrome = "standalone", label = "Command menu", classNa
       data-chrome={chrome}
       data-surface={chrome === "standalone" ? "panel" : undefined}
       label={label}
-      className={cn("flex h-full w-full flex-col", className)}
+      className={cn("cui-popup flex h-full w-full flex-col", className)}
       {...props}
     />
   );
 }
 
-export type CommandDialogProps = ComponentProps<typeof Dialog> & {
+export type CommandDialogProps = Omit<DialogProps, "children"> & {
+  children?: ReactNode;
   title?: string;
   description?: string;
   className?: string;
+  /** Props of the dialog surface, such as `finalFocus` or the popup knobs in `style`. */
+  contentProps?: Omit<DialogContentProps, "children">;
   commandProps?: CommandProps;
 };
 
@@ -49,12 +59,13 @@ export function CommandDialog({
   description = "Search for a command to run…",
   children,
   className,
+  contentProps,
   commandProps,
   ...props
 }: CommandDialogProps) {
   return (
     <Dialog {...props}>
-      <DialogContent className={cn("p-0", className)} showCloseButton={false}>
+      <DialogContent showCloseButton={false} {...contentProps} className={cn("p-0", className, contentProps?.className)}>
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
         <Command
@@ -65,7 +76,7 @@ export function CommandDialog({
           data-popup-kind="command"
           data-control-family="popup"
           data-slot="dialog-root"
-          className={cn("grid grid-rows-[auto_1fr]", commandProps?.className)}
+          className={cn("cui-popup grid grid-rows-[auto_1fr]", commandProps?.className)}
         >
           {children}
         </Command>
@@ -97,14 +108,14 @@ export function CommandInput({ className, ...props }: CommandInputProps) {
       data-control="true"
       data-focus-ring="none"
       data-size="lg"
-      className="flex items-center"
+      className="cui-popup flex items-center"
     >
       <SearchGlyph
         data-control-ui="command"
         data-popup-kind="command"
         data-control-family="popup"
         data-slot="input-icon"
-        className="shrink-0"
+        className="cui-popup shrink-0"
         aria-hidden="true"
       />
       <CommandPrimitive.Input
@@ -113,7 +124,7 @@ export function CommandInput({ className, ...props }: CommandInputProps) {
         data-popup-kind="command"
         data-control-family="popup"
         data-slot="input"
-        className={cn("h-full w-full", className)}
+        className={cn("cui-popup h-full w-full", className)}
         {...props}
       >
         <input role="combobox" aria-expanded={hasResults} />
@@ -151,6 +162,7 @@ export function CommandList({ className, children, getResultsLabel = defaultResu
   return (
     <>
       <ScrollArea
+        lockAxis="x"
         viewportRef={viewportRef}
         maxHeight="min(var(--cui-popup-list-max-height), var(--available-height, 100dvh))"
         className="min-h-0 w-full"
@@ -161,7 +173,7 @@ export function CommandList({ className, children, getResultsLabel = defaultResu
           data-control-family="popup"
           data-popup-kind="command"
           data-slot="list"
-          className={cn("p-[var(--popover-padding)]", className)}
+          className={cn("cui-popup p-[var(--popover-padding)]", className)}
           {...props}
         >
           <CommandListSurface hasResults={hasResults}>{children}</CommandListSurface>
@@ -193,7 +205,7 @@ export function CommandEmpty({
       data-control-family="popup"
       data-popup-kind="command"
       data-slot="empty"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     >
       <div>
@@ -225,7 +237,7 @@ export function CommandLoading({ label = "Loading results", className, ...props 
       data-popup-kind="command"
       data-slot="loading"
       label={label}
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -240,7 +252,7 @@ export function CommandGroup({ className, ...props }: CommandGroupProps) {
       data-control-family="popup"
       data-popup-kind="command"
       data-slot="group"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -259,7 +271,7 @@ export function CommandSeparator({ className, ...props }: CommandSeparatorProps)
       data-control-family="popup"
       data-popup-part="separator"
       data-slot="separator"
-      className={cn(className)}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -275,7 +287,7 @@ export function CommandItem({ className, ...props }: CommandItemProps) {
       data-control-family="popup"
       data-popup-part="item"
       data-slot="item"
-      className={cn("relative", popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...props}
     />
   );
@@ -290,7 +302,7 @@ export function CommandItemContent({ className, ...props }: CommandItemContentPr
       data-popup-kind="command"
       data-control-family="popup"
       data-slot="item-content"
-      className={cn("flex min-w-0 flex-1 flex-col", className)}
+      className={cn("cui-popup flex min-w-0 flex-1 flex-col", className)}
       {...props}
     />
   );
@@ -305,7 +317,7 @@ export function CommandItemTitle({ className, ...props }: CommandItemTitleProps)
       data-popup-kind="command"
       data-control-family="popup"
       data-slot="item-title"
-      className={cn("truncate", className)}
+      className={cn("cui-popup truncate", className)}
       {...props}
     />
   );
@@ -320,7 +332,7 @@ export function CommandItemDescription({ className, ...props }: CommandItemDescr
       data-popup-kind="command"
       data-control-family="popup"
       data-slot="item-description"
-      className={cn("truncate", className)}
+      className={cn("cui-popup truncate", className)}
       {...props}
     />
   );
@@ -337,7 +349,7 @@ export function CommandShortcut({ className, ...props }: CommandShortcutProps) {
       data-popup-part="shortcut"
       data-slot="shortcut"
       aria-hidden="true"
-      className={cn(className)}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );

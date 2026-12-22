@@ -86,7 +86,7 @@ export function PrimitiveCheckboxExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `checkbox`
   - `indicator`: `data-checked`, `data-choice-kind` (`checkbox`), `data-dirty`, `data-disabled`, `data-ending-style`, `data-filled`, `data-focused`, `data-indeterminate`, `data-invalid`, `data-readonly`, `data-required`, `data-starting-style`, `data-touched`, `data-unchecked`, `data-valid`
@@ -106,6 +106,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-choice-background`: `var(--control-fill)`
 - `--cui-choice-checked-background`: `var(--primary)`
 - `--cui-choice-checked-border-color`: `var(--primary)`
+- `--cui-choice-checked-foreground`: `var(--primary-foreground)`
 - `--cui-choice-shadow`: `var(--shadow-sm)`
 
 ## Links

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "chat-composer-attachment",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "chat-composer-attachment"
   ],
@@ -71,6 +71,18 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--image-outline)"
+    },
+    {
+      "name": "--cui-chat-composer-attachment-preview-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--muted)"
+    },
+    {
+      "name": "--cui-chat-composer-attachment-preview-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--muted-foreground)"
     }
   ],
   "parts": {
@@ -217,9 +229,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-chat-composer-attachment-progress-background",
-    "--cui-chat-composer-attachment-progress-foreground"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/chat-composer-attachment.contrast.json"
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "merge-refs",
+  "type": "registry:item",
+  "title": "Merge refs",
+  "description": "Attaches several refs to one element and honours each callback ref's own cleanup.",
+  "dependencies": [],
+  "registryDependencies": [
+    "core"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/merge-refs.ts",
+      "target": "@components/control-ui/lib/merge-refs.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "meta": {
+    "internal": true,
+    "sourceManifestPath": "registry/control-ui/merge-refs.json"
+  }
+}

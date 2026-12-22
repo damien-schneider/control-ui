@@ -12,7 +12,9 @@
     "button",
     "core",
     "kbd",
-    "live-status"
+    "keyboard-focus-ring",
+    "live-status",
+    "merge-refs"
   ],
   "files": [
     {

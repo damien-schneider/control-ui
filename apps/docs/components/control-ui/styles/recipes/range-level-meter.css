@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"]) {
     --cui-range-level-warning-background: var(--warning);
     --cui-range-level-clip-background: var(--destructive);
     --cui-range-level-muted-background: var(--muted-foreground);
@@ -10,15 +10,15 @@
     gap: var(--spacing);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"][data-orientation="horizontal"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"][data-orientation="horizontal"]) {
     grid-template-rows: var(--cui-range-level-size);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"][data-orientation="horizontal"]:dir(rtl)) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"][data-orientation="horizontal"]:dir(rtl)) {
     --_range-level-zone-angle: 270deg;
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]) {
     --_range-level-zone-angle: 0deg;
     grid-auto-flow: column;
     grid-template-columns: var(--cui-range-level-size);
@@ -27,27 +27,26 @@
     min-block-size: calc(var(--spacing) * 16);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="track"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="track"]) {
     border-radius: var(--cui-range-track-radius);
     background: var(--cui-range-track-background);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="scale"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="scale"]) {
+    container-type: size;
     block-size: calc(1lh + var(--spacing));
     color: var(--cui-range-level-scale-foreground);
     font-size: var(--text-micro);
     line-height: var(--text-micro--line-height);
   }
 
-  :where(
-    [data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]
-      [data-control-family="range"][data-range-kind="level-meter"][data-slot="scale"]
-  ) {
+  :where([data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"])
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="scale"]) {
     block-size: auto;
     inline-size: calc(var(--spacing) * 8);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]) {
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: calc(var(--_range-level-tick) * 100%);
@@ -56,13 +55,15 @@
     align-items: center;
     translate: -50% 0;
     white-space: nowrap;
+    /* Without room for its label, a tick keeps only its line. */
+    font-size: clamp(0px, (var(--_range-level-tick-room) * 100cqi - 2.5em) * 1000, 1em);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]:dir(rtl)) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]:dir(rtl)) {
     translate: 50% 0;
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"])::before {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"])::before {
     content: "";
     inline-size: 1px;
     block-size: var(--spacing);
@@ -70,27 +71,24 @@
     opacity: 0.5;
   }
 
-  :where(
-    [data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]
-      [data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]
-  ) {
+  :where([data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"])
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]) {
     inset-block: auto calc(var(--_range-level-tick) * 100%);
     inset-inline-start: 0;
     flex-direction: row;
     gap: calc(var(--spacing) * 1.5);
     translate: 0 50%;
+    font-size: clamp(0px, (var(--_range-level-tick-room) * 100cqb - 1.25em) * 1000, 1em);
   }
 
-  :where(
-    [data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]
-      [data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"]
-  )::before {
+  :where([data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"])
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="tick"])::before {
     inline-size: var(--spacing);
     block-size: 1px;
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]),
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]),
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
     background-image: linear-gradient(
       var(--_range-level-zone-angle),
       var(--cui-range-indicator-background) calc(var(--_range-level-warning-start, 1) * 100%),
@@ -99,59 +97,51 @@
     );
   }
 
-  :where(
-    [data-range-kind="level-meter"][data-slot="root"][data-muted]
-      [data-control-family="range"][data-range-kind="level-meter"]:is([data-slot="bar"], [data-slot="peak"])
-  ) {
+  :where([data-range-kind="level-meter"][data-slot="root"][data-muted])
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"]:is([data-slot="bar"], [data-slot="peak"])) {
     background: var(--cui-range-level-muted-background);
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]) {
     clip-path: inset(0 calc((1 - var(--_range-level, 0)) * 100%) 0 0 round var(--cui-range-indicator-radius));
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
     clip-path: inset(
       0 calc((1 - var(--_range-level-peak, 0)) * 100%) 0 calc(var(--_range-level-peak, 0) * 100% - var(--_range-level-peak-size))
     );
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]:dir(rtl)) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]:dir(rtl)) {
     clip-path: inset(0 0 0 calc((1 - var(--_range-level, 0)) * 100%) round var(--cui-range-indicator-radius));
   }
 
-  :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]:dir(rtl)) {
+  .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]:dir(rtl)) {
     clip-path: inset(
       0 calc(var(--_range-level-peak, 0) * 100% - var(--_range-level-peak-size)) 0 calc((1 - var(--_range-level-peak, 0)) * 100%)
     );
   }
 
-  :where(
-    [data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]
-      [data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]
-  ) {
+  :where([data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"])
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]) {
     clip-path: inset(calc((1 - var(--_range-level, 0)) * 100%) 0 0 0 round var(--cui-range-indicator-radius));
   }
 
-  :where(
-    [data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"]
-      [data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]
-  ) {
+  :where([data-range-kind="level-meter"][data-slot="root"][data-orientation="vertical"])
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
     clip-path: inset(
       calc((1 - var(--_range-level-peak, 0)) * 100%) 0 calc(var(--_range-level-peak, 0) * 100% - var(--_range-level-peak-size)) 0
     );
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]),
-    :where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="bar"]),
+    .cui-range:where([data-control-family="range"][data-range-kind="level-meter"][data-slot="peak"]) {
       background: Highlight;
     }
 
-    :where(
-        [data-range-kind="level-meter"][data-slot="root"][data-muted]
-          [data-control-family="range"][data-range-kind="level-meter"]:is([data-slot="bar"], [data-slot="peak"])
-      ) {
+    :where([data-range-kind="level-meter"][data-slot="root"][data-muted])
+      .cui-range:where([data-control-family="range"][data-range-kind="level-meter"]:is([data-slot="bar"], [data-slot="peak"])) {
       background: GrayText;
     }
   }

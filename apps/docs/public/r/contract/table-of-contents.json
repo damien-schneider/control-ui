@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "table-of-contents",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "table-of-contents"
   ],
@@ -62,7 +62,7 @@
     },
     {
       "name": "--cui-table-of-contents-label-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
@@ -98,19 +98,19 @@
     },
     {
       "name": "--cui-table-of-contents-item-line-height",
-      "syntax": "<number>",
+      "syntax": "<number> | <length-percentage> | normal",
       "initialValue": "1.5",
       "defaultValue": "var(--leading-normal)"
     },
     {
       "name": "--cui-table-of-contents-item-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-normal)"
     },
     {
       "name": "--cui-table-of-contents-item-root-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
@@ -280,8 +280,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-table-of-contents-indicator-foreground"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/table-of-contents.contrast.json"
 }

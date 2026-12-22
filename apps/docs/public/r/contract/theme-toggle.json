@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "theme-toggle",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "theme-toggle-block"
   ],
@@ -100,8 +100,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-theme-toggle-indicator-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/theme-toggle.contrast.json"
 }

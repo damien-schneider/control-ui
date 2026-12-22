@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="collapsible"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="root"]) {
     --cui-collapsible-trigger-radius: var(--radius-control);
     --cui-collapsible-trigger-hover-background: var(--hover-fill);
     --cui-collapsible-trigger-padding-inline: calc(var(--spacing) * 2);
@@ -9,7 +9,8 @@
     --cui-collapsible-trigger-font-size: var(--text-label);
   }
 
-  :where([data-control-family="collapsible"][data-slot="trigger"]) {
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="trigger"]) {
+    overflow-wrap: anywhere;
     display: flex;
     inline-size: 100%;
     min-block-size: var(--control-h-sm);
@@ -25,23 +26,23 @@
     transition: background-color var(--duration-fast) var(--ease-standard);
   }
 
-  :where([data-control-family="collapsible"][data-slot="trigger"]:focus-visible) {
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="trigger"]:focus-visible) {
     background: var(--cui-collapsible-trigger-hover-background);
     color: var(--cui-collapsible-trigger-hover-foreground);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="collapsible"][data-slot="trigger"]:not(:disabled, [data-disabled]):hover) {
+    .cui-collapsible:where([data-control-family="collapsible"][data-slot="trigger"]:not(:disabled, [data-disabled]):hover) {
       background: var(--cui-collapsible-trigger-hover-background);
       color: var(--cui-collapsible-trigger-hover-foreground);
     }
   }
 
-  :where([data-control-family="collapsible"][data-slot="trigger"]:is(:disabled, [data-disabled])) {
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="trigger"]:is(:disabled, [data-disabled])) {
     opacity: var(--disabled-opacity);
   }
 
-  :where([data-control-family="collapsible"][data-slot="trigger"] > svg) {
+  [data-control-family="collapsible"]:where([data-slot="trigger"]) > :where(svg) {
     inline-size: calc(var(--spacing) * 4);
     block-size: calc(var(--spacing) * 4);
     flex-shrink: 0;
@@ -49,33 +50,33 @@
     transition: rotate var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="collapsible"][data-slot="content"]) {
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="content"]) {
     height: var(--collapsible-panel-height);
     transition-property: height, opacity;
     transition-duration: var(--duration-slow);
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="collapsible"][data-slot="content"][data-starting-style]),
-  :where([data-control-family="collapsible"][data-slot="content"][data-ending-style]) {
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="content"][data-starting-style]),
+  .cui-collapsible:where([data-control-family="collapsible"][data-slot="content"][data-ending-style]) {
     height: 0;
     overflow: clip;
     opacity: 0;
   }
 
   @supports (transition-behavior: allow-discrete) {
-    :where([data-control-family="collapsible"][data-slot="content"]) {
+    .cui-collapsible:where([data-control-family="collapsible"][data-slot="content"]) {
       transition-property: height, opacity, overflow;
       transition-timing-function: var(--ease-standard), var(--ease-standard), step-end;
       transition-behavior: normal, normal, allow-discrete;
     }
 
-    :where([data-control-family="collapsible"][data-slot="content"][data-ending-style]) {
+    .cui-collapsible:where([data-control-family="collapsible"][data-slot="content"][data-ending-style]) {
       transition-timing-function: var(--ease-standard), var(--ease-standard), step-start;
     }
   }
 
-  :where([data-control-family="collapsible"][data-slot="trigger"][data-state="open"] > svg:is(:first-child, :last-child)) {
+  [data-control-family="collapsible"]:where([data-slot="trigger"][data-state="open"]) > :where(svg:is(:first-child, :last-child)) {
     rotate: 90deg;
   }
 }

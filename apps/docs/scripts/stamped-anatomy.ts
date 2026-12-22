@@ -1,7 +1,7 @@
 /* biome-ignore-all lint/suspicious/noExplicitAny: Babel parser nodes are the dynamic input boundary for anatomy scanning. */
 
 import { parse } from "@babel/parser";
-import { familyAttribute, identityAttribute, isFamilyQualifierAttribute, slotAttribute } from "./control-anatomy";
+import { controlAttribute, familyAttribute, identityAttribute, isFamilyQualifierAttribute, slotAttribute } from "./control-anatomy";
 
 export type AnatomyPair = readonly [attribute: string, value: string];
 
@@ -15,8 +15,12 @@ type ScanState = {
   composedUsages: CompositionUsage[];
 };
 
-const isIdentityAttributeName = (name: string) =>
-  name === identityAttribute || name === familyAttribute || name === slotAttribute || isFamilyQualifierAttribute(name);
+const isStampedAttributeName = (name: string) =>
+  name === identityAttribute ||
+  name === familyAttribute ||
+  name === slotAttribute ||
+  name === controlAttribute ||
+  isFamilyQualifierAttribute(name);
 
 export const pairSetKey = (pairs: readonly AnatomyPair[]): string =>
   [...pairs]
@@ -72,7 +76,7 @@ const jsxAttributeLiteral = (value: any): string | undefined => {
 const jsxLiteralPairs = (element: any): AnatomyPair[] =>
   (element?.openingElement?.attributes ?? []).flatMap((attribute: any) => {
     if (attribute.type !== "JSXAttribute") return [];
-    if (attribute.name?.type !== "JSXIdentifier" || !isIdentityAttributeName(attribute.name.name)) return [];
+    if (attribute.name?.type !== "JSXIdentifier" || !isStampedAttributeName(attribute.name.name)) return [];
     const literal = jsxAttributeLiteral(attribute.value);
     return literal === undefined ? [] : [[attribute.name.name, literal] as AnatomyPair];
   });
@@ -86,7 +90,7 @@ const objectPropertyName = (property: any): string | undefined => {
 const objectLiteralPairs = (object: any): AnatomyPair[] =>
   (object?.properties ?? []).flatMap((property: any) => {
     const key = objectPropertyName(property);
-    if (!key || !isIdentityAttributeName(key) || property.type !== "ObjectProperty" || property.value?.type !== "StringLiteral") return [];
+    if (!key || !isStampedAttributeName(key) || property.type !== "ObjectProperty" || property.value?.type !== "StringLiteral") return [];
     return [[key, property.value.value] as AnatomyPair];
   });
 
@@ -196,12 +200,11 @@ const visitNode = (node: any, component: string | undefined, state: ScanState): 
 };
 
 /**
- * Every combination of anatomy attributes one rendered element can carry: literal JSX stamps,
- * anatomy bundles handed to `useRender` or DOM specs, and wrapper composition where a caller's
- * attributes land on a local component's own stamped element. Recipe selectors must match one
- * of these combinations or they style nothing.
+ * The anatomy attributes each rendered element carries: literal JSX stamps, anatomy bundles handed to
+ * `useRender` or DOM specs, and wrapper composition where a caller's attributes land on a local
+ * component's own stamped element.
  */
-export function stampedAnatomyKeys(sources: readonly { source: string }[]): Set<string> {
+export function stampedElements(sources: readonly { source: string }[]): AnatomyPair[][] {
   const state: ScanState = {
     useRenderPairs: new Map(),
     returnedJsx: new Map(),
@@ -232,10 +235,20 @@ export function stampedAnatomyKeys(sources: readonly { source: string }[]): Set<
     }
   }
 
+  return [
+    ...state.directStamps,
+    ...state.useRenderPairs.values(),
+    ...state.composedUsages.map(({ component, pairs }) => mergePairs(pairs, roots.get(component) ?? [])),
+  ];
+}
+
+/** Every combination of anatomy attributes one element can match. Recipe selectors must match one of these combinations or they style nothing. */
+export function stampedAnatomyKeys(elements: readonly AnatomyPair[][]): Set<string> {
   const emitted = new Set<string>();
-  for (const pairs of [...state.directStamps, ...state.useRenderPairs.values()]) addPairSubsets(emitted, pairs);
-  for (const { component, pairs } of state.composedUsages) {
-    addPairSubsets(emitted, mergePairs(pairs, roots.get(component) ?? []));
-  }
+  for (const pairs of elements)
+    addPairSubsets(
+      emitted,
+      pairs.filter(([attribute]) => attribute !== controlAttribute),
+    );
   return emitted;
 }

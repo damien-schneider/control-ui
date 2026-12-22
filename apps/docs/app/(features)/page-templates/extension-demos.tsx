@@ -28,7 +28,7 @@ function ControlEffectsDemo() {
   const labelId = useId();
 
   return (
-    <div className="grid min-w-0 gap-3">
+    <div className="grid min-w-0 grid-cols-1 gap-3">
       <div className="flex flex-wrap items-center gap-1.5">
         <Text id={labelId} size="caption" weight="medium" tone="muted">
           Effects

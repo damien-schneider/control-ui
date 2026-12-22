@@ -12,13 +12,22 @@ import {
 } from "@/components/control-ui/ui/dropdown-menu";
 import { useMarkdownEditor } from "../context";
 import type { MarkdownColumnAlign, MarkdownTableAxis } from "../engine";
-import { firstMovable, indexForGap, nearestGap, type SurfaceBox, type TableLayout, toSurface } from "./table-geometry";
+import {
+  canMoveLine,
+  firstMovable,
+  indexForGap,
+  nearestGap,
+  type SurfaceBox,
+  type TableLayout,
+  toSurface,
+  visibleSpan,
+} from "./table-geometry";
 
 const DRAG_THRESHOLD = 4;
-const MOVE_KEYS: Record<MarkdownTableAxis, [back: string, forward: string]> = {
-  row: ["ArrowUp", "ArrowDown"],
-  column: ["ArrowLeft", "ArrowRight"],
-};
+
+/** How far each arrow moves a line: a right-to-left table runs its columns the other way. */
+const moveSteps = (axis: MarkdownTableAxis, rtl: boolean): Partial<Record<string, number>> =>
+  axis === "row" ? { ArrowUp: -1, ArrowDown: 1 } : { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 };
 
 type Press = { pointerId: number; x: number; y: number; moved: boolean };
 type TableGripProps = {
@@ -35,7 +44,7 @@ type TableGripProps = {
 };
 
 function gripCenter(axis: MarkdownTableAxis, layout: TableLayout) {
-  if (axis === "row") return { top: layout.row.top + layout.row.height / 2, left: Math.max(layout.table.left, layout.clip.left) };
+  if (axis === "row") return { top: layout.row.top + layout.row.height / 2, left: visibleSpan(layout)[layout.rtl ? "right" : "left"] };
   return { top: layout.table.top, left: layout.column.left + layout.column.width / 2 };
 }
 
@@ -45,7 +54,7 @@ export function TableGrip({ axis, table, index, count, layout, container, open, 
   const GripVerticalGlyph = useSkinIcon("gripVertical", GripVerticalIcon);
   const GripHorizontalGlyph = useSkinIcon("gripHorizontal", GripHorizontalIcon);
   const { engine, labels } = useMarkdownEditor();
-  const [dropLine, setDropLine] = useState<{ gap: number; at: number } | null>(null);
+  const [dropLineAt, setDropLineAt] = useState<number | null>(null);
   const press = useRef<Press | null>(null);
   const swallowClick = useRef(false);
   const openAtPress = useRef(false);
@@ -71,14 +80,14 @@ export function TableGrip({ axis, table, index, count, layout, container, open, 
     return true;
   }
 
+  const gapUnder = (event: ReactPointerEvent) => nearestGap(table, axis, axis === "row" ? event.clientY : event.clientX);
+
   function dragPress(event: ReactPointerEvent<HTMLButtonElement>) {
     const current = press.current;
     const surface = container.current;
     if (!(current && surface) || current.pointerId !== event.pointerId) return;
     if (!(current.moved || beginDrag(current, event))) return;
-    const client = axis === "row" ? event.clientY : event.clientX;
-    const { gap, line } = nearestGap(table, axis, client);
-    setDropLine({ gap, at: toSurface(surface, axis, line) });
+    setDropLineAt(toSurface(surface, axis, gapUnder(event).line));
   }
 
   function endPress(event: ReactPointerEvent<HTMLButtonElement>) {
@@ -86,15 +95,16 @@ export function TableGrip({ axis, table, index, count, layout, container, open, 
     if (!current || current.pointerId !== event.pointerId) return;
     press.current = null;
     swallowClick.current = current.moved;
-    if (current.moved && dropLine) onMove(index, indexForGap(index, dropLine.gap));
-    if (current.moved) onDraggingChange(false);
-    setDropLine(null);
+    setDropLineAt(null);
+    if (!current.moved) return;
+    onMove(index, indexForGap(index, gapUnder(event).gap));
+    onDraggingChange(false);
   }
 
   function cancelPress() {
     if (press.current?.moved) onDraggingChange(false);
     press.current = null;
-    setDropLine(null);
+    setDropLineAt(null);
   }
 
   function click() {
@@ -113,9 +123,9 @@ export function TableGrip({ axis, table, index, count, layout, container, open, 
     return lost && engine ? engine.element : false;
   }
 
-  const [back, forward] = MOVE_KEYS[axis];
-  const visibleLeft = Math.max(layout.table.left, layout.clip.left);
-  const visibleRight = Math.min(layout.table.left + layout.table.width, layout.clip.left + layout.clip.width);
+  const visible = visibleSpan(layout);
+  const steps = moveSteps(axis, layout.rtl);
+  const rowMenuSide = layout.rtl ? "right" : "left";
 
   return (
     <>
@@ -133,7 +143,7 @@ export function TableGrip({ axis, table, index, count, layout, container, open, 
           iconOnly
           className="absolute"
           data-markdown-table-grip={axis}
-          data-dragging={dropLine ? "" : undefined}
+          data-dragging={dropLineAt === null ? undefined : ""}
           aria-label={axis === "row" ? labels.rowActions : labels.columnActions}
           aria-description={labels.tableGripDescription}
           style={center}
@@ -143,42 +153,46 @@ export function TableGrip({ axis, table, index, count, layout, container, open, 
           onPointerCancel={cancelPress}
           onClick={click}
           onKeyDown={(event) => {
-            if (!(event.altKey && (event.key === back || event.key === forward))) return;
+            const step = event.altKey ? steps[event.key] : undefined;
+            if (step === undefined) return;
             event.preventDefault();
-            onMove(index, index + (event.key === back ? -1 : 1));
+            onMove(index, index + step);
           }}
         >
           {axis === "row" ? <GripVerticalGlyph aria-hidden="true" /> : <GripHorizontalGlyph aria-hidden="true" />}
         </DropdownMenuTrigger>
-        <DropdownMenuContent ref={popup} side={axis === "row" ? "left" : "top"} align="start" finalFocus={editorIfFocusIsLost}>
-          <TableGripMenu axis={axis} table={table} index={index} count={count} onMove={onMove} />
+        <DropdownMenuContent ref={popup} side={axis === "row" ? rowMenuSide : "top"} align="start" finalFocus={editorIfFocusIsLost}>
+          <TableGripMenu axis={axis} table={table} index={index} count={count} rtl={layout.rtl} onMove={onMove} />
         </DropdownMenuContent>
       </DropdownMenu>
-      {dropLine ? (
+      {dropLineAt === null ? null : (
         <div
           data-control-ui="markdown-editor"
           data-control-family="markdown-editor"
+          className="cui-markdown-editor"
           data-slot="table-drop-line"
           data-axis={axis}
           style={
             axis === "row"
-              ? { top: dropLine.at, left: visibleLeft, width: visibleRight - visibleLeft }
-              : { left: dropLine.at, top: layout.table.top, height: layout.table.height }
+              ? { top: dropLineAt, left: visible.left, width: visible.right - visible.left }
+              : { left: dropLineAt, top: layout.table.top, height: layout.table.height }
           }
         />
-      ) : null}
+      )}
     </>
   );
 }
 
-type TableGripMenuProps = Pick<TableGripProps, "axis" | "table" | "index" | "count" | "onMove">;
+type TableGripMenuProps = Pick<TableGripProps, "axis" | "table" | "index" | "count" | "onMove"> & { rtl: boolean };
 
-function TableGripMenu({ axis, table, index, count, onMove }: TableGripMenuProps) {
+function TableGripMenu({ axis, table, index, count, rtl, onMove }: TableGripMenuProps) {
   const { engine, labels } = useMarkdownEditor();
   if (!engine) return null;
   const { tables } = engine;
   const header = axis === "row" && index === 0;
   const insert = (side: "before" | "after") => () => tables.insert(table, axis, index, side);
+  const [first, second] = axis === "column" && rtl ? ([1, -1] as const) : ([-1, 1] as const);
+  const [leftSide, rightSide] = rtl ? (["after", "before"] as const) : (["before", "after"] as const);
   const align = (value: MarkdownColumnAlign) => () => tables.align(table, index, value);
 
   return (
@@ -192,8 +206,8 @@ function TableGripMenu({ axis, table, index, count, onMove }: TableGripMenuProps
         </>
       ) : (
         <>
-          <DropdownMenuItem onClick={insert("before")}>{labels.insertColumnLeft}</DropdownMenuItem>
-          <DropdownMenuItem onClick={insert("after")}>{labels.insertColumnRight}</DropdownMenuItem>
+          <DropdownMenuItem onClick={insert(leftSide)}>{labels.insertColumnLeft}</DropdownMenuItem>
+          <DropdownMenuItem onClick={insert(rightSide)}>{labels.insertColumnRight}</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={align("left")}>{labels.alignLeft}</DropdownMenuItem>
           <DropdownMenuItem onClick={align("center")}>{labels.alignCenter}</DropdownMenuItem>
@@ -201,10 +215,10 @@ function TableGripMenu({ axis, table, index, count, onMove }: TableGripMenuProps
         </>
       )}
       <DropdownMenuSeparator />
-      <DropdownMenuItem disabled={header || index === firstMovable(axis)} onClick={() => onMove(index, index - 1)}>
+      <DropdownMenuItem disabled={!canMoveLine(count, axis, index, index + first)} onClick={() => onMove(index, index + first)}>
         {axis === "row" ? labels.moveRowUp : labels.moveColumnLeft}
       </DropdownMenuItem>
-      <DropdownMenuItem disabled={header || index === count - 1} onClick={() => onMove(index, index + 1)}>
+      <DropdownMenuItem disabled={!canMoveLine(count, axis, index, index + second)} onClick={() => onMove(index, index + second)}>
         {axis === "row" ? labels.moveRowDown : labels.moveColumnRight}
       </DropdownMenuItem>
       <DropdownMenuSeparator />

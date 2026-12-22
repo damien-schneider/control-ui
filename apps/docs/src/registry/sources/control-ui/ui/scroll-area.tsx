@@ -4,6 +4,7 @@ import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { type ComponentProps, type CSSProperties, type Ref, type RefObject, useEffect, useRef } from "react";
 import type { ScrollAreaKnobStyle } from "@/components/control-ui/knob-contracts/scroll-area-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkin } from "@/components/control-ui/skin-provider";
 import { ProgressiveBlur, type ProgressiveBlurProps } from "@/components/control-ui/ui/progressive-blur";
 
@@ -38,19 +39,22 @@ export type ScrollAreaProps = Omit<ComponentProps<"div">, "style"> & { style?: C
   viewportProps?: ScrollAreaViewportProps;
   viewportRef?: Ref<HTMLDivElement>;
   maxHeight?: string;
-  mask?: boolean;
+  /** Fades the edges that hide content, over `--scroll-fade-size`. An axis fades only the edges that axis scrolls to. */
+  mask?: boolean | "x" | "y";
   blur?: boolean;
   blurProps?: Pick<ProgressiveBlurProps, "style">;
   lockAxis?: ScrollAreaLockAxis;
   scrollbarVisibility?: ScrollAreaScrollbarVisibility;
   scrollbarGutter?: ScrollAreaScrollbarGutter;
   scrollbarButtons?: boolean;
+  /** Turned off, the content lies in the layout around it and scrolls with that, as if the area were not there. It stays mounted either way. */
+  scrolls?: boolean;
 };
 
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
-}
+/** Without a box, or an attribute to style one by, a wrapper leaves its content to the layout around it. */
+const boxless = { "data-control-ui": undefined, "data-control-family": undefined, "data-slot": undefined, className: "contents" };
+
+const boxlessViewport = { ...boxless, "data-scroll-area-viewport": undefined, tabIndex: undefined, style: { overflow: "visible" } };
 
 function scrollViewportByStep(viewport: HTMLDivElement | null, orientation: ScrollbarOrientation, edge: ScrollbarEdge) {
   if (!viewport) return;
@@ -81,6 +85,7 @@ function ScrollbarButton({
     <div
       data-control-ui="scroll-area"
       data-control-family="scroll-area"
+      className="cui-scroll-area"
       data-slot="scrollbar-button"
       data-orientation={orientation}
       data-edge={edge}
@@ -115,19 +120,15 @@ const inFlowGutterStyle: CSSProperties = {
   insetInlineEnd: "auto",
 };
 
-function Scrollbar({
-  viewportRef,
-  orientation,
-  visibility,
-  gutter,
-  buttons,
-}: {
+type ScrollbarProps = {
   viewportRef: RefObject<HTMLDivElement | null>;
   orientation: ScrollbarOrientation;
   visibility: ScrollAreaProps["scrollbarVisibility"];
   gutter: ScrollAreaScrollbarGutter;
   buttons: boolean;
-}) {
+};
+
+function Scrollbar({ viewportRef, orientation, visibility, gutter, buttons }: ScrollbarProps) {
   return (
     <ScrollAreaPrimitive.Scrollbar
       orientation={orientation}
@@ -137,7 +138,7 @@ function Scrollbar({
       data-slot="scrollbar"
       data-visibility={visibility}
       data-buttons={buttons || undefined}
-      className={cn("m-px flex touch-none select-none", orientation === "vertical" ? "justify-center" : "flex-col")}
+      className="cui-scroll-area touch-none select-none"
       style={gutter === "stable" ? inFlowGutterStyle : undefined}
     >
       {buttons && <ScrollbarButton viewportRef={viewportRef} orientation={orientation} edge="start" />}
@@ -145,10 +146,28 @@ function Scrollbar({
         data-control-ui="scroll-area"
         data-control-family="scroll-area"
         data-slot="thumb"
-        className={cn("flex-1", orientation === "vertical" ? "w-full" : "h-full")}
+        className={cn("cui-scroll-area flex-1", orientation === "vertical" ? "w-full" : "h-full")}
       />
       {buttons && <ScrollbarButton viewportRef={viewportRef} orientation={orientation} edge="end" />}
     </ScrollAreaPrimitive.Scrollbar>
+  );
+}
+
+function Scrollbars({ lockX, lockY, ...props }: Omit<ScrollbarProps, "orientation"> & { lockX: boolean; lockY: boolean }) {
+  return (
+    <>
+      {!lockY && <Scrollbar {...props} orientation="vertical" />}
+      {!lockX && <Scrollbar {...props} orientation="horizontal" />}
+      {!lockX && !lockY && (
+        <ScrollAreaPrimitive.Corner
+          data-control-ui="scroll-area"
+          data-control-family="scroll-area"
+          className="cui-scroll-area"
+          data-slot="corner"
+          style={props.gutter === "stable" ? inFlowGutterStyle : undefined}
+        />
+      )}
+    </>
   );
 }
 
@@ -197,6 +216,7 @@ export function ScrollArea({
   scrollbarVisibility,
   scrollbarGutter,
   scrollbarButtons,
+  scrolls = true,
   children,
   style,
   "aria-label": ariaLabel,
@@ -213,11 +233,7 @@ export function ScrollArea({
   const { style: viewportPropsStyle, ...resolvedViewportProps } = viewportProps ?? {};
   const mergedViewportStyle = viewportStyle(viewportPropsStyle, maxHeight, lockX, lockY);
   const viewportElementRef = useRef<HTMLDivElement | null>(null);
-
-  function attachViewport(node: HTMLDivElement | null) {
-    viewportElementRef.current = node;
-    assignRef(viewportRef, node);
-  }
+  const mergedViewportRef = useMergedRefs(viewportElementRef, scrolls ? viewportRef : undefined);
 
   return (
     <ScrollAreaPrimitive.Root
@@ -229,8 +245,9 @@ export function ScrollArea({
       data-blur={resolvedBlur || undefined}
       data-lock-axis={lockAxis}
       data-scrollbar-gutter={resolvedGutter}
-      className={cn("relative overflow-hidden", className)}
+      className={cn("cui-scroll-area relative", className)}
       style={style}
+      {...(scrolls ? undefined : boxless)}
     >
       <ScrollAreaPrimitive.Viewport
         data-control-ui="scroll-area"
@@ -239,46 +256,34 @@ export function ScrollArea({
         {...resolvedViewportProps}
         {...regionProps(ariaLabel, ariaLabelledby)}
         data-scroll-area-viewport=""
-        ref={attachViewport}
-        className={viewportClassName}
+        ref={mergedViewportRef}
+        className={cn("cui-scroll-area", viewportClassName)}
         style={mergedViewportStyle}
+        {...(scrolls ? undefined : boxlessViewport)}
       >
         <ScrollAreaPrimitive.Content
           data-control-ui="scroll-area"
           data-control-family="scroll-area"
           data-slot="content"
-          className={contentClassName}
+          className={cn("cui-scroll-area", contentClassName)}
           style={{ minWidth: 0 }}
+          {...(scrolls ? undefined : boxless)}
         >
           {children}
         </ScrollAreaPrimitive.Content>
       </ScrollAreaPrimitive.Viewport>
-      {resolvedBlur && <EdgeBlurs blurProps={blurProps} lockX={lockX} lockY={lockY} />}
-      {!lockY && (
-        <Scrollbar
-          viewportRef={viewportElementRef}
-          orientation="vertical"
-          visibility={resolvedVisibility}
-          gutter={resolvedGutter}
-          buttons={resolvedButtons}
-        />
-      )}
-      {!lockX && (
-        <Scrollbar
-          viewportRef={viewportElementRef}
-          orientation="horizontal"
-          visibility={resolvedVisibility}
-          gutter={resolvedGutter}
-          buttons={resolvedButtons}
-        />
-      )}
-      {!lockX && !lockY && (
-        <ScrollAreaPrimitive.Corner
-          data-control-ui="scroll-area"
-          data-control-family="scroll-area"
-          data-slot="corner"
-          style={resolvedGutter === "stable" ? inFlowGutterStyle : undefined}
-        />
+      {scrolls && (
+        <>
+          {resolvedBlur && <EdgeBlurs blurProps={blurProps} lockX={lockX} lockY={lockY} />}
+          <Scrollbars
+            viewportRef={viewportElementRef}
+            lockX={lockX}
+            lockY={lockY}
+            visibility={resolvedVisibility}
+            gutter={resolvedGutter}
+            buttons={resolvedButtons}
+          />
+        </>
       )}
     </ScrollAreaPrimitive.Root>
   );

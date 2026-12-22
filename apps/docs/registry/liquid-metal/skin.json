@@ -4,6 +4,7 @@
   "type": "registry:style",
   "title": "Liquid metal skin",
   "description": "Polished metal skin with a WebGL shader control surface.",
+  "docs": "Import skin-theme.css and skin.css in your global CSS, then mount <LiquidMetalSkinRuntime /> once in your root layout from \"@/components/control-ui/liquid-metal-runtime\". It draws the metal rim on a shader canvas inside each control. Without WebGL2, controls keep the plain skin.",
   "dependencies": [
     "metal-fx@^2.0.11"
   ],

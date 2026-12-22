@@ -29,7 +29,7 @@ export function Breadcrumb({ className, ...props }: BreadcrumbProps) {
       data-control-ui="breadcrumb"
       data-control-family="breadcrumb"
       data-slot="root"
-      className={className}
+      className={cn("cui-breadcrumb", className)}
       {...props}
     />
   );
@@ -41,7 +41,7 @@ export function BreadcrumbList({ className, ...props }: BreadcrumbListProps) {
       data-control-ui="breadcrumb"
       data-control-family="breadcrumb"
       data-slot="list"
-      className={cn("flex flex-wrap items-center break-words", className)}
+      className={cn("cui-breadcrumb flex flex-wrap items-center wrap-anywhere", className)}
       {...props}
     />
   );
@@ -53,7 +53,7 @@ export function BreadcrumbItem({ className, ...props }: BreadcrumbItemProps) {
       data-control-ui="breadcrumb"
       data-control-family="breadcrumb"
       data-slot="item"
-      className={cn("inline-flex items-center", className)}
+      className={cn("cui-breadcrumb inline-flex items-center", className)}
       {...props}
     />
   );
@@ -68,7 +68,7 @@ export function BreadcrumbLink({ render, className, children, ...props }: Breadc
       "data-control-ui": "breadcrumb",
       "data-control-family": "breadcrumb",
       "data-slot": "link",
-      className: className,
+      className: cn("cui-breadcrumb", className),
       children,
     },
   });
@@ -81,7 +81,7 @@ export function BreadcrumbPage({ className, ...props }: BreadcrumbPageProps) {
       data-control-family="breadcrumb"
       data-slot="page"
       aria-current="page"
-      className={className}
+      className={cn("cui-breadcrumb", className)}
       {...props}
     />
   );
@@ -96,7 +96,7 @@ export function BreadcrumbSeparator({ children, className, ...props }: Breadcrum
       data-slot="separator"
       role="presentation"
       aria-hidden="true"
-      className={className}
+      className={cn("cui-breadcrumb", className)}
       {...props}
     >
       {children ?? <ChevronRightGlyph data-icon-dir="inline" />}
@@ -111,7 +111,7 @@ export function BreadcrumbEllipsis({ label = "Show hidden breadcrumbs", classNam
       data-control-ui="breadcrumb"
       data-control-family="breadcrumb"
       data-slot="ellipsis"
-      className={cn("flex items-center justify-center", className)}
+      className={cn("cui-breadcrumb flex items-center justify-center", className)}
       {...props}
     >
       <MoreGlyph aria-hidden="true" />

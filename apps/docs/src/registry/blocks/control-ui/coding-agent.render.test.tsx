@@ -45,5 +45,6 @@ describe("CodingAgentBlock", () => {
     expect(html).toContain("What should we build?");
     expect(html).toContain("Explore the codebase");
     expect(html).toContain("<button");
+    expect(html).not.toMatch(/data-control-family="item"[^>]*data-slot="media"/);
   });
 });

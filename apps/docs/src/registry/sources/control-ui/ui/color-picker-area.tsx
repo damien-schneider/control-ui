@@ -1,10 +1,11 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, KeyboardEvent as ReactKeyboardEvent, Ref } from "react";
+import type { ComponentProps, CSSProperties, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useColorArea } from "@/components/control-ui/hooks/use-color-area";
 import type { ColorPickerKnobStyle } from "@/components/control-ui/knob-contracts/color-picker-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { pointToHueSat, pointToSaturationValue } from "@/components/control-ui/lib/color";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useColorPicker } from "@/components/control-ui/ui/color-picker-context";
 
 export type ColorPickerAreaProps = Omit<ComponentProps<"div">, "style"> & {
@@ -21,10 +22,7 @@ export type ColorPickerWheelProps = Omit<ComponentProps<"div">, "style"> & {
   saturationLabel?: string;
 };
 
-function assignRef(ref: Ref<HTMLDivElement> | undefined, node: HTMLDivElement | null) {
-  if (typeof ref === "function") return ref(node);
-  if (ref) ref.current = node;
-}
+export type ColorPickerWheelThumbProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & ColorPickerKnobStyle };
 
 export function ColorPickerArea({
   className,
@@ -42,6 +40,7 @@ export function ColorPickerArea({
     const { s, v } = pointToSaturationValue(rect, offset.x, offset.y);
     setHsva({ s, v });
   });
+  const rootRef = useMergedRefs(areaRef, ref);
 
   function axisKey(axis: "s" | "v", event: ReactKeyboardEvent) {
     if (!event.shiftKey) return;
@@ -59,10 +58,7 @@ export function ColorPickerArea({
     // biome-ignore lint/a11y/useSemanticElements: a 2D color surface is a labelled slider group, not a fieldset form group.
     <div
       data-focus-ring="within"
-      ref={(node) => {
-        areaRef.current = node;
-        return assignRef(ref, node);
-      }}
+      ref={rootRef}
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="area"
@@ -74,24 +70,31 @@ export function ColorPickerArea({
         onPointerDownProp?.(event);
         if (!disabled && !event.defaultPrevented) onPointerDown(event);
       }}
-      className={cn("group relative w-full touch-none select-none overflow-hidden", className)}
-      style={{ ...style, backgroundColor: `hsl(${hsva.h} 100% 50%)` }}
+      className={cn("cui-color-picker group relative w-full touch-none select-none overflow-hidden", className)}
+      style={style}
       {...props}
     >
       <span
         aria-hidden
         data-control-ui="color-picker"
         data-control-family="color-picker"
-        data-slot="area-saturation"
-        className="absolute inset-0"
-      />
-      <span
-        aria-hidden
-        data-control-ui="color-picker"
-        data-control-family="color-picker"
-        data-slot="area-brightness"
-        className="absolute inset-0"
-      />
+        data-slot="area-color"
+        className="cui-color-picker absolute inset-0"
+      >
+        <span
+          data-control-ui="color-picker"
+          data-control-family="color-picker"
+          data-slot="area-saturation"
+          className="cui-color-picker absolute inset-0"
+          style={{ backgroundColor: `hsl(${hsva.h} 100% 50%)` }}
+        />
+        <span
+          data-control-ui="color-picker"
+          data-control-family="color-picker"
+          data-slot="area-brightness"
+          className="cui-color-picker absolute inset-0"
+        />
+      </span>
       <input
         type="range"
         aria-label={saturationLabel}
@@ -133,7 +136,7 @@ export function ColorPickerAreaThumb({ className, style, ...props }: ColorPicker
       data-control-family="color-picker"
       data-slot="area-thumb"
       aria-hidden
-      className={cn("pointer-events-none absolute -translate-x-1/2 -translate-y-1/2", className)}
+      className={cn("cui-color-picker pointer-events-none absolute -translate-x-1/2 -translate-y-1/2", className)}
       style={{ ...style, left: `${hsva.s}%`, top: `${100 - hsva.v}%` }}
       {...props}
     />
@@ -143,6 +146,7 @@ export function ColorPickerAreaThumb({ className, style, ...props }: ColorPicker
 export function ColorPickerWheel({
   className,
   style,
+  children,
   ref,
   hueLabel = "Wheel hue",
   saturationLabel = "Wheel saturation",
@@ -155,10 +159,7 @@ export function ColorPickerWheel({
     const { h, s } = pointToHueSat(rect, offset.x, offset.y);
     setHsva({ h, s });
   });
-  const radius = (hsva.s / 100) * 50;
-  const rad = (hsva.h * Math.PI) / 180;
-  const left = 50 + radius * Math.cos(rad);
-  const top = 50 + radius * Math.sin(rad);
+  const rootRef = useMergedRefs(areaRef, ref);
   const wheelStyle: CSSProperties & Record<"--_color-picker-wheel-shade", string> = {
     ...style,
     "--_color-picker-wheel-shade": String(1 - hsva.v / 100),
@@ -167,10 +168,7 @@ export function ColorPickerWheel({
     // biome-ignore lint/a11y/useSemanticElements: a 2D color surface is a labelled slider group, not a fieldset form group.
     <div
       data-focus-ring="within"
-      ref={(node) => {
-        areaRef.current = node;
-        return assignRef(ref, node);
-      }}
+      ref={rootRef}
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="wheel"
@@ -182,18 +180,11 @@ export function ColorPickerWheel({
         onPointerDownProp?.(event);
         if (!disabled && !event.defaultPrevented) onPointerDown(event);
       }}
-      className={cn("group relative aspect-square w-full touch-none select-none", className)}
+      className={cn("cui-color-picker group relative aspect-square w-full touch-none select-none", className)}
       style={wheelStyle}
       {...props}
     >
-      <div
-        data-control-ui="color-picker"
-        data-control-family="color-picker"
-        data-slot="wheel-thumb"
-        aria-hidden
-        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
-        style={{ left: `${left}%`, top: `${top}%` }}
-      />
+      {children ?? <ColorPickerWheelThumb />}
       <input
         type="range"
         aria-label={hueLabel}
@@ -219,5 +210,22 @@ export function ColorPickerWheel({
         onChange={(event) => setHsva({ s: Number(event.target.value) })}
       />
     </div>
+  );
+}
+
+export function ColorPickerWheelThumb({ className, style, ...props }: ColorPickerWheelThumbProps) {
+  const { hsva } = useColorPicker();
+  const radius = (hsva.s / 100) * 50;
+  const angle = (hsva.h * Math.PI) / 180;
+  return (
+    <div
+      data-control-ui="color-picker"
+      data-control-family="color-picker"
+      data-slot="wheel-thumb"
+      aria-hidden
+      className={cn("cui-color-picker pointer-events-none absolute -translate-x-1/2 -translate-y-1/2", className)}
+      style={{ ...style, left: `${50 + radius * Math.cos(angle)}%`, top: `${50 + radius * Math.sin(angle)}%` }}
+      {...props}
+    />
   );
 }

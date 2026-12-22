@@ -1,7 +1,7 @@
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 import type { ComponentProps, CSSProperties } from "react";
 import type { SeparatorKnobStyle } from "@/components/control-ui/knob-contracts/separator-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
 
 export type SeparatorProps = Omit<ComponentProps<typeof SeparatorPrimitive>, "style"> & { style?: CSSProperties & SeparatorKnobStyle };
 
@@ -13,7 +13,7 @@ export function Separator({ className, orientation = "horizontal", ...props }: S
       data-control-family="separator"
       data-slot="root"
       orientation={orientation}
-      className={cn("shrink-0", orientation === "vertical" ? "h-full w-px" : "h-px w-full", className)}
+      className={stateClassName(cn("cui-separator shrink-0", orientation === "vertical" ? "h-full w-px" : "h-px w-full"), className)}
       {...props}
     />
   );

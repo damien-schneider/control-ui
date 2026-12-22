@@ -32,7 +32,7 @@ export function Empty({ variant = "default", className, ...props }: EmptyProps) 
       data-control-family="empty"
       data-slot="root"
       data-variant={variant}
-      className={cn("flex min-w-0 flex-1 flex-col items-center justify-center", className)}
+      className={cn("cui-empty flex min-w-0 flex-1 flex-col items-center justify-center", className)}
       {...props}
     />
   );
@@ -44,7 +44,7 @@ export function EmptyHeader({ className, ...props }: EmptyHeaderProps) {
       data-control-ui="empty"
       data-control-family="empty"
       data-slot="header"
-      className={cn("flex min-w-0 flex-col items-center", className)}
+      className={cn("cui-empty flex min-w-0 flex-col items-center", className)}
       {...props}
     />
   );
@@ -56,22 +56,30 @@ export function EmptyMedia({ className, ...props }: EmptyMediaProps) {
       data-control-ui="empty"
       data-control-family="empty"
       data-slot="media"
-      className={cn("flex shrink-0 items-center justify-center [&>svg]:shrink-0", className)}
+      className={cn("cui-empty flex shrink-0 items-center justify-center [&>svg]:shrink-0", className)}
       {...props}
     />
   );
 }
 
-export function EmptyTitle({ render, ...props }: EmptyTitleProps) {
+export function EmptyTitle({ render, className, ...props }: EmptyTitleProps) {
   return useRender({
     defaultTagName: "div",
     render,
-    props: { ...props, "data-control-ui": "empty", "data-control-family": "empty", "data-slot": "title" },
+    props: {
+      ...props,
+      "data-control-ui": "empty",
+      "data-control-family": "empty",
+      "data-slot": "title",
+      className: cn("cui-empty", className),
+    },
   });
 }
 
 export function EmptyDescription({ className, ...props }: EmptyDescriptionProps) {
-  return <p data-control-ui="empty" data-control-family="empty" data-slot="description" className={className} {...props} />;
+  return (
+    <p data-control-ui="empty" data-control-family="empty" data-slot="description" className={cn("cui-empty", className)} {...props} />
+  );
 }
 
 export function EmptyContent({ className, ...props }: EmptyContentProps) {
@@ -80,7 +88,7 @@ export function EmptyContent({ className, ...props }: EmptyContentProps) {
       data-control-ui="empty"
       data-control-family="empty"
       data-slot="content"
-      className={cn("flex w-full min-w-0 flex-col items-center justify-center", className)}
+      className={cn("cui-empty flex w-full min-w-0 flex-col items-center justify-center", className)}
       {...props}
     />
   );

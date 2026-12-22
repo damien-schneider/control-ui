@@ -348,3 +348,45 @@ test("a generated theme loads the family it names and writes the knobs it chose"
   await expect(activity).toContainText("Space Grotesk");
   await expect(activity).toContainText("--cui-button-shadow");
 });
+
+// Closing the drawer unmounts the composer while the request goes on, so the reopened one has to reach the same run.
+test("a drawer closed and reopened mid-generation can still stop it", async ({ page }) => {
+  await page.route("**/api/theme", () => {});
+
+  const composer = await openGenerator(page);
+  await composer.getByRole("textbox", { name: "Message" }).fill("slow moss");
+  await composer.getByRole("button", { name: "Generate" }).click();
+  await expect(composer.getByRole("button", { name: "Stop" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(composer).toHaveCount(0);
+  await page.getByRole("button", { name: "Generate a theme" }).click();
+  await composer.getByRole("button", { name: "Stop" }).click();
+
+  await expect(page.locator('[data-control-ui="activity"][data-slot="root"]').last()).toContainText("Stopped");
+  await expect(composer.getByRole("button", { name: "Generate" })).toBeVisible();
+});
+
+test("a prompt sent while its screenshot is still decoding waits for the image", async ({ page }) => {
+  await page.addInitScript(() => {
+    const decode = window.createImageBitmap.bind(window);
+    window.createImageBitmap = async (source: ImageBitmapSource) => {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      return decode(source);
+    };
+  });
+  let sentImage: unknown = null;
+  await page.route("**/api/theme", async (route) => {
+    sentImage = route.request().postDataJSON().image ?? null;
+    const line = { type: "complete", skin: "none", name: "Late Clay", tokens: { "--canvas": CANVAS }, adjustments: [] };
+    await route.fulfill({ status: 200, contentType: "application/x-ndjson", body: JSON.stringify(line) });
+  });
+
+  const composer = await openGenerator(page);
+  await page.locator('input[type="file"]').setInputFiles("e2e/fixtures/brief.png");
+  await composer.getByRole("textbox", { name: "Message" }).fill("match this");
+  await composer.getByRole("textbox", { name: "Message" }).press("Enter");
+
+  await expect(page.locator('[data-control-ui="activity"][data-slot="root"]').last()).toContainText("Late Clay");
+  expect(sentImage).toMatchObject({ mediaType: "image/jpeg" });
+});

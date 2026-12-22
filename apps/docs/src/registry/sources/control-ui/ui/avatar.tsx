@@ -41,7 +41,7 @@ export function Avatar({ size, className, ...props }: AvatarProps) {
       data-control-family="avatar"
       data-slot="root"
       data-size={size}
-      className={cn("relative inline-flex shrink-0 select-none items-center justify-center align-middle", className)}
+      className={cn("cui-avatar relative inline-flex shrink-0 select-none items-center justify-center align-middle", className)}
       {...props}
     />
   );
@@ -55,7 +55,7 @@ export function AvatarGroup({ className, ...props }: AvatarGroupProps) {
       data-control-ui="avatar"
       data-control-family="avatar"
       data-slot="group"
-      className={cn("isolate inline-flex items-center", className)}
+      className={cn("cui-avatar isolate inline-flex items-center", className)}
       {...props}
     />
   );
@@ -67,7 +67,7 @@ export function AvatarImage({ className, ...props }: AvatarImageProps) {
       data-control-ui="avatar"
       data-control-family="avatar"
       data-slot="image"
-      className={cn("size-full object-cover", className)}
+      className={cn("cui-avatar size-full object-cover", className)}
       {...props}
     />
   );
@@ -79,7 +79,7 @@ export function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
       data-control-ui="avatar"
       data-control-family="avatar"
       data-slot="fallback"
-      className={cn("flex size-full items-center justify-center", className)}
+      className={cn("cui-avatar flex size-full items-center justify-center", className)}
       {...props}
     />
   );
@@ -92,7 +92,7 @@ export function AvatarBadge({ className, status, label = status, children, ...pr
       data-control-family="avatar"
       data-slot="badge"
       data-status={status}
-      className={cn("absolute inline-flex items-center justify-center", className)}
+      className={cn("cui-avatar absolute inline-flex items-center justify-center", className)}
       {...props}
     >
       {children}

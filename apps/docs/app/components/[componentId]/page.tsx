@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ServerLoadedPreviewsProvider } from "@/app/(features)/components/previews";
+import { PagePreviewsProvider } from "@/app/(features)/components/previews";
 import { componentPagePreviews } from "@/app/(features)/components/server-previews";
 import { getDocsData } from "@/app/(features)/model/data";
 import { componentPageIds, isComponentPageId } from "@/app/(features)/model/page-ids";
@@ -31,9 +31,9 @@ export default async function ComponentDocsPage({ params }: PageProps) {
   );
 
   return (
-    <ServerLoadedPreviewsProvider previews={previews}>
+    <PagePreviewsProvider previews={previews}>
       <DocsPageStructuredData pathname={`/components/${componentId}`} />
       <ComponentPage component={component} extensions={extensions} />
-    </ServerLoadedPreviewsProvider>
+    </PagePreviewsProvider>
   );
 }

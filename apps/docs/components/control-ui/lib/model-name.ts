@@ -7,8 +7,15 @@ export type ModelIdentity = {
 
 export function modelIdentity(id: string, provider?: string): ModelIdentity {
   const segments = id.split("/");
-  const words = modelWords(segments.at(-1) ?? id);
-  return { lab: labOfFamily(words[0]) ?? labOfRoute([provider, ...segments.slice(0, -1)]), name: modelName(words) };
+  const { vendors, model } = splitVendors((segments.at(-1) ?? id).replace(WEIGHTS_FILE_SUFFIX, ""));
+  const words = modelWords(model);
+  return { lab: labOfFamily(words[0]) ?? labOfRoute([provider, ...segments.slice(0, -1), ...vendors]), name: modelName(words) };
+}
+
+/** Bedrock spells the region and maker into the id: `us.anthropic.claude-sonnet-4-5-20250929-v1:0`. */
+function splitVendors(segment: string) {
+  const prefix = /^(?:us-gov\.)?(?:[a-z][a-z0-9]*\.)+(?=[a-z])/i.exec(segment)?.[0] ?? "";
+  return { vendors: prefix.split(".").filter(Boolean), model: segment.slice(prefix.length) };
 }
 
 export function labOfProvider(provider: string | undefined) {
@@ -29,11 +36,18 @@ function labOfFamily(word: string | undefined) {
   return FAMILY_LABS[family];
 }
 
+/** Local runtimes list weights by file name: `llama-2-7b-chat.Q4_K_M.gguf`. */
+const WEIGHTS_FILE_SUFFIX = /(?:\.(?:i?q|f|bf)\d\w*)?\.gguf$/i;
+/** Bedrock appends a revision, `-v1:0`, or `-v2:0` after a date. In `claude-v2:1` the same shape is the model's version. */
+const REVISION_SUFFIX = /(?:-v1:\d+|@[^@]*)$/;
+const DATED_REVISION_SUFFIX = /(-\d{8})-v\d+:\d+$/;
 const DATE_SUFFIX = /-(?:\d{8}|\d{4}-\d{2}-\d{2}|latest)$/;
 
 function modelWords(model: string) {
   return model
     .toLowerCase()
+    .replace(DATED_REVISION_SUFFIX, "$1")
+    .replace(REVISION_SUFFIX, "")
     .replace(/:.*$/, "")
     .replace(DATE_SUFFIX, "")
     .split(/[-_\s]+/)

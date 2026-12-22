@@ -20,7 +20,7 @@ export function TranscriptDivider({ tone = "neutral", className, children, ...pr
       data-control-family="transcript-divider"
       data-slot="root"
       data-tone={tone}
-      className={cn("flex min-w-0 items-center before:flex-1 after:flex-1", className)}
+      className={cn("cui-transcript-divider flex min-w-0 items-center before:min-w-4 before:flex-1 after:min-w-4 after:flex-1", className)}
       {...props}
     >
       {children == null || isLabel ? children : <TranscriptDividerLabel>{children}</TranscriptDividerLabel>}
@@ -36,7 +36,7 @@ export function TranscriptDividerLabel({ className, ...props }: TranscriptDivide
       data-control-ui="transcript-divider"
       data-control-family="transcript-divider"
       data-slot="label"
-      className={cn("min-w-0 text-center text-pretty", className)}
+      className={cn("cui-transcript-divider min-w-0 text-center text-pretty", className)}
       {...props}
     />
   );

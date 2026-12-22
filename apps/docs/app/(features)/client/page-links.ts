@@ -1,9 +1,9 @@
-import { templateKinds } from "@/app/(features)/catalog/blocks";
 import { categoriesWithEntries } from "@/app/(features)/catalog/categories";
 import { componentEntries } from "@/app/(features)/catalog/components";
 import { kitEntries } from "@/app/(features)/catalog/kits";
 import type { CatalogOverviewId } from "@/app/(features)/catalog/overviews";
 import { skinsOverviewId } from "@/app/(features)/catalog/skins";
+import { templateKinds } from "@/app/(features)/catalog/template-kinds";
 import { installedDependencyFiles, supportFilesFor } from "@/app/(features)/model/registry";
 import type {
   ActivePageId,
@@ -26,24 +26,25 @@ type PageLink = { href: string; label: string };
 export type PageOutline = { width: PageWidth; links: PageLink[] };
 
 function componentPageLinks(activeComponent: DocsComponent, extensions: DocsExtension[]) {
+  const { supportFiles = [], registryDependencies } = activeComponent.registry;
+  const hasDependencies = installedDependencyFiles(supportFiles).length > 0 || registryDependencies.length > 0;
+
   return [
     { href: "#preview", label: "Preview" },
     ...((activeComponent.registry.examples?.length ?? 0) > 0 ? [{ href: "#examples", label: "Examples" }] : []),
     { href: "#composition", label: "Composition" },
     { href: "#install", label: "Installation" },
-    ...(installedDependencyFiles(activeComponent.registry.supportFiles ?? []).length > 0
-      ? [{ href: "#dependencies", label: "Dependencies" }]
-      : []),
-    ...(activeComponent.registry.registryDependencies.length > 0 ? [{ href: "#library-dependencies", label: "Library dependencies" }] : []),
+    ...(hasDependencies ? [{ href: "#dependencies", label: "Dependencies" }] : []),
     { href: "#source", label: "Source" },
     ...(extensions.some((extension) => extension.appliesTo?.some((id) => id === activeComponent.id))
       ? [{ href: "#extensions", label: "Extensions" }]
       : []),
+    ...(activeComponent.registry.knobs.length > 0 ? [{ href: "#knobs", label: "Knobs" }] : []),
   ];
 }
 
 function kitPageLinks(kit: DocsKit, extensions: DocsExtension[]) {
-  const hasDependencies = installedDependencyFiles(supportFilesFor(kit)).length > 0;
+  const hasDependencies = installedDependencyFiles(supportFilesFor(kit)).length > 0 || kit.registryDependencies.length > 0;
   const hasExtensions = extensions.some((extension) => extension.appliesTo?.some((id) => id === kit.id));
 
   return [
@@ -55,21 +56,21 @@ function kitPageLinks(kit: DocsKit, extensions: DocsExtension[]) {
     { href: "#install", label: "Installation" },
     { href: "#usage", label: "Usage" },
     ...(hasDependencies ? [{ href: "#dependencies", label: "Dependencies" }] : []),
-    ...(kit.registryDependencies.length > 0 ? [{ href: "#library-dependencies", label: "Library dependencies" }] : []),
     { href: "#source", label: "Source" },
     ...(hasExtensions ? [{ href: "#extensions", label: "Extensions" }] : []),
+    ...(kit.knobs.length > 0 ? [{ href: "#knobs", label: "Knobs" }] : []),
   ];
 }
 
 function skinsOverviewPageLinks(): PageLink[] {
   return [
-    { href: "#slot-vs-skin", label: "Slot vs skin.css" },
+    { href: "#skin-values", label: "Where skin values live" },
     { href: "#tokens", label: "Token contract" },
+    { href: "#anatomy", label: "Anatomy contract" },
     { href: "#requirements", label: "Requirements" },
-    { href: "#from-seed", label: "Generate from a seed" },
     { href: "#adornments", label: "Adornments" },
     { href: "#motion", label: "Motion flag" },
-    { href: "#gotcha", label: "Gotcha" },
+    { href: "#component-knobs", label: "Component knobs" },
     { href: "#packs", label: "Skins" },
   ];
 }
@@ -78,6 +79,13 @@ function catalogOverviewPageLinks(overview: CatalogOverviewId): PageLink[] {
   if (overview === "kits") return categoriesWithEntries(kitEntries).map((category) => ({ href: `#${category.id}`, label: category.label }));
   if (overview === "templates") return templateKinds.map((kind) => ({ href: `#${kind.slug}`, label: kind.label }));
   return categoriesWithEntries(componentEntries).map((category) => ({ href: `#${category.id}`, label: category.label }));
+}
+
+function guidePageLinks(guide: GuidePageData): PageLink[] {
+  return [
+    ...guide.sections.map((section) => ({ href: `#${section.id}`, label: section.title })),
+    ...(guide.faqs && guide.faqs.length > 0 ? [{ href: "#faq", label: "Frequently asked questions" }] : []),
+  ];
 }
 
 function skinPageLinks(skin: DocsSkinPage): PageLink[] {
@@ -106,8 +114,9 @@ function extensionPageLinks(extension: DocsExtension): PageLink[] {
   ];
 }
 
-function referencePageLinks(): PageLink[] {
+function referencePageLinks(reference: DocsHook | DocsUtil): PageLink[] {
   return [
+    ...("hasPreview" in reference && reference.hasPreview ? [{ href: "#preview", label: "Preview" }] : []),
     { href: "#install", label: "Installation" },
     { href: "#source", label: "Source" },
   ];
@@ -150,14 +159,14 @@ export function pageLinks({
   components: DocsComponent[];
   extensions: DocsExtension[];
 }) {
-  if (activeGuide) return activeGuide.sections.map((section) => ({ href: `#${section.id}`, label: section.title }));
+  if (activeGuide) return guidePageLinks(activeGuide);
 
   if (activeCatalogOverview) return catalogOverviewPageLinks(activeCatalogOverview);
   if (activeSkinsOverview) return skinsOverviewPageLinks();
   if (activeSkinPage) return skinPageLinks(activeSkinPage);
   if (activeSkill) return skillPageLinks(activeSkill);
   if (activeExtension) return extensionPageLinks(activeExtension);
-  if (activeReference) return referencePageLinks();
+  if (activeReference) return referencePageLinks(activeReference);
   if (activeTemplate) return templatePageLinks(activeTemplate);
 
   if (activeComponent) return componentPageLinks(activeComponent, extensions);

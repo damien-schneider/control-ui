@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "core",
+    "merge-refs",
     "press-focus"
   ],
   "files": [

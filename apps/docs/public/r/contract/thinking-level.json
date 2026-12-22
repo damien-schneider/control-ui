@@ -1,11 +1,42 @@
 {
   "version": 1,
   "family": "thinking-level",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "thinking-level"
   ],
-  "knobs": [],
+  "knobs": [
+    {
+      "name": "--cui-thinking-level-radius",
+      "syntax": "<length-percentage>",
+      "initialValue": "0px",
+      "defaultValue": "var(--nest-radius, 9999px)"
+    },
+    {
+      "name": "--cui-thinking-level-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--muted-foreground)"
+    },
+    {
+      "name": "--cui-thinking-level-track-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--muted)"
+    },
+    {
+      "name": "--cui-thinking-level-pill-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--card)"
+    },
+    {
+      "name": "--cui-thinking-level-pill-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
+    }
+  ],
   "parts": {
     "thinking-level": {
       "root": {
@@ -48,7 +79,17 @@
         "registryItems": [
           "thinking-level"
         ],
-        "states": []
+        "states": [
+          {
+            "attribute": "data-direction",
+            "source": "control-ui",
+            "valueKind": "enum",
+            "values": [
+              "backward",
+              "forward"
+            ]
+          }
+        ]
       },
       "stop": {
         "family": "thinking-level",

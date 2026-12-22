@@ -2,7 +2,7 @@
 
 import { useRender } from "@base-ui/react/use-render";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
-import type { ComponentProps, CSSProperties, MouseEvent } from "react";
+import type { ComponentProps, CSSProperties, MouseEvent, ReactNode } from "react";
 import type { RenderProp } from "@/components/control-ui/control-props";
 import type { PaginationKnobStyle } from "@/components/control-ui/knob-contracts/pagination-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
@@ -34,7 +34,7 @@ export function Pagination({ className, ...props }: PaginationProps) {
       data-control-ui="pagination"
       data-control-family="pagination"
       data-slot="root"
-      className={cn("mx-auto flex w-full justify-center", className)}
+      className={cn("cui-pagination mx-auto flex w-full justify-center", className)}
       {...props}
     />
   );
@@ -46,14 +46,22 @@ export function PaginationContent({ className, ...props }: PaginationContentProp
       data-control-ui="pagination"
       data-control-family="pagination"
       data-slot="content"
-      className={cn("flex flex-row items-center", className)}
+      className={cn("cui-pagination flex flex-row flex-wrap items-center justify-center", className)}
       {...props}
     />
   );
 }
 
 export function PaginationItem({ className, ...props }: PaginationItemProps) {
-  return <li data-control-ui="pagination" data-control-family="pagination" data-slot="item" className={className} {...props} />;
+  return (
+    <li
+      data-control-ui="pagination"
+      data-control-family="pagination"
+      data-slot="item"
+      className={cn("cui-pagination", className)}
+      {...props}
+    />
+  );
 }
 
 const paginationLinkChrome = "inline-flex select-none items-center justify-center whitespace-nowrap";
@@ -75,7 +83,7 @@ export function PaginationLink({ isActive = false, disabled = false, render, hre
       "data-active": isActive ? "true" : undefined,
       role: disabled ? "link" : undefined,
       "aria-disabled": disabled || undefined,
-      className: cn(paginationLinkChrome, className),
+      className: cn("cui-pagination", paginationLinkChrome, className),
       ...props,
       href: disabled ? undefined : href,
       onClick: disabled ? preventNavigation : onClick,
@@ -83,12 +91,20 @@ export function PaginationLink({ isActive = false, disabled = false, render, hre
   });
 }
 
+function PaginationLinkLabel({ children }: { children: ReactNode }) {
+  return (
+    <span data-control-ui="pagination" data-control-family="pagination" data-slot="label" className="cui-pagination">
+      {children}
+    </span>
+  );
+}
+
 export function PaginationPrevious({ className, children = "Previous", ...props }: PaginationLinkProps) {
   const ChevronLeftGlyph = useSkinIcon("chevronLeft", ChevronLeft);
   return (
     <PaginationLink className={className} {...props}>
       <ChevronLeftGlyph aria-hidden="true" data-icon-dir="inline" />
-      <span>{children}</span>
+      <PaginationLinkLabel>{children}</PaginationLinkLabel>
     </PaginationLink>
   );
 }
@@ -97,7 +113,7 @@ export function PaginationNext({ className, children = "Next", ...props }: Pagin
   const ChevronRightGlyph = useSkinIcon("chevronRight", ChevronRight);
   return (
     <PaginationLink className={className} {...props}>
-      <span>{children}</span>
+      <PaginationLinkLabel>{children}</PaginationLinkLabel>
       <ChevronRightGlyph aria-hidden="true" data-icon-dir="inline" />
     </PaginationLink>
   );
@@ -110,7 +126,7 @@ export function PaginationEllipsis({ label = "More pages", className, ...props }
       data-control-ui="pagination"
       data-control-family="pagination"
       data-slot="ellipsis"
-      className={cn("flex items-center justify-center", className)}
+      className={cn("cui-pagination flex items-center justify-center", className)}
       {...props}
     >
       <MoreGlyph aria-hidden="true" />

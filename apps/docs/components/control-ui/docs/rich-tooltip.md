@@ -22,8 +22,9 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
-- `dialog`
+- `merge-refs`
 - `motion`
+- `popup-parts`
 - `surface-variants`
 
 ## Exports
@@ -31,7 +32,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/knob-contracts/popup-knobs`: `popupKnobs`, types `PopupKnobStyle`
 - `@/components/control-ui/knob-contracts/rich-tooltip-knobs`: `richTooltipKnobs`, types `RichTooltipKnobStyle`
 - `@/components/control-ui/ui/rich-tooltip-tour`: `tourPosition`, `stepAfter`, `stepBefore`, types `TourPosition`
-- `@/components/control-ui/ui/rich-tooltip`: `useTour`, `RichTooltipTour`, `RichTooltip`, `RichTooltipTrigger`, `RichTooltipContent`, `RichTooltipMedia`, `RichTooltipHeader`, `RichTooltipTitle`, `RichTooltipDescription`, `RichTooltipFooter`, `RichTooltipProgress`, `RichTooltipPrevious`, `RichTooltipNext`, `RichTooltipClose`, types `RichTooltipTone`, `RichTooltipProgressVariant`, `TourEndReason`, `TourValue`, `RichTooltipTourProps`, `RichTooltipProps`, `RichTooltipContentProps`, `RichTooltipProgressProps`
+- `@/components/control-ui/ui/rich-tooltip`: `useTour`, `RichTooltipTour`, `RichTooltip`, `RichTooltipTrigger`, `RichTooltipContent`, `RichTooltipMedia`, `RichTooltipHeader`, `RichTooltipTitle`, `RichTooltipDescription`, `RichTooltipFooter`, `RichTooltipProgress`, `RichTooltipPrevious`, `RichTooltipNext`, `RichTooltipClose`, types `RichTooltipTone`, `RichTooltipProgressVariant`, `TourEndReason`, `TourValue`, `RichTooltipTourProps`, `RichTooltipProps`, `RichTooltipTriggerProps`, `RichTooltipContentProps`, `RichTooltipMediaProps`, `RichTooltipHeaderProps`, `RichTooltipTitleProps`, `RichTooltipDescriptionProps`, `RichTooltipFooterProps`, `RichTooltipProgressProps`, `RichTooltipPreviousProps`, `RichTooltipNextProps`, `RichTooltipCloseProps`
 
 ## Composition
 
@@ -170,7 +171,7 @@ export function PrimitiveRichTooltipExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `rich-tooltip`
   - `arrow`: `data-align` (`center` | `end` | `start`), `data-closed`, `data-open`, `data-popup-kind` (`rich-tooltip`), `data-side` (`bottom` | `inline-end` | `inline-start` | `left` | `right` | `top`), `data-tone` (`accent` | `surface`), `data-uncentered`
@@ -202,6 +203,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

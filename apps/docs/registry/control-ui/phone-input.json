@@ -23,6 +23,11 @@
       "type": "registry:file"
     },
     {
+      "path": "src/registry/knob-contracts/field-knobs.ts",
+      "target": "@components/control-ui/knob-contracts/field-knobs.ts",
+      "type": "registry:component"
+    },
+    {
       "path": "src/registry/knob-contracts/phone-input-knobs.ts",
       "target": "@components/control-ui/knob-contracts/phone-input-knobs.ts",
       "type": "registry:component"

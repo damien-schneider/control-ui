@@ -29,6 +29,33 @@ describe("thinking level ramp", () => {
     expect(stops.map((stop) => stop.includes('data-picked=""'))).toEqual([false, false, true]);
   });
 
+  test("an unset level sits below the first one, so an arrow key can reach every level", () => {
+    const html = renderToStaticMarkup(<ThinkingLevelRamp levels={levels} value={undefined} onValueChange={() => {}} />);
+    const slider = /<input[^>]*type="range"[^>]*>/.exec(html)?.[0];
+
+    expect(slider).toContain('min="-1"');
+    expect(slider).toContain('value="-1"');
+    expect(slider).toContain('aria-valuetext="Not set"');
+  });
+
+  test("passes its remaining props to the root", () => {
+    const html = renderToStaticMarkup(
+      <ThinkingLevelRamp
+        levels={levels}
+        value="low"
+        onValueChange={() => {}}
+        id="effort"
+        data-testid="ramp"
+        style={{ "--cui-thinking-level-pill-background": "red" }}
+      />,
+    );
+    const root = /<div[^>]*data-slot="root"[^>]*>/.exec(html)?.[0];
+
+    expect(root).toContain('id="effort"');
+    expect(root).toContain('data-testid="ramp"');
+    expect(root).toContain("--cui-thinking-level-pill-background:red");
+  });
+
   test("a custom label names the slider and heads the ramp", () => {
     const html = renderToStaticMarkup(<ThinkingLevelRamp label="Effort" levels={levels} value="low" onValueChange={() => {}} />);
 

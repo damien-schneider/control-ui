@@ -5,7 +5,6 @@ import {
   type ComponentProps,
   type ClipboardEvent as ReactClipboardEvent,
   type DragEvent as ReactDragEvent,
-  type Ref,
   type RefObject,
   useEffect,
   useLayoutEffect,
@@ -24,6 +23,7 @@ import {
   toDropzoneError,
 } from "../lib/dropzone-validation";
 import { isFilePaste } from "../lib/file-paste";
+import { mergeRefs } from "../lib/merge-refs";
 
 export type DropzoneVisualState = "idle" | "accept" | "reject" | "unknown" | "processing";
 
@@ -113,7 +113,6 @@ export function useDropzone({
   const [isProcessing, setIsProcessing] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const mountedInput = useRef<HTMLInputElement | null>(null);
   const localDragTargets = useRef(new Set<EventTarget>());
   const globalDragTargets = useRef(new Set<EventTarget>());
   const intakeController = useRef<AbortController | null>(null);
@@ -143,6 +142,24 @@ export function useDropzone({
     fallbackDialogCleanup.current = null;
     setIsFileDialogActive(false);
   });
+
+  function attachRoot(node: HTMLDivElement) {
+    rootRef.current = node;
+    registeredDropzoneRoots.add(node);
+    return () => {
+      rootRef.current = null;
+      registeredDropzoneRoots.delete(node);
+    };
+  }
+
+  function attachInput(node: HTMLInputElement) {
+    inputRef.current = node;
+    node.addEventListener("cancel", handleNativeCancel);
+    return () => {
+      inputRef.current = null;
+      node.removeEventListener("cancel", handleNativeCancel);
+    };
+  }
 
   function resetLocalDrag() {
     localDragTargets.current.clear();
@@ -278,14 +295,7 @@ export function useDropzone({
 
     return {
       ...rootProps,
-      ref: (node) => {
-        if (rootRef.current !== node) {
-          if (rootRef.current) registeredDropzoneRoots.delete(rootRef.current);
-          rootRef.current = node;
-          if (node) registeredDropzoneRoots.add(node);
-        }
-        assignRef(ref, node);
-      },
+      ref: mergeRefs(attachRoot, ref),
       onDragEnter: (event) => {
         onDragEnter?.(event);
         if (!isFileDrag(event.dataTransfer)) return;
@@ -321,7 +331,7 @@ export function useDropzone({
         onDragLeave?.(event);
         if (!isFileDrag(event.dataTransfer)) return;
         event.stopPropagation();
-        localDragTargets.current.delete(event.target);
+        leaveDragTarget(localDragTargets.current, event.target);
         if (event.relatedTarget === null || localDragTargets.current.size === 0) resetLocalDrag();
       },
       onDragEnd: (event) => {
@@ -359,15 +369,7 @@ export function useDropzone({
       accept: compileDropzoneAccept(policy?.accept),
       multiple: policy?.multiple ?? true,
       disabled,
-      ref: (node) => {
-        if (mountedInput.current !== node) {
-          mountedInput.current?.removeEventListener("cancel", handleNativeCancel);
-          mountedInput.current = node;
-          node?.addEventListener("cancel", handleNativeCancel);
-        }
-        inputRef.current = node;
-        assignRef(ref, node);
-      },
+      ref: mergeRefs(attachInput, ref),
       onChange: (event) => {
         onChange?.(event);
         fallbackDialogCleanup.current?.();
@@ -435,7 +437,7 @@ export function useDropzone({
 
     function handleGlobalDragLeave(event: DragEvent) {
       if (!isFileDrag(event.dataTransfer)) return;
-      globalDragTargets.current.delete(event.target ?? ownerDocument);
+      leaveDragTarget(globalDragTargets.current, event.target ?? ownerDocument);
       if (event.relatedTarget === null || globalDragTargets.current.size === 0) {
         resetDocumentGlobalDrag();
       }
@@ -467,11 +469,9 @@ export function useDropzone({
   useEffect(
     () => () => {
       intakeController.current?.abort();
-      if (rootRef.current) registeredDropzoneRoots.delete(rootRef.current);
-      mountedInput.current?.removeEventListener("cancel", handleNativeCancel);
       fallbackDialogCleanup.current?.();
     },
-    [handleNativeCancel],
+    [],
   );
 
   let visualState: DropzoneVisualState = "idle";
@@ -524,6 +524,14 @@ function getClipboardFiles(clipboardData: DataTransfer): readonly File[] {
     .filter((file): file is File => file !== null);
 }
 
+/** An element removed while the pointer was over it, such as a feedback icon that changed, never reports its own leave. */
+function leaveDragTarget(targets: Set<EventTarget>, left: EventTarget) {
+  targets.delete(left);
+  for (const target of targets) {
+    if (target instanceof Node && !target.isConnected) targets.delete(target);
+  }
+}
+
 function isFileDrag(dataTransfer: DataTransfer | null) {
   return dataTransfer ? Array.from(dataTransfer.types).includes("Files") : false;
 }
@@ -546,9 +554,4 @@ function getDragMetadata(dataTransfer: DataTransfer): readonly DropzoneFileMetad
 
 function areSameFiles(left: readonly File[], right: readonly File[]) {
   return left.length === right.length && left.every((file, index) => file === right[index]);
-}
-
-function assignRef<Element>(ref: Ref<Element> | undefined, value: Element | null) {
-  if (typeof ref === "function") ref(value);
-  else if (ref) ref.current = value;
 }

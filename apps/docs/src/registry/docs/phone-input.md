@@ -30,6 +30,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ## Exports
 
+- `@/components/control-ui/knob-contracts/field-knobs`: `fieldKnobs`, types `FieldKnobStyle`
 - `@/components/control-ui/knob-contracts/phone-input-knobs`: `phoneInputKnobs`, types `PhoneInputKnobStyle`
 - `@/components/control-ui/lib/phone-input-format`: `normalizePhoneInputText`, `normalizePhoneInputValue`
 - `@/components/control-ui/lib/phone-number`: `createPhoneNumberSchema`, `phoneNumberSchema`, `possiblePhoneNumberSchema`, `mobilePhoneNumberSchema`, types `PhoneNumberValidationMode`, `PhoneNumberSchemaMessages`, `PhoneNumberSchemaOptions`
@@ -119,7 +120,7 @@ export function PrimitivePhoneInputExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `phone-input`
   - `check`: `data-visible`

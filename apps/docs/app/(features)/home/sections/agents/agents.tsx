@@ -1,6 +1,6 @@
 import { mcpEndpointPath, mcpToolCards } from "@/app/(features)/agent-discovery/mcp-server";
 import { IntentLink } from "@/app/(features)/client/intent-link";
-import { countWord } from "@/app/(features)/home/home-content";
+import { countWord } from "@/app/(features)/home/count-words";
 import { SectionLead, SectionTitle } from "@/app/(features)/home/shared/section-header";
 import { Code, CodeActions, CodeContent, CodeCopy, CodeHeader, CodeTitle } from "@/components/control-ui/ui/code";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/control-ui/ui/table";

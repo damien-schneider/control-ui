@@ -30,8 +30,8 @@ export function Example() {
       variant="liquid"
       loading={isRunning}
       onReply={async ({ value, clear }) => {
-        await sendMessage({ text: value });
         clear();
+        await sendMessage({ text: value });
       }}
     >
       <DynamicNotificationIsland>

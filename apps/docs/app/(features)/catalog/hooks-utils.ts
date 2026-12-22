@@ -1,3 +1,4 @@
+import { loadSerializeExample } from "./preview-loaders";
 import { preview, sourceFile } from "./shared";
 
 export const hookEntries = [
@@ -83,7 +84,7 @@ export const utilEntries = [
     install: "the ChatComposer rich editor",
     source: sourceFile("Serializer", "src/registry/sources/control-ui/chat-composer-editor/serialize.ts", "util"),
     // Live preview: rich editor doc serializes to { text, mentions } as you type.
-    preview: preview(() => import("@/src/registry/examples/control-ui/serialize").then((mod) => ({ default: mod.SerializeExample }))),
+    preview: preview(loadSerializeExample),
     references: [
       { label: "ChatComposer", href: "/kits/chat-composer" },
       { label: "Chat template", href: "/templates/chat" },

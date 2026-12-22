@@ -1,21 +1,21 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { chromium, type Page } from "@playwright/test";
+import { type Browser, chromium, type Page, type ViewportSize } from "@playwright/test";
 import { contrastAnatomyModule } from "./contrast-anatomy/artifact-module";
-import { harvestRoute, type RouteHarvest } from "./contrast-anatomy/harvest";
+import { harvestRoute, pageScroller, type RouteHarvest } from "./contrast-anatomy/harvest";
 import type { ContrastAnatomyArtifact, ContrastProbe } from "./contrast-anatomy/model";
 import {
   collectAnatomyAttributes,
   collectFillSelectors,
   collectKnobSources,
   collectPaintRules,
+  collectPaints,
   knobHostSelectors,
 } from "./contrast-anatomy/paint-map";
 import { formatGeneratedTypeScript } from "./format-generated-typescript";
 import { publicPayloadPath, publicPayloads } from "./public-payloads";
 
 const checkOnly = process.argv.includes("--check");
-const includeMobile = process.argv.includes("--mobile");
 const browserExecutable = process.argv.find((argument) => argument.startsWith("--browser-executable="))?.split("=")[1];
 const requestedKnobPrefix = process.argv.find((argument) => argument.startsWith("--knob-prefix="))?.split("=")[1];
 const removedRoute = process.argv.find((argument) => argument.startsWith("--removed-route="))?.split("=")[1];
@@ -47,19 +47,31 @@ async function openSurfaces(page: Page, harvest: () => Promise<unknown>) {
 }
 
 async function scrollThrough(page: Page) {
-  const step = await page.evaluate(() => window.innerHeight * 0.8);
-  const height = await page.evaluate(() => document.body.scrollHeight);
+  const scroller = await pageScroller(page);
+  const { step, height } = await scroller.evaluate((element) => ({ step: element.clientHeight * 0.8, height: element.scrollHeight }));
   for (let offset = 0; offset < height; offset += step) {
-    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), offset);
+    await scroller.evaluate((element, top) => element.scrollTo({ top, behavior: "instant" }), offset);
     await page.waitForTimeout(150);
   }
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await scroller.evaluate((element) => element.scrollTo({ top: 0, behavior: "instant" }));
 }
+
+const previewsLoaded = (page: Page) =>
+  page
+    .waitForFunction(() => !document.querySelector("[data-preview-loading]"), undefined, { timeout: 30_000 })
+    .then(
+      () => true,
+      () => false,
+    );
 
 const rules = collectPaintRules();
 const knobSources = collectKnobSources();
 const input = {
-  rules: rules.map((rule) => ({ ...rule, hosts: knobHostSelectors(Object.values(rule.knobs), knobSources) })),
+  rules,
+  paints: collectPaints(),
+  knobHosts: Object.fromEntries(
+    [...new Set(rules.flatMap((rule) => Object.values(rule.knobs)))].map((knob) => [knob, knobHostSelectors([knob], knobSources)]),
+  ),
   anatomyAttributes: collectAnatomyAttributes(),
   fillSelectors: collectFillSelectors(),
 };
@@ -108,51 +120,55 @@ async function visit(page: Page, route: string, order: number): Promise<number> 
     return harvested.probes.length;
   };
   await scrollThrough(page);
+  if (!(await previewsLoaded(page))) return 0;
   const rendered = await harvest();
   await openSurfaces(page, harvest);
   return rendered;
 }
 
+async function visitOnFreshPage(browser: Browser, viewport: ViewportSize, route: string, order: number): Promise<number> {
+  const page = await browser.newPage({ viewport });
+  try {
+    return await visit(page, route, order);
+  } finally {
+    await page.close();
+  }
+}
+
 const WORKERS = 4;
+const VIEWPORTS = [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+];
 const requestedRoutes = process.argv.slice(2).filter((argument) => argument.startsWith("/"));
 const documented = await documentedRoutes();
 if (removedRoute && documented.includes(removedRoute)) throw new Error(`${removedRoute} is still documented`);
 const harvestRoutes = requestedRoutes.length > 0 ? requestedRoutes : documented;
 const routes = removedRoute ? [] : harvestRoutes;
 
-const browser = await chromium.launch({ headless: true, executablePath: browserExecutable });
+const chrome = await chromium.launch({ headless: true, executablePath: browserExecutable });
 try {
   let cursor = 0;
   const worker = async () => {
-    let page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     while (cursor < routes.length) {
       const index = cursor;
       cursor += 1;
       const route = routes[index];
-      let rendered = await visit(page, route, index);
-      if (rendered === 0) {
-        console.log(`${route} rendered nothing — retrying on a fresh page`);
-        await page.close();
-        page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-        rendered = await visit(page, route, index);
-      }
-      if (rendered === 0) unrendered.push(route);
-      if (includeMobile) {
-        await page.setViewportSize({ width: 390, height: 844 });
-        await visit(page, route, index);
-        await page.setViewportSize({ width: 1440, height: 900 });
+      for (const viewport of VIEWPORTS) {
+        const rendered =
+          (await visitOnFreshPage(chrome, viewport, route, index)) || (await visitOnFreshPage(chrome, viewport, route, index));
+        if (!rendered) unrendered.push(`${route} at ${viewport.width}px`);
       }
       console.log(`[${index + 1}/${routes.length}] ${route} — ${probes.size} probes`);
     }
-    await page.close();
   };
   await Promise.all(Array.from({ length: WORKERS }, worker));
 } finally {
-  await browser.close();
+  await chrome.close();
 }
 
 if (unrendered.length > 0) {
-  console.error(`${unrendered.length} routes rendered nothing to measure, so this harvest is incomplete:\n  ${unrendered.join("\n  ")}`);
+  console.error(`${unrendered.length} pages did not finish rendering, so this harvest is incomplete:\n  ${unrendered.join("\n  ")}`);
   process.exit(1);
 }
 

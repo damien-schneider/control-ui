@@ -5,57 +5,6 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
-          "data-align": "end",
-          "data-control-family": "popup",
-          "data-control-ui": "popover",
-          "data-open": "",
-          "data-padding": "none",
-          "data-popup-kind": "popover",
-          "data-popup-part": "surface",
-          "data-side": "bottom",
-          "data-slot": "content",
-          "data-surface": "floating",
-          "role": "dialog",
-          "tabindex": "-1"
-        }
-      },
-      {
-        "attributes": {
-          "data-control-family": "context",
-          "data-control-ui": "context",
-          "data-slot": "content"
-        }
-      },
-      {
-        "attributes": {
-          "data-control-family": "context",
-          "data-control-ui": "context",
-          "data-kind": "message",
-          "data-slot": "legend-indicator"
-        }
-      }
-    ],
-    [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
           "data-align": "end",
           "data-control-family": "popup",
           "data-control-ui": "popover",
@@ -89,23 +38,14 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
-          "data-align": "end",
+          "data-align": "start",
           "data-control-family": "popup",
           "data-control-ui": "popover",
           "data-open": "",
           "data-padding": "none",
           "data-popup-kind": "popover",
           "data-popup-part": "surface",
-          "data-side": "bottom",
+          "data-side": "top",
           "data-slot": "content",
           "data-surface": "floating",
           "role": "dialog",
@@ -123,7 +63,7 @@
         "attributes": {
           "data-control-family": "context",
           "data-control-ui": "context",
-          "data-kind": "reasoning",
+          "data-kind": "message",
           "data-slot": "legend-indicator"
         }
       }
@@ -131,13 +71,129 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
         }
       },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "root",
+          "data-status": "normal"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "message",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-size": "sm",
+          "data-slot": "list",
+          "data-variant": "browser",
+          "role": "tablist"
+        }
+      },
+      {
+        "attributes": {
+          "data-align": "start",
+          "data-control-family": "popup",
+          "data-control-ui": "popover",
+          "data-open": "",
+          "data-padding": "none",
+          "data-popup-kind": "popover",
+          "data-popup-part": "surface",
+          "data-side": "top",
+          "data-slot": "content",
+          "data-surface": "floating",
+          "role": "dialog",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "message",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
       {
         "attributes": {
           "data-align": "end",
@@ -173,23 +229,94 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
           "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
         }
       },
       {
         "attributes": {
-          "data-align": "end",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "page",
+          "data-slot": "root",
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "root",
+          "data-status": "normal"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "reasoning",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-align": "start",
           "data-control-family": "popup",
           "data-control-ui": "popover",
           "data-open": "",
           "data-padding": "none",
           "data-popup-kind": "popover",
           "data-popup-part": "surface",
-          "data-side": "bottom",
+          "data-side": "top",
           "data-slot": "content",
           "data-surface": "floating",
           "role": "dialog",
@@ -207,21 +334,12 @@
         "attributes": {
           "data-control-family": "context",
           "data-control-ui": "context",
-          "data-kind": "source",
+          "data-kind": "reasoning",
           "data-slot": "legend-indicator"
         }
       }
     ],
     [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
       {
         "attributes": {
           "data-align": "end",
@@ -257,23 +375,94 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
           "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
         }
       },
       {
         "attributes": {
-          "data-align": "end",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "page",
+          "data-slot": "root",
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "root",
+          "data-status": "normal"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "source",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-align": "start",
           "data-control-family": "popup",
           "data-control-ui": "popover",
           "data-open": "",
           "data-padding": "none",
           "data-popup-kind": "popover",
           "data-popup-part": "surface",
-          "data-side": "bottom",
+          "data-side": "top",
           "data-slot": "content",
           "data-surface": "floating",
           "role": "dialog",
@@ -291,21 +480,12 @@
         "attributes": {
           "data-control-family": "context",
           "data-control-ui": "context",
-          "data-kind": "system",
+          "data-kind": "source",
           "data-slot": "legend-indicator"
         }
       }
     ],
     [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
       {
         "attributes": {
           "data-align": "end",
@@ -341,23 +521,155 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
           "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
         }
       },
       {
         "attributes": {
-          "data-align": "end",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "page",
+          "data-slot": "root",
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "root",
+          "data-status": "normal"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "system",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control": "true",
+          "data-control-family": "button",
+          "data-control-ui": "button",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-tone": "neutral",
+          "data-variant": "surface",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-align": "start",
           "data-control-family": "popup",
           "data-control-ui": "popover",
           "data-open": "",
           "data-padding": "none",
           "data-popup-kind": "popover",
           "data-popup-part": "surface",
-          "data-side": "bottom",
+          "data-side": "top",
+          "data-slot": "content",
+          "data-surface": "floating",
+          "role": "dialog",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "system",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-size": "sm",
+          "data-slot": "list",
+          "data-variant": "browser",
+          "role": "tablist"
+        }
+      },
+      {
+        "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-slot": "indicator",
+          "role": "presentation"
+        }
+      },
+      {
+        "attributes": {
+          "data-align": "start",
+          "data-control-family": "popup",
+          "data-control-ui": "popover",
+          "data-open": "",
+          "data-padding": "none",
+          "data-popup-kind": "popover",
+          "data-popup-part": "surface",
+          "data-side": "top",
           "data-slot": "content",
           "data-surface": "floating",
           "role": "dialog",
@@ -381,15 +693,6 @@
       }
     ],
     [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
       {
         "attributes": {
           "data-align": "end",
@@ -425,13 +728,109 @@
     [
       {
         "attributes": {
+          "data-align": "start",
+          "data-control-family": "popup",
+          "data-control-ui": "popover",
+          "data-open": "",
+          "data-padding": "none",
+          "data-popup-kind": "popover",
+          "data-popup-part": "surface",
+          "data-side": "top",
+          "data-slot": "content",
+          "data-surface": "floating",
+          "role": "dialog",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "tool",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
         }
       },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-slot": "root",
+          "data-status": "normal"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "context",
+          "data-control-ui": "context",
+          "data-kind": "tool",
+          "data-slot": "legend-indicator"
+        }
+      }
+    ],
+    [
       {
         "attributes": {
           "data-align": "end",
@@ -441,7 +840,7 @@
           "data-padding": "none",
           "data-popup-kind": "popover",
           "data-popup-part": "surface",
-          "data-side": "bottom",
+          "data-side": "top",
           "data-slot": "content",
           "data-surface": "floating",
           "role": "dialog",
@@ -467,16 +866,15 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
         "attributes": {
-          "data-align": "end",
+          "data-align": "start",
           "data-control-family": "popup",
           "data-control-ui": "popover",
           "data-open": "",
@@ -526,7 +924,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-reasoning-fill"
+        "fill": "--cui-context-segment-message-fill"
       },
       "anatomy": 2,
       "rendersText": false,
@@ -534,7 +932,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-reasoning-fill"
+        "fill": "--cui-context-segment-message-fill"
       },
       "anatomy": 3,
       "rendersText": false,
@@ -542,7 +940,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-source-fill"
+        "fill": "--cui-context-segment-reasoning-fill"
       },
       "anatomy": 4,
       "rendersText": false,
@@ -550,7 +948,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-source-fill"
+        "fill": "--cui-context-segment-reasoning-fill"
       },
       "anatomy": 5,
       "rendersText": false,
@@ -558,7 +956,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-system-fill"
+        "fill": "--cui-context-segment-reasoning-fill"
       },
       "anatomy": 6,
       "rendersText": false,
@@ -566,7 +964,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-system-fill"
+        "fill": "--cui-context-segment-source-fill"
       },
       "anatomy": 7,
       "rendersText": false,
@@ -574,7 +972,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-tool-fill"
+        "fill": "--cui-context-segment-source-fill"
       },
       "anatomy": 8,
       "rendersText": false,
@@ -582,7 +980,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-segment-tool-fill"
+        "fill": "--cui-context-segment-source-fill"
       },
       "anatomy": 9,
       "rendersText": false,
@@ -590,7 +988,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-track-fill"
+        "fill": "--cui-context-segment-system-fill"
       },
       "anatomy": 10,
       "rendersText": false,
@@ -598,9 +996,65 @@
     },
     {
       "knobs": {
-        "fill": "--cui-context-track-fill"
+        "fill": "--cui-context-segment-system-fill"
       },
       "anatomy": 11,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-segment-system-fill"
+      },
+      "anatomy": 12,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-segment-tool-fill"
+      },
+      "anatomy": 13,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-segment-tool-fill"
+      },
+      "anatomy": 14,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-segment-tool-fill"
+      },
+      "anatomy": 15,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-segment-tool-fill"
+      },
+      "anatomy": 16,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-track-fill"
+      },
+      "anatomy": 17,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-context-track-fill"
+      },
+      "anatomy": 18,
       "rendersText": false,
       "state": false
     }

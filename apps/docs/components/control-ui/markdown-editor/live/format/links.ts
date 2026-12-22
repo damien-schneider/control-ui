@@ -12,9 +12,10 @@ function escapeUrl(href: string): string {
   return href.replace(/[()<>]/g, "\\$&");
 }
 
-function unescapeUrl(url: string): string {
-  const bare = url.startsWith("<") && url.endsWith(">") ? url.slice(1, -1) : url;
-  return bare.replace(/\\([!-/:-@[-`{-~])/g, "$1");
+export const unescapeText = (text: string) => text.replace(/\\([!-/:-@[-`{-~])/g, "$1");
+
+export function unescapeUrl(url: string): string {
+  return unescapeText(url.startsWith("<") && url.endsWith(">") ? url.slice(1, -1) : url);
 }
 
 function linkAround(state: EditorState, range: SelectionRange): LinkNode | null {

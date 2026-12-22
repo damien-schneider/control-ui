@@ -3,6 +3,7 @@ export const badgeKnobs = [
   "--cui-badge-icon",
   "--cui-badge-radius",
   "--cui-badge-background",
+  "--cui-badge-hover-background",
   "--cui-badge-foreground",
   "--cui-badge-border-color",
   "--cui-badge-border-width",

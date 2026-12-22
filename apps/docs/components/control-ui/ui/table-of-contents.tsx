@@ -25,6 +25,23 @@ export type TableOfContentsProps = Omit<Omit<ComponentProps<"nav">, "children">,
   indicator?: ReactNode;
 };
 
+function fragmentOf(href: string) {
+  return href.slice(href.indexOf("#") + 1);
+}
+
+function decodeFragment(fragment: string) {
+  try {
+    return decodeURIComponent(fragment);
+  } catch {
+    return fragment;
+  }
+}
+
+// Browsers look a fragment up as written first, then decoded: "#caf%C3%A9" reaches both id="caf%C3%A9" and id="café".
+function findSection(fragment: string) {
+  return document.getElementById(fragment) ?? document.getElementById(decodeFragment(fragment));
+}
+
 function getScrollContainer(el: HTMLElement): HTMLElement | null {
   let node = el.parentElement;
   while (node) {
@@ -45,9 +62,9 @@ export function useVisibleSections(ids: string[], knobSourceRef: RefObject<HTMLE
 
   useEffect(() => {
     const idList = idsKey ? idsKey.split("|") : [];
-    const resolveSections = () => idList.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+    const resolveSections = () => idList.map(findSection).filter((el): el is HTMLElement => el !== null);
 
-    const track = (elements: HTMLElement[]) => {
+    const track = (elements: HTMLElement[], onMoved: () => void) => {
       const firstElement = elements[0];
       if (!firstElement) return;
       const knobSource = knobSourceRef.current;
@@ -69,8 +86,15 @@ export function useVisibleSections(ids: string[], knobSourceRef: RefObject<HTMLE
         setVisibleState({ idsKey, visibleIds });
       };
 
+      const replaced = () => elements.some((el) => !el.isConnected);
+      const scrollsElsewhere = () => getScrollContainer(firstElement) !== root;
+
       const observer = new IntersectionObserver(
         (entries) => {
+          if (replaced() || scrollsElsewhere()) {
+            onMoved();
+            return;
+          }
           for (const entry of entries) {
             if (entry.isIntersecting) visible.add(entry.target.id);
             else visible.delete(entry.target.id);
@@ -81,7 +105,9 @@ export function useVisibleSections(ids: string[], knobSourceRef: RefObject<HTMLE
       );
       // No target intersects while a section taller than the band is being read, so the observer stays silent.
       const trackSectionBeingRead = () => {
-        if (visible.size === 0) publish();
+        const nothingVisible = visible.size === 0;
+        if (replaced() || (nothingVisible && scrollsElsewhere())) onMoved();
+        else if (nothingVisible) publish();
       };
 
       for (const el of elements) observer.observe(el);
@@ -93,20 +119,22 @@ export function useVisibleSections(ids: string[], knobSourceRef: RefObject<HTMLE
       };
     };
 
-    let sections = resolveSections();
-    let stopTracking = track(sections);
-    if (sections.length === idList.length) return stopTracking;
-
-    // Sections can mount after the list: streamed or lazily rendered content keeps the same items.
+    // Sections can mount after the list, be replaced under it, or change scroll container: streamed or remounted content keeps the same items.
+    let sections: HTMLElement[] = [];
+    let stopTracking: (() => void) | undefined;
     const lateSections = new MutationObserver(() => {
       const resolved = resolveSections();
-      if (resolved.length === sections.length && resolved.every((el, index) => el === sections[index])) return;
-      sections = resolved;
-      stopTracking?.();
-      stopTracking = track(sections);
-      if (sections.length === idList.length) lateSections.disconnect();
+      if (resolved.length !== sections.length || resolved.some((el, index) => el !== sections[index])) trackSections();
     });
-    lateSections.observe(document.body, { childList: true, subtree: true });
+    const trackSections = () => {
+      stopTracking?.();
+      sections = resolveSections();
+      stopTracking = track(sections, trackSections);
+      if (sections.length === idList.length) lateSections.disconnect();
+      else lateSections.observe(document.body, { childList: true, subtree: true });
+    };
+
+    trackSections();
     return () => {
       lateSections.disconnect();
       stopTracking?.();
@@ -176,7 +204,9 @@ function flattenItems(items: TocNode[]): TocNode[] {
 }
 
 function findActiveItems(visibleIds: string[], flatItems: TocNode[], targetIds: string[]): TocNode[] {
-  const indexes = visibleIds.map((id) => targetIds.indexOf(id)).filter((index) => index >= 0);
+  const indexes = visibleIds
+    .map((id) => targetIds.findIndex((target) => target === id || decodeFragment(target) === id))
+    .filter((index) => index >= 0);
   if (indexes.length === 0) return [];
   return flatItems.slice(Math.min(...indexes), Math.max(...indexes) + 1);
 }
@@ -272,12 +302,12 @@ function TableOfContentsNav({
   const baseLevel = Math.min(...collectLevels(items), 2);
   const normalizedItems = normalizeItems(items, baseLevel);
   const flatItems = flattenItems(normalizedItems);
-  const targetIds = flatItems.map((item) => item.href.replace(/^#/, ""));
+  const targetIds = flatItems.map((item) => fragmentOf(item.href));
   const visibleIds = useVisibleSections(targetIds, trackRef);
   const activeItems = findActiveItems(visibleIds, flatItems, targetIds);
   const activeHrefs = new Set(activeItems.map((item) => item.href));
-  const locationHash = useLocationHash();
-  const currentHref = activeHrefs.has(locationHash) ? locationHash : activeItems[0]?.href;
+  const locationFragment = decodeFragment(fragmentOf(useLocationHash()));
+  const currentItem = activeItems.find((item) => decodeFragment(fragmentOf(item.href)) === locationFragment) ?? activeItems[0];
   const rail = useRailGeometry(trackRef, itemElements);
   const hasActiveSection = activeItems.length > 0;
 
@@ -288,11 +318,11 @@ function TableOfContentsNav({
       data-slot="root"
       data-variant={variant}
       aria-label={label}
-      className={cn("sticky top-6", className)}
+      className={cn("cui-table-of-contents sticky top-6", className)}
       style={style}
       {...props}
     >
-      <p data-control-ui="table-of-contents" data-control-family="table-of-contents" data-slot="label">
+      <p data-control-ui="table-of-contents" data-control-family="table-of-contents" className="cui-table-of-contents" data-slot="label">
         {label}
       </p>
       <div
@@ -300,22 +330,29 @@ function TableOfContentsNav({
         data-control-ui="table-of-contents"
         data-control-family="table-of-contents"
         data-slot="track"
-        className="relative"
+        className="cui-table-of-contents relative"
         style={rail ? trailStyle(rail, activeItems, variant) : undefined}
       >
         {rail && (
           <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
-            <path data-control-ui="table-of-contents" data-control-family="table-of-contents" data-slot="rail" d={rail.path} />
             <path
               data-control-ui="table-of-contents"
               data-control-family="table-of-contents"
+              className="cui-table-of-contents"
+              data-slot="rail"
+              d={rail.path}
+            />
+            <path
+              data-control-ui="table-of-contents"
+              data-control-family="table-of-contents"
+              className="cui-table-of-contents"
               data-slot="trail"
               data-visible={hasActiveSection || undefined}
               d={rail.path}
             />
           </svg>
         )}
-        <TocList items={normalizedItems} activeHrefs={activeHrefs} currentHref={currentHref} itemElements={itemElements} root />
+        <TocList items={normalizedItems} activeHrefs={activeHrefs} currentHref={currentItem?.href} itemElements={itemElements} root />
         {rail && indicator && (
           <span
             aria-hidden
@@ -323,7 +360,7 @@ function TableOfContentsNav({
             data-control-family="table-of-contents"
             data-slot="indicator"
             data-visible={hasActiveSection || undefined}
-            className="pointer-events-none absolute top-0 left-0"
+            className="cui-table-of-contents pointer-events-none absolute top-0 left-0"
             style={{ offsetPath: `path("${rail.path}")` }}
           >
             {indicator}
@@ -351,6 +388,7 @@ function TocList({
     <ul
       data-control-ui="table-of-contents"
       data-control-family="table-of-contents"
+      className="cui-table-of-contents"
       data-slot="list"
       data-nested={root ? undefined : "true"}
     >
@@ -376,7 +414,7 @@ function TocList({
               data-depth={item.depth}
               aria-current={item.href === currentHref ? "location" : undefined}
               href={item.href}
-              className="block"
+              className="cui-table-of-contents block"
               style={itemStyle}
             >
               {item.label}

@@ -8,6 +8,11 @@ function openAt(match: typeof mention) {
   return triggerMenuReducer(CLOSED_TRIGGER_MENU, { type: "report", match, anchorRect: null });
 }
 
+function caretRect({ x, y, width, height }: { x: number; y: number; width: number; height: number }): DOMRect {
+  const rect = { x, y, width, height, top: y, left: x, right: x + width, bottom: y + height };
+  return { ...rect, toJSON: () => rect };
+}
+
 describe("triggerMenuReducer", () => {
   test("a token dismissed with Escape stays closed when the binding re-detects it on keyup", () => {
     const dismissed = triggerMenuReducer(openAt(mention), {
@@ -46,6 +51,21 @@ describe("triggerMenuReducer", () => {
     expect(moved.activeIndex).toBe(1);
     expect(triggerMenuReducer(moved, { type: "report", match: mention, anchorRect: null }).activeIndex).toBe(1);
     expect(triggerMenuReducer(moved, { type: "report", match: { ...mention, query: "s" }, anchorRect: null }).activeIndex).toBe(0);
+  });
+
+  test("a report that changes nothing keeps the state, so an editor's transactions do not re-render the menu", () => {
+    const closed = triggerMenuReducer(openAt(mention), { type: "report", match: null, anchorRect: null });
+    expect(triggerMenuReducer(closed, { type: "report", match: null, anchorRect: null })).toBe(closed);
+
+    const rect = { x: 10, y: 20, width: 1, height: 16 };
+    const opened = triggerMenuReducer(closed, { type: "report", match: mention, anchorRect: caretRect(rect) });
+    expect(triggerMenuReducer(opened, { type: "report", match: { ...mention }, anchorRect: caretRect(rect) })).toBe(opened);
+    expect(triggerMenuReducer(opened, { type: "report", match: mention, anchorRect: caretRect({ ...rect, y: 40 }) }).anchorRect?.y).toBe(
+      40,
+    );
+
+    const dismissed = triggerMenuReducer(opened, { type: "close", dismissed: mention });
+    expect(triggerMenuReducer(dismissed, { type: "report", match: mention, anchorRect: null })).toBe(dismissed);
   });
 
   test("arrow keys step from the last option when the list shrank below the highlighted index", () => {

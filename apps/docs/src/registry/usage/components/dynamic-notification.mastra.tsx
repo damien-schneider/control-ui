@@ -28,8 +28,8 @@ export function Example({ agentId }: { agentId: string }) {
       variant="surface"
       loading={isRunning}
       onReply={async ({ value, clear }) => {
-        await sendMessage({ message: value });
         clear();
+        await sendMessage({ message: value });
       }}
     >
       <DynamicNotificationIsland>

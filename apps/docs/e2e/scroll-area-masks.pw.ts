@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
-import { meanScreenshotDifference, waitForReactHydration } from "./browser-test-helpers";
+import { screenshotDifference, scrollAreaAround, waitForReactHydration } from "./browser-test-helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript((storageKey) => {
@@ -38,7 +38,7 @@ for (const { label, path, axis, startEdge, endEdge, scrollSign } of [
     await page.goto(path);
     const viewport = page.getByLabel(label, { exact: true });
     await waitForReactHydration(viewport.getByRole("button").first());
-    await viewport.locator("..").evaluate((element) => element.style.setProperty("--scroll-fade-size", "32px"));
+    await scrollAreaAround(viewport).evaluate((element) => element.style.setProperty("--scroll-fade-size", "32px"));
 
     for (const distance of [0, 2, 8, 16, 32, 64, 8, 0]) {
       await viewport.evaluate(
@@ -76,7 +76,7 @@ test("the painted mask matches scroll distance and adapts when content shrinks",
   await waitForReactHydration(blurToggle);
   await blurToggle.click();
   const viewport = page.getByLabel("Places to explore", { exact: true });
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   await scrollArea.evaluate((element) => {
     element.style.setProperty("--scroll-fade-size", "32px");
     element.style.background = "black";
@@ -97,7 +97,8 @@ test("the painted mask matches scroll distance and adapts when content shrinks",
       element.style.maskImage = `linear-gradient(to bottom, transparent, black ${fadeDepth}px)`;
     }, distance);
     const expectedMask = await scrollArea.screenshot();
-    expect(await meanScreenshotDifference(page, [actualMask, expectedMask], { x: 0, y: 0, width: 100, height: 32 })).toBeLessThan(0.1);
+    const { largest } = await screenshotDifference(page, [actualMask, expectedMask], { x: 0, y: 0, width: 100, height: 32 });
+    expect(largest, "The mask is off by more than one rounded colour step").toBeLessThanOrEqual(1);
     await viewport.evaluate((element) => element.style.removeProperty("mask-image"));
   }
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { settleAnimations } from "./browser-test-helpers";
 import { serveFixture } from "./fixtures/serve-fixture";
 
 test.use({ trace: "off", viewport: { width: 1440, height: 1000 } });
@@ -14,8 +15,8 @@ for (const skin of ["none", "mastra"]) {
       await expect(items).toHaveCount(200);
       await page.evaluate(async () => {
         for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
-        await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
       });
+      await settleAnimations(page);
       const points = await items.evaluateAll((nodes) =>
         nodes.slice(0, 3).map((node) => {
           const bounds = node.querySelector("span")?.getBoundingClientRect();

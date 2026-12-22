@@ -38,7 +38,9 @@ export function PrimitiveCommandExample() {
           <CommandSeparator />
           <CommandGroup heading="Pages">
             <CommandItem value="settings profile">
-              <Text tone="muted">Settings</Text>
+              <Text size="inherit" tone="muted">
+                Settings
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
               <span>Profile</span>
               <CommandShortcut>
@@ -48,17 +50,25 @@ export function PrimitiveCommandExample() {
                 </KbdGroup>
               </CommandShortcut>
             </CommandItem>
-            <CommandItem value="settings workspace members">
-              <Text tone="muted">Settings</Text>
+            <CommandItem value="settings team members">
+              <Text size="inherit" tone="muted">
+                Settings
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
-              <Text tone="muted">Workspace</Text>
+              <Text size="inherit" tone="muted">
+                Team
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
               <span>Members</span>
             </CommandItem>
             <CommandItem value="settings billing invoices">
-              <Text tone="muted">Settings</Text>
+              <Text size="inherit" tone="muted">
+                Settings
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
-              <Text tone="muted">Billing</Text>
+              <Text size="inherit" tone="muted">
+                Billing
+              </Text>
               <ChevronRightIcon aria-hidden="true" />
               <span>Invoices</span>
             </CommandItem>

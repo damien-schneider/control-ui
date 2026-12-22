@@ -7,6 +7,7 @@ import {
   zoomAroundPoint,
 } from "@/components/control-ui/lib/infinite-canvas-camera";
 import type { InfiniteCanvasCameraStore } from "@/components/control-ui/lib/infinite-canvas-camera-store";
+import { releaseCapture } from "@/components/control-ui/lib/pointer-capture";
 
 export type InfiniteCanvasPanOnDrag = "background" | "anywhere" | "never";
 
@@ -216,7 +217,7 @@ export function attachInfiniteCanvasNavigation(
     gesture = null;
     root.removeAttribute("data-panning");
     for (const pointerId of gesturePointerIds(ended)) {
-      if (root.hasPointerCapture(pointerId)) root.releasePointerCapture(pointerId);
+      releaseCapture(root, pointerId);
     }
     const click = clickAfterGesture(ended);
     if (click) suppressNextClick(click);

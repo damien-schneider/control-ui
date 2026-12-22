@@ -19,6 +19,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## npm dependencies
 
 - `@base-ui/react@^1.9.0`
+- `@lezer/common@1.5.6`
+- `@lezer/markdown@1.8.1`
 - `@tiptap/core@3.35.0`
 - `@tiptap/extension-image@3.35.0`
 - `@tiptap/extension-list@3.35.0`
@@ -34,15 +36,21 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `checkbox`
 - `core`
 - `markdown-editor-parts`
-- `typography`
+- `markdown-heading`
 
 ## Exports
 
 - `@/components/control-ui/markdown-editor`: `MarkdownEditor`, `MarkdownEditorContent`, types `MarkdownEditorContentProps`, `MarkdownEditorStatus`, `MarkdownEditorProps`
 - `@/components/control-ui/markdown-editor/rich/blocks`: `createRichBlocks`
 - `@/components/control-ui/markdown-editor/rich/engine`: `pasteMarkdown`, `createRichEngine`
-- `@/components/control-ui/markdown-editor/rich/extensions`: `ImageUpload`, `markdownExtensions`, `createMarkdownCodec`, `requiresMarkdownSource`, `hasMarkdownContent`, types `MarkdownExtensionOptions`
+- `@/components/control-ui/markdown-editor/rich/extensions`: `ImageUpload`, `markdownExtensions`, `MarkdownCodec`, `editorMarkdown`, `createMarkdownCodec`, `hasUnsupportedSyntax`, `richDocument`, `richContent`, `hasMarkdownContent`, types `MarkdownExtensionOptions`
+- `@/components/control-ui/markdown-editor/rich/lists`: `taskListToken`, `listItemBlock`, `nowhereInText`, `MarkdownTaskList`, `startsWithText`, `parseBulletList`, `renderListItem`
+- `@/components/control-ui/markdown-editor/rich/meaning`: `markdownMeaning`
+- `@/components/control-ui/markdown-editor/rich/outline`: `strictParser`, `blockOutline`, `tablesIn`
+- `@/components/control-ui/markdown-editor/rich/placeholder`: `placeholderStart`, `DropOverPlaceholder`
+- `@/components/control-ui/markdown-editor/rich/table-markdown`: `hasExtraCells`, `MarkdownTables`
 - `@/components/control-ui/markdown-editor/rich/tables`: `createRichTables`
+- `@/components/control-ui/markdown-editor/rich/tabs`: `withKeptTabs`, `withTabs`
 - `@/components/control-ui/markdown-editor/rich/task-item`: `MarkdownTaskItem`
 - `@/components/control-ui/markdown-editor/rich/uploads`: `createRichUploads`
 
@@ -162,7 +170,7 @@ export function MarkdownEditorReadOnlyExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `markdown-editor`
   - `content`

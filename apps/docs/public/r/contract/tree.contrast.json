@@ -5,11 +5,50 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -32,11 +71,50 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -59,11 +137,62 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tree",
+          "data-control-ui": "tree",
+          "data-indicator": "none",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tree",
+          "data-control-ui": "tree",
+          "data-slot": "item-trigger",
+          "data-state": "closed"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tree",
+          "data-control-ui": "tree",
+          "data-indicator": "none",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tree",
+          "data-control-ui": "tree",
+          "data-slot": "item-trigger",
+          "data-state": "open"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -86,11 +215,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -113,11 +241,50 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -141,11 +308,37 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tree",
+          "data-control-ui": "tree",
+          "data-indicator": "none",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tree",
+          "data-control-ui": "tree",
+          "data-selected": "true",
+          "data-slot": "item-trigger",
+          "data-state": "closed"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -154,6 +347,15 @@
           "data-control-ui": "tree",
           "data-indicator": "slide",
           "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "track-highlight",
+          "data-control-ui": "track-highlight",
+          "data-measured": "",
+          "data-slot": "root",
+          "data-visible": ""
         }
       },
       {
@@ -206,7 +408,78 @@
     },
     {
       "knobs": {
-        "fill": "--cui-tree-item-trigger-hover-background",
+        "fill": "--cui-tree-item-trigger-background",
+        "text": "--cui-tree-item-trigger-foreground"
+      },
+      "anatomy": 4,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-tree-item-trigger-background",
+        "text": "--cui-tree-item-trigger-foreground"
+      },
+      "anatomy": 5,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-tree-item-trigger-selected-background",
+        "text": "--cui-tree-item-trigger-selected-foreground"
+      },
+      "anatomy": 6,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-tree-item-trigger-selected-background",
+        "text": "--cui-tree-item-trigger-selected-foreground"
+      },
+      "anatomy": 7,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-tree-item-trigger-hover-foreground",
+        "fill": "--cui-tree-item-trigger-hover-background"
+      },
+      "anatomy": 0,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-tree-item-trigger-hover-foreground",
+        "fill": "--cui-tree-item-trigger-hover-background"
+      },
+      "anatomy": 1,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-tree-item-trigger-hover-foreground",
+        "fill": "--cui-tree-item-trigger-hover-background"
+      },
+      "anatomy": 2,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-tree-item-trigger-hover-foreground",
+        "fill": "--cui-tree-item-trigger-hover-background"
+      },
+      "anatomy": 3,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
         "text": "--cui-tree-item-trigger-hover-foreground"
       },
       "anatomy": 4,
@@ -215,25 +488,6 @@
     },
     {
       "knobs": {
-        "fill": "--cui-tree-item-trigger-hover-background",
-        "text": "--cui-tree-item-trigger-hover-foreground"
-      },
-      "anatomy": 0,
-      "rendersText": true,
-      "state": true
-    },
-    {
-      "knobs": {
-        "fill": "--cui-tree-item-trigger-hover-background",
-        "text": "--cui-tree-item-trigger-hover-foreground"
-      },
-      "anatomy": 1,
-      "rendersText": true,
-      "state": true
-    },
-    {
-      "knobs": {
-        "fill": "--cui-tree-item-trigger-hover-background",
         "text": "--cui-tree-item-trigger-hover-foreground"
       },
       "anatomy": 5,
@@ -242,28 +496,9 @@
     },
     {
       "knobs": {
-        "fill": "--cui-tree-item-trigger-hover-background",
-        "text": "--cui-tree-item-trigger-hover-foreground"
-      },
-      "anatomy": 2,
-      "rendersText": true,
-      "state": true
-    },
-    {
-      "knobs": {
-        "fill": "--cui-tree-item-trigger-hover-background",
-        "text": "--cui-tree-item-trigger-hover-foreground"
-      },
-      "anatomy": 3,
-      "rendersText": true,
-      "state": true
-    },
-    {
-      "knobs": {
-        "fill": "--cui-tree-item-trigger-selected-background",
         "text": "--cui-tree-item-trigger-selected-foreground"
       },
-      "anatomy": 4,
+      "anatomy": 8,
       "rendersText": true,
       "state": false
     }

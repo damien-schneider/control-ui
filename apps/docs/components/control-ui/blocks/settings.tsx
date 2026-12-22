@@ -2,10 +2,11 @@
 
 import { ArrowLeftIcon, SearchIcon, XIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { useEffect, useId, useState } from "react";
+import { type Ref, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/components/control-ui/lib/cn";
 import { prefersReducedMotion } from "@/components/control-ui/lib/motion";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
+import { AppShellHeader } from "@/components/control-ui/ui/app-shell";
 import { Button } from "@/components/control-ui/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/control-ui/ui/empty";
 import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/control-ui/ui/field";
@@ -40,23 +41,21 @@ import {
 
 export type { SettingDefinition, SettingsControlProps, SettingsPageDefinition, SettingsSectionDefinition } from "./settings-data";
 
-export type SettingsBlockProps = Omit<ComponentProps<"div">, "children"> &
-  Pick<SidebarProviderProps, "persistOpen" | "keyboardShortcut"> & {
-    pages: readonly SettingsPageDefinition[];
-    activePageId?: string;
-    defaultActivePageId?: string;
-    onActivePageChange?: (pageId: string) => void;
-    backAction?: ReactNode;
-    searchPlaceholder?: string;
-    searchLabel?: string;
-    clearSearchLabel?: string;
-    searchStatusLabel?: (count: number) => string;
-    noResultsDescription?: string;
-    navigationLabel?: string;
-    noPagesTitle?: string;
-    noPagesDescription?: string;
-    layout?: "viewport" | "contained";
-  };
+export type SettingsBlockProps = Omit<SidebarProviderProps, "children"> & {
+  pages: readonly SettingsPageDefinition[];
+  activePageId?: string;
+  defaultActivePageId?: string;
+  onActivePageChange?: (pageId: string) => void;
+  backAction?: ReactNode;
+  searchPlaceholder?: string;
+  searchLabel?: string;
+  clearSearchLabel?: string;
+  searchStatusLabel?: (count: number) => string;
+  noResultsDescription?: string;
+  navigationLabel?: string;
+  noPagesTitle?: string;
+  noPagesDescription?: string;
+};
 
 type PendingTarget = {
   pageId: string;
@@ -85,7 +84,6 @@ export function SettingsBlock({
   noPagesDescription = "Add a settings page to populate this space.",
   layout = "viewport",
   className,
-  style,
   ...props
 }: SettingsBlockProps) {
   const [internalPageId, setInternalPageId] = useState(defaultActivePageId ?? pages[0]?.id);
@@ -107,7 +105,6 @@ export function SettingsBlock({
       surface="background"
       defaultWidth={248}
       className={cn(layout === "viewport" && "h-svh overflow-hidden", className)}
-      style={style}
       {...props}
     >
       <SettingsShell
@@ -174,6 +171,7 @@ function SettingsShell({
   onQueryChange: (query: string) => void;
 }) {
   const { setOpenMobile } = useSidebar();
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!pendingTarget || currentPage?.id !== pendingTarget.pageId) return;
@@ -182,7 +180,7 @@ function SettingsShell({
       const row = document.getElementById(pendingTarget.rowId);
       const control = document.getElementById(pendingTarget.controlId);
       row?.scrollIntoView({ block: "center", behavior: prefersReducedMotion(row) ? "auto" : "smooth" });
-      (control instanceof HTMLElement ? control : row)?.focus({ preventScroll: true });
+      (control instanceof HTMLElement ? control : row)?.focus({ preventScroll: true, focusVisible: true });
       onPendingTargetChange(null);
     });
 
@@ -200,6 +198,11 @@ function SettingsShell({
     navigate(result.page.id);
   }
 
+  function clearSearch() {
+    onQueryChange("");
+    searchInputRef.current?.focus();
+  }
+
   const trimmedQuery = query.trim();
 
   return (
@@ -209,11 +212,13 @@ function SettingsShell({
         <SidebarHeader divider className="gap-3">
           {backAction ? <div className="min-w-0">{backAction}</div> : null}
           <SettingsSearch
+            inputRef={searchInputRef}
             value={query}
             label={searchLabel}
             clearLabel={clearSearchLabel}
             placeholder={searchPlaceholder}
             onValueChange={onQueryChange}
+            onClear={clearSearch}
           />
         </SidebarHeader>
         <SidebarContent>
@@ -224,7 +229,7 @@ function SettingsShell({
               emptyDescription={noResultsDescription}
               clearLabel={clearSearchLabel}
               onSelect={openResult}
-              onClear={() => onQueryChange("")}
+              onClear={clearSearch}
             />
           ) : (
             <SettingsPageNavigation label={navigationLabel} pages={pages} activePageId={currentPage?.id} onSelect={navigate} />
@@ -233,13 +238,13 @@ function SettingsShell({
         <SidebarRail />
       </Sidebar>
 
-      <SidebarInset className="h-full min-h-0 min-w-0">
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3 sidebar:hidden">
-          <SidebarTrigger />
+      <SidebarInset className="@container/settings h-full min-h-0 min-w-0">
+        <AppShellHeader className="sidebar:hidden">
+          <SidebarTrigger size="xs" />
           <Text size="label" weight="medium" className="truncate" title={currentPage?.title}>
             {currentPage?.title ?? navigationLabel}
           </Text>
-        </header>
+        </AppShellHeader>
         <ScrollArea className="min-h-0 flex-1" lockAxis="x">
           {currentPage ? (
             <SettingsPage page={currentPage} instanceId={instanceId} />
@@ -253,17 +258,21 @@ function SettingsShell({
 }
 
 function SettingsSearch({
+  inputRef,
   value,
   label,
   clearLabel,
   placeholder,
   onValueChange,
+  onClear,
 }: {
+  inputRef: Ref<HTMLInputElement>;
   value: string;
   label: string;
   clearLabel: string;
   placeholder: string;
   onValueChange: (value: string) => void;
+  onClear: () => void;
 }) {
   const SearchGlyph = useSkinIcon("search", SearchIcon);
   const CloseGlyph = useSkinIcon("close", XIcon);
@@ -273,6 +282,7 @@ function SettingsSearch({
         <SearchGlyph aria-hidden="true" />
       </InputGroupAddon>
       <Input
+        ref={inputRef}
         type="search"
         aria-label={label}
         placeholder={placeholder}
@@ -280,7 +290,7 @@ function SettingsSearch({
         onChange={(event) => onValueChange(event.currentTarget.value)}
       />
       {value ? (
-        <Button variant="ghost" size="xs" iconOnly aria-label={clearLabel} className="me-1" onClick={() => onValueChange("")}>
+        <Button variant="ghost" size="xs" iconOnly aria-label={clearLabel} className="me-1" onClick={onClear}>
           <CloseGlyph aria-hidden="true" />
         </Button>
       ) : null}
@@ -378,7 +388,7 @@ function SettingsSearchNavigation({
 function SettingsPage({ page, instanceId }: { page: SettingsPageDefinition; instanceId: string }) {
   const { layout } = useSidebar();
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-10 px-5 py-8 md:px-10 md:py-12">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-10 px-5 py-8 @2xl/settings:px-10 @2xl/settings:py-12">
       <Heading level={layout === "contained" ? 2 : 1} size="heading-2">
         {page.title}
       </Heading>

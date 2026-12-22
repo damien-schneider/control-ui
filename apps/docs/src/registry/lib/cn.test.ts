@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { cn } from "./cn";
+import { cn, stateClassName } from "./cn";
 
 // Components pass `cn(defaults, className)`: the caller's class has to replace the default it competes with,
 // otherwise both ship and stylesheet order decides which one paints.
@@ -44,5 +44,21 @@ describe("cn", () => {
 
   test("a shadow tier keeps a shadow color beside it", () => {
     expect(cn("shadow-pop", "shadow-red-500")).toBe("shadow-pop shadow-red-500");
+  });
+});
+
+describe("stateClassName", () => {
+  type OpenState = { open: boolean };
+
+  test("merges a plain class like cn", () => {
+    expect(stateClassName("flex h-8", "h-10")).toBe("flex h-10");
+    expect(stateClassName("flex", undefined)).toBe("flex");
+  });
+
+  test("merges what a class function returns for each state", () => {
+    const className = stateClassName("flex h-8", ({ open }: OpenState) => (open ? "h-10" : undefined));
+    if (typeof className !== "function") throw new Error("A class function became a plain class");
+    expect(className({ open: true })).toBe("flex h-10");
+    expect(className({ open: false })).toBe("flex h-8");
   });
 });

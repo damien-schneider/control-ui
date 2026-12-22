@@ -7,6 +7,7 @@ import selectorParser from "postcss-selector-parser";
 import { knobsByFamily } from "../../../scripts/knob-contracts/collect";
 import { type PaintedState, paintedStates } from "../../../scripts/painted-states";
 import { readCssRulesWithImports } from "../../../scripts/read-css";
+import { joinSubject } from "../../../scripts/selector-bucketing";
 
 const RECIPES_DIR = fileURLToPath(new URL("../sources/control-ui/recipes/", import.meta.url));
 const SKIN_PACKS_DIR = fileURLToPath(new URL("./", import.meta.url));
@@ -37,8 +38,9 @@ const REGISTRATION_BY_SUFFIX: readonly [RegExp, Registration][] = [
     /-(?:background|foreground|border-color|(?:ring|line|dot|marker|separator|handle|outline)-color|fill|stroke|indicator-(?:start|middle|end))$/,
     COLOR,
   ],
-  [/-font-weight$/, { syntaxes: ["<number>"], initial: "400" }],
-  [/-line-height$/, { syntaxes: ["<number>"], initial: "1.5" }],
+  [/-font-weight$/, { syntaxes: ["<number> | normal | bold | bolder | lighter"], initial: "400" }],
+  [/-line-height$/, { syntaxes: ["<number> | <length-percentage> | normal"], initial: "1.5" }],
+  [/-letter-spacing$/, { syntaxes: ["<length> | normal"], initial: "0px" }],
   [/-opacity$/, { syntaxes: ["<number>"], initial: "1" }],
   [/-scale$/, { syntaxes: ["<number>", "<number>+"], initial: "1" }],
   [/-(?:animation-duration|transition-duration|transition-delay)$/, { syntaxes: ["<time>"], initial: "0s" }],
@@ -47,7 +49,7 @@ const REGISTRATION_BY_SUFFIX: readonly [RegExp, Registration][] = [
     /-(?:radius|padding(?:-(?:inline|block)(?:-start|-end)?)?|inset|height|min-height|max-height|size|inline-size|font-size|gap)$/,
     BOX_LENGTH,
   ],
-  [/-(?:border-width|backdrop-blur|letter-spacing|icon)$/, LENGTH],
+  [/-(?:border-width|backdrop-blur|icon)$/, LENGTH],
 ];
 
 const REGISTRATION_BY_KNOB: Record<string, Registration> = {
@@ -170,7 +172,7 @@ function compoundsOf(selector: string): Compound[] {
     selectors.each((candidate) => {
       compounds.push(...unwrapCompound(candidate.nodes, [], false));
     });
-  }).processSync(selector);
+  }).processSync(joinSubject(selector));
   return compounds;
 }
 

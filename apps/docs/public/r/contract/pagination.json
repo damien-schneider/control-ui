@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "pagination",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "pagination"
   ],
@@ -29,6 +29,12 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--foreground)"
+    },
+    {
+      "name": "--cui-pagination-link-active-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--cui-pagination-link-foreground)"
     },
     {
       "name": "--cui-pagination-link-shadow",
@@ -91,6 +97,13 @@
         "states": []
       },
       "item": {
+        "family": "pagination",
+        "registryItems": [
+          "pagination"
+        ],
+        "states": []
+      },
+      "label": {
         "family": "pagination",
         "registryItems": [
           "pagination"

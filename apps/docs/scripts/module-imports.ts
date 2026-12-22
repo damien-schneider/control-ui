@@ -1,6 +1,6 @@
 import { parse } from "@babel/parser";
 
-type AstNode = {
+export type AstNode = {
   type?: string;
   source?: unknown;
   callee?: unknown;
@@ -8,8 +8,15 @@ type AstNode = {
   [key: string]: unknown;
 };
 
-function isNode(value: unknown): value is AstNode {
+export function isNode(value: unknown): value is AstNode {
   return typeof value === "object" && value !== null;
+}
+
+export function parseModule(filePath: string, source: string) {
+  return parse(source, {
+    sourceType: "module",
+    plugins: filePath.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
+  });
 }
 
 function stringValue(value: unknown): string | undefined {
@@ -18,7 +25,7 @@ function stringValue(value: unknown): string | undefined {
 }
 
 const moduleSourceNodeTypes = new Set(["ImportDeclaration", "ExportNamedDeclaration", "ExportAllDeclaration", "ImportExpression"]);
-const ignoredTraversalKeys = new Set(["loc", "start", "end"]);
+export const ignoredTraversalKeys = new Set(["loc", "start", "end"]);
 
 function moduleSpecifier(node: AstNode): string | undefined {
   if (node.type && moduleSourceNodeTypes.has(node.type)) return stringValue(node.source);
@@ -48,10 +55,7 @@ function visitAst(value: unknown, visited: Set<object>, visitNode: (node: AstNod
 }
 
 export function importSpecifiers(filePath: string, source: string) {
-  const ast = parse(source, {
-    sourceType: "module",
-    plugins: filePath.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
-  });
+  const ast = parseModule(filePath, source);
   const specifiers: string[] = [];
   const visited = new Set<object>();
 
@@ -87,10 +91,7 @@ function specifierBindings(specifiers: NamedExport["specifiers"], typeOnly: bool
 }
 
 export function exportedBindings(filePath: string, source: string): ExportedBinding[] {
-  const ast = parse(source, {
-    sourceType: "module",
-    plugins: filePath.endsWith(".tsx") ? ["typescript", "jsx"] : ["typescript"],
-  });
+  const ast = parseModule(filePath, source);
   return ast.program.body.flatMap((statement) => {
     if (statement.type === "ExportDefaultDeclaration") return [{ name: "default", typeOnly: false }];
     if (statement.type !== "ExportNamedDeclaration") return [];

@@ -7,13 +7,13 @@ import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/fiel
 import { cn } from "@/components/control-ui/lib/cn";
 import { useInputGroupControlRef, useIsInsideInputGroup } from "@/components/control-ui/ui/input-group";
 
-export type InputProps = Omit<Omit<ComponentProps<"input">, "size">, "style"> & { style?: CSSProperties & FieldKnobStyle } & {
-  size?: ControlSize;
-};
+export type InputProps = Omit<ComponentProps<"input">, "size" | "style"> &
+  Pick<ComponentProps<typeof InputPrimitive>, "render"> & {
+    size?: ControlSize;
+    style?: CSSProperties & FieldKnobStyle;
+  };
 
-type RefinedInputProps = InputProps & Pick<ComponentProps<typeof InputPrimitive>, "render">;
-
-export function Input({ ref, size = "md", className, ...props }: RefinedInputProps) {
+export function Input({ ref, size = "md", className, ...props }: InputProps) {
   const groupControlRef = useInputGroupControlRef(ref);
   if (useIsInsideInputGroup()) {
     return (
@@ -24,7 +24,7 @@ export function Input({ ref, size = "md", className, ...props }: RefinedInputPro
         data-control-family="field"
         data-field-kind="input-group"
         data-slot="input"
-        className={cn("h-full min-w-0 flex-1", className)}
+        className={cn("cui-field h-full min-w-0 flex-1", className)}
       />
     );
   }
@@ -37,7 +37,7 @@ export function Input({ ref, size = "md", className, ...props }: RefinedInputPro
       data-control-family="field"
       data-control="true"
       data-size={size}
-      className={cn("w-full min-w-0", className)}
+      className={cn("cui-field w-full min-w-0", className)}
     />
   );
 }

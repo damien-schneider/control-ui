@@ -34,6 +34,8 @@ export type StepperListProps = ComponentProps<"ol"> & { style?: CSSProperties & 
 
 export type StepperItemProps = Omit<ComponentProps<"li">, "value"> & {
   step: number;
+  /** Finished whatever the current step is; without it, the steps before the current one count as complete. */
+  completed?: boolean;
   disabled?: boolean;
   invalid?: boolean;
 } & { style?: CSSProperties & StepperKnobStyle };
@@ -108,11 +110,10 @@ function renderedIdRefs(renderedIds: ReadonlySet<string>, ids: string[]): string
   return refs.length > 0 ? refs.join(" ") : undefined;
 }
 
-function stateForStep(value: number | null, step: number): StepperState {
-  if (value === null) return "neutral";
-  if (step < value) return "complete";
+function stateForStep(value: number | null, step: number, completed: boolean | undefined): StepperState {
+  if (value === null && completed === undefined) return "neutral";
   if (step === value) return "current";
-  return "upcoming";
+  return (completed ?? (value !== null && step < value)) ? "complete" : "upcoming";
 }
 
 function statusStateLabel(state: StepperState, invalid: boolean): string | null {
@@ -223,7 +224,7 @@ export function Stepper({
         data-orientation={orientation}
         data-content-mode={contentMode}
         data-responsive={responsive ? "true" : undefined}
-        className={cn(responsive && "@container/stepper", "w-full", className)}
+        className={cn("cui-stepper", responsive && "@container/stepper", "w-full", className)}
       >
         {children}
       </div>
@@ -241,6 +242,7 @@ export function StepperList({ className, ...props }: StepperListProps) {
       data-slot="list"
       data-orientation={orientation}
       className={cn(
+        "cui-stepper",
         orientation === "horizontal" ? "flex w-full items-start" : "flex w-full flex-col",
         orientation === "horizontal" && responsive && "@max-md/stepper:flex-col @max-md/stepper:items-stretch",
         className,
@@ -249,9 +251,9 @@ export function StepperList({ className, ...props }: StepperListProps) {
   );
 }
 
-export function StepperItem({ step, disabled = false, invalid = false, className, children, ...props }: StepperItemProps) {
+export function StepperItem({ step, completed, disabled = false, invalid = false, className, children, ...props }: StepperItemProps) {
   const { value, orientation, responsive, baseId } = useStepper();
-  const state = stateForStep(value, step);
+  const state = stateForStep(value, step, completed);
   const contextValue = {
     step,
     state,
@@ -277,7 +279,7 @@ export function StepperItem({ step, disabled = false, invalid = false, className
         data-disabled={disabled ? "true" : undefined}
         data-invalid={invalid ? "true" : undefined}
         aria-current={state === "current" ? "step" : undefined}
-        className={cn("relative", itemLayout(orientation, responsive), className)}
+        className={cn("cui-stepper relative", itemLayout(orientation, responsive), className)}
       >
         {children}
       </li>
@@ -292,8 +294,7 @@ export function StepperTrigger({ disabled: disabledProp, className, onClick, typ
 
   return (
     <button
-      aria-labelledby={renderedIdRefs(renderedIds, [titleId])}
-      aria-describedby={renderedIdRefs(renderedIds, [statusId, descriptionId])}
+      aria-labelledby={props["aria-label"] ? undefined : renderedIdRefs(renderedIds, [statusId, titleId, descriptionId])}
       aria-controls={renderedIdRefs(renderedIds, [contentId])}
       {...props}
       data-control-ui="stepper"
@@ -305,7 +306,7 @@ export function StepperTrigger({ disabled: disabledProp, className, onClick, typ
       disabled={isDisabled}
       aria-current={state === "current" ? "step" : undefined}
       className={cn(
-        "group/stepper-trigger col-span-full row-span-3 row-start-1 grid w-full min-w-0 grid-cols-1 justify-items-center",
+        "cui-stepper group/stepper-trigger col-span-full row-span-3 row-start-1 grid w-full min-w-0 grid-cols-1 justify-items-center",
         orientation === "vertical" && "row-span-2 grid-cols-[var(--cui-stepper-indicator-size)_minmax(0,1fr)] justify-items-stretch",
         orientation === "horizontal" &&
           responsive &&
@@ -334,7 +335,11 @@ export function StepperIndicator({ className, children, ...props }: StepperIndic
       data-slot="indicator"
       data-state={state}
       data-invalid={invalid ? "true" : undefined}
-      className={cn("relative z-1 flex shrink-0 items-center justify-center", partLayout(orientation, responsive, "indicator"), className)}
+      className={cn(
+        "cui-stepper relative z-1 flex shrink-0 items-center justify-center",
+        partLayout(orientation, responsive, "indicator"),
+        className,
+      )}
     >
       <span aria-hidden="true">{indicatorContent}</span>
       <span id={statusId} className="sr-only">
@@ -359,7 +364,7 @@ export function StepperSeparator({ className, ...props }: StepperSeparatorProps)
       data-invalid={invalid ? "true" : undefined}
       aria-hidden="true"
       className={cn(
-        "absolute",
+        "cui-stepper absolute",
         orientation === "horizontal" &&
           "top-[calc(var(--cui-stepper-indicator-size)/2_-_var(--cui-stepper-separator-size)/2)] start-[calc(50%_+_var(--cui-stepper-indicator-size)/2)] end-[calc(var(--cui-stepper-indicator-size)/2_-_50%)]",
         orientation === "vertical" &&
@@ -386,7 +391,7 @@ export function StepperTitle({ className, ...props }: StepperTitleProps) {
       data-slot="title"
       data-orientation={orientation}
       data-responsive={responsive ? "true" : undefined}
-      className={cn("min-w-0", partLayout(orientation, responsive, "title"), className)}
+      className={cn("cui-stepper min-w-0", partLayout(orientation, responsive, "title"), className)}
     />
   );
 }
@@ -404,7 +409,7 @@ export function StepperDescription({ className, ...props }: StepperDescriptionPr
       data-slot="description"
       data-orientation={orientation}
       data-responsive={responsive ? "true" : undefined}
-      className={cn("min-w-0", partLayout(orientation, responsive, "description"), className)}
+      className={cn("cui-stepper min-w-0", partLayout(orientation, responsive, "description"), className)}
     />
   );
 }
@@ -420,6 +425,7 @@ export function StepperContent({ step, keepMounted = true, className, ...props }
 
   return (
     <section
+      aria-labelledby={props["aria-label"] ? undefined : stepPartId(baseId, step, "title")}
       {...props}
       id={contentId}
       data-control-ui="stepper"
@@ -427,8 +433,7 @@ export function StepperContent({ step, keepMounted = true, className, ...props }
       data-slot="content"
       data-state={active ? "active" : "inactive"}
       hidden={hidden}
-      aria-labelledby={stepPartId(baseId, step, "title")}
-      className={className}
+      className={cn("cui-stepper", className)}
     />
   );
 }

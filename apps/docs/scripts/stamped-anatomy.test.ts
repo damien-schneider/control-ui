@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { pairSetKey, stampedAnatomyKeys } from "./stamped-anatomy";
+import { pairSetKey, stampedAnatomyKeys, stampedElements } from "./stamped-anatomy";
 
 describe("stamped anatomy", () => {
   const source = `
@@ -7,7 +7,7 @@ describe("stamped anatomy", () => {
       return <div data-control-family="popup" data-slot="root" data-popup-part={chrome === "standalone" ? "surface" : undefined} />;
     }
   `;
-  const stamped = stampedAnatomyKeys([{ source }]);
+  const stamped = stampedAnatomyKeys(stampedElements([{ source }]));
 
   test("an attribute stamped only on some renders reaches selectors with and without it", () => {
     expect(

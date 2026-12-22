@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="timeline"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="root"]) {
     --cui-timeline-indicator-background: var(--background);
     --cui-timeline-indicator-foreground: var(--muted-foreground);
     --cui-timeline-indicator-size: calc(var(--spacing) * 4);
@@ -15,26 +15,28 @@
     --_timeline-line-height: calc(var(--spacing) * 5);
   }
 
-  :where([data-control-family="timeline"][data-slot="item"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="item"]) {
     grid-template-columns: var(--cui-timeline-indicator-size) minmax(0, 1fr);
     column-gap: calc(var(--spacing) * 3);
+    --_timeline-separator-display: block;
     padding-block-end: var(--cui-timeline-item-padding-block);
   }
 
-  :where([data-control-family="timeline"][data-slot="item"]:last-child) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="item"]:last-child) {
+    --_timeline-separator-display: none;
     padding-block-end: 0;
   }
 
-  :where([data-control-family="timeline"][data-slot="content"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="content"]) {
     gap: calc(var(--spacing) * 1);
   }
 
-  :where([data-control-family="timeline"][data-slot="meta"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="meta"]) {
     margin-block-start: calc(var(--spacing) * 1);
     gap: calc(var(--spacing) * 1.5);
   }
 
-  :where([data-control-family="timeline"][data-slot="indicator"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="indicator"]) {
     inline-size: var(--cui-timeline-indicator-size);
     block-size: var(--cui-timeline-indicator-size);
     margin-block-start: calc((var(--_timeline-line-height) - var(--cui-timeline-indicator-size)) / 2);
@@ -43,36 +45,41 @@
     color: var(--cui-timeline-indicator-foreground);
   }
 
-  :where([data-control-family="timeline"][data-slot="indicator"] svg) {
+  [data-control-family="timeline"]:where([data-slot="indicator"]) :where(svg) {
     flex-shrink: 0;
     inline-size: var(--cui-timeline-indicator-size);
     block-size: var(--cui-timeline-indicator-size);
   }
 
-  :where([data-control-family="timeline"][data-slot="item"][data-state="running"] [data-control-family="timeline"][data-slot="indicator"]) {
+  :where([data-control-family="timeline"][data-slot="item"][data-state="running"])
+    > .cui-timeline:where([data-control-family="timeline"][data-slot="indicator"]) {
     color: var(--cui-timeline-running-foreground);
   }
 
-  :where([data-control-family="timeline"][data-slot="item"][data-state="waiting"] [data-control-family="timeline"][data-slot="indicator"]) {
+  :where([data-control-family="timeline"][data-slot="item"][data-state="waiting"])
+    > .cui-timeline:where([data-control-family="timeline"][data-slot="indicator"]) {
     color: var(--cui-timeline-waiting-foreground);
   }
 
-  :where([data-control-family="timeline"][data-slot="item"][data-state="success"] [data-control-family="timeline"][data-slot="indicator"]) {
+  :where([data-control-family="timeline"][data-slot="item"][data-state="success"])
+    > .cui-timeline:where([data-control-family="timeline"][data-slot="indicator"]) {
     color: var(--cui-timeline-success-foreground);
   }
 
-  :where([data-control-family="timeline"][data-slot="item"][data-state="error"] [data-control-family="timeline"][data-slot="indicator"]) {
+  :where([data-control-family="timeline"][data-slot="item"][data-state="error"])
+    > .cui-timeline:where([data-control-family="timeline"][data-slot="indicator"]) {
     color: var(--cui-timeline-error-foreground);
   }
 
-  :where([data-control-family="timeline"][data-slot="separator"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="separator"]) {
+    display: var(--_timeline-separator-display, block);
     inset-block-start: calc((var(--_timeline-line-height) + var(--cui-timeline-indicator-size)) / 2 + var(--spacing));
     inset-inline-start: calc((var(--cui-timeline-indicator-size) - var(--cui-timeline-separator-inline-size)) / 2);
     inline-size: var(--cui-timeline-separator-inline-size);
     background: var(--cui-timeline-separator-background);
   }
 
-  :where([data-control-family="timeline"][data-slot="title"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="title"]) {
     color: var(--cui-timeline-title-foreground);
     font-size: var(--text-label);
     font-weight: var(--cui-timeline-title-font-weight);
@@ -80,7 +87,7 @@
     text-wrap: balance;
   }
 
-  :where([data-control-family="timeline"][data-slot="description"]) {
+  .cui-timeline:where([data-control-family="timeline"][data-slot="description"]) {
     color: var(--muted-foreground);
     font-size: var(--text-label);
     line-height: var(--_timeline-line-height);
@@ -143,7 +150,7 @@
 }
 
 @property --cui-timeline-title-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }

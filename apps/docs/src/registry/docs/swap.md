@@ -17,6 +17,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `merge-refs`
 
 ## Exports
 
@@ -35,6 +36,14 @@ Render every state once; change only the Swap value.
 </Swap>
 ```
 
+### Changing label
+
+Pass one string as children; each new string crosses with the one before it.
+
+```tsx
+<SwapText />
+```
+
 ## Usage
 
 ```tsx
@@ -45,7 +54,7 @@ import { useEffect, useState } from "react";
 import { useCopyToClipboard } from "@/components/control-ui/hooks/use-copy-to-clipboard";
 import { Button } from "@/components/control-ui/ui/button";
 import { Spinner } from "@/components/control-ui/ui/spinner";
-import { Swap, SwapItem } from "@/components/control-ui/ui/swap";
+import { Swap, SwapItem, SwapText } from "@/components/control-ui/ui/swap";
 
 type RunState = "idle" | "running" | "done";
 
@@ -66,6 +75,7 @@ function useRunDemo() {
 export function PrimitiveSwapExample() {
   const { status, handleCopy } = useCopyToClipboard({ text: "npx shadcn@latest add @control-ui/swap" });
   const { state, run } = useRunDemo();
+  const [following, setFollowing] = useState(false);
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -97,6 +107,9 @@ export function PrimitiveSwapExample() {
           </SwapItem>
         </Swap>
       </Button>
+      <Button variant="ghost" size="sm" onClick={() => setFollowing(!following)}>
+        <SwapText>{following ? "Following this run" : "Follow"}</SwapText>
+      </Button>
     </div>
   );
 }
@@ -104,7 +117,7 @@ export function PrimitiveSwapExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `swap`
   - `item`: `data-state` (`active` | `exiting` | `inactive`)

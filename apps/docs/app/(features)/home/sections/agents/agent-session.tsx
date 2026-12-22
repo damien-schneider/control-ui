@@ -45,7 +45,7 @@ function SessionStepItem({ step, number }: { step: SessionStep; number: number }
 
 export function AgentSession({ script }: { script: AgentSessionScript }) {
   return (
-    <DarkScope className="@container/session min-w-0">
+    <DarkScope className="@container/session min-w-0 rounded-panel bg-background">
       <RevealOnView className="home-agents-session">
         <figure aria-label="Example agent session" className="min-w-0">
           <Card variant="sectioned">

@@ -53,6 +53,8 @@ export type ModelSwitcherProps = Omit<ButtonProps, "children" | "value" | "defau
   label?: string;
   searchLabel?: string;
   emptyMessage?: string;
+  /** Heads the models whose maker can't be read from their id or provider. */
+  otherMakersLabel?: string;
   /** Submits the selected model with the surrounding form. */
   name?: string;
   form?: string;
@@ -84,14 +86,20 @@ function resolveModel(option: ModelOption): ResolvedModel {
   return { ...option, label: option.label ?? identity.name, lab: identity.lab, icon: option.icon === undefined ? logo : option.icon };
 }
 
-const makerName = (lab: string | undefined) => (lab ? (PROVIDER_MARKS[lab]?.name ?? lab) : "Other");
+const makerName = (lab: string | undefined, otherMakersLabel: string) => (lab ? (PROVIDER_MARKS[lab]?.name ?? lab) : otherMakersLabel);
 
 /** Headings only pay off when a maker has several models; one model per maker reads fine as a flat list. */
-function groupByMaker(options: readonly ResolvedModel[]) {
+function groupByMaker(options: readonly ResolvedModel[], otherMakersLabel: string) {
   const groups = new Map<string | undefined, ResolvedModel[]>();
-  for (const option of options) groups.set(option.lab, [...(groups.get(option.lab) ?? []), option]);
+  for (const option of options) {
+    const group = groups.get(option.lab);
+    if (group) group.push(option);
+    else groups.set(option.lab, [option]);
+  }
   const grouped = groups.size > 1 && [...groups.values()].some((group) => group.length > 1);
-  return grouped ? [...groups].map(([lab, models]) => ({ heading: makerName(lab), models })) : [{ heading: undefined, models: options }];
+  return grouped
+    ? [...groups].map(([lab, models]) => ({ heading: makerName(lab, otherMakersLabel), models }))
+    : [{ heading: undefined, models: options }];
 }
 
 const words = (text: string) =>
@@ -108,7 +116,13 @@ function matchModel(value: string, search: string, keywords?: string[]) {
 
 function OptionIcon({ icon }: { icon: ReactNode }) {
   return icon ? (
-    <span aria-hidden="true" data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="logo">
+    <span
+      aria-hidden="true"
+      data-control-ui="model-switcher"
+      data-control-family="model-switcher"
+      className="cui-model-switcher"
+      data-slot="logo"
+    >
       {icon}
     </span>
   ) : null;
@@ -135,6 +149,7 @@ function ModelSwitcherChevronIcon(props: SkinIconProps) {
 type ModelCommandProps = {
   label: string;
   emptyMessage: string;
+  otherMakersLabel: string;
   options: ResolvedModel[];
   selected: string | undefined;
   search: RefObject<HTMLInputElement | null>;
@@ -142,14 +157,14 @@ type ModelCommandProps = {
   onPick: (value: string) => void;
 };
 
-function ModelCommand({ label, emptyMessage, options, selected, search, divided, onPick }: ModelCommandProps) {
+function ModelCommand({ label, emptyMessage, otherMakersLabel, options, selected, search, divided, onPick }: ModelCommandProps) {
   const CheckGlyph = useSkinIcon("check", ModelSwitcherCheckIcon);
   return (
     <Command chrome="embedded" label={label} filter={matchModel}>
       <CommandInput ref={search} placeholder={`${label}…`} />
       <CommandList>
         <CommandEmpty title={emptyMessage} />
-        {groupByMaker(options).map((group) => (
+        {groupByMaker(options, otherMakersLabel).map((group) => (
           <CommandGroup key={group.heading ?? "models"} heading={group.heading}>
             {group.models.map((option) => {
               const current = option.value === selected;
@@ -157,18 +172,29 @@ function ModelCommand({ label, emptyMessage, options, selected, search, divided,
                 <CommandItem
                   key={option.value}
                   value={option.value}
-                  keywords={[option.label, makerName(option.lab)]}
+                  keywords={[option.label, makerName(option.lab, otherMakersLabel)]}
                   data-current={current ? "" : undefined}
                   onSelect={() => onPick(option.value)}
                 >
                   <OptionIcon icon={option.icon} />
                   <span className="min-w-0 flex-1 truncate">{option.label}</span>
                   {option.hint ? (
-                    <span data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="hint">
+                    <span
+                      data-control-ui="model-switcher"
+                      data-control-family="model-switcher"
+                      className="cui-model-switcher"
+                      data-slot="hint"
+                    >
                       {option.hint}
                     </span>
                   ) : null}
-                  <span aria-hidden="true" data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="check">
+                  <span
+                    aria-hidden="true"
+                    data-control-ui="model-switcher"
+                    data-control-family="model-switcher"
+                    className="cui-model-switcher"
+                    data-slot="check"
+                  >
                     <CheckGlyph aria-hidden="true" />
                   </span>
                 </CommandItem>
@@ -194,6 +220,7 @@ export function ModelSwitcher({
   label = "Model",
   searchLabel = "Search models",
   emptyMessage = "No models found",
+  otherMakersLabel = "Other",
   name,
   form,
   thinking,
@@ -209,9 +236,9 @@ export function ModelSwitcher({
   const thinkingLabel = thinking?.label ?? "Thinking";
   const model = options.find((option) => option.value === selected);
   const levelOption = thinking?.levels.find((option) => option.value === level);
-  const accessibleName = [`${label}: ${model?.label ?? "none"}`, levelOption ? `${thinkingLabel}: ${levelOption.label}` : null]
-    .filter(Boolean)
-    .join(", ");
+  // The words on the trigger stay together in its name, so voice control finds the button by what it shows.
+  const shownText = [model?.label, levelOption?.label].filter(Boolean).join(" ");
+  const accessibleName = shownText ? `${label}: ${shownText}` : label;
 
   return (
     <>
@@ -222,27 +249,52 @@ export function ModelSwitcher({
           className={cn("max-w-72 min-w-0 shrink gap-1.5", className)}
           aria-label={ariaLabelledby ? undefined : accessibleName}
           aria-labelledby={ariaLabelledby}
+          aria-description={levelOption ? `${thinkingLabel}: ${levelOption.label}` : undefined}
           {...props}
         >
           <OptionIcon icon={model?.icon} />
-          <span data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="value" className="truncate">
+          <span
+            data-control-ui="model-switcher"
+            data-control-family="model-switcher"
+            data-slot="value"
+            className="cui-model-switcher truncate"
+          >
             {model?.label ?? label}
-          </span>
+          </span>{" "}
           {thinking && levelOption ? <ThinkingLevelBrain depth={levelFill(thinking.levels, levelOption.value)} /> : null}
           {levelOption ? (
-            <span data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="level">
+            <span data-control-ui="model-switcher" data-control-family="model-switcher" className="cui-model-switcher" data-slot="level">
               {levelOption.label}
             </span>
           ) : null}
-          <span aria-hidden="true" data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="chevron">
+          <span
+            aria-hidden="true"
+            data-control-ui="model-switcher"
+            data-control-family="model-switcher"
+            className="cui-model-switcher"
+            data-slot="chevron"
+          >
             <ChevronDownGlyph aria-hidden="true" />
           </span>
         </PopoverTrigger>
-        <PopoverContent side="top" align="end" padding="none" initialFocus={search} className="w-[min(20rem,calc(100vw-2rem))]">
-          <div data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="panel" className="flex flex-col">
+        <PopoverContent
+          aria-label={label}
+          side="top"
+          align="end"
+          padding="none"
+          initialFocus={search}
+          className="w-[min(20rem,calc(100vw-2rem))]"
+        >
+          <div
+            data-control-ui="model-switcher"
+            data-control-family="model-switcher"
+            data-slot="panel"
+            className="cui-model-switcher flex flex-col"
+          >
             <ModelCommand
               label={searchLabel}
               emptyMessage={emptyMessage}
+              otherMakersLabel={otherMakersLabel}
               options={options}
               selected={selected}
               search={search}
@@ -253,15 +305,20 @@ export function ModelSwitcher({
               }}
             />
             {thinking ? (
-              <div data-control-ui="model-switcher" data-control-family="model-switcher" data-slot="settings">
+              <div
+                data-control-ui="model-switcher"
+                data-control-family="model-switcher"
+                className="cui-model-switcher"
+                data-slot="settings"
+              >
                 <ThinkingLevelRamp label={thinkingLabel} levels={thinking.levels} value={level} onValueChange={pickLevel} />
               </div>
             ) : null}
           </div>
         </PopoverContent>
       </Popover>
-      {name && selected ? <input type="hidden" name={name} form={form} value={selected} /> : null}
-      {thinking?.name && level ? <input type="hidden" name={thinking.name} form={form} value={level} /> : null}
+      {name && selected ? <input type="hidden" name={name} form={form} value={selected} disabled={disabled} /> : null}
+      {thinking?.name && level ? <input type="hidden" name={thinking.name} form={form} value={level} disabled={disabled} /> : null}
     </>
   );
 }

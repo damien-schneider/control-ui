@@ -1,5 +1,6 @@
 import type { ComponentProps, CSSProperties } from "react";
 import type { SkeletonKnobStyle } from "@/components/control-ui/knob-contracts/skeleton-knobs";
+import { cn } from "@/components/control-ui/lib/cn";
 
 export const skeletonVariants = ["shimmer", "pulse", "none"] as const;
 
@@ -24,7 +25,7 @@ export function Skeleton({ variant = "shimmer", shape = "default", className, ..
       data-slot="root"
       data-variant={variant}
       data-shape={shape}
-      className={className}
+      className={cn("cui-skeleton", className)}
       {...props}
     />
   );

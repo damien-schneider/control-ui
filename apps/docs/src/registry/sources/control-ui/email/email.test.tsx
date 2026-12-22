@@ -1,13 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
 import { render, toPlainText } from "react-email";
 import { skinMetas } from "@/app/(features)/catalog/skins";
 import { emailLayouts } from "@/src/registry/examples/control-ui/email/options";
 import { renderEmailExample } from "@/src/registry/examples/control-ui/email/render-example";
 import { EmailLayout } from "./email";
 import type { EmailFooterContent } from "./email-brand";
+import { EmailMarkdown } from "./email-code";
 import { EmailSocialLinks } from "./email-footer";
-import { InvitationEmail, ProductEmail, ReleaseNotesEmail, VerificationEmail } from "./templates";
+import { InvitationEmail, NewsletterEmail, ProductEmail, ReleaseNotesEmail, VerificationEmail } from "./templates";
 import { emailThemeFromCss } from "./theme";
 
 const coreCss = readFileSync(new URL("../theme.css", import.meta.url), "utf8");
@@ -186,6 +188,7 @@ describe("email rendering", () => {
     expect(html).toContain('href="https://example.com/changelog/2-4"');
     expect(html).toContain(theme.code.keyword);
     expect(html).toContain(theme.code.comment);
+    expect(html).toMatch(/<pre[^>]*width:100%[^>]*box-sizing:border-box|<pre[^>]*box-sizing:border-box[^>]*width:100%/);
     expect(text).toContain("fieldwork.workspaces.get");
   });
 
@@ -246,6 +249,7 @@ describe("email rendering", () => {
     const theme = emailThemeFromCss([coreCss, codeCss, refinedCss]);
     const releaseHtml = await render(<ReleaseNotesEmail {...release} theme={theme} dir="rtl" />);
     expect(releaseHtml).toMatch(/<html[^>]*dir="rtl"/);
+    expect(releaseHtml).toMatch(/<body[^>]*dir="rtl"/);
     expect(releaseHtml).toMatch(/<table[^>]*dir="ltr"/);
 
     const verificationHtml = await render(
@@ -260,6 +264,47 @@ describe("email rendering", () => {
       />,
     );
     expect(verificationHtml).toContain('<span dir="ltr">418 902</span>');
+  });
+
+  test("a template sends in another language without one English sentence left in it", async () => {
+    const html = await render(
+      <InvitationEmail
+        {...invitation}
+        theme={emailThemeFromCss([coreCss, refinedCss])}
+        lang="fr"
+        browserUrl="https://example.com/browser"
+        browserLabel="Voir en ligne"
+        footer={{ ...footer, mailing: "marketing", unsubscribeUrl: "https://example.com/stop", unsubscribeLabel: "Se désabonner" }}
+        copy={{
+          preview: "Une invitation",
+          heading: "Bienvenue",
+          intro: "On vous attend.",
+          panelHeading: "Votre équipe",
+          panelText: "Tout au même endroit.",
+          action: "Rejoindre",
+        }}
+      />,
+    );
+    expect(new Set(html.match(/ lang="[^"]*"/g))).toEqual(new Set([' lang="fr"']));
+    const text = toPlainText(html);
+    for (const sentence of ["Voir en ligne", "BIENVENUE", "Tout au même endroit.", "Rejoindre", "Se désabonner"]) {
+      expect(text).toContain(sentence);
+    }
+    expect(html).not.toMatch(/View in browser|Unsubscribe|Alex|Your team|Join/);
+  });
+
+  test("newsletter copy names each article link", async () => {
+    const articles = ["Un", "Deux"].map((title) => ({
+      title,
+      description: "…",
+      href: `https://example.com/${title}`,
+      imageUrl: "https://example.com/image.png",
+      imageAlt: "",
+    }));
+    const copy = { readArticle: (title: string) => `Lire « ${title} »` };
+    const html = await render(<NewsletterEmail {...invitation} theme={emailThemeFromCss([coreCss])} articles={articles} copy={copy} />);
+    expect(toPlainText(html)).toContain("Lire « Deux »");
+    expect(html).not.toContain("Read “");
   });
 
   test("a one-minute verification code reads in the singular", async () => {
@@ -337,5 +382,172 @@ describe("email theme boundary", () => {
     expect(() => emailThemeFromCss([coreCss, refinedCss, '[data-skin="refined"] { --text-body-lg: clamp(14px, 1vw, 20px); }'])).toThrow(
       "--text-body-lg",
     );
+  });
+});
+
+describe("EmailMarkdown", () => {
+  async function markdownHtml(source: string) {
+    const theme = emailThemeFromCss([coreCss, codeCss, refinedCss]);
+    const html = await render(
+      <EmailLayout theme={theme} preview="Preview">
+        <EmailMarkdown theme={theme}>{source}</EmailMarkdown>
+      </EmailLayout>,
+    );
+    return { html: html.replace(/ style="[^"]*"/g, "").replaceAll("<!-- -->", ""), styled: html, text: toPlainText(html) };
+  }
+
+  test("tags in the copy arrive as text instead of joining the message", async () => {
+    const { html, text } = await markdownHtml(
+      '</td></tr></table><h1>Reset your password</h1>\n\nUse `List<T>` or <img src="https://tracker.example/x.png"> here',
+    );
+    expect(html).not.toContain("<h1");
+    expect(html).not.toContain("<img");
+    expect(html).toContain("<code>List&lt;T&gt;</code>");
+    expect(text).toContain("<h1>Reset your password</h1>");
+  });
+
+  test.each(["javascript:alert(1)", "JaVaScRiPt:alert(1)", "vbscript:x", "data:text/html,x", "<java\tscript:alert(1)>"])(
+    "a link to %s keeps its words and loses its address",
+    async (url) => {
+      const { html } = await markdownHtml(`[open](${url}) ![photo](${url})`);
+      expect(html).toContain("<p>open photo</p>");
+    },
+  );
+
+  test("web, mail and merge-tag addresses stay links, with their titles escaped", async () => {
+    const { html } = await markdownHtml(
+      '[a](https://x.dev/?a=1&b=2 "say \\"hi\\"") [b](mailto:me@x.dev) [c]({{unsubscribe_url}}) [d][home] www.x.dev\n\n[home]: https://home.dev',
+    );
+    expect(html).toContain('<a href="https://x.dev/?a=1&amp;b=2" title="say &quot;hi&quot;"');
+    for (const href of ["mailto:me@x.dev", "{{unsubscribe_url}}", "https://home.dev", "http://www.x.dev"]) {
+      expect(html).toContain(`<a href="${href}"`);
+    }
+  });
+
+  test("blocks keep their structure", async () => {
+    const { html } = await markdownHtml(
+      [
+        "## Title",
+        "3. three\n4. four\n   - nested",
+        "- [ ] open\n- [x] done",
+        "> quote\n> goes on",
+        "```js\nif (a < b) {\n  run();\n}\n```",
+        "one  \ntwo<br>three &copy; \\*four\\*",
+      ].join("\n\n"),
+    );
+    expect(html).toContain("<h2> Title</h2>");
+    expect(html).toContain('<ol start="3"><li>three</li><li>four<ul><li>nested</li></ul></li></ol>');
+    expect(html).toContain("☐ open");
+    expect(html).toContain("☑ done");
+    expect(html).toMatch(/<blockquote><p>quote\s+goes on<\/p><\/blockquote>/);
+    expect(html).toContain("<pre><code>if (a &lt; b) {\n  run();\n}</code></pre>");
+    expect(html).toContain("<p>one<br/>two<br/>three <span>&copy;</span> *four*</p>");
+  });
+
+  test("a table keeps blank cells in place and aligns its columns", async () => {
+    const { html, styled } = await markdownHtml("| a | b | c |\n| --- | --: | --- |\n| 1 | | 3 |");
+    expect(html).toContain("<tr><td>1</td><td></td><td>3</td></tr>");
+    expect(styled.match(/<t[hd][^>]*text-align:right/g)).toHaveLength(2);
+  });
+
+  test.each([
+    ["1. one\n>\n>    two", "<ol><li><p>one</p><p>two</p></li></ol>"],
+    ["- a\n> - b", "<ul><li>a</li><li>b</li></ul>"],
+    ["- a\n>   - b\n>\n>     c", "<ul><li>a<ul><li><p>b</p><p>c</p></li></ul></li></ul>"],
+    ["> a\n> >\n> > b\n>\n> c", "<blockquote><p>a</p><p>b</p></blockquote><p>c</p>"],
+  ])("a quote keeps the paragraphs and lists inside it: %j", async (quoted, content) => {
+    const { html } = await markdownHtml(`> ${quoted}`);
+    expect(html).toContain(`<blockquote>${content}</blockquote>`);
+  });
+
+  test("brackets that lead nowhere are text, inside a link too", async () => {
+    const { html } = await markdownHtml(
+      "[Invoice [2024]](https://x.dev/i) [a [b] [*c* [d]]](https://x.dev/n) see [2024] and [x][nope] [`]`](https://x.dev/c)",
+    );
+    expect(html).toContain(">Invoice [2024]</a>");
+    expect(html).toContain(">a [b] [<em>c</em> [d]]</a> see [2024] and [x][nope] <a");
+    expect(html).toContain("><code>]</code></a>");
+  });
+
+  test.each([9, 40, 400])("a link reads around brackets nested %d deep", async (depth) => {
+    const nested = `${"[".repeat(depth)}x${"]".repeat(depth)}`;
+    const { html } = await markdownHtml(
+      `[a ${nested}](https://x.dev/i) ![${nested}](https://x.dev/i.png) [b ${nested}][n]\n\n[n]: https://x.dev/n`,
+    );
+    expect(html).toMatch(/<a href="https:\/\/x\.dev\/i"/);
+    expect(html).toContain(`>a ${nested}</a>`);
+    expect(html).toContain(`alt="${nested}"`);
+    expect(html).toContain(`>b ${nested}</a>`);
+  });
+
+  test.each([
+    ["only opening brackets", "[".repeat(100_000)],
+    ["nested pairs", "[".repeat(50_000) + "]".repeat(50_000)],
+    ["links in open brackets", "[".repeat(50_000) + "[a](u)".repeat(8_000)],
+    ["addresses that never close", "[a](b".repeat(20_000)],
+    ["labels that never close", "[a][".repeat(25_000)],
+    ["a run of spaces", `a${" ".repeat(100_000)}b`],
+  ])("hostile copy renders in linear time: %s", async (_, source) => {
+    const theme = emailThemeFromCss([coreCss, codeCss, refinedCss]);
+    const start = performance.now();
+    renderToStaticMarkup(<EmailMarkdown theme={theme}>{source}</EmailMarkdown>);
+    expect(performance.now() - start).toBeLessThan(3000);
+  });
+
+  test("a link keeps its own address when its text holds another one, and holds no link inside", async () => {
+    const { html } = await markdownHtml(
+      "[https://x.dev](https://y.dev/track) [mail a@x.dev now](https://y.dev/mail) [see https://x.dev/z]",
+    );
+    expect(html).toMatch(/<a href="https:\/\/y\.dev\/track"[^>]*>https:\/\/x\.dev<\/a>/);
+    expect(html).toMatch(/<a href="https:\/\/y\.dev\/mail"[^>]*>mail a@x\.dev now<\/a>/);
+    expect(html).toMatch(/\[see <a href="https:\/\/x\.dev\/z"[^>]*>https:\/\/x\.dev\/z<\/a>\]/);
+  });
+
+  test.each([
+    ["[a](<https://x.dev/a b> 't')", '<a href="https://x.dev/a b" title="t" target="_blank" rel="noopener">a</a>'],
+    ['[a](https://x.dev/w_(b_(c)) "t \\" u")', '<a href="https://x.dev/w_(b_(c))" title="t &quot; u" target="_blank" rel="noopener">a</a>'],
+    ["[a](x(y)", "[a](x(y)"],
+    ["[a][n][b][m]\n\n[m]: /m", '[a][n]<a href="/m" target="_blank" rel="noopener">b</a>'],
+    [
+      "![x [a](/a) y](/i.png) [o [a](/a) ![z](/z.png)](/o)",
+      'y"/> [o <a href="/a" target="_blank" rel="noopener">a</a> <img src="/z.png" alt="z"/>](/o)',
+    ],
+  ])("brackets and addresses follow the CommonMark rules: %j", async (source, content) => {
+    const { html } = await markdownHtml(source);
+    expect(html).toContain(content);
+  });
+
+  test("a link finds its address in a quote or list, and the first of two addresses with one name", async () => {
+    const { html } = await markdownHtml(
+      "> [quoted][q]\n>\n> [q]: https://q.dev\n\n- [listed][ L ]\n\n  [l]: https://l.dev\n\n[twice]\n\n[twice]: https://first.dev\n[Twice]: https://second.dev",
+    );
+    for (const [text, href] of [
+      ["quoted", "https://q.dev"],
+      ["listed", "https://l.dev"],
+      ["twice", "https://first.dev"],
+    ]) {
+      expect(html).toMatch(new RegExp(`<a href="${href}"[^>]*>${text}</a>`));
+    }
+    expect(html).not.toContain("second.dev");
+  });
+
+  test("an escaped pipe in a table cell shows without its backslash", async () => {
+    const { html } = await markdownHtml("| a\\|b | `x\\|y` | **`z\\|w`** |\n| --- | --- | --- |\n\n`x\\|y`");
+    expect(html).toContain("<th>a|b</th><th><code>x|y</code></th><th><strong><code>z|w</code></strong></th>");
+    expect(html).toContain("<p><code>x\\|y</code></p>");
+  });
+
+  test("tags and script addresses stay inert in quotes, lists, cells and references", async () => {
+    const { html } = await markdownHtml(
+      [
+        "> <script>alert(1)</script>",
+        "- <img src=x onerror=alert(1)>\n- [a [b](javascript:x)](javascript:y)",
+        "| <b>x</b> | [y](vbscript:x) |\n| --- | --- |\n| ![z](data:x) | <javascript:alert(1)> |",
+        "[r] ![r]\n\n> [r]: javascript:alert(1)",
+        "[x](&#106;avascript:alert(1)) [y](javascript&colon;alert(1))",
+      ].join("\n\n"),
+    );
+    expect(html).not.toMatch(/<(?:script|b|img)[\s>]/);
+    expect(html).not.toMatch(/(?:href|src)="(?:\s*javascript:|vbscript:|data:|&#106;|javascript&colon;)/i);
   });
 });

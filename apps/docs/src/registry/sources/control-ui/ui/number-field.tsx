@@ -1,8 +1,9 @@
 "use client";
 
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
+import type { ComponentProps, CSSProperties, Ref } from "react";
 import { createContext, useContext } from "react";
+import { knobOverrides } from "@/components/control-ui/control-props";
 import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/field-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
@@ -32,7 +33,7 @@ export type NumberFieldChangeEventDetails = {
   trigger?: Element | undefined;
 };
 
-export type NumberFieldProps = {
+export type NumberFieldProps = Omit<ComponentProps<"div">, "defaultValue" | "onChange" | "style"> & {
   size?: ControlSize;
   value?: number | null;
   defaultValue?: number;
@@ -53,11 +54,8 @@ export type NumberFieldProps = {
   required?: boolean;
   name?: string;
   form?: string;
-  id?: string;
   inputRef?: Ref<HTMLInputElement>;
-  className?: string;
   style?: CSSProperties & FieldKnobStyle;
-  children?: ReactNode;
 };
 
 export type NumberFieldGroupProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & FieldKnobStyle };
@@ -75,12 +73,12 @@ export type NumberFieldScrubAreaProps = ComponentProps<"span"> & {
 } & { style?: CSSProperties & FieldKnobStyle };
 
 // Group carries surface and Input stays transparent, so stepper and field fuse into one joined segment.
-// `size` lives on Root and reaches Group through context, so one prop resizes whole unit.
-const NumberFieldSizeContext = createContext<ControlSize>("md");
+// `size` and the knobs live on Root and reach Group through context, so one prop restyles whole unit.
+const NumberFieldContext = createContext<{ size: ControlSize; knobs?: CSSProperties }>({ size: "md" });
 
-export function NumberField({ size = "md", value, defaultValue, className, children, ...props }: NumberFieldProps) {
+export function NumberField({ size = "md", value, defaultValue, className, style, children, ...props }: NumberFieldProps) {
   return (
-    <NumberFieldSizeContext.Provider value={size}>
+    <NumberFieldContext.Provider value={{ size, knobs: knobOverrides(style) }}>
       {/* explicit, never spread — Base UI decides controlled-ness from value !== undefined on first render */}
       <NumberFieldPrimitive.Root
         data-control-ui="number-field"
@@ -89,40 +87,29 @@ export function NumberField({ size = "md", value, defaultValue, className, child
         data-slot="root"
         value={value}
         defaultValue={defaultValue}
-        className={cn("flex flex-col items-start gap-1.5", className)}
+        className={cn("cui-field flex flex-col items-start gap-1.5", className)}
+        style={style}
         {...props}
       >
         {children}
       </NumberFieldPrimitive.Root>
-    </NumberFieldSizeContext.Provider>
+    </NumberFieldContext.Provider>
   );
 }
 
-export function NumberFieldGroup({ className, children, ...props }: NumberFieldGroupProps) {
-  const size = useContext(NumberFieldSizeContext);
-  if (useIsInsideInputGroup()) {
-    return (
-      <NumberFieldPrimitive.Group
-        data-control-ui="number-field"
-        data-field-kind="number-field"
-        data-slot="group"
-        data-control-family="field"
-        className={cn("inline-flex items-stretch overflow-hidden", className)}
-        {...props}
-      >
-        {children}
-      </NumberFieldPrimitive.Group>
-    );
-  }
+export function NumberFieldGroup({ className, style, children, ...props }: NumberFieldGroupProps) {
+  const { size, knobs } = useContext(NumberFieldContext);
+  const insideInputGroup = useIsInsideInputGroup();
   return (
     <NumberFieldPrimitive.Group
       data-control-ui="number-field"
       data-field-kind="number-field"
       data-slot="group"
-      data-control="true"
+      data-control={insideInputGroup ? undefined : "true"}
       data-control-family="field"
-      data-size={size}
-      className={cn("inline-flex items-stretch overflow-hidden", className)}
+      data-size={insideInputGroup ? undefined : size}
+      className={cn("cui-field inline-flex items-stretch overflow-hidden", className)}
+      style={{ ...knobs, ...style }}
       {...props}
     >
       {children}
@@ -139,7 +126,7 @@ export function NumberFieldInput({ ref, className, ...props }: NumberFieldInputP
       data-control-family="field"
       data-field-kind="number-field"
       data-slot="input"
-      className={cn("h-full min-w-0 flex-1", className)}
+      className={cn("cui-field h-full min-w-0 flex-1", className)}
       {...props}
     />
   );
@@ -155,7 +142,7 @@ export function NumberFieldDecrement({ className, children, ...props }: NumberFi
       data-slot="decrement"
       aria-label="Decrease"
       className={cn(
-        "flex aspect-square h-full shrink-0 select-none items-center justify-center data-[readonly]:pointer-events-none",
+        "cui-field flex aspect-square h-full shrink-0 select-none items-center justify-center data-[readonly]:pointer-events-none",
         className,
       )}
       {...props}
@@ -175,7 +162,7 @@ export function NumberFieldIncrement({ className, children, ...props }: NumberFi
       data-slot="increment"
       aria-label="Increase"
       className={cn(
-        "flex aspect-square h-full shrink-0 select-none items-center justify-center data-[readonly]:pointer-events-none",
+        "cui-field flex aspect-square h-full shrink-0 select-none items-center justify-center data-[readonly]:pointer-events-none",
         className,
       )}
       {...props}
@@ -196,7 +183,7 @@ export function NumberFieldScrubArea({ className, children, direction = "horizon
       data-slot="scrub-area"
       direction={direction}
       className={cn(
-        "inline-flex shrink-0 select-none items-center [&>svg]:shrink-0",
+        "cui-field inline-flex max-w-full shrink-0 select-none items-center [&>svg]:shrink-0",
         vertical ? "cursor-ns-resize" : "cursor-ew-resize",
         className,
       )}
@@ -206,6 +193,7 @@ export function NumberFieldScrubArea({ className, children, direction = "horizon
       <NumberFieldPrimitive.ScrubAreaCursor
         data-control-ui="number-field"
         data-control-family="field"
+        className="cui-field"
         data-field-kind="number-field"
         data-slot="scrub-cursor"
       >
@@ -242,7 +230,7 @@ function CursorGrowIcon({ vertical }: { vertical: boolean }) {
       height="14"
       viewBox="0 0 24 14"
       fill="currentColor"
-      className={vertical ? "block rotate-90" : "block"}
+      className={cn("cui-field", vertical ? "block rotate-90" : "block")}
       aria-hidden="true"
     >
       <path d="M19.5 5.5 6.5 5.52V2L1 7l5.5 5V8.5h13V12L25 7l-5.5-5v3.5Z" />

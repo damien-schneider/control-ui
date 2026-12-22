@@ -3,6 +3,7 @@
 import { useRender } from "@base-ui/react/use-render";
 import type { Extension } from "@codemirror/state";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { cn } from "@/components/control-ui/lib/cn";
 import { useMarkdownEditor } from "./markdown-editor/context";
 import { MarkdownEditorDragHandle } from "./markdown-editor/drag/drag-handle";
 import { createLiveEditor, type LiveEditor } from "./markdown-editor/live/live-engine";
@@ -50,15 +51,22 @@ export function MarkdownEditor({ extensions = [], isUrlAllowed: urlPolicy = pers
   );
 }
 
-export function MarkdownEditorContent({ label, placeholder, autoFocus = false, ref, ...props }: MarkdownEditorContentProps) {
+export function MarkdownEditorContent({ label, placeholder, autoFocus = false, className, ref, ...props }: MarkdownEditorContentProps) {
   const container = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const { live, tasks } = useLiveEditor();
   const { disabled, readOnly, source } = useMarkdownEditor();
+  const standInFocused = useRef(false);
   const content = useRender({
     ref: [container, ref ?? null],
     render: (
-      <div data-control-ui="markdown-editor" data-control-family="markdown-editor" data-slot="content" {...props}>
+      <div
+        data-control-ui="markdown-editor"
+        data-control-family="markdown-editor"
+        data-slot="content"
+        className={cn("cui-markdown-editor", className)}
+        {...props}
+      >
         <div ref={host} />
         <MarkdownEditorDragHandle container={container} />
         <MarkdownEditorTableControls container={container} />
@@ -96,9 +104,23 @@ export function MarkdownEditorContent({ label, placeholder, autoFocus = false, r
   }, [live, source]);
 
   useEffect(() => {
-    if (live && autoFocus && !disabled) live.focusEnd();
+    if (!live || disabled) return;
+    if (autoFocus || standInFocused.current) live.focusEnd();
+    standInFocused.current = false;
   }, [live, autoFocus, disabled]);
 
-  if (!live) return <MarkdownEditorSourceView ref={ref} label={label} placeholder={placeholder} autoFocus={autoFocus} {...props} />;
+  if (!live)
+    return (
+      <MarkdownEditorSourceView
+        ref={ref}
+        label={label}
+        placeholder={placeholder}
+        autoFocus={autoFocus}
+        onLeave={(focused) => {
+          standInFocused.current = focused;
+        }}
+        {...props}
+      />
+    );
   return content;
 }

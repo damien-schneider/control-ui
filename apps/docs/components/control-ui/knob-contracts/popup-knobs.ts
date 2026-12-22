@@ -8,6 +8,8 @@ export const popupKnobs = [
   "--cui-popup-description-foreground",
   "--cui-popup-description-font-size",
   "--cui-popup-close-inset",
+  "--cui-popup-handle-background",
+  "--cui-popup-handle-radius",
   "--cui-popup-item-inset",
   "--cui-popup-label-padding-block",
   "--cui-popup-label-padding-inline",

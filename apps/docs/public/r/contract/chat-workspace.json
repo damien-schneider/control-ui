@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "chat-workspace",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "chat-workspace"
   ],
@@ -52,13 +52,13 @@
       "name": "--cui-chat-workspace-radius",
       "syntax": "<length-percentage>",
       "initialValue": "0px",
-      "defaultValue": "max(\n      var(--radius-panel),\n      calc(var(--radius-composer) + var(--composer-padding) + var(--cui-chat-workspace-border-width))\n    )"
+      "defaultValue": "max(\n      var(--radius-panel),\n      calc(\n        var(--radius-composer) +\n        clamp(0px, var(--radius-composer) * 1000, var(--composer-padding) + var(--cui-chat-workspace-border-width))\n      )\n    )"
     },
     {
       "name": "--cui-chat-workspace-shadow",
       "syntax": "*",
       "initialValue": "",
-      "defaultValue": "var(--shadow-pop)"
+      "defaultValue": "var(--shadow-md)"
     },
     {
       "name": "--cui-chat-workspace-handle-background",
@@ -143,6 +143,8 @@
     }
   },
   "adornments": {},
-  "uncovered": [],
+  "uncovered": [
+    "--cui-chat-workspace-handle-background"
+  ],
   "contrast": "/r/contract/chat-workspace.contrast.json"
 }

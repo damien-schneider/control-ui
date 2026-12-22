@@ -25,6 +25,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `core`
 - `input`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `number-field`
 - `select`
 - `surface-variants`
@@ -36,16 +38,16 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/knob-contracts/color-picker-knobs`: `colorPickerKnobs`, types `ColorPickerKnobStyle`
 - `@/components/control-ui/knob-contracts/gradient-editor-knobs`: `gradientEditorKnobs`, types `GradientEditorKnobStyle`
 - `@/components/control-ui/knob-contracts/popup-knobs`: `popupKnobs`, types `PopupKnobStyle`
-- `@/components/control-ui/lib/color`: `hsvaToRgba`, `rgbaToHsva`, `hsvaToHsla`, `hslaToHsva`, `rgbaToHsla`, `hslaToRgba`, `hsvaToOklcha`, `oklchaToHsva`, `hexToRgba`, `rgbaToHex`, `formatColor`, `parseColor`, `preserveAchromatic`, `getChannels`, `setChannel`, `pointToSaturationValue`, `pointToHueSat`, types `Hsva`, `Rgba`, `Hsla`, `Oklcha`, `ColorFormat`, `ChannelId`, `ChannelSpec`
+- `@/components/control-ui/lib/color`: `COLOR_FORMATS`, `hsvaToRgba`, `rgbaToHsva`, `hsvaToHsla`, `hslaToHsva`, `rgbaToHsla`, `hslaToRgba`, `hsvaToOklcha`, `oklchaToHsva`, `hexToRgba`, `rgbaToHex`, `formatColor`, `parseColor`, `preserveAchromatic`, `getChannels`, `setChannel`, `pointToSaturationValue`, `pointToHueSat`, types `Hsva`, `Rgba`, `Hsla`, `Oklcha`, `ColorFormat`, `ChannelId`, `ChannelSpec`
 - `@/components/control-ui/lib/contrast`: `AA_RATIO`, `AAA_RATIO`, `TARGET_RATIO`, `luminanceFromRgb`, `contrastRatio`, `wcagLevels`, `nextFixLevel`, `contrastOf`, `formatContrastRatio`, `fixColorForContrast`, `contrastFailBands`, types `WcagLevel`, `WcagLevels`, `ContrastFailBand`
 - `@/components/control-ui/lib/gradient`: `formatGradient`, `gradientColorAt`, types `GradientType`, `GradientInterpolation`, `GradientStop`, `GradientValue`
-- `@/components/control-ui/ui/color-picker-area`: `ColorPickerArea`, `ColorPickerAreaThumb`, `ColorPickerWheel`, types `ColorPickerAreaProps`, `ColorPickerAreaThumbProps`, `ColorPickerWheelProps`
+- `@/components/control-ui/ui/color-picker-area`: `ColorPickerArea`, `ColorPickerAreaThumb`, `ColorPickerWheel`, `ColorPickerWheelThumb`, types `ColorPickerAreaProps`, `ColorPickerAreaThumbProps`, `ColorPickerWheelProps`, `ColorPickerWheelThumbProps`
 - `@/components/control-ui/ui/color-picker-context`: `ColorPickerContext`, `useColorPicker`, `useColorState`, types `ColorPickerStateProps`
 - `@/components/control-ui/ui/color-picker-contrast`: `ColorPickerContrast`, `ColorPickerAreaContrast`, types `ColorPickerContrastProps`, `ColorPickerAreaContrastProps`
 - `@/components/control-ui/ui/color-picker-sliders`: `ColorPickerHue`, `ColorPickerSaturation`, `ColorPickerBrightness`, `ColorPickerAlpha`, types `ColorPickerSliderProps`, `ColorPickerHueProps`, `ColorPickerSaturationProps`, `ColorPickerBrightnessProps`, `ColorPickerAlphaProps`
 - `@/components/control-ui/ui/color-picker-swatches`: `ColorPickerSwatches`, `ColorPickerSwatch`, `ColorPickerSwatchAdd`, types `ColorPickerSwatchesProps`, `ColorPickerSwatchProps`, `ColorPickerSwatchAddProps`
 - `@/components/control-ui/ui/color-picker-values`: `ColorPickerInput`, `ColorPickerFormatSelect`, `ColorPickerChannels`, `ColorPickerChannel`, `ColorPickerEyeDropper`, `ColorPickerOutput`, types `ColorPickerEyeDropperProps`, `ColorPickerInputProps`, `ColorPickerFormatSelectProps`, `ColorPickerChannelsProps`, `ColorPickerChannelProps`, `ColorPickerOutputProps`
-- `@/components/control-ui/ui/color-picker`: `ColorPickerArea`, `ColorPickerAreaThumb`, `ColorPickerWheel`, `ColorPickerAreaContrast`, `ColorPickerContrast`, `ColorPickerAlpha`, `ColorPickerBrightness`, `ColorPickerHue`, `ColorPickerSaturation`, `ColorPickerSwatch`, `ColorPickerSwatchAdd`, `ColorPickerSwatches`, `ColorPickerChannel`, `ColorPickerChannels`, `ColorPickerEyeDropper`, `ColorPickerFormatSelect`, `ColorPickerInput`, `ColorPickerOutput`, `GradientEditor`, `GradientEditorPreview`, `GradientEditorStop`, `GradientEditorStopAdd`, `GradientEditorTrack`, `GradientEditorAngle`, `GradientEditorInterpolationSelect`, `GradientEditorTypeSelect`, `ColorPicker`, `ColorPickerTrigger`, `ColorPickerContent`, `ColorPickerPanel`, `GradientEditorStopColor`, types `ColorFormat`, `ColorPickerAreaProps`, `ColorPickerAreaThumbProps`, `ColorPickerWheelProps`, `ColorPickerAreaContrastProps`, `ColorPickerContrastProps`, `ColorPickerAlphaProps`, `ColorPickerBrightnessProps`, `ColorPickerHueProps`, `ColorPickerSaturationProps`, `ColorPickerSwatchAddProps`, `ColorPickerSwatchesProps`, `ColorPickerSwatchProps`, `ColorPickerChannelProps`, `ColorPickerChannelsProps`, `ColorPickerEyeDropperProps`, `ColorPickerFormatSelectProps`, `ColorPickerInputProps`, `ColorPickerOutputProps`, `GradientEditorPreviewProps`, `GradientEditorProps`, `GradientEditorStopAddProps`, `GradientEditorStopProps`, `GradientEditorTrackProps`, `GradientInterpolation`, `GradientStop`, `GradientType`, `GradientValue`, `GradientEditorAngleProps`, `GradientEditorInterpolationSelectProps`, `GradientEditorTypeSelectProps`, `ColorPickerProps`, `ColorPickerTriggerProps`, `ColorPickerContentProps`, `ColorPickerPanelProps`, `GradientEditorStopColorProps`
+- `@/components/control-ui/ui/color-picker`: `ColorPickerArea`, `ColorPickerAreaThumb`, `ColorPickerWheel`, `ColorPickerWheelThumb`, `ColorPickerAreaContrast`, `ColorPickerContrast`, `ColorPickerAlpha`, `ColorPickerBrightness`, `ColorPickerHue`, `ColorPickerSaturation`, `ColorPickerSwatch`, `ColorPickerSwatchAdd`, `ColorPickerSwatches`, `ColorPickerChannel`, `ColorPickerChannels`, `ColorPickerEyeDropper`, `ColorPickerFormatSelect`, `ColorPickerInput`, `ColorPickerOutput`, `GradientEditor`, `GradientEditorPreview`, `GradientEditorStop`, `GradientEditorStopAdd`, `GradientEditorTrack`, `GradientEditorAngle`, `GradientEditorInterpolationSelect`, `GradientEditorTypeSelect`, `ColorPicker`, `ColorPickerTrigger`, `ColorPickerContent`, `ColorPickerPanel`, `GradientEditorStopColor`, types `ColorFormat`, `ColorPickerAreaProps`, `ColorPickerAreaThumbProps`, `ColorPickerWheelProps`, `ColorPickerWheelThumbProps`, `ColorPickerAreaContrastProps`, `ColorPickerContrastProps`, `ColorPickerAlphaProps`, `ColorPickerBrightnessProps`, `ColorPickerHueProps`, `ColorPickerSaturationProps`, `ColorPickerSwatchAddProps`, `ColorPickerSwatchesProps`, `ColorPickerSwatchProps`, `ColorPickerChannelProps`, `ColorPickerChannelsProps`, `ColorPickerEyeDropperProps`, `ColorPickerFormatSelectProps`, `ColorPickerInputProps`, `ColorPickerOutputProps`, `GradientEditorPreviewProps`, `GradientEditorProps`, `GradientEditorStopAddProps`, `GradientEditorStopProps`, `GradientEditorTrackProps`, `GradientInterpolation`, `GradientStop`, `GradientType`, `GradientValue`, `GradientEditorAngleProps`, `GradientEditorInterpolationSelectProps`, `GradientEditorTypeSelectProps`, `ColorPickerProps`, `ColorPickerTriggerProps`, `ColorPickerContentProps`, `ColorPickerPanelProps`, `GradientEditorStopColorProps`
 - `@/components/control-ui/ui/gradient-editor-controls`: `GradientEditorTypeSelect`, `GradientEditorInterpolationSelect`, `GradientEditorAngle`, types `GradientEditorTypeSelectProps`, `GradientEditorInterpolationSelectProps`, `GradientEditorAngleProps`
 - `@/components/control-ui/ui/gradient-editor`: `useGradientEditor`, `GradientEditor`, `GradientEditorPreview`, `GradientEditorTrack`, `GradientEditorStop`, `GradientEditorStopAdd`, types `GradientInterpolation`, `GradientStop`, `GradientType`, `GradientValue`, `GradientEditorProps`, `GradientEditorPreviewProps`, `GradientEditorTrackProps`, `GradientEditorStopProps`, `GradientEditorStopAddProps`
 
@@ -83,10 +85,14 @@ Area, Channels, and Swatches supply their default children when omitted. AreaCon
 
 ### Inline color wheel
 
+Wheel supplies its thumb when it has no children.
+
 ```tsx
 <ColorPicker>
   <ColorPickerPanel>
-    <ColorPickerWheel />
+    <ColorPickerWheel>
+      <ColorPickerWheelThumb />
+    </ColorPickerWheel>
     <ColorPickerBrightness />
     <ColorPickerInput />
   </ColorPickerPanel>
@@ -192,11 +198,12 @@ export function PrimitiveColorPickerExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `color-picker`
   - `area`: `data-disabled`, `data-dragging`, `data-focus-ring` (`within`)
   - `area-brightness`
+  - `area-color`
   - `area-contrast`
   - `area-contrast-fail`
   - `area-contrast-threshold`
@@ -249,16 +256,19 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 
 - `--cui-color-picker-output-swatch-radius`: `var(--radius-md)`
 - `--cui-color-picker-swatch-radius`: `var(--radius-md)`
-- `--cui-color-picker-area-radius`: `var(--radius-field)`
+- `--cui-color-picker-area-radius`: `min(var(--radius-field), var(--radius-panel))`
 - `--cui-color-picker-trigger-radius`: `var(--radius-control)`
 - `--cui-color-picker-trigger-shadow`: `inset 0 0 0 var(--control-rim-width) var(--control-rim)`
 - `--cui-color-picker-slider-thumb-radius`: `9999px`
 - `--cui-color-picker-slider-thumb-background`: `transparent`
+- `--cui-color-picker-ring-color`: `oklch(from var(--foreground) l c h / 0.1)`
+- `--cui-color-picker-slider-thumb-border-color`: `oklch(1 0 0)`
+- `--cui-color-picker-swatch-selected-ring-color`: `var(--foreground)`
 
 ### gradient-editor
 
-- `--cui-gradient-editor-preview-radius`: `var(--radius-field)`
-- `--cui-gradient-editor-preview-ring-color`: `oklch(from var(--border) l c h / 0.6)`
+- `--cui-gradient-editor-preview-radius`: `min(var(--radius-field), var(--radius-panel))`
+- `--cui-gradient-editor-preview-ring-color`: `oklch(from var(--border) l c h / calc(alpha * 0.6))`
 - `--cui-gradient-editor-track-radius`: `9999px`
 - `--cui-gradient-editor-stop-radius`: `9999px`
 - `--cui-gradient-editor-stop-border-color`: `oklch(1 0 0)`
@@ -275,6 +285,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

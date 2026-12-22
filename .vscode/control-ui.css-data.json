@@ -2,131 +2,6 @@
   "version": 1.1,
   "properties": [
     {
-      "name": "--_chat-message-actions-opacity",
-      "description": "Control UI chat-message knob — registered syntax <number>, fallback 0. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
-    },
-    {
-      "name": "--_chat-message-actions-pointer-events",
-      "description": "Control UI chat-message knob — registered syntax none | auto, fallback none. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "none | auto"
-    },
-    {
-      "name": "--_dynamic-notification-ink-low",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <color>, fallback oklch(0 0 0 / 0.97). Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<color>"
-    },
-    {
-      "name": "--_dynamic-notification-ink-low-stop",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <percentage>, fallback 100%. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<percentage>"
-    },
-    {
-      "name": "--_dynamic-notification-ink-mid",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <color>, fallback oklch(0 0 0 / 0.97). Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<color>"
-    },
-    {
-      "name": "--_dynamic-notification-ink-mid-stop",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <percentage>, fallback 100%. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<percentage>"
-    },
-    {
-      "name": "--_dynamic-notification-ink-plateau",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <percentage>, fallback 100%. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<percentage>"
-    },
-    {
-      "name": "--_dynamic-notification-ink-tail",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <color>, fallback oklch(0 0 0 / 0.97). Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<color>"
-    },
-    {
-      "name": "--_dynamic-notification-ink-tail-stop",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <percentage>, fallback 100%. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<percentage>"
-    },
-    {
-      "name": "--_popover-viewport-height",
-      "description": "Control UI popup-motion knob — registered syntax <length> | auto, fallback auto. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length> | auto"
-    },
-    {
-      "name": "--_popup-padding",
-      "description": "Control UI popup knob — registered syntax <length>, fallback 9999px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
-    },
-    {
-      "name": "--_scroll-area-fade-bottom",
-      "description": "Control UI scroll-area knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length-percentage>"
-    },
-    {
-      "name": "--_scroll-area-fade-left",
-      "description": "Control UI scroll-area knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length-percentage>"
-    },
-    {
-      "name": "--_scroll-area-fade-right",
-      "description": "Control UI scroll-area knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length-percentage>"
-    },
-    {
-      "name": "--_scroll-area-fade-top",
-      "description": "Control UI scroll-area knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length-percentage>"
-    },
-    {
-      "name": "--_sidebar-menu-focus-visible",
-      "description": "Control UI sidebar-menu knob — registered syntax <number>, fallback 0. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
-    },
-    {
-      "name": "--_sidebar-transition-duration",
-      "description": "Control UI sidebar-parts knob — registered syntax <time>, fallback 0s. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<time>"
-    },
-    {
-      "name": "--_tabs-panel-height",
-      "description": "Control UI tabs-motion knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
-    },
-    {
-      "name": "--_tabs-panel-left",
-      "description": "Control UI tabs-motion knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
-    },
-    {
-      "name": "--_tabs-panel-top",
-      "description": "Control UI tabs-motion knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
-    },
-    {
-      "name": "--_tabs-panel-width",
-      "description": "Control UI tabs-motion knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
-    },
-    {
-      "name": "--_tabs-prev-height",
-      "description": "Control UI tabs-motion knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
-    },
-    {
-      "name": "--_tabs-scroll-fade-end",
-      "description": "Control UI tabs knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length-percentage>"
-    },
-    {
-      "name": "--_tabs-scroll-fade-start",
-      "description": "Control UI tabs knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length-percentage>"
-    },
-    {
-      "name": "--_track-preview",
-      "description": "Control UI track-highlight knob — registered syntax <number>, fallback 0. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
-    },
-    {
       "name": "--cui-accordion-icon-foreground",
       "description": "Control UI accordion knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -257,8 +132,8 @@
     },
     {
       "name": "--cui-alert-title-font-weight",
-      "description": "Control UI alert knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI alert knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-app-shell-corner-backdrop-filter",
@@ -488,6 +363,11 @@
       "syntax": "<length-percentage>"
     },
     {
+      "name": "--cui-avatar-group-overlap-scale",
+      "description": "Control UI avatar knob — registered syntax <number>, fallback 1. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number>"
+    },
+    {
       "name": "--cui-avatar-group-ring-color",
       "description": "Control UI avatar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -538,11 +418,16 @@
     },
     {
       "name": "--cui-badge-font-weight",
-      "description": "Control UI badge knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI badge knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-badge-foreground",
+      "description": "Control UI badge knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-badge-hover-background",
       "description": "Control UI badge knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
@@ -573,22 +458,22 @@
     },
     {
       "name": "--cui-button-active-background",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-active-foreground",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-active-hover-background",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-active-shadow",
-      "description": "Control UI button-states knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI button knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-button-backdrop-filter",
@@ -624,8 +509,8 @@
     },
     {
       "name": "--cui-button-font-weight",
-      "description": "Control UI button knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI button knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-button-foreground",
@@ -657,9 +542,18 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-button-group-text-border-color",
+      "description": "Control UI button-group knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-button-group-text-foreground",
       "description": "Control UI button-group knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
+    },
+    {
+      "name": "--cui-button-group-text-shadow",
+      "description": "Control UI button-group knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-button-height",
@@ -668,26 +562,26 @@
     },
     {
       "name": "--cui-button-hover-background",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-hover-background-image",
-      "description": "Control UI button-states knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI button knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-button-hover-border-color",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-hover-foreground",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-hover-shadow",
-      "description": "Control UI button-states knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI button knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-button-icon",
@@ -701,22 +595,22 @@
     },
     {
       "name": "--cui-button-open-background",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-open-border-color",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-open-foreground",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-open-shadow",
-      "description": "Control UI button-states knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI button knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-button-padding-block",
@@ -730,17 +624,17 @@
     },
     {
       "name": "--cui-button-press-background",
-      "description": "Control UI button-states knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-button-press-scale",
-      "description": "Control UI button-states knob — registered syntax <number>, fallback 1. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI button knob — registered syntax <number>, fallback 1. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<number>"
     },
     {
       "name": "--cui-button-press-shadow",
-      "description": "Control UI button-states knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI button knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-button-radius",
@@ -758,8 +652,8 @@
     },
     {
       "name": "--cui-calendar-caption-font-weight",
-      "description": "Control UI calendar knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI calendar knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-calendar-cell-padding",
@@ -1041,6 +935,16 @@
       "syntax": "<length-percentage>"
     },
     {
+      "name": "--cui-chat-composer-attachment-preview-background",
+      "description": "Control UI chat-composer-attachment knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-chat-composer-attachment-preview-foreground",
+      "description": "Control UI chat-composer-attachment knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-chat-composer-attachment-progress-background",
       "description": "Control UI chat-composer-attachment knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -1188,6 +1092,11 @@
       "name": "--cui-chat-layout-veil-background",
       "description": "Control UI chat-layout knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
+    },
+    {
+      "name": "--cui-chat-message-actions-radius",
+      "description": "Control UI chat-message knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-chat-message-avatar-background",
@@ -1372,6 +1281,11 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-choice-checked-foreground",
+      "description": "Control UI choice knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-choice-indicator-size",
       "description": "Control UI choice knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
@@ -1411,6 +1325,11 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-code-diff-add-gutter-background",
+      "description": "Control UI code-diff knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-code-diff-annotation-background",
       "description": "Control UI code-diff knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -1432,6 +1351,11 @@
     },
     {
       "name": "--cui-code-diff-del-background",
+      "description": "Control UI code-diff knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-code-diff-del-gutter-background",
       "description": "Control UI code-diff knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
@@ -1574,11 +1498,21 @@
     },
     {
       "name": "--cui-color-picker-output-swatch-radius",
-      "description": "Control UI color-picker-values knob — registered syntax <length-percentage>+, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI color-picker knob — registered syntax <length-percentage>+, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>+"
     },
     {
+      "name": "--cui-color-picker-ring-color",
+      "description": "Control UI color-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-color-picker-slider-thumb-background",
+      "description": "Control UI color-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-color-picker-slider-thumb-border-color",
       "description": "Control UI color-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
@@ -1589,8 +1523,13 @@
     },
     {
       "name": "--cui-color-picker-swatch-radius",
-      "description": "Control UI color-picker-values knob — registered syntax <length-percentage>+, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI color-picker knob — registered syntax <length-percentage>+, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>+"
+    },
+    {
+      "name": "--cui-color-picker-swatch-selected-ring-color",
+      "description": "Control UI color-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
     },
     {
       "name": "--cui-color-picker-trigger-radius",
@@ -1632,6 +1571,11 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-context-segment-other-fill",
+      "description": "Control UI context knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-context-segment-reasoning-fill",
       "description": "Control UI context knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -1653,6 +1597,16 @@
     },
     {
       "name": "--cui-context-track-fill",
+      "description": "Control UI context knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-context-trigger-track-stroke",
+      "description": "Control UI context knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-context-trigger-value-stroke",
       "description": "Control UI context knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
@@ -1720,6 +1674,11 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-dropzone-surface-background",
+      "description": "Control UI dropzone knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-dropzone-surface-border-color",
       "description": "Control UI dropzone knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -1761,11 +1720,11 @@
     },
     {
       "name": "--cui-dynamic-notification-content-easing",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI dynamic-notification knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-dynamic-notification-expanded-radius",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI dynamic-notification knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -1813,11 +1772,11 @@
     },
     {
       "name": "--cui-dynamic-notification-morph-easing",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI dynamic-notification knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-dynamic-notification-radius",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI dynamic-notification knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -1846,7 +1805,7 @@
     },
     {
       "name": "--cui-dynamic-notification-thinking-radius",
-      "description": "Control UI dynamic-notification-motion knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI dynamic-notification knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -1895,7 +1854,36 @@
       "syntax": "<length-percentage>"
     },
     {
+      "name": "--cui-emoji-picker-search-background",
+      "description": "Control UI emoji-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-emoji-picker-search-border-color",
+      "description": "Control UI emoji-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-emoji-picker-search-font-size",
+      "description": "Control UI emoji-picker knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
+    },
+    {
+      "name": "--cui-emoji-picker-search-foreground",
+      "description": "Control UI emoji-picker knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-emoji-picker-search-radius",
+      "description": "Control UI emoji-picker knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
+    },
+    {
+      "name": "--cui-emoji-picker-search-shadow",
+      "description": "Control UI emoji-picker knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+    },
+    {
+      "name": "--cui-emoji-picker-skin-tone-radius",
       "description": "Control UI emoji-picker knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
@@ -1998,8 +1986,8 @@
     },
     {
       "name": "--cui-empty-title-font-weight",
-      "description": "Control UI empty knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI empty knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-field-affordance-background",
@@ -2060,8 +2048,8 @@
     },
     {
       "name": "--cui-field-font-weight",
-      "description": "Control UI field knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI field knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-field-foreground",
@@ -2124,27 +2112,27 @@
     },
     {
       "name": "--cui-field-label-background",
-      "description": "Control UI field-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-field-label-border-color",
-      "description": "Control UI field-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-field-label-border-width",
-      "description": "Control UI field-parts knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length>"
     },
     {
       "name": "--cui-field-label-checked-background",
-      "description": "Control UI field-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-field-label-checked-border-color",
-      "description": "Control UI field-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -2154,42 +2142,42 @@
     },
     {
       "name": "--cui-field-label-font-weight",
-      "description": "Control UI field knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI field knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-field-label-hover-background",
-      "description": "Control UI field-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-field-label-padding-block",
-      "description": "Control UI field-parts knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-field-label-padding-inline",
-      "description": "Control UI field-parts knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-field-label-radius",
-      "description": "Control UI field-parts knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-field-legend-font-size",
-      "description": "Control UI field-parts knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-field-legend-font-weight",
-      "description": "Control UI field-parts knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI field knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-field-legend-foreground",
-      "description": "Control UI field-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI field knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -2552,6 +2540,11 @@
       "description": "Control UI inline-attachment knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
+      "name": "--cui-inline-attachment-document-foreground",
+      "description": "Control UI inline-attachment knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-inline-attachment-document-padding",
       "description": "Control UI inline-attachment knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
@@ -2593,6 +2586,11 @@
       "name": "--cui-inline-citation-favicon-background",
       "description": "Control UI inline-citation knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
+    },
+    {
+      "name": "--cui-inline-citation-favicon-gap",
+      "description": "Control UI inline-citation knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-inline-citation-favicon-radius",
@@ -2676,8 +2674,8 @@
     },
     {
       "name": "--cui-item-description-line-height",
-      "description": "Control UI item knob — registered syntax <number>, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI item knob — registered syntax <number> | <length-percentage> | normal, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | <length-percentage> | normal"
     },
     {
       "name": "--cui-item-dragging-opacity",
@@ -2760,8 +2758,8 @@
     },
     {
       "name": "--cui-kbd-font-weight",
-      "description": "Control UI kbd knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI kbd knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-kbd-foreground",
@@ -2958,8 +2956,8 @@
     },
     {
       "name": "--cui-markdown-line-height",
-      "description": "Control UI markdown knob — registered syntax <number>, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI markdown knob — registered syntax <number> | <length-percentage> | normal, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | <length-percentage> | normal"
     },
     {
       "name": "--cui-markdown-link-foreground",
@@ -3109,6 +3107,11 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-pagination-link-active-foreground",
+      "description": "Control UI pagination knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-pagination-link-active-shadow",
       "description": "Control UI pagination knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
@@ -3207,52 +3210,52 @@
     },
     {
       "name": "--cui-popup-close-inset",
-      "description": "Control UI popup-controls knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-command-heading-font-size",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-command-heading-letter-spacing",
-      "description": "Control UI popup-lists knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
+      "description": "Control UI popup knob — registered syntax <length> | normal, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length> | normal"
     },
     {
       "name": "--cui-popup-command-heading-padding-block",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-command-heading-padding-inline",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-command-heading-text-transform",
-      "description": "Control UI popup-lists knob — registered syntax none | uppercase | lowercase | capitalize, fallback none. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax none | uppercase | lowercase | capitalize, fallback none. Re-value it under [data-skin] or per instance via style.",
       "syntax": "none | uppercase | lowercase | capitalize"
     },
     {
       "name": "--cui-popup-command-padding",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-description-font-size",
-      "description": "Control UI popup-controls knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-description-foreground",
-      "description": "Control UI popup-controls knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-dialog-max-inline-size",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -3261,13 +3264,23 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-popup-handle-background",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-popup-handle-radius",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
+    },
+    {
       "name": "--cui-popup-item-description-font-size",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-item-description-foreground",
-      "description": "Control UI popup-lists knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -3311,7 +3324,7 @@
     },
     {
       "name": "--cui-popup-item-inset",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -3336,37 +3349,37 @@
     },
     {
       "name": "--cui-popup-label-font-size",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-label-font-weight",
-      "description": "Control UI popup-lists knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI popup knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-popup-label-letter-spacing",
-      "description": "Control UI popup-lists knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
+      "description": "Control UI popup knob — registered syntax <length> | normal, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length> | normal"
     },
     {
       "name": "--cui-popup-label-padding-block",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-label-padding-inline",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-label-text-transform",
-      "description": "Control UI popup-lists knob — registered syntax none | uppercase | lowercase | capitalize, fallback none. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax none | uppercase | lowercase | capitalize, fallback none. Re-value it under [data-skin] or per instance via style.",
       "syntax": "none | uppercase | lowercase | capitalize"
     },
     {
       "name": "--cui-popup-list-max-height",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -3381,12 +3394,12 @@
     },
     {
       "name": "--cui-popup-separator-gap",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-separator-inset",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -3395,82 +3408,82 @@
     },
     {
       "name": "--cui-popup-shortcut-font-size",
-      "description": "Control UI popup-lists knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-shortcut-foreground",
-      "description": "Control UI popup-lists knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-shortcut-highlight-foreground",
-      "description": "Control UI popup-motion knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-shortcut-letter-spacing",
-      "description": "Control UI popup-lists knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
+      "description": "Control UI popup knob — registered syntax <length> | normal, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length> | normal"
     },
     {
       "name": "--cui-popup-status-error-foreground",
-      "description": "Control UI popup-toast knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-status-info-foreground",
-      "description": "Control UI popup-toast knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-status-success-foreground",
-      "description": "Control UI popup-toast knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-status-warning-foreground",
-      "description": "Control UI popup-toast knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-submenu-indicator-foreground",
-      "description": "Control UI popup-lists knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-submenu-indicator-highlight-foreground",
-      "description": "Control UI popup-motion knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-title-font-size",
-      "description": "Control UI popup-controls knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-popup-title-font-weight",
-      "description": "Control UI popup-controls knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI popup knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-popup-title-foreground",
-      "description": "Control UI popup-controls knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-popup-title-letter-spacing",
-      "description": "Control UI popup-controls knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
+      "description": "Control UI popup knob — registered syntax <length> | normal, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length> | normal"
     },
     {
       "name": "--cui-popup-title-line-height",
-      "description": "Control UI popup-controls knob — registered syntax <number>, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI popup knob — registered syntax <number> | <length-percentage> | normal, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | <length-percentage> | normal"
     },
     {
       "name": "--cui-popup-tooltip-arrow-radius",
-      "description": "Control UI popup-motion knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI popup knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -3524,28 +3537,33 @@
       "syntax": "<length-percentage>"
     },
     {
+      "name": "--cui-range-label-foreground",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-range-level-clip-background",
-      "description": "Control UI range-level-meter knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-range-level-muted-background",
-      "description": "Control UI range-level-meter knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-range-level-scale-foreground",
-      "description": "Control UI range-level-meter knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-range-level-size",
-      "description": "Control UI range-level-meter knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI range knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-range-level-warning-background",
-      "description": "Control UI range-level-meter knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -3592,6 +3610,16 @@
       "description": "Control UI range knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
+      "name": "--cui-range-tick-background",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-range-tick-dragging-background",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-range-track-background",
       "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -3610,6 +3638,16 @@
       "name": "--cui-range-track-size",
       "description": "Control UI range knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
+    },
+    {
+      "name": "--cui-range-value-dragging-foreground",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-range-value-foreground",
+      "description": "Control UI range knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
     },
     {
       "name": "--cui-resizable-grip-background",
@@ -3814,8 +3852,8 @@
     },
     {
       "name": "--cui-sidebar-group-label-font-weight",
-      "description": "Control UI sidebar knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI sidebar knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-sidebar-group-label-foreground",
@@ -3824,8 +3862,8 @@
     },
     {
       "name": "--cui-sidebar-group-label-letter-spacing",
-      "description": "Control UI sidebar knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<length>"
+      "description": "Control UI sidebar knob — registered syntax <length> | normal, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length> | normal"
     },
     {
       "name": "--cui-sidebar-group-label-padding",
@@ -3844,12 +3882,12 @@
     },
     {
       "name": "--cui-sidebar-header-border-color",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-header-border-width",
-      "description": "Control UI sidebar-parts knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length>"
     },
     {
@@ -3858,12 +3896,12 @@
     },
     {
       "name": "--cui-sidebar-icon-rail-border-color",
-      "description": "Control UI sidebar-panes knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-icon-rail-border-width",
-      "description": "Control UI sidebar-panes knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length>"
     },
     {
@@ -3891,17 +3929,17 @@
     },
     {
       "name": "--cui-sidebar-inner-floating-border-width",
-      "description": "Control UI sidebar-panes knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length>"
     },
     {
       "name": "--cui-sidebar-inner-floating-radius",
-      "description": "Control UI sidebar-panes knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-inner-floating-shadow",
-      "description": "Control UI sidebar-panes knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI sidebar knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-sidebar-inner-radius",
@@ -3947,22 +3985,22 @@
     },
     {
       "name": "--cui-sidebar-menu-badge-background",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-menu-badge-foreground",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-menu-badge-height",
-      "description": "Control UI sidebar-parts knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-menu-badge-radius",
-      "description": "Control UI sidebar-parts knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
@@ -3972,8 +4010,8 @@
     },
     {
       "name": "--cui-sidebar-menu-button-active-font-weight",
-      "description": "Control UI sidebar knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI sidebar knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-sidebar-menu-button-active-foreground",
@@ -3982,7 +4020,7 @@
     },
     {
       "name": "--cui-sidebar-menu-button-active-icon-foreground",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -3991,7 +4029,7 @@
     },
     {
       "name": "--cui-sidebar-menu-button-background",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -4001,8 +4039,8 @@
     },
     {
       "name": "--cui-sidebar-menu-button-font-weight",
-      "description": "Control UI sidebar knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI sidebar knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-sidebar-menu-button-foreground",
@@ -4030,7 +4068,7 @@
     },
     {
       "name": "--cui-sidebar-menu-button-icon-foreground",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
@@ -4050,7 +4088,7 @@
     },
     {
       "name": "--cui-sidebar-menu-button-shadow",
-      "description": "Control UI sidebar-parts knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI sidebar knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-sidebar-menu-button-track-active-foreground",
@@ -4059,100 +4097,100 @@
     },
     {
       "name": "--cui-sidebar-nav-background",
-      "description": "Control UI sidebar-mobile knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-nav-border-color",
-      "description": "Control UI sidebar-mobile knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-nav-border-width",
-      "description": "Control UI sidebar-mobile knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length>"
     },
     {
       "name": "--cui-sidebar-nav-foreground",
-      "description": "Control UI sidebar-mobile knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-nav-gap",
-      "description": "Control UI sidebar-mobile knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-nav-height",
-      "description": "Control UI sidebar-mobile knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-nav-item-active-background",
-      "description": "Control UI sidebar-mobile knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-nav-item-active-foreground",
-      "description": "Control UI sidebar-mobile knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-nav-item-radius",
-      "description": "Control UI sidebar-mobile knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-nav-shadow",
-      "description": "Control UI sidebar-mobile knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI sidebar knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-sidebar-rail-divider-background",
-      "description": "Control UI sidebar-parts knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-raised-background",
-      "description": "Control UI sidebar-panes knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-raised-border-color",
-      "description": "Control UI sidebar-panes knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-raised-border-width",
-      "description": "Control UI sidebar-panes knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length>"
     },
     {
       "name": "--cui-sidebar-raised-radius",
-      "description": "Control UI sidebar-panes knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-raised-shadow",
-      "description": "Control UI sidebar-panes knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI sidebar knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-sidebar-skip-link-background",
-      "description": "Control UI sidebar-panes knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-skip-link-foreground",
-      "description": "Control UI sidebar-panes knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
     },
     {
       "name": "--cui-sidebar-skip-link-radius",
-      "description": "Control UI sidebar-panes knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "description": "Control UI sidebar knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-sidebar-skip-link-shadow",
-      "description": "Control UI sidebar-panes knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI sidebar knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-sidebar-wrapper-background",
@@ -4237,6 +4275,11 @@
       "syntax": "<color>"
     },
     {
+      "name": "--cui-spinner-size",
+      "description": "Control UI spinner knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
+    },
+    {
       "name": "--cui-stepper-indicator-background",
       "description": "Control UI stepper knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -4303,8 +4346,8 @@
     },
     {
       "name": "--cui-stepper-title-current-font-weight",
-      "description": "Control UI stepper knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI stepper knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-stepper-title-foreground",
@@ -4468,9 +4511,18 @@
       "syntax": "<length-percentage>"
     },
     {
+      "name": "--cui-table-header-background",
+      "description": "Control UI table knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-table-header-foreground",
       "description": "Control UI table knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
+    },
+    {
+      "name": "--cui-table-header-shadow",
+      "description": "Control UI table knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-table-header-sticky-background",
@@ -4517,8 +4569,8 @@
     },
     {
       "name": "--cui-table-of-contents-item-font-weight",
-      "description": "Control UI table-of-contents knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI table-of-contents knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-table-of-contents-item-foreground",
@@ -4537,8 +4589,8 @@
     },
     {
       "name": "--cui-table-of-contents-item-line-height",
-      "description": "Control UI table-of-contents knob — registered syntax <number>, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI table-of-contents knob — registered syntax <number> | <length-percentage> | normal, fallback 1.5. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | <length-percentage> | normal"
     },
     {
       "name": "--cui-table-of-contents-item-padding-block",
@@ -4552,8 +4604,8 @@
     },
     {
       "name": "--cui-table-of-contents-item-root-font-weight",
-      "description": "Control UI table-of-contents knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI table-of-contents knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-table-of-contents-label-font-size",
@@ -4562,8 +4614,8 @@
     },
     {
       "name": "--cui-table-of-contents-label-font-weight",
-      "description": "Control UI table-of-contents knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI table-of-contents knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-table-of-contents-label-foreground",
@@ -4640,14 +4692,28 @@
       "syntax": "<length>"
     },
     {
+      "name": "--cui-tabs-browser-active-foreground",
+      "description": "Control UI tabs knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-tabs-browser-list-background",
+      "description": "Control UI tabs knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-tabs-browser-list-shadow",
+      "description": "Control UI tabs knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+    },
+    {
       "name": "--cui-tabs-font-size",
       "description": "Control UI tabs knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
     {
       "name": "--cui-tabs-font-weight",
-      "description": "Control UI tabs knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI tabs knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-tabs-foreground",
@@ -4666,15 +4732,15 @@
     },
     {
       "name": "--cui-tabs-indicator-background-image",
-      "description": "Control UI tabs-motion knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI tabs knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-tabs-indicator-shadow",
-      "description": "Control UI tabs-motion knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI tabs knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-tabs-list-backdrop-filter",
-      "description": "Control UI tabs-motion knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI tabs knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-tabs-list-background",
@@ -4693,7 +4759,7 @@
     },
     {
       "name": "--cui-tabs-list-shadow",
-      "description": "Control UI tabs-motion knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
+      "description": "Control UI tabs knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
       "name": "--cui-tabs-scroll-fade-size",
@@ -4732,6 +4798,11 @@
     },
     {
       "name": "--cui-tabs-trigger-radius",
+      "description": "Control UI tabs knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
+    },
+    {
+      "name": "--cui-tabs-xs-font-size",
       "description": "Control UI tabs knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
     },
@@ -4848,6 +4919,31 @@
       "description": "Control UI theme-toggle knob — registered syntax *. Re-value it under [data-skin] or per instance via style."
     },
     {
+      "name": "--cui-thinking-level-foreground",
+      "description": "Control UI thinking-level knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-thinking-level-pill-background",
+      "description": "Control UI thinking-level knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-thinking-level-pill-foreground",
+      "description": "Control UI thinking-level knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-thinking-level-radius",
+      "description": "Control UI thinking-level knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<length-percentage>"
+    },
+    {
+      "name": "--cui-thinking-level-track-background",
+      "description": "Control UI thinking-level knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
       "name": "--cui-thread-rail-item-background",
       "description": "Control UI thread-rail knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<color>"
@@ -4856,6 +4952,21 @@
       "name": "--cui-thread-rail-item-radius",
       "description": "Control UI thread-rail knob — registered syntax <length-percentage>, fallback 0px. Re-value it under [data-skin] or per instance via style.",
       "syntax": "<length-percentage>"
+    },
+    {
+      "name": "--cui-thread-rail-line-background",
+      "description": "Control UI thread-rail knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-thread-rail-line-hover-background",
+      "description": "Control UI thread-rail knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
+    },
+    {
+      "name": "--cui-thread-rail-line-in-view-background",
+      "description": "Control UI thread-rail knob — registered syntax <color>, fallback transparent. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<color>"
     },
     {
       "name": "--cui-thread-rail-line-radius",
@@ -4938,8 +5049,8 @@
     },
     {
       "name": "--cui-timeline-title-font-weight",
-      "description": "Control UI timeline knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI timeline knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-timeline-title-foreground",
@@ -5273,8 +5384,8 @@
     },
     {
       "name": "--cui-tree-item-trigger-selected-font-weight",
-      "description": "Control UI tree knob — registered syntax <number>, fallback 400. Re-value it under [data-skin] or per instance via style.",
-      "syntax": "<number>"
+      "description": "Control UI tree knob — registered syntax <number> | normal | bold | bolder | lighter, fallback 400. Re-value it under [data-skin] or per instance via style.",
+      "syntax": "<number> | normal | bold | bolder | lighter"
     },
     {
       "name": "--cui-tree-item-trigger-selected-foreground",

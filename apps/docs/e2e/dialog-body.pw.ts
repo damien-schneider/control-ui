@@ -8,14 +8,14 @@ for (const popupKind of ["dialog", "alert-dialog"]) {
     const stylesheet = await readFile(popupControlsRecipe, "utf8");
     await page.setContent(`
       <style>:root { --spacing: 4px; } ${stylesheet}</style>
-      <div data-control-family="popup" data-popup-kind="${popupKind}" data-slot="content" style="display:grid">
-        <div id="header" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="header">Title</div>
-        <div id="body-with-footer" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="body">Fields</div>
-        <div data-control-family="popup" data-popup-kind="${popupKind}" data-slot="footer">Actions</div>
+      <div class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="content" style="display:grid">
+        <div id="header" class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="header">Title</div>
+        <div id="body-with-footer" class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="body">Fields</div>
+        <div class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="footer">Actions</div>
       </div>
-      <div data-control-family="popup" data-popup-kind="${popupKind}" data-slot="content" style="display:grid">
-        <div data-control-family="popup" data-popup-kind="${popupKind}" data-slot="header">Title</div>
-        <div id="last-body" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="body">Fields</div>
+      <div class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="content" style="display:grid">
+        <div class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="header">Title</div>
+        <div id="last-body" class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-slot="body">Fields</div>
         <button type="button">Close</button>
       </div>
     `);

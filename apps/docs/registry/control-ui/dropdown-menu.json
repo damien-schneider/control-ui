@@ -9,6 +9,7 @@
   ],
   "registryDependencies": [
     "core",
+    "menu-parts",
     "popup-item-focus",
     "surface-variants"
   ],

@@ -26,7 +26,7 @@ for (const width of [360, 390, 795, 1440]) {
     expect(bounds.y + bounds.height).toBeLessThan(tabs.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.locator("#preview").getByRole("tab", { name: "Code", exact: true }).click();
-    await expect(page.locator("#preview").getByRole("region", { name: "tsx code" })).toContainText("audio-visualizer-line");
+    await expect(page.locator("#preview").getByRole("group", { name: "tsx code" })).toContainText("audio-visualizer-line");
     await expect(line).toBeVisible();
   });
 }
@@ -79,7 +79,7 @@ test("notification variants share installation and show matching usage for both 
   const liquid = choices.getByRole("radio", { name: "Liquid glass", exact: true });
   await expect(liquid).toBeChecked();
   await waitForReactHydration(liquid);
-  const install = await page.locator("#install").getByRole("region", { name: "bash code" }).innerText();
+  const install = await page.locator("#install").getByRole("group", { name: "bash code" }).innerText();
   for (const integration of ["Mastra", "AI SDK"]) {
     await page.getByRole("combobox", { name: "Integration", exact: true }).click();
     await page.getByRole("option", { name: integration, exact: true }).click();
@@ -91,7 +91,7 @@ test("notification variants share installation and show matching usage for both 
       await choices.getByRole("radio", { name: label, exact: true }).click();
       await expect(page.locator("#usage")).toContainText(`variant="${variant}"`);
       if (part) await expect(page.locator("#usage")).toContainText(`<${part} />`);
-      await expect(page.locator("#install").getByRole("region", { name: "bash code" })).toHaveText(install);
+      await expect(page.locator("#install").getByRole("group", { name: "bash code" })).toHaveText(install);
       await expect(page.locator("#source").getByRole("tab", { name: "dynamic-notification.tsx", exact: true })).toHaveAttribute(
         "aria-selected",
         "true",

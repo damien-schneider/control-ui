@@ -4,10 +4,12 @@ import { useRender } from "@base-ui/react/use-render";
 import type { Editor, Extensions } from "@tiptap/core";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { cn } from "@/components/control-ui/lib/cn";
 import { useMarkdownEditor } from "./markdown-editor/context";
 import { MarkdownEditorDragHandle } from "./markdown-editor/drag/drag-handle";
 import { createRichEngine, pasteMarkdown } from "./markdown-editor/rich/engine";
-import { createMarkdownCodec, markdownExtensions, requiresMarkdownSource } from "./markdown-editor/rich/extensions";
+import { createMarkdownCodec, editorMarkdown, markdownExtensions, richContent } from "./markdown-editor/rich/extensions";
+import { DropOverPlaceholder } from "./markdown-editor/rich/placeholder";
 import { type MarkdownEditorContentProps, MarkdownEditorRoot, type MarkdownEditorRootProps } from "./markdown-editor/root";
 import { MarkdownEditorSourceView } from "./markdown-editor/source-view";
 import { MarkdownEditorTableControls } from "./markdown-editor/table/table-controls";
@@ -16,7 +18,7 @@ import { persistentUrlPolicy } from "./markdown-editor/url-policy";
 export type { MarkdownEditorContentProps, MarkdownEditorStatus } from "./markdown-editor/root";
 
 export type MarkdownEditorProps = MarkdownEditorRootProps & {
-  /** Extra TipTap extensions, applied after the built-in Markdown set. Read once, when the editor mounts. */
+  /** Extra TipTap extensions, applied after the built-in Markdown set. Read once, when the editor mounts; declare the array outside the component. */
   extensions?: Extensions;
 };
 
@@ -39,16 +41,16 @@ export function MarkdownEditor({
   const [isUrlAllowed] = useState(() => urlPolicy);
   const [options] = useState(() => ({ extensions: extraExtensions, isUrlAllowed }));
   const [codec] = useState(() => createMarkdownCodec(options));
-  const [extensions] = useState(() => markdownExtensions(options));
+  const [extensions] = useState(() => [editorMarkdown(codec), DropOverPlaceholder, ...markdownExtensions(options)]);
   const [initialMarkdown] = useState(() => props.value ?? props.defaultValue ?? "");
-  const [initialContent] = useState(() => (requiresMarkdownSource(initialMarkdown, codec, isUrlAllowed) ? "" : initialMarkdown));
+  const [initialContent] = useState(() => richContent(initialMarkdown, codec, isUrlAllowed));
   const [contentAttributes, setContentAttributes] = useState<ContentAttributes>({ role: "textbox", "aria-multiline": "true" });
   const editor = useEditor({
     extensions,
     immediatelyRender: false,
+    injectCSS: false,
     shouldRerenderOnTransaction: false,
     content: initialContent,
-    contentType: "markdown",
     editable: !props.disabled && !props.readOnly,
     editorProps: { attributes: contentAttributes, handlePaste: pasteMarkdown(codec, isUrlAllowed) },
   });
@@ -63,14 +65,21 @@ export function MarkdownEditor({
   );
 }
 
-export function MarkdownEditorContent({ label, placeholder, autoFocus = false, ref, ...props }: MarkdownEditorContentProps) {
+export function MarkdownEditorContent({ label, placeholder, autoFocus = false, className, ref, ...props }: MarkdownEditorContentProps) {
   const container = useRef<HTMLDivElement>(null);
   const { editor, setContentAttributes } = useRichEditor();
   const { disabled, readOnly, source } = useMarkdownEditor();
+  const standInFocused = useRef(false);
   const content = useRender({
     ref: [container, ref ?? null],
     render: (
-      <div data-control-ui="markdown-editor" data-control-family="markdown-editor" data-slot="content" {...props}>
+      <div
+        data-control-ui="markdown-editor"
+        data-control-family="markdown-editor"
+        data-slot="content"
+        className={cn("cui-markdown-editor", className)}
+        {...props}
+      >
         <EditorContent editor={editor} />
         <MarkdownEditorDragHandle container={container} />
         <MarkdownEditorTableControls container={container} />
@@ -89,10 +98,23 @@ export function MarkdownEditorContent({ label, placeholder, autoFocus = false, r
   }, [setContentAttributes, label, disabled, readOnly, placeholder]);
 
   useEffect(() => {
-    if (editor && !editor.isDestroyed && autoFocus && !source && !disabled) editor.commands.focus("end");
+    if (!editor || editor.isDestroyed || source || disabled) return;
+    if (autoFocus || standInFocused.current) editor.commands.focus("end");
+    standInFocused.current = false;
   }, [editor, autoFocus, source, disabled]);
 
   if (source || !editor)
-    return <MarkdownEditorSourceView ref={ref} label={label} placeholder={placeholder} autoFocus={autoFocus} {...props} />;
+    return (
+      <MarkdownEditorSourceView
+        ref={ref}
+        label={label}
+        placeholder={placeholder}
+        autoFocus={autoFocus}
+        onLeave={(focused) => {
+          standInFocused.current = focused;
+        }}
+        {...props}
+      />
+    );
   return content;
 }

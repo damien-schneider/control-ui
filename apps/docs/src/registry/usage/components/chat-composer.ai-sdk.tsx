@@ -19,8 +19,8 @@ export function Example() {
     <ChatComposer
       state={isRunning ? "submitting" : "idle"}
       onSubmit={async ({ value, clear }) => {
-        await sendMessage({ text: value });
         clear();
+        await sendMessage({ text: value });
       }}
     >
       <ChatComposerShell>

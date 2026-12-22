@@ -12,6 +12,7 @@ import type { AudioVisualizerKnobStyle } from "@/components/control-ui/knob-cont
 import type { ButtonKnobStyle } from "@/components/control-ui/knob-contracts/button-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { formatAudioRecorderDuration } from "@/components/control-ui/lib/format-audio-recorder-duration";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
@@ -22,6 +23,7 @@ type AudioRecorderStyleProps<Props, Style> = Omit<Props, "style"> & {
 
 const AudioRecorderContext = createContext<UseAudioRecorderResult | null>(null);
 const AudioRecorderTriggerRefContext = createContext<RefObject<HTMLButtonElement | null> | null>(null);
+const AudioRecorderErrorTextContext = createContext<string | undefined>(undefined);
 
 function focusAudioRecorderTrigger(triggerRef: RefObject<HTMLButtonElement | null> | null) {
   triggerRef?.current?.focus();
@@ -45,11 +47,13 @@ export type AudioRecorderProps = Omit<ComponentProps<"div">, "style"> &
     sendingLabel?: string;
     sentLabel?: string;
     canceledLabel?: string;
+    /** Words an error for the reader; `error.name` tells a blocked microphone (`NotAllowedError`) from a missing one (`NotFoundError`). */
+    errorLabel?: (error: Error) => string;
     style?: CSSProperties & AudioRecorderKnobStyle;
   };
 
 type AudioRecorderAnnouncementLabels = Required<
-  Pick<AudioRecorderProps, "recordingLabel" | "timeLimitLabel" | "sendingLabel" | "sentLabel" | "canceledLabel">
+  Pick<AudioRecorderProps, "recordingLabel" | "timeLimitLabel" | "sendingLabel" | "sentLabel" | "canceledLabel" | "errorLabel">
 >;
 
 type AudioRecorderTransition = Pick<UseAudioRecorderResult, "state" | "error" | "durationMs">;
@@ -60,7 +64,7 @@ function audioRecorderAnnouncement(
   maxDurationMs: number | undefined,
   labels: AudioRecorderAnnouncementLabels,
 ) {
-  if (next.error && next.error !== previous.error) return next.error.message;
+  if (next.error && next.error !== previous.error) return labels.errorLabel(next.error);
   if (next.state === previous.state) return null;
   if (next.state === "recording") return labels.recordingLabel;
   if (next.state === "submitting") return labels.sendingLabel;
@@ -86,6 +90,7 @@ export function AudioRecorder({
   sendingLabel = "Sending voice recording",
   sentLabel = "Voice recording sent",
   canceledLabel = "Voice recording canceled",
+  errorLabel = (error) => error.message,
   className,
   children,
   ...props
@@ -102,6 +107,7 @@ export function AudioRecorder({
       sendingLabel,
       sentLabel,
       canceledLabel,
+      errorLabel,
     });
     setPrevious({ state: recorder.state, error: recorder.error, durationMs: recorder.durationMs });
     if (next !== null) setAnnouncement(next);
@@ -110,23 +116,25 @@ export function AudioRecorder({
   return (
     <AudioRecorderContext.Provider value={recorder}>
       <AudioRecorderTriggerRefContext.Provider value={triggerRef}>
-        {/* biome-ignore lint/a11y/useSemanticElements: toolbar-like group, not a form fieldset */}
-        <div
-          data-control-ui="audio-recorder"
-          data-control-family="audio-recorder"
-          data-slot="root"
-          data-state={recorder.state}
-          data-disabled={recorder.isDisabled ? "true" : undefined}
-          data-error={recorder.error ? "true" : undefined}
-          role="group"
-          aria-label={label}
-          aria-disabled={recorder.isDisabled || undefined}
-          className={cn("flex w-full min-w-0 max-w-full items-center", className)}
-          {...props}
-        >
-          {children ?? <AudioRecorderDefaultLayout points={barCount} />}
-          <LiveStatus message={announcement} />
-        </div>
+        <AudioRecorderErrorTextContext.Provider value={recorder.error ? errorLabel(recorder.error) : undefined}>
+          {/* biome-ignore lint/a11y/useSemanticElements: toolbar-like group, not a form fieldset */}
+          <div
+            data-control-ui="audio-recorder"
+            data-control-family="audio-recorder"
+            data-slot="root"
+            data-state={recorder.state}
+            data-disabled={recorder.isDisabled ? "true" : undefined}
+            data-error={recorder.error ? "true" : undefined}
+            role="group"
+            aria-label={label}
+            aria-disabled={recorder.isDisabled || undefined}
+            className={cn("cui-audio-recorder flex w-full min-w-0 max-w-full items-center", className)}
+            {...props}
+          >
+            {children ?? <AudioRecorderDefaultLayout points={barCount} />}
+            <LiveStatus message={announcement} />
+          </div>
+        </AudioRecorderErrorTextContext.Provider>
       </AudioRecorderTriggerRefContext.Provider>
     </AudioRecorderContext.Provider>
   );
@@ -140,13 +148,18 @@ function AudioRecorderDefaultLayout({ points }: { points?: number }) {
         data-control-ui="audio-recorder"
         data-control-family="audio-recorder"
         data-slot="content"
-        className="grid min-w-0 flex-1 items-center overflow-hidden"
+        className="cui-audio-recorder grid min-w-0 flex-1 items-center overflow-hidden"
       >
         <AudioRecorderStatus className="col-start-1 row-start-1 w-full flex-none" />
         <AudioRecorderVisualizer points={points} className="col-start-1 row-start-1 w-full" />
       </div>
       <AudioRecorderDuration />
-      <div data-control-ui="audio-recorder" data-control-family="audio-recorder" data-slot="actions" className="flex shrink-0 items-center">
+      <div
+        data-control-ui="audio-recorder"
+        data-control-family="audio-recorder"
+        data-slot="actions"
+        className="cui-audio-recorder flex shrink-0 items-center"
+      >
         <AudioRecorderCancel />
         <AudioRecorderSubmit />
       </div>
@@ -181,16 +194,9 @@ export function AudioRecorderTrigger({
   const recorder = useAudioRecorderContext();
   const triggerRef = use(AudioRecorderTriggerRefContext);
 
-  function setRef(node: HTMLButtonElement | null) {
-    if (triggerRef) triggerRef.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) ref.current = node;
-  }
+  const errorText = use(AudioRecorderErrorTextContext);
   const isActive =
     recorder.state === "requesting" || recorder.state === "recording" || recorder.state === "recorded" || recorder.state === "submitting";
-  const isStatusOnly =
-    !recorder.canStart &&
-    (recorder.state === "requesting" || recorder.state === "recording" || recorder.state === "recorded" || recorder.state === "submitting");
   const triggerVariant = audioRecorderTriggerVariant(recorder, isActive);
   const triggerTone = audioRecorderTriggerTone(recorder);
   const idleLabel = recorder.error ? retryLabel : startLabel;
@@ -211,7 +217,7 @@ export function AudioRecorderTrigger({
       data-control-ui="audio-recorder"
       data-slot="trigger"
       data-recorder-state={recorder.state}
-      data-status-only={isStatusOnly ? "true" : undefined}
+      data-status-only={isActive ? "true" : undefined}
       type="button"
       variant={triggerVariant}
       tone={triggerTone}
@@ -220,10 +226,10 @@ export function AudioRecorderTrigger({
       iconOnly
       shape="circle"
       aria-label={activeLabels[recorder.state] ?? idleLabel}
-      title={recorder.error?.message}
-      disabled={disabled ?? (recorder.isDisabled || !recorder.canStart)}
+      title={errorText}
+      disabled={disabled || recorder.isDisabled || !recorder.canStart}
       focusableWhenDisabled
-      ref={setRef}
+      ref={useMergedRefs(triggerRef, ref)}
       className={cn("data-[status-only=true]:cursor-default", className)}
       onClick={handleClick}
       {...props}
@@ -284,11 +290,12 @@ export function AudioRecorderStatus({
   ...props
 }: AudioRecorderStatusProps) {
   const recorder = useAudioRecorderContext();
+  const errorText = use(AudioRecorderErrorTextContext);
   const stateMessages: Partial<Record<UseAudioRecorderResult["state"], string>> = {
     requesting: requestingLabel,
     submitting: sendingLabel,
   };
-  const message = children ?? stateMessages[recorder.state] ?? recorder.error?.message ?? null;
+  const message = children ?? stateMessages[recorder.state] ?? errorText ?? null;
   const isVisible = Boolean(message);
   const title = typeof message === "string" ? message : undefined;
 
@@ -301,7 +308,7 @@ export function AudioRecorderStatus({
       data-tone={recorder.error ? "error" : "neutral"}
       aria-hidden="true"
       title={title}
-      className={cn("min-w-0 flex-1 truncate", className)}
+      className={cn("cui-audio-recorder min-w-0 flex-1 truncate", className)}
       {...props}
     >
       {message}
@@ -324,7 +331,7 @@ export function AudioRecorderDuration({ className, children, durationLabel = "Re
       data-slot="duration"
       data-visible={isVisible ? "true" : undefined}
       aria-hidden={!isVisible}
-      className={cn("shrink-0 tabular-nums", className)}
+      className={cn("cui-audio-recorder shrink-0 tabular-nums", className)}
       {...props}
     >
       <span className="sr-only">{durationLabel} </span>
@@ -372,7 +379,7 @@ export function AudioRecorderCancel({
       aria-label={label}
       aria-hidden={!isVisible}
       tabIndex={isVisible ? tabIndex : -1}
-      disabled={disabled ?? (recorder.isDisabled || !isVisible)}
+      disabled={disabled || recorder.isDisabled || !isVisible}
       className={className}
       onClick={handleClick}
       {...props}
@@ -423,7 +430,7 @@ export function AudioRecorderSubmit({
       aria-label={recorder.error ? retryLabel : label}
       aria-hidden={!isVisible}
       tabIndex={isVisible ? tabIndex : -1}
-      disabled={disabled ?? (recorder.state === "submitting" || !isVisible)}
+      disabled={disabled || !isVisible}
       className={className}
       onClick={handleClick}
       {...props}

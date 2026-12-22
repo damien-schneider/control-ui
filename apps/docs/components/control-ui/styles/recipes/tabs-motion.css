@@ -1,6 +1,6 @@
-@layer components {
+@layer components.recipes {
   @supports ((anchor-name: --aui-slide-panel) and (anchor-scope: --aui-slide-panel)) {
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-slide-exiting][data-ending-style]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-slide-exiting][data-ending-style]) {
       display: block;
       position: absolute;
       top: var(--_tabs-panel-top);
@@ -15,63 +15,65 @@
     }
 
     @supports (height: anchor-size(height)) {
-      :where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-slide-exiting][data-ending-style]) {
+      .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-slide-exiting][data-ending-style]) {
         height: anchor-size(height);
       }
     }
 
-    :where(
+    .cui-tabs:where(
         [data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-ending-style][data-activation-direction="right"]
       ) {
       translate: -100% 0;
     }
 
-    :where(
+    .cui-tabs:where(
         [data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-ending-style][data-activation-direction="left"]
       ) {
       translate: 100% 0;
     }
 
-    :where(
+    .cui-tabs:where(
         [data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-ending-style][data-activation-direction="down"]
       ) {
       translate: 0 -100%;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-ending-style][data-activation-direction="up"]) {
+    .cui-tabs:where(
+        [data-control-family="tabs"][data-slot="panel"][data-slide="panel"][inert][data-ending-style][data-activation-direction="up"]
+      ) {
       translate: 0 100%;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][data-starting-style]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide="panel"][data-starting-style]) {
       transition: none;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting][data-slide="panel"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting][data-slide="panel"]) {
       transition: none;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting][inert]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting][inert]) {
       translate: 0 0;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="right"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="right"]) {
       translate: 100% 0;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="left"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="left"]) {
       translate: -100% 0;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="down"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="down"]) {
       translate: 0 100%;
     }
 
-    :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="up"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting]:not([inert])[data-activation-direction="up"]) {
       translate: 0 -100%;
     }
 
     @supports (height: calc-size(auto, size)) {
-      :where([data-control-family="tabs"][data-slot="panel"][data-slide-starting][data-slide="panel"]:not([inert])) {
+      .cui-tabs:where([data-control-family="tabs"][data-slot="panel"][data-slide-starting][data-slide="panel"]:not([inert])) {
         height: var(--_tabs-prev-height);
       }
     }

@@ -29,6 +29,15 @@ test("an explicit aria-label names the strip instead of its title", () => {
   expect(html).not.toContain("aria-labelledby");
 });
 
+test("a title inside a channel strip keeps the id its caller gave it", () => {
+  const html = renderToString(
+    <ChannelStrip>
+      <ChannelStripTitle id="input-name">Shure MV7+</ChannelStripTitle>
+    </ChannelStrip>,
+  );
+  expect(html).toContain('id="input-name"');
+});
+
 test("a title outside a channel strip keeps its own id", () => {
   expect(renderToString(<ChannelStripTitle id="input-name">Shure MV7+</ChannelStripTitle>)).toContain('id="input-name"');
 });

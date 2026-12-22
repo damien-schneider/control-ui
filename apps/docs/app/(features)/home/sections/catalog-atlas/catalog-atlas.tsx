@@ -1,4 +1,5 @@
-import { componentCategories, componentCount, countWord, kitCount, templateCount } from "@/app/(features)/home/home-content";
+import { countWord } from "@/app/(features)/home/count-words";
+import { componentCategories, componentCount, kitCount, templateCount } from "@/app/(features)/home/home-content";
 import { SectionLead } from "@/app/(features)/home/shared/section-header";
 import { AtlasExplorer } from "./atlas-explorer";
 import { DiffHeading } from "./diff-heading";

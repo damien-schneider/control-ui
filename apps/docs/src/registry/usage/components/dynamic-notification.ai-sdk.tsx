@@ -29,8 +29,8 @@ export function Example() {
       variant="surface"
       loading={isRunning}
       onReply={async ({ value, clear }) => {
-        await sendMessage({ text: value });
         clear();
+        await sendMessage({ text: value });
       }}
     >
       <DynamicNotificationIsland>

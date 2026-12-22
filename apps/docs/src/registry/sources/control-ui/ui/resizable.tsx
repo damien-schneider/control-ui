@@ -1,10 +1,12 @@
 "use client";
 
 import type { ComponentProps, CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, Ref, RefObject } from "react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import type { ResizableKnobStyle } from "@/components/control-ui/knob-contracts/resizable-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
+import { holdOffscreenBranches } from "@/components/control-ui/lib/offscreen-branches";
 import type { SkinIconProps } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 
@@ -81,36 +83,58 @@ type Orientation = "horizontal" | "vertical";
 type ResizableGroupContextValue = { orientation: Orientation; disableCursor: boolean };
 const ResizableGroupContext = createContext<ResizableGroupContextValue>({ orientation: "horizontal", disableCursor: false });
 
-type FloatingResizeSession = { pointerId: number; startX: number; startSize: number };
+type FloatingResizeSession = { pointerId: number; startX: number; startSize: number; size: number };
 
 const FLOATING_KEYBOARD_STEP_PX = 10;
 const FLOATING_ARROW_DIRECTIONS: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1 };
 
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
+// react-resizable-panels keeps the first elementRef it sees and ignores its cleanup, so a caller's ref attaches here instead.
+function useElementRef(ref: Ref<HTMLDivElement> | undefined, handleRef?: Ref<HTMLDivElement>) {
+  const elementRef = useRef<HTMLDivElement>(null);
+  const attach = useMergedRefs(handleRef, ref);
+  useLayoutEffect(() => attach(elementRef.current), [attach]);
+  return elementRef;
 }
 
-function useResizeCursor(handleRef: RefObject<HTMLDivElement | null>, disableCursor: boolean) {
+/** Keeps the handle's cursor while a drag leaves it, and keeps iframes under the pointer from taking the drag over. */
+function coverPage(handle: HTMLElement) {
+  const cover = handle.ownerDocument.createElement("div");
+  cover.popover = "manual";
+  cover.setAttribute("aria-hidden", "true");
+  cover.dataset.resizeCursor = "";
+  cover.style.cssText =
+    "position: fixed; inset: 0; z-index: var(--z-popup); width: auto; height: auto; margin: 0; padding: 0; border: 0; background: transparent";
+  cover.style.cursor = getComputedStyle(handle).cursor;
+  handle.ownerDocument.body.append(cover);
+  if ("showPopover" in cover) cover.showPopover();
+  return () => cover.remove();
+}
+
+function useHandleDrag(handleRef: RefObject<HTMLDivElement | null>, disableCursor: boolean) {
   useEffect(() => {
     const handle = handleRef.current;
-    if (!handle || disableCursor) return;
-    const ownerDocument = handle.ownerDocument;
-    const cursorStyle = ownerDocument.createElement("style");
-    function updateCursor() {
-      const state = handle?.getAttribute("data-separator");
-      if (state === "hover" || state === "active") {
-        const cursor = handle?.getAttribute("data-axis") === "vertical" ? "col-resize" : "row-resize";
-        cursorStyle.textContent = `*, *:hover { cursor: ${cursor} !important; }`;
-        if (!cursorStyle.isConnected) ownerDocument.head.append(cursorStyle);
-      } else cursorStyle.remove();
-    }
-    const observer = new MutationObserver(updateCursor);
-    observer.observe(handle, { attributes: true, attributeFilter: ["data-separator", "data-axis"] });
-    updateCursor();
+    if (!handle) return;
+    let endDrag: (() => void) | undefined;
+    const startDrag = () => {
+      const letBranchesFollow = holdOffscreenBranches(handle.parentElement);
+      const uncoverPage = disableCursor ? undefined : coverPage(handle);
+      return () => {
+        uncoverPage?.();
+        letBranchesFollow();
+      };
+    };
+    const syncDrag = () => {
+      const isDragging = handle.getAttribute("data-separator") === "active";
+      if (isDragging === (endDrag !== undefined)) return;
+      endDrag?.();
+      endDrag = isDragging ? startDrag() : undefined;
+    };
+    const observer = new MutationObserver(syncDrag);
+    observer.observe(handle, { attributes: true, attributeFilter: ["data-separator"] });
+    syncDrag();
     return () => {
       observer.disconnect();
-      cursorStyle.remove();
+      endDrag?.();
     };
   }, [handleRef, disableCursor]);
 }
@@ -126,6 +150,7 @@ export function ResizablePanelGroup({
   ref,
   ...props
 }: ResizablePanelGroupProps) {
+  const elementRef = useElementRef(ref);
   return (
     <ResizableGroupContext.Provider value={{ orientation, disableCursor }}>
       <Group
@@ -138,8 +163,8 @@ export function ResizablePanelGroup({
         orientation={orientation}
         disabled={disabled || layout !== "resizable"}
         disableCursor
-        className={cn("flex h-full w-full", className)}
-        elementRef={ref}
+        className={cn("cui-resizable flex h-full w-full", className)}
+        elementRef={elementRef}
         {...props}
       >
         {children}
@@ -149,13 +174,14 @@ export function ResizablePanelGroup({
 }
 
 export function ResizablePanel({ className, ref, ...props }: ResizablePanelProps) {
+  const elementRef = useElementRef(ref);
   return (
     <Panel
       data-control-ui="resizable"
       data-control-family="resizable"
       data-slot="panel"
-      className={className}
-      elementRef={ref}
+      className={cn("cui-resizable", className)}
+      elementRef={elementRef}
       {...props}
     />
   );
@@ -172,7 +198,8 @@ export function ResizableHandle({
 }: ResizableHandleProps) {
   const { orientation, disableCursor } = useContext(ResizableGroupContext);
   const handleRef = useRef<HTMLDivElement>(null);
-  useResizeCursor(handleRef, disableCursor);
+  const elementRef = useElementRef(ref, handleRef);
+  useHandleDrag(handleRef, disableCursor);
   const GripVerticalGlyph = useSkinIcon("gripVertical", ResizableGripIcon);
   const axis = orientation === "horizontal" ? "vertical" : "horizontal";
   return (
@@ -183,13 +210,10 @@ export function ResizableHandle({
       data-variant={variant}
       data-axis={axis}
       data-cursor={disableCursor ? "none" : undefined}
-      className={cn("relative flex items-center justify-center", axis === "vertical" ? "w-px" : "h-px", className)}
+      className={cn("cui-resizable relative flex items-center justify-center", axis === "vertical" ? "w-px" : "h-px", className)}
       aria-label={ariaLabel}
       {...props}
-      elementRef={(node) => {
-        handleRef.current = node;
-        assignRef(ref, node);
-      }}
+      elementRef={elementRef}
     >
       {withHandle ? (
         <span
@@ -198,7 +222,7 @@ export function ResizableHandle({
           data-slot="handle-grip"
           data-variant={variant}
           data-axis={axis}
-          className="absolute top-1/2 left-1/2 z-(--z-raised) flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+          className="cui-resizable absolute top-1/2 left-1/2 z-(--z-raised) flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         >
           <GripVerticalGlyph aria-hidden="true" className={axis === "horizontal" ? "rotate-90" : undefined} />
         </span>
@@ -228,16 +252,17 @@ export function ResizableFloatingPanel({
   const [focused, setFocused] = useState(false);
   const [resizing, setResizing] = useState(false);
   const handleRef = useRef<HTMLDivElement>(null);
-  useResizeCursor(handleRef, false);
+  useHandleDrag(handleRef, false);
   const resizeRef = useRef<FloatingResizeSession | null>(null);
   const size = controlledSize ?? uncontrolledSize;
   const growthPerPointerPx = side === "right" ? -1 : 1;
 
-  function changeSize(next: number) {
+  function changeSize(next: number, current = size) {
     const clamped = Math.round(Math.min(Math.max(next, minSize), maxSize));
-    if (clamped === size) return;
+    if (clamped === current) return current;
     if (controlledSize === undefined) setUncontrolledSize(clamped);
     onSizeChange?.(clamped);
+    return clamped;
   }
 
   function beginResize(event: ReactPointerEvent<HTMLDivElement>) {
@@ -246,14 +271,14 @@ export function ResizableFloatingPanel({
     event.preventDefault();
     event.currentTarget.focus({ preventScroll: true, focusVisible: false });
     event.currentTarget.setPointerCapture(event.pointerId);
-    resizeRef.current = { pointerId: event.pointerId, startX: event.clientX, startSize: panel.getBoundingClientRect().width };
+    resizeRef.current = { pointerId: event.pointerId, startX: event.clientX, startSize: panel.getBoundingClientRect().width, size };
     setResizing(true);
   }
 
   function updateResize(event: ReactPointerEvent<HTMLDivElement>) {
     const session = resizeRef.current;
     if (session?.pointerId !== event.pointerId) return;
-    changeSize(session.startSize + (event.clientX - session.startX) * growthPerPointerPx);
+    session.size = changeSize(session.startSize + (event.clientX - session.startX) * growthPerPointerPx, session.size);
   }
 
   function endResize(event: ReactPointerEvent<HTMLDivElement>) {
@@ -287,7 +312,7 @@ export function ResizableFloatingPanel({
       data-slot="floating"
       data-side={side}
       className={cn(
-        "absolute inset-y-2 isolate flex w-(--resizable-floating-width) max-w-[calc(100%-1rem)] flex-col",
+        "cui-resizable absolute inset-y-2 isolate flex w-(--resizable-floating-width) max-w-[calc(100%-1rem)] flex-col",
         side === "right" ? "right-2" : "left-2",
         className,
       )}
@@ -302,7 +327,7 @@ export function ResizableFloatingPanel({
         data-popup-static=""
         data-surface="floating"
         data-slot="surface"
-        className="pointer-events-none absolute inset-0 -z-1"
+        className="cui-popup pointer-events-none absolute inset-0 -z-1"
       />
       {children}
       {/* biome-ignore lint/a11y/useSemanticElements: focusable window splitter needs pointer and key handlers an <hr> cannot carry */}
@@ -323,7 +348,7 @@ export function ResizableFloatingPanel({
         data-axis="vertical"
         data-separator={separatorState}
         className={cn(
-          "absolute inset-y-0 w-px touch-none after:absolute after:inset-y-0 after:inset-x-[calc((1px_-_var(--target-min))/2)] after:content-['']",
+          "cui-resizable absolute inset-y-0 w-px touch-none after:absolute after:inset-y-0 after:inset-x-[calc((1px_-_var(--target-min))/2)] after:content-['']",
           side === "right" ? "left-0" : "right-0",
         )}
         onPointerDown={beginResize}

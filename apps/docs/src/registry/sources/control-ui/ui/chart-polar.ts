@@ -12,6 +12,7 @@ import {
   type ChartXKey,
   chartFormatters,
   chartOccurrenceKey,
+  isChartXValue,
 } from "@/components/control-ui/ui/chart-series";
 
 export type ChartSliceOptions<TDatum> = {
@@ -29,10 +30,12 @@ export type ChartSlice = { id: string; label: string; value: number; color: Char
 
 export function resolveChartSlices<TDatum>(options: ChartSliceOptions<TDatum>): ChartSlice[] {
   const seenLabels = new Map<string, number>();
+  const formats = chartFormatters(options.locale);
   return options.data.flatMap((datum, index) => {
-    const label: unknown = datum[options.label];
+    const labelValue: unknown = datum[options.label];
     const value: unknown = datum[options.value];
-    if (typeof label !== "string" || typeof value !== "number" || !Number.isFinite(value) || value < 0) return [];
+    if (!isChartXValue(labelValue) || typeof value !== "number" || !Number.isFinite(value) || value < 0) return [];
+    const label = typeof labelValue === "number" ? String(labelValue) : formats.x(labelValue);
     return {
       id: chartOccurrenceKey(seenLabels, label),
       label,

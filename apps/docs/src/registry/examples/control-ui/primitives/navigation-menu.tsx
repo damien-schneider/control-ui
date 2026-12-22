@@ -28,7 +28,7 @@ export function PrimitiveNavigationMenuExample() {
   return (
     <div className="flex w-full max-w-2xl justify-start">
       <NavigationMenu>
-        <NavigationMenuList>
+        <NavigationMenuList className="flex-wrap">
           <NavigationMenuItem>
             <NavigationMenuTrigger>Overview</NavigationMenuTrigger>
             <NavigationMenuContent>

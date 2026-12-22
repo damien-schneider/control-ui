@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY, THEME_STORAGE_KEY } from "../components/theme";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { interruptCapturedPointer, waitForReactHydration } from "./browser-test-helpers";
 
 async function startDrag(page: Page, control: Locator) {
   const thumb = control.locator('[data-slot="thumb"]');
@@ -50,11 +50,11 @@ test.describe("refined switch", () => {
     await page.mouse.up();
     await expect(control).not.toBeChecked();
 
-    for (const interruption of ["escape", "pointercancel", "lostpointercapture"]) {
+    for (const interruption of ["escape", "pointercancel", "lostpointercapture"] as const) {
       const interruptedPosition = await startDrag(page, control);
       await page.mouse.move(interruptedPosition.x + 30, interruptedPosition.y);
       if (interruption === "escape") await page.keyboard.press("Escape");
-      else await control.dispatchEvent(interruption, { pointerId: 1 });
+      else await interruptCapturedPointer(control, interruption);
       await page.mouse.up();
       await expect(control).not.toBeChecked();
       await expect(control).not.toHaveAttribute("data-dragging");
@@ -83,6 +83,30 @@ test.describe("refined switch", () => {
       await expect(locked).toBeChecked();
       await expect(locked).not.toHaveAttribute("data-dragging");
     }
+  });
+
+  test("a press that wobbles vertically still toggles", async ({ page }) => {
+    const control = page.getByRole("switch", { name: "Share analytics", exact: true });
+    const position = await startDrag(page, control);
+    await page.mouse.move(position.x, position.y + 5);
+    await page.mouse.up();
+    await expect(control).toBeChecked();
+  });
+
+  test("the first label press after a touch drag toggles", async ({ page }) => {
+    const control = page.getByRole("switch", { name: "Automatic updates", exact: true });
+    const bounds = await control.boundingBox();
+    if (!bounds) throw new Error("Switch is not visible");
+    const touch = { x: bounds.x + bounds.width - 8, y: bounds.y + bounds.height / 2 };
+    const session = await page.context().newCDPSession(page);
+    await session.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [touch] });
+    await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ ...touch, x: touch.x - 50 }] });
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(control).not.toBeChecked();
+    await session.detach();
+    await page.getByText("Automatic updates", { exact: true }).click();
+    await expect(control).toBeChecked();
   });
 
   test("RTL drags toward the logical checked end", async ({ page }) => {

@@ -10,4 +10,10 @@ describe("infiniteCanvasGridStyle", () => {
       });
     }
   });
+
+  test("keeps a custom gap readable when the camera zooms out", () => {
+    expect(infiniteCanvasGridStyle({ x: 0, y: 0, scale: 1 }, 40).backgroundSize).toBe("40px 40px");
+    expect(infiniteCanvasGridStyle({ x: 0, y: 0, scale: 0.25 }, 40).backgroundSize).toBe("20px 20px");
+    expect(infiniteCanvasGridStyle({ x: 0, y: 0, scale: 1 }, 0).backgroundSize).toBe("24px 24px");
+  });
 });

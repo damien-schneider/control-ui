@@ -6,7 +6,7 @@ import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from "@/co
 import { Input } from "@/components/control-ui/ui/input";
 import { Toggle, ToggleGroup } from "@/components/control-ui/ui/toggle";
 import { Text } from "@/components/control-ui/ui/typography";
-import { env } from "@/env";
+import { publicEnv } from "@/lib/public-env";
 import { createAppCommand, normalizeProjectName, type PackageManagerId, packageManagerIds } from "./command";
 
 const packageManagerLabels: Record<PackageManagerId, string> = {
@@ -20,7 +20,7 @@ export function CreateCommand() {
   const [projectName, setProjectName] = useState("my-control-ui-app");
   const [packageManager, setPackageManager] = useState<PackageManagerId>("npm");
   const normalizedProjectName = normalizeProjectName(projectName);
-  const command = createAppCommand({ packageManager, projectName, registryBaseUrl: env.NEXT_PUBLIC_REGISTRY_URL });
+  const command = createAppCommand({ packageManager, projectName, registryBaseUrl: publicEnv.NEXT_PUBLIC_REGISTRY_URL });
 
   return (
     <div className="mt-4 grid min-w-0 gap-6">

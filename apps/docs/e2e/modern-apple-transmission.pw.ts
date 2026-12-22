@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY, THEME_STORAGE_KEY } from "../components/theme";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { pinSkin, waitForReactHydration } from "./browser-test-helpers";
 
 async function readScreenshotRow(page: Page, screenshotBase64: string, bottomInsetPx: number) {
   return page.evaluate(
@@ -26,7 +26,7 @@ function colorAtFraction(row: number[], fraction: number) {
 }
 
 for (const mode of ["light", "dark"] as const) {
-  test(`macOS ${mode} transmits background colors and refracts the menu edges`, async ({ page }) => {
+  test(`macOS ${mode} transmits background colors and refracts the menu edges where the engine can`, async ({ page, browserName }) => {
     await page.addInitScript(
       ({ skinKey, modeKey, appearance }) => {
         localStorage.setItem(skinKey, JSON.stringify({ skin: "modern-apple", reduceMotion: true }));
@@ -58,7 +58,8 @@ for (const mode of ["light", "dark"] as const) {
       document.body.append(backdrop);
     }, bounds);
     await trigger.click();
-    await expect(menu).not.toHaveCSS("backdrop-filter", "none");
+    const refracts = browserName === "chromium";
+    await expect(menu).toHaveCSS("backdrop-filter", refracts ? /^blur\((?!0px).*url\(/ : /^blur\((?!0px)(?!.*url\()/);
     await expect(menu.locator("canvas")).toHaveCount(0);
     const png = await menu.screenshot();
     const colorRow = await readScreenshotRow(page, png.toString("base64"), 10);
@@ -89,8 +90,31 @@ for (const mode of ["light", "dark"] as const) {
       return total / count;
     };
     const distortion = { edge: difference(0.025, 0.08), center: difference(0.4, 0.6) };
-    expect(distortion.edge, JSON.stringify(distortion)).toBeGreaterThan(2);
+    if (refracts) expect(distortion.edge, JSON.stringify(distortion)).toBeGreaterThan(2);
+    else expect(distortion.edge, JSON.stringify(distortion)).toBeLessThan(1);
     expect(distortion.center, JSON.stringify(distortion)).toBeLessThan(3);
+  });
+}
+
+for (const [engine, ownProperty] of [
+  ["Firefox", "-moz-appearance"],
+  ["WebKit", "-webkit-hyphens"],
+]) {
+  test(`macOS glass keeps its blur in ${engine}, which paints no backdrop filter that has a url()`, async ({ page }) => {
+    await pinSkin(page, "modern-apple");
+    // Chromium supports the unprefixed name, so it takes the branch this engine takes.
+    await page.route("**/components/dropdown-menu", async (route) => {
+      const response = await route.fetch();
+      const html = await response.text();
+      await route.fulfill({ response, body: html.replaceAll(ownProperty, ownProperty.replace(/^-(moz|webkit)-/, "")) });
+    });
+    await page.goto("/components/dropdown-menu");
+    const trigger = page.getByRole("button", { name: "Options", exact: true });
+    await waitForReactHydration(trigger);
+    await trigger.click();
+    const menu = page.getByRole("menu").first();
+    await expect(menu).toHaveCSS("backdrop-filter", /^blur\((?!0px)/);
+    await expect(menu).not.toHaveCSS("backdrop-filter", /url\(/);
   });
 }
 

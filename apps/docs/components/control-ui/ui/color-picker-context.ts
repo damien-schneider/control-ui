@@ -102,14 +102,16 @@ export function useColorState(props: ColorPickerStateProps): ColorPickerContextV
     return true;
   };
   const setFormat = (next: ColorFormat) => {
-    if (formatProp === undefined) setFormatState(next);
-    formatRef.current = next;
+    if (formatProp === undefined) {
+      setFormatState(next);
+      formatRef.current = next;
+    }
     onFormatChange?.(next);
     emit(hsvaRef.current, next);
   };
 
   return {
-    hsva,
+    hsva: alpha ? hsva : { ...hsva, a: 1 },
     format,
     alpha,
     disabled,

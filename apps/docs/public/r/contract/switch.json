@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "switch",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "switch"
   ],
@@ -318,8 +318,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-switch-thumb-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/switch.contrast.json"
 }

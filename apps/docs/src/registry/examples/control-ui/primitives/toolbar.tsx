@@ -26,7 +26,7 @@ export function PrimitiveToolbarExample() {
   const [alignment, setAlignment] = useState<Alignment>("left");
 
   return (
-    <Toolbar aria-label="Text formatting">
+    <Toolbar aria-label="Text formatting" className="flex-wrap">
       <ToolbarGroup aria-label="Text style">
         {MARKS.map((entry) => (
           <ToolbarButton

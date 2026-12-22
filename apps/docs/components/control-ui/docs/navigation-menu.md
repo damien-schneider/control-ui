@@ -21,6 +21,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 
 ## Exports
 
@@ -80,7 +82,7 @@ export function PrimitiveNavigationMenuExample() {
   return (
     <div className="flex w-full max-w-2xl justify-start">
       <NavigationMenu>
-        <NavigationMenuList>
+        <NavigationMenuList className="flex-wrap">
           <NavigationMenuItem>
             <NavigationMenuTrigger>Overview</NavigationMenuTrigger>
             <NavigationMenuContent>
@@ -135,7 +137,7 @@ export function PrimitiveNavigationMenuExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `navigation-menu`
   - `content`: `data-activation-direction` (`down` | `left` | `right` | `up`), `data-closed`, `data-ending-style`, `data-open`, `data-popup-kind` (`navigation-menu`), `data-starting-style`
@@ -200,6 +202,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

@@ -1,33 +1,33 @@
-@layer components {
-  :where([data-control-family="gradient-editor"][data-slot="value-row"]) {
+@layer components.recipes {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="value-row"]) {
     gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="root"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="root"]) {
     gap: calc(var(--spacing) * 3);
-    --cui-gradient-editor-preview-radius: var(--radius-field);
-    --cui-gradient-editor-preview-ring-color: oklch(from var(--border) l c h / 0.6);
+    --cui-gradient-editor-preview-radius: min(var(--radius-field), var(--radius-panel));
+    --cui-gradient-editor-preview-ring-color: oklch(from var(--border) l c h / calc(alpha * 0.6));
     --cui-gradient-editor-stop-border-color: oklch(1 0 0);
     --cui-gradient-editor-stop-border-width: 2px;
     --cui-gradient-editor-stop-radius: 9999px;
     --cui-gradient-editor-stop-shadow: 0 0 0 1px oklch(from var(--foreground) l c h / 0.4);
     --cui-gradient-editor-track-radius: 9999px;
   }
-  :where([data-control-family="gradient-editor"][data-slot="preview"]),
-  :where([data-control-family="gradient-editor"][data-slot="track"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="preview"]),
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="track"]) {
     background-image: var(--_gradient-editor-image), repeating-conic-gradient(var(--border) 0 25%, transparent 0 50%);
     background-size:
       auto,
       calc(var(--spacing) * 2.5) calc(var(--spacing) * 2.5);
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="preview"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="preview"]) {
     block-size: calc(var(--spacing) * 32);
     border-radius: var(--cui-gradient-editor-preview-radius);
     box-shadow: inset 0 0 0 1px var(--cui-gradient-editor-preview-ring-color);
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="track"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="track"]) {
     block-size: calc(var(--spacing) * 6);
     min-inline-size: 0;
     margin: 0;
@@ -39,7 +39,7 @@
     cursor: copy;
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="stop"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"]) {
     inline-size: calc(var(--spacing) * 5);
     block-size: calc(var(--spacing) * 5);
     touch-action: pan-y;
@@ -50,32 +50,32 @@
     transition: scale var(--duration-fast) var(--ease-standard);
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="stop"]:active) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"]:active) {
     cursor: grabbing;
   }
 
-  :where([data-control-family="gradient-editor"]:is([data-slot="track"], [data-slot="stop"])[data-readonly="true"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"]:is([data-slot="track"], [data-slot="stop"])[data-readonly="true"]) {
     cursor: default;
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="track"]:disabled) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="track"]:disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="stop"]:disabled) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"]:disabled) {
     cursor: not-allowed;
   }
 
-  :where([data-control-family="button"][data-gradient-editor-stop-add="true"]) {
+  .cui-button:where([data-control-family="button"][data-gradient-editor-stop-add="true"]) {
     --nest-radius: 9999px;
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="stop"][data-selected="true"]) {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"][data-selected="true"]) {
     scale: 115% 115%;
   }
 
-  :where([data-control-family="gradient-editor"][data-slot="stop"])::after {
+  .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"])::after {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
@@ -85,15 +85,15 @@
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="gradient-editor"][data-slot="stop"])::after {
+    .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"])::after {
       block-size: max(100%, var(--touch-target));
     }
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="gradient-editor"][data-slot="preview"]),
-    :where([data-control-family="gradient-editor"][data-slot="track"]),
-    :where([data-control-family="gradient-editor"][data-slot="stop"]) {
+    .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="preview"]),
+    .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="track"]),
+    .cui-gradient-editor:where([data-control-family="gradient-editor"][data-slot="stop"]) {
       forced-color-adjust: none;
     }
   }

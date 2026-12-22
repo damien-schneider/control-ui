@@ -206,10 +206,11 @@ function MastraChatPreview() {
 
   async function submitMessage({ value, clear }: ChatComposerSubmitPayload) {
     setSendError(undefined);
+    clear();
     try {
       await sendMessage({ message: value });
-      clear();
     } catch (error) {
+      setInputValue(value);
       setSendError(error instanceof Error ? error.message : "The response failed. Try sending your message again.");
     }
   }

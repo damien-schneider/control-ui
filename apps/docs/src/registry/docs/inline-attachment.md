@@ -78,7 +78,7 @@ export function InlineAttachmentExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `inline-attachment`
   - `action`
@@ -123,6 +123,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-inline-attachment-content-foreground`: `var(--foreground)`
 - `--cui-inline-attachment-content-shadow`: `var(--shadow-sm)`
 - `--cui-inline-attachment-image-outline-color`: `var(--image-outline)`
+- `--cui-inline-attachment-document-foreground`: `var(--foreground)`
 
 ## Links
 

@@ -72,7 +72,7 @@ function wrapButtonText(children: ReactNode): ReactNode {
 
 function ButtonContent({ children }: { children: ReactNode }) {
   return (
-    <span data-control-ui="button" data-control-family="button" data-slot="content" className={buttonContentClasses}>
+    <span data-control-ui="button" data-control-family="button" data-slot="content" className={cn("cui-button", buttonContentClasses)}>
       {children}
     </span>
   );
@@ -126,7 +126,7 @@ export function Button({
       data-variant={variant}
       data-tone={tone}
       data-size={size}
-      className={cn(buttonStructureClasses, className)}
+      className={cn("cui-button", buttonStructureClasses, className)}
       render={render}
       nativeButton={nativeButton}
       {...props}
@@ -169,7 +169,7 @@ export function ButtonLink({
       "data-variant": variant,
       "data-tone": tone,
       "data-size": size,
-      className: cn(buttonStructureClasses, className),
+      className: cn("cui-button", buttonStructureClasses, className),
       ...props,
       children: <ButtonBody layer={skinAdornment(skin, "button", "layer", { variant, tone })}>{children}</ButtonBody>,
     },
@@ -205,7 +205,7 @@ export function ButtonLabel({
       data-variant={variant}
       data-tone={tone}
       data-size={size}
-      className={cn(buttonStructureClasses, className)}
+      className={cn("cui-button", buttonStructureClasses, className)}
       {...props}
     >
       <ButtonBody layer={skinAdornment(skin, "button", "layer", { variant, tone })}>{children}</ButtonBody>

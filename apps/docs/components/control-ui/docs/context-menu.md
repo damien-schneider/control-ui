@@ -21,6 +21,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `menu-parts`
 - `popup-item-focus`
 - `surface-variants`
 
@@ -141,13 +142,14 @@ export function PrimitiveContextMenuExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `context-menu`
   - `checkbox-item`: `data-checked`, `data-disabled`, `data-highlighted`, `data-popup-kind` (`context-menu`), `data-unchecked`
   - `content`: `data-align` (`center` | `end` | `start`), `data-closed`, `data-ending-style`, `data-instant` (`click` | `dismiss` | `group` | `trigger-change`), `data-open`, `data-popup-kind` (`context-menu`), `data-side` (`bottom` | `inline-end` | `inline-start` | `left` | `right` | `top`), `data-starting-style`
   - `group`: `data-popup-kind` (`context-menu`)
   - `item`: `data-disabled`, `data-highlighted`, `data-inset`, `data-popup-kind` (`context-menu`), `data-tone` (`danger` | `neutral`)
+  - `item-indicator`: `data-checked`, `data-disabled`, `data-ending-style`, `data-popup-kind` (`context-menu`), `data-starting-style`, `data-unchecked`
   - `label`: `data-inset`, `data-popup-kind` (`context-menu`)
   - `radio-group`: `data-popup-kind` (`context-menu`)
   - `radio-indicator`: `data-popup-kind` (`context-menu`)
@@ -173,6 +175,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

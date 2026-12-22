@@ -26,7 +26,21 @@ async function expectImagesLoaded(frame: FrameLocator) {
   }
 }
 
+async function expectPreviewsLoaded(page: Page) {
+  for (const { layout, heading } of examples) {
+    await expect(renderedHeading(page, layout)).toHaveText(heading);
+    await expectImagesLoaded(emailFrame(page, layout));
+  }
+}
+
+/** The templates link photos on a CDN and logos on the deployed site, so both are served from this checkout. */
+async function serveHostedImages(page: Page) {
+  await page.route("https://images.unsplash.com/**", (route) => route.fulfill({ path: "public/email/fieldwork.png" }));
+  await page.route(/\/email\/[\w/-]+\.png$/, (route) => route.fulfill({ path: `public${new URL(route.request().url()).pathname}` }));
+}
+
 test.beforeEach(async ({ page }) => {
+  await serveHostedImages(page);
   await page.addInitScript((key) => {
     localStorage.setItem(key, JSON.stringify({ skin: "refined", overrides: {}, light: {}, dark: {}, reduceMotion: true }));
   }, THEME_EDITOR_STORAGE_KEY);
@@ -67,8 +81,10 @@ test("narrows a single preview to a mobile width without clipping its content", 
   await expect(renderedHeading(page, "newsletter")).toHaveText("A little room for inspiration.");
   await section.getByRole("button", { name: "Mobile", exact: true }).click();
   await expect.poll(() => noOverflow(emailFrame(page, "newsletter"))).toBe(true);
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const { layout } of examples) await expect.poll(() => noOverflow(emailFrame(page, layout))).toBe(true);
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const { layout } of examples) await expect.poll(() => noOverflow(emailFrame(page, layout))).toBe(true);
+  }
 });
 
 test("switching to no skin in dark mode re-exports the preview with that skin and scheme", async ({ page }) => {
@@ -110,6 +126,7 @@ test("downloads the rendered HTML and plain text of one example", async ({ page 
 
 test("shows a rendering error, disables exports, and retries from the keyboard", async ({ page }) => {
   const section = page.locator("#example-release-notes");
+  await expectPreviewsLoaded(page);
   await page.route("**/api/email-preview", (route) => {
     if (emailPreviewRequest.parse(route.request().postDataJSON()).layout !== "release") return route.continue();
     return route.fulfill({

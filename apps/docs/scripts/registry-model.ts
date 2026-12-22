@@ -192,6 +192,24 @@ const internalDefinitions: Definition[] = [
     internal: true,
   },
   {
+    id: "popup-parts",
+    type: "registry:item",
+    title: "Popup parts",
+    description: "The close button, arrow, and class helper shared by the popup components.",
+    seeds: ["src/registry/sources/control-ui/popup-parts.tsx"],
+    primary: ["src/registry/sources/control-ui/popup-parts.tsx"],
+    internal: true,
+  },
+  {
+    id: "menu-parts",
+    type: "registry:item",
+    title: "Menu parts",
+    description: "The positioner, glyphs, and part types shared by the dropdown menu, context menu, and menubar.",
+    seeds: ["src/registry/sources/control-ui/menu-parts.tsx"],
+    primary: ["src/registry/sources/control-ui/menu-parts.tsx"],
+    internal: true,
+  },
+  {
     id: "file-paste",
     type: "registry:item",
     title: "File paste",
@@ -219,12 +237,75 @@ const internalDefinitions: Definition[] = [
     internal: true,
   },
   {
+    id: "pointer-capture",
+    type: "registry:item",
+    title: "Pointer capture",
+    description: "Lets go of a dragged pointer, including one the browser has already dropped.",
+    seeds: ["src/registry/lib/pointer-capture.ts"],
+    primary: ["src/registry/lib/pointer-capture.ts"],
+    internal: true,
+  },
+  {
+    id: "offscreen-branches",
+    type: "registry:item",
+    title: "Offscreen branches",
+    description: "Keeps tree branches outside the window at their width while a panel is resized.",
+    seeds: ["src/registry/lib/offscreen-branches.ts"],
+    primary: ["src/registry/lib/offscreen-branches.ts"],
+    internal: true,
+  },
+  {
+    id: "merge-refs",
+    type: "registry:item",
+    title: "Merge refs",
+    description: "Attaches several refs to one element and honours each callback ref's own cleanup.",
+    seeds: ["src/registry/lib/merge-refs.ts"],
+    primary: ["src/registry/lib/merge-refs.ts"],
+    internal: true,
+  },
+  {
+    id: "keyboard-focus-ring",
+    type: "registry:item",
+    title: "Keyboard focus ring",
+    description: "Keeps the focus ring on items that keys move focus to inside a group, in engines that hide it after a click.",
+    seeds: ["src/registry/lib/keyboard-focus-ring.ts"],
+    primary: ["src/registry/lib/keyboard-focus-ring.ts"],
+    internal: true,
+  },
+  {
     id: "listbox-name",
     type: "registry:item",
     title: "Listbox name",
     description: "Names popup listboxes after the combobox that controls them.",
     seeds: ["src/registry/lib/listbox-name.ts"],
     primary: ["src/registry/lib/listbox-name.ts"],
+    internal: true,
+  },
+  {
+    id: "markdown-heading",
+    type: "registry:item",
+    title: "Markdown heading",
+    description: "The attributes and type rung every rendered or edited Markdown heading shares.",
+    seeds: ["src/registry/sources/control-ui/ui/markdown-heading.ts"],
+    primary: ["src/registry/sources/control-ui/ui/markdown-heading.ts"],
+    internal: true,
+  },
+  {
+    id: "use-chat-message",
+    type: "registry:item",
+    title: "useChatMessage",
+    description: "Typed role, density, and lifecycle state for ChatMessage, and the thread contexts it shares.",
+    seeds: ["src/registry/hooks/use-chat-message.ts"],
+    primary: ["src/registry/hooks/use-chat-message.ts"],
+    internal: true,
+  },
+  {
+    id: "use-mobile",
+    type: "registry:item",
+    title: "useIsMobile",
+    description: "True below a breakpoint, given in pixels or as a theme breakpoint token.",
+    seeds: ["src/registry/hooks/use-mobile.ts"],
+    primary: ["src/registry/hooks/use-mobile.ts"],
     internal: true,
   },
   {
@@ -679,10 +760,13 @@ function registryCss(files: RegistrySourceFile[]): RegistryItem["css"] | undefin
   return Object.fromEntries(styles.map((style) => [`@import "${style}"`, {}]));
 }
 
+type BorrowedSource = { borrower: string; owner: string; source: string };
+
 type RegistryBuildContext = {
   allSources: Set<string>;
   sourceByTarget: Map<string, string>;
   ownerBySource: Map<string, string>;
+  borrowedSources: BorrowedSource[];
 };
 
 function importedDependencies(definitionId: string, source: string, context: RegistryBuildContext) {
@@ -732,6 +816,7 @@ function collectDefinitionSources(definition: Definition, context: RegistryBuild
     const owner = context.ownerBySource.get(source);
     if (owner && owner !== definition.id) {
       registryDependencies.add(owner);
+      context.borrowedSources.push({ borrower: definition.id, owner, source });
       continue;
     }
 
@@ -827,6 +912,18 @@ function assertUniqueModuleBasenames(output: RegistrySourceItem[]) {
       ownerByBasename.set(basename, file.path);
     }
   }
+}
+
+/* A helper nobody registered belongs to the first item that imports it. Everyone else would install that whole item for it. */
+function assertSharedSourcesAreRegistered(items: Definition[], borrowedSources: BorrowedSource[]) {
+  const primary = new Set(items.flatMap((item) => item.primary));
+  const composed = new Set(
+    borrowedSources.filter(({ source }) => primary.has(source)).map(({ borrower, owner }) => `${borrower} -> ${owner}`),
+  );
+  const strays = borrowedSources.filter(({ borrower, owner, source }) => !primary.has(source) && !composed.has(`${borrower} -> ${owner}`));
+  if (strays.length === 0) return;
+  const list = strays.map(({ borrower, owner, source }) => `${borrower} would install ${owner} only for ${source}`);
+  throw new Error(`Give shared sources their own registry item: ${list.join("; ")}`);
 }
 
 function assertStyleUtilitiesAreUsed(output: RegistrySourceItem[]) {
@@ -964,9 +1061,11 @@ export function createRegistryItems(): RegistrySourceItem[] {
     allSources,
     sourceByTarget: createSourceTargetLookup(allSources),
     ownerBySource: createSourceOwners(items),
+    borrowedSources: [],
   } satisfies RegistryBuildContext;
   const output = items.map((definition) => createRegistryItem(definition, context));
   assertKnownRegistryDependencies(output);
+  assertSharedSourcesAreRegistered(items, context.borrowedSources);
   assertStyleUtilitiesAreUsed(output);
   assertUniqueModuleBasenames(output);
   assertActiveSkinOwnership(output);

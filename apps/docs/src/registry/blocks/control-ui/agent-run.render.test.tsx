@@ -9,7 +9,7 @@ import {
   ToolApprovalHeader,
   ToolApprovalTitle,
 } from "../../sources/control-ui/tool-approval";
-import { AgentRunBlock, AgentRunBody, AgentRunHeader, AgentRunPlan, AgentRunStep } from "./agent-run";
+import { AgentRunBlock, AgentRunBody, AgentRunHeader, AgentRunPlan, AgentRunStep, AgentRunToolCall } from "./agent-run";
 
 function renderRun() {
   return renderToString(
@@ -58,5 +58,27 @@ describe("AgentRunBlock", () => {
     expect(html).toContain('dateTime="PT8S"');
     expect(headerTime?.[2]).toBe("");
     expect(headerTime?.[1]).not.toContain("dateTime");
+  });
+
+  test("omits the step meta row when a conditional action renders nothing", () => {
+    const html = renderToString(
+      <AgentRunBlock layout="contained" runs={[]}>
+        <AgentRunPlan>
+          <AgentRunStep state="success" title="Collect data" actions={null} />
+        </AgentRunPlan>
+      </AgentRunBlock>,
+    );
+
+    expect(html).not.toContain('data-slot="meta"');
+  });
+
+  test("shows tool values JSON cannot serialize", () => {
+    const circular: { self?: unknown } = {};
+    circular.self = circular;
+
+    for (const input of [{ rowCount: 12n }, circular]) {
+      const html = renderToString(<AgentRunToolCall name="query" input={input} open />);
+      expect(html).toContain("[object Object]");
+    }
   });
 });

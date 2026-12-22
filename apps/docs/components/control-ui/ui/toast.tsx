@@ -3,7 +3,7 @@
 import type { ToastManagerAddOptions, ToastManagerPromiseOptions, ToastManagerUpdateOptions, ToastObject } from "@base-ui/react/toast";
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { PopupCloseButton } from "@/components/control-ui/popup-parts";
@@ -12,8 +12,13 @@ import { SkinIcon, useSkin } from "@/components/control-ui/skin-provider";
 import { Button, type ButtonProps } from "@/components/control-ui/ui/button";
 import { Spinner } from "@/components/control-ui/ui/spinner";
 
-export type ToasterProps = {
-  className?: string;
+export type ToasterProps = Omit<ComponentProps<"div">, "style"> & {
+  style?: CSSProperties & PopupKnobStyle;
+  /** Rendered inside the toast provider, where `useToast` works. */
+  children?: ReactNode;
+  /** The edge of the window that toasts enter from and stack away from. */
+  side?: "top" | "bottom";
+  align?: "start" | "center" | "end";
   timeout?: number;
   limit?: number;
   rootStyle?: CSSProperties & PopupKnobStyle;
@@ -89,6 +94,7 @@ function isToastStatus(type: string | undefined): type is ToastStatus {
 export const useToast = ToastPrimitive.useToastManager;
 
 type ToastListProps = Pick<ToasterProps, "rootStyle" | "indicatorStyle" | "actionStyle" | "closeStyle"> & {
+  side: "top" | "bottom";
   closeLabel: string;
   statusLabels: Record<ToastStatus, string>;
 };
@@ -104,7 +110,7 @@ function ToastIndicator({ status, style }: { status: ToastStatus | undefined; st
       data-popup-kind="toast"
       data-slot="indicator"
       style={style}
-      className="shrink-0"
+      className="cui-popup shrink-0"
     >
       {statusIcon ? <SkinIcon {...statusIcon} /> : <Spinner size="sm" />}
     </span>
@@ -118,13 +124,25 @@ function ToastText({ entry, statusPrefix }: { entry: ToastObject<object>; status
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       {title ? (
-        <ToastPrimitive.Title data-control-ui="toast" data-control-family="popup" data-popup-kind="toast" data-slot="title">
+        <ToastPrimitive.Title
+          data-control-ui="toast"
+          data-control-family="popup"
+          className="cui-popup"
+          data-popup-kind="toast"
+          data-slot="title"
+        >
           {statusPrefix}
           {title}
         </ToastPrimitive.Title>
       ) : null}
       {description ? (
-        <ToastPrimitive.Description data-control-ui="toast" data-control-family="popup" data-popup-kind="toast" data-slot="description">
+        <ToastPrimitive.Description
+          data-control-ui="toast"
+          data-control-family="popup"
+          className="cui-popup"
+          data-popup-kind="toast"
+          data-slot="description"
+        >
           {description}
         </ToastPrimitive.Description>
       ) : null}
@@ -132,7 +150,7 @@ function ToastText({ entry, statusPrefix }: { entry: ToastObject<object>; status
   );
 }
 
-function ToastList({ rootStyle, indicatorStyle, actionStyle, closeStyle, closeLabel, statusLabels }: ToastListProps) {
+function ToastList({ side, rootStyle, indicatorStyle, actionStyle, closeStyle, closeLabel, statusLabels }: ToastListProps) {
   const { toasts } = ToastPrimitive.useToastManager();
   return toasts.map((entry) => {
     const status = isToastStatus(entry.type) ? entry.type : undefined;
@@ -141,6 +159,7 @@ function ToastList({ rootStyle, indicatorStyle, actionStyle, closeStyle, closeLa
       <ToastPrimitive.Root
         key={entry.id}
         toast={entry}
+        swipeDirection={[side === "top" ? "up" : "down", "left", "right"]}
         data-control-ui="toast"
         data-control-family="popup"
         data-popup-kind="toast"
@@ -150,9 +169,10 @@ function ToastList({ rootStyle, indicatorStyle, actionStyle, closeStyle, closeLa
         data-slot="root"
         data-surface="floating"
         className={cn(
-          "[--gap:0.75rem] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))]",
-          "absolute end-0 bottom-0 z-[calc(var(--z-toast)-var(--toast-index))] h-[var(--height)] w-full select-none data-[expanded]:h-[var(--toast-height)]",
-          "after:absolute after:top-full after:start-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
+          "cui-popup [--gap:0.75rem] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))] [--height:var(--toast-frontmost-height,var(--toast-height))]",
+          "absolute end-0 z-[calc(var(--z-toast)-var(--toast-index))] h-[var(--height)] w-full select-none data-[expanded]:h-[var(--toast-height)]",
+          "after:absolute after:start-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
+          side === "top" ? "top-0 after:bottom-full" : "bottom-0 after:top-full",
         )}
       >
         <ToastPrimitive.Content
@@ -160,7 +180,7 @@ function ToastList({ rootStyle, indicatorStyle, actionStyle, closeStyle, closeLa
           data-control-family="popup"
           data-popup-kind="toast"
           data-slot="content"
-          className="flex items-start"
+          className="cui-popup flex items-start"
         >
           <ToastIndicator status={status} style={indicatorStyle} />
           <ToastText entry={entry} statusPrefix={statusPrefix} />
@@ -185,8 +205,22 @@ function ToastList({ rootStyle, indicatorStyle, actionStyle, closeStyle, closeLa
   });
 }
 
+const viewportSideClasses = {
+  top: "top-[max(--spacing(4),env(safe-area-inset-top))] sm:top-[max(--spacing(6),env(safe-area-inset-top))]",
+  bottom: "bottom-[max(--spacing(4),env(safe-area-inset-bottom))] sm:bottom-[max(--spacing(6),env(safe-area-inset-bottom))]",
+};
+
+const viewportAlignClasses = {
+  start: "start-4 sm:start-6",
+  center: "inset-x-0",
+  end: "end-4 sm:end-6",
+};
+
 export function Toaster({
   className,
+  children,
+  side = "bottom",
+  align = "end",
   timeout,
   limit,
   rootStyle,
@@ -200,10 +234,12 @@ export function Toaster({
   warningLabel = "Warning",
   infoLabel = "Info",
   loadingLabel = "Loading",
+  ...props
 }: ToasterProps) {
   const skin = useSkin();
   return (
     <ToastPrimitive.Provider toastManager={toastManager} timeout={timeout} limit={limit}>
+      {children}
       <ToastPrimitive.Portal>
         <ToastPrimitive.Viewport
           aria-label={label}
@@ -211,13 +247,19 @@ export function Toaster({
           data-control-family="popup"
           data-popup-kind="toast"
           data-slot="viewport"
+          data-side={side}
+          data-align={align}
           {...skinScopeAttributes(skin)}
           className={cn(
-            "fixed end-4 bottom-[max(--spacing(4),env(safe-area-inset-bottom))] z-(--z-toast) mx-auto w-[calc(100vw-2rem)] sm:end-6 sm:bottom-[max(--spacing(6),env(safe-area-inset-bottom))] sm:w-[22.5rem]",
+            "cui-popup fixed z-(--z-toast) mx-auto w-[calc(100vw-2rem)] sm:w-[22.5rem]",
+            viewportSideClasses[side],
+            viewportAlignClasses[align],
             className,
           )}
+          {...props}
         >
           <ToastList
+            side={side}
             rootStyle={rootStyle}
             indicatorStyle={indicatorStyle}
             actionStyle={actionStyle}

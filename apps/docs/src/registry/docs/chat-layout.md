@@ -22,11 +22,12 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `button`
-- `chat-message`
 - `core`
 - `live-status`
+- `merge-refs`
 - `motion`
 - `scroll-area`
+- `use-chat-message`
 
 ## Exports
 
@@ -272,7 +273,7 @@ export function ChatLayoutExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `chat-layout`
   - `actions`

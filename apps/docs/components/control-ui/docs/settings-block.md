@@ -20,6 +20,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ## Registry dependencies
 
+- `app-shell`
 - `button`
 - `core`
 - `empty`

@@ -119,11 +119,9 @@ function EditorOptions({ field, empty, owner }: { field?: FilterBarField; empty:
       <ComboboxList<FilterChoice>>
         {(choice) => (
           <ComboboxItem key={choice.id} value={choice} disabled={choice.disabled} aria-label={choice.ariaLabel}>
-            <span className="flex min-w-0 items-center gap-2">
-              {choice.icon}
-              <span className="truncate" title={choice.label}>
-                {choice.label}
-              </span>
+            {choice.icon}
+            <span className="truncate" title={choice.label}>
+              {choice.label}
             </span>
           </ComboboxItem>
         )}
@@ -146,6 +144,17 @@ function handleOpenChange(
   else context.close(false);
 }
 
+function selectedChoices(draft: FilterBarDraft | null, field: FilterBarField | undefined, choices: FilterChoice[]) {
+  if (!draft) return [];
+  if (draft.stage !== "value") {
+    const currentId = draft.stage === "field" ? draft.fieldId : draft.operatorId;
+    return choices.filter((choice) => choice.id === currentId);
+  }
+  return draft.values.map(
+    (value) => choices.find((choice) => choice.value === value) ?? valueChoice(value, field?.formatValue?.(value) ?? String(value)),
+  );
+}
+
 function editorView(context: FilterBarContextValue, draft: FilterBarDraft | null) {
   const field = context.fields.find((candidate) => candidate.id === draft?.fieldId);
   const operator = context.operators.find((candidate) => candidate.id === draft?.operatorId);
@@ -153,9 +162,7 @@ function editorView(context: FilterBarContextValue, draft: FilterBarDraft | null
   const many = stage === "value" && operator?.arity === "many";
   const query = draft?.query ?? "";
   const choices = editorChoices(context, draft);
-  const selected = (draft?.values ?? []).map(
-    (value) => choices.find((choice) => choice.value === value) ?? valueChoice(value, field?.formatValue?.(value) ?? String(value)),
-  );
+  const selected = selectedChoices(draft, field, choices);
   const empty = emptyMessage(stage, field, query, context.labels);
   const remote = stage === "value" && field?.optionsMode === "remote";
   const unavailable = stage === "value" && Boolean(field?.loading || field?.error);
@@ -186,7 +193,7 @@ export function FilterBarEditor({
     <Combobox<FilterChoice, boolean>
       items={choices}
       multiple={many}
-      value={many ? selected : null}
+      value={many ? selected : (selected[0] ?? null)}
       inputValue={query}
       open={draft !== null}
       disabled={context.disabled}

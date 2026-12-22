@@ -50,6 +50,13 @@ describe("phone input registry contract", () => {
     expect(html).toContain("readOnly");
   });
 
+  test("names its own field kind, which the phone input knobs are declared on", () => {
+    const root = renderToString(<PhoneInput defaultCountry="FR" />).match(/<div[^>]*data-slot="root"[^>]*>/)?.[0];
+
+    expect(root).toContain('data-field-kind="phone-input"');
+    expect(root).toContain('data-control="true"');
+  });
+
   test("applies layout styles to the field root only", () => {
     const html = renderToString(
       <PhoneInput defaultCountry="FR" style={{ width: "12rem", "--cui-phone-input-country-border-color": "oklch(0.5 0.1 250)" }} />,

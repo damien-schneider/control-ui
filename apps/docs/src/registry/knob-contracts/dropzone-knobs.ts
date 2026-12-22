@@ -1,6 +1,7 @@
 // Generated from src/registry/sources/control-ui/recipes/dropzone.css by scripts/gen-knob-contracts.ts — run `bun run sync:knobs`.
 export const dropzoneKnobs = [
   "--cui-dropzone-surface-radius",
+  "--cui-dropzone-surface-background",
   "--cui-dropzone-surface-foreground",
   "--cui-dropzone-surface-border-color",
   "--cui-dropzone-surface-border-width",

@@ -261,7 +261,10 @@ export const displayCompositions = {
     ),
   ],
   spinner: [example("Pending indicator", part("Spinner"))],
-  swap: [example("Copy confirmation", part("Swap", part("SwapItem")), "Render every state once; change only the Swap value.")],
+  swap: [
+    example("Copy confirmation", part("Swap", part("SwapItem")), "Render every state once; change only the Swap value."),
+    example("Changing label", part("SwapText"), "Pass one string as children; each new string crosses with the one before it."),
+  ],
   meter: [example("Anatomy", part("Meter", part("MeterLabel"), part("MeterValue"), part("MeterTrack", part("MeterIndicator"))))],
   "level-meter": [
     example("Anatomy", part("LevelMeter", part("LevelMeterTrack", part("LevelMeterBar"), part("LevelMeterPeak")), part("LevelMeterScale"))),
@@ -321,6 +324,7 @@ export const displayCompositions = {
         content("custom node type", part("FlowNode", part("FlowHandle"), part("FlowNodeHeader"), part("FlowNodeBody"))),
         content("custom edge type", part("FlowEdge"), part("FlowEdgeLabel", part("FlowEdgeLabelChip"))),
       ),
+      'React Flow needs its structural stylesheet: add @import "@xyflow/react/dist/base.css" to your global CSS. It ships in an xyflow layer, so start that file with @layer theme, base, xyflow, components, utilities; otherwise its defaults win over the recipe.',
     ),
   ],
   "resize-handle": [

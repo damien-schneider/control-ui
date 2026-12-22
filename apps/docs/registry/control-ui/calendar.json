@@ -8,7 +8,8 @@
     "react-day-picker@^10.0.2"
   ],
   "registryDependencies": [
-    "core"
+    "core",
+    "keyboard-focus-ring"
   ],
   "files": [
     {

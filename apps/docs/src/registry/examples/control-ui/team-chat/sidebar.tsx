@@ -1,6 +1,6 @@
 "use client";
 
-import { BellOffIcon, ChevronDownIcon, HashIcon, MoreHorizontalIcon, PenSquareIcon } from "lucide-react";
+import { BellOffIcon, CheckCheckIcon, ChevronDownIcon, HashIcon, LogOutIcon, MoreHorizontalIcon, PenSquareIcon } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/control-ui/ui/dropdown-menu";
 import {
   Sidebar,
@@ -14,16 +14,20 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/control-ui/ui/sidebar";
 import { Text } from "@/components/control-ui/ui/typography";
 import { channels, directMessagePeople, people, unreadDirectMessages } from "./data";
 import { PersonAvatar } from "./message";
 
-function unreadLabel(count: number) {
-  return `${count} unread`;
-}
-
 export function TeamChatSidebar({ activeId, onSelect }: { activeId: string; onSelect: (id: string) => void }) {
+  const { setOpenMobile } = useSidebar();
+
+  function openConversation(id: string) {
+    onSelect(id);
+    setOpenMobile(false);
+  }
+
   return (
     <Sidebar collapsible="offcanvas">
       <SidebarHeader>
@@ -53,14 +57,14 @@ export function TeamChatSidebar({ activeId, onSelect }: { activeId: string; onSe
           <SidebarMenu>
             {channels.map((channel) => (
               <SidebarMenuItem key={channel.id}>
-                <SidebarMenuButton isActive={channel.id === activeId} onClick={() => onSelect(channel.id)}>
+                <SidebarMenuButton isActive={channel.id === activeId} onClick={() => openConversation(channel.id)}>
                   <HashIcon aria-hidden="true" />
                   <span>{channel.unread > 0 ? <b>{channel.name}</b> : channel.name}</span>
                 </SidebarMenuButton>
                 {channel.unread > 0 ? (
                   <SidebarMenuBadge>
                     {channel.unread}
-                    <span className="sr-only"> {unreadLabel(channel.unread)}</span>
+                    <span className="sr-only"> unread</span>
                   </SidebarMenuBadge>
                 ) : null}
                 <DropdownMenu>
@@ -72,12 +76,18 @@ export function TeamChatSidebar({ activeId, onSelect }: { activeId: string; onSe
                     }
                   />
                   <DropdownMenuContent side="right" align="start">
-                    <DropdownMenuItem>Mark as read</DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <CheckCheckIcon aria-hidden="true" />
+                      Mark as read
+                    </DropdownMenuItem>
                     <DropdownMenuItem>
                       <BellOffIcon aria-hidden="true" />
                       Mute channel
                     </DropdownMenuItem>
-                    <DropdownMenuItem>Leave channel</DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <LogOutIcon aria-hidden="true" />
+                      Leave channel
+                    </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </SidebarMenuItem>
@@ -92,14 +102,14 @@ export function TeamChatSidebar({ activeId, onSelect }: { activeId: string; onSe
               const unread = unreadDirectMessages[personId] ?? 0;
               return (
                 <SidebarMenuItem key={personId}>
-                  <SidebarMenuButton isActive={personId === activeId} onClick={() => onSelect(personId)}>
+                  <SidebarMenuButton isActive={personId === activeId} onClick={() => openConversation(personId)}>
                     <PersonAvatar person={person} size="xs" />
                     <span>{unread > 0 ? <b>{person.name}</b> : person.name}</span>
                   </SidebarMenuButton>
                   {unread > 0 ? (
                     <SidebarMenuBadge>
                       {unread}
-                      <span className="sr-only"> {unreadLabel(unread)}</span>
+                      <span className="sr-only"> unread</span>
                     </SidebarMenuBadge>
                   ) : null}
                 </SidebarMenuItem>

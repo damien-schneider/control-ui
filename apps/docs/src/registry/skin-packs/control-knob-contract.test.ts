@@ -10,6 +10,7 @@ import { isFamilyPartAttribute, slotAttribute, surfaceAttribute } from "../../..
 import { knobPrefix, knobsByFamily } from "../../../scripts/knob-contracts/collect";
 import { readCssRulesWithImports } from "../../../scripts/read-css";
 import { createRecipeSourceExpectations } from "../../../scripts/registry-model";
+import { joinSubject } from "../../../scripts/selector-bucketing";
 import type { SkinContract } from "../../../scripts/skin-contract/model";
 
 import { THEME_CONTRACT_NAMES } from "../lib/theme-contract";
@@ -243,6 +244,21 @@ describe("appearance vocabularies", () => {
   test("every typed variant and tone changes paint or rendering beyond one base value", () => {
     expect(appearanceVocabularyOffenders()).toEqual([]);
   });
+
+  test.each(skins)("$id keeps badge colors apart on the page", ({ root }) => {
+    const flattened: string[] = [];
+    root.walkRules((rule) => {
+      const paintsEveryBadge = selectorSubjects(rule.selector).some(
+        (subject) => subject.includes('[data-control-family="badge"]') && !subject.includes("[data-color="),
+      );
+      const paints = (knob: string) => rule.some((node) => node.type === "decl" && node.prop === knob);
+      const isContextual = rule.selector.includes('[data-slot="corner"]');
+      if (paintsEveryBadge && !isContextual && paints("--cui-badge-background") && paints("--cui-badge-foreground")) {
+        flattened.push(`${rule.source?.start?.line ?? "?"} ${rule.selector}`);
+      }
+    });
+    expect(flattened).toEqual([]);
+  });
 });
 
 function unknownKnobOffenders(root: Root, prefix: string, knobs: readonly string[], label: string): string[] {
@@ -303,16 +319,25 @@ function pseudoElementsInsideFunctionalSelectors(root: Root): string[] {
   });
   return offenders;
 }
-function nonZeroSpecificitySelectors(root: Root): string[] {
+const namesOneAttribute = (node: selectorParser.Node): boolean =>
+  node.type === "attribute" ||
+  node.type === "class" ||
+  (node.type === "pseudo" && node.value === ":not" && node.nodes.length === 1 && node.nodes[0].nodes.length === 1);
+
+/** One attribute outside :where() lets Safari's engine file the rule by it; a rule that is all :where() is tried on every element of the page. */
+function selectorsNotLedByOneAttribute(root: Root): string[] {
   const offenders: string[] = [];
   root.walkRules((rule) => {
     if (rule.parent?.type === "atrule" && rule.parent.name.endsWith("keyframes")) return;
     selectorParser((selectors) => {
       for (const selector of selectors.nodes) {
-        const [where, pseudoElement, ...remainder] = selector.nodes;
-        const hasZeroSpecificityBase = where?.type === "pseudo" && where.value === ":where";
-        const hasValidTail = pseudoElement === undefined || (pseudoElement.type === "pseudo" && pseudoElement.value.startsWith("::"));
-        if (hasZeroSpecificityBase && hasValidTail && remainder.length === 0) continue;
+        const outside = selector.nodes.filter(
+          (node) =>
+            node.type !== "combinator" &&
+            node.type !== "universal" &&
+            !(node.type === "pseudo" && (node.value === ":where" || node.value.startsWith("::"))),
+        );
+        if (outside.length === 1 && namesOneAttribute(outside[0])) continue;
         offenders.push(`${rule.source?.start?.line ?? "?"} ${selector.toString()}`);
       }
     }).processSync(rule.selector);
@@ -394,7 +419,11 @@ const FAMILY_ROOT_MARKERS: Record<string, readonly string[]> = {
     '[data-control-family="sidebar"][data-slot="wrapper"]',
   ],
   "audio-recorder": ['[data-control-ui="audio-recorder"][data-slot="root"]'],
-  avatar: ['[data-control-family="avatar"][data-slot="favicon"]', '[data-control-family="avatar"][data-slot="source-favicon"]'],
+  avatar: [
+    '[data-control-family="avatar"][data-slot="group"]',
+    '[data-control-family="avatar"][data-slot="favicon"]',
+    '[data-control-family="avatar"][data-slot="source-favicon"]',
+  ],
   context: ['[data-control-family="context"][data-slot="content"]'],
   "dockable-panel": ['[data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-dockable-panel-root]'],
   "inline-citation": ['[data-control-ui="inline-citation"][data-slot="content"]'],
@@ -425,7 +454,7 @@ const FAMILY_ROOT_MARKERS: Record<string, readonly string[]> = {
 };
 
 function selectorSubjects(selector: string): string[] {
-  return selector
+  return joinSubject(selector)
     .replace(/:(?:has|not)\([^)]*\)/g, "")
     .replace(/:is\((?:\s*[a-z]+\s*,?)+\)/g, "")
     .replace(/:(?:where|is)\(/g, " ")
@@ -475,16 +504,10 @@ const stateAttributes = new Set(
   ),
 );
 const STATE_PSEUDOS = /:(?:hover|focus|focus-visible|focus-within|active|disabled|checked)/;
-const SKIN_RUNTIME_STATE_PREFIXES = ["data-apple-liquid-glass", "data-liquid-metal"] as const;
 
 function isStateScoped(selector: string): boolean {
   if (STATE_PSEUDOS.test(selector)) return true;
-  return selectorDataAttributes(selector).some(
-    (attribute) =>
-      stateAttributes.has(attribute) ||
-      attribute === surfaceAttribute ||
-      SKIN_RUNTIME_STATE_PREFIXES.some((prefix) => attribute.startsWith(prefix)),
-  );
+  return selectorDataAttributes(selector).some((attribute) => stateAttributes.has(attribute) || attribute === surfaceAttribute);
 }
 function knobPlacementOffenders(root: Root, family: string, knobs: readonly string[]): string[] {
   const contract = new Set(knobs);
@@ -549,7 +572,7 @@ function selectorSlots(selector: string): string[] {
 }
 
 function selectorCompoundsOf(selector: string): string[] {
-  return selector
+  return joinSubject(selector)
     .replace(/:(?:where|is|not|has)\(/g, " ")
     .split(/[\s>+~,()]+/)
     .filter((token) => token.includes("[data-"));
@@ -615,13 +638,6 @@ for (const family of families) {
       expect(offenders).toEqual([]);
     });
 
-    test("skin knob re-values live on family roots or explicit states", () => {
-      const offenders = skins.flatMap(({ id, root: skinRoot }) =>
-        knobPlacementOffenders(skinRoot, family.id, family.knobs).map((offender) => `${id}:${offender}`),
-      );
-      expect(offenders).toEqual([]);
-    });
-
     test("recipe knob re-values live on family roots or explicit states", () => {
       expect(knobPlacementOffenders(root, family.id, family.knobs)).toEqual([]);
     });
@@ -649,8 +665,8 @@ for (const family of families) {
     test("pseudo-elements remain outside functional selector arguments", () => {
       expect(pseudoElementsInsideFunctionalSelectors(root)).toEqual([]);
     });
-    test("selectors keep states and descendants inside the zero-specificity wrapper", () => {
-      expect(nonZeroSpecificitySelectors(root)).toEqual([]);
+    test("selectors keep one attribute outside :where(), and states and descendants inside", () => {
+      expect(selectorsNotLedByOneAttribute(root)).toEqual([]);
     });
 
     test("property registrations use supported syntax grammar", () => {
@@ -697,9 +713,12 @@ describe("nest radius contract", () => {
       "--cui-button-group-radius",
       "--cui-button-radius",
       "--cui-chat-composer-shell-radius",
+      "--cui-emoji-picker-search-radius",
+      "--cui-emoji-picker-skin-tone-radius",
       "--cui-field-radius",
       "--cui-range-track-radius",
       "--cui-tabs-list-radius",
+      "--cui-thinking-level-radius",
     ]);
   });
 

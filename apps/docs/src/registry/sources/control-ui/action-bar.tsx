@@ -7,6 +7,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { useCopyToClipboard } from "@/components/control-ui/hooks/use-copy-to-clipboard";
 import type { ActionBarKnobStyle } from "@/components/control-ui/knob-contracts/action-bar-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
@@ -53,19 +55,22 @@ export function ActionBar({
   onEdit,
   onEditError,
   "aria-label": ariaLabel,
+  ref,
   ...props
 }: ActionBarProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const actionContext = { copyValue, editValue, onCopy, onCopyError, onEdit, onEditError };
 
   return (
     <ActionBarContext.Provider value={actionContext}>
       <ToolbarPrimitive.Root
         {...props}
+        ref={groupRef}
         data-control-ui="action-bar"
         data-control-family="action-bar"
         data-slot="root"
         aria-label={ariaLabel ?? label}
-        className={cn("flex items-center", align === "end" ? "justify-end" : "justify-start", className)}
+        className={cn("cui-action-bar flex items-center", align === "end" ? "justify-end" : "justify-start", className)}
       >
         {children}
       </ToolbarPrimitive.Root>
@@ -80,11 +85,11 @@ type ActionBarItemBaseProps = Omit<ComponentProps<typeof Button>, "iconOnly" | "
 export type ActionBarItemProps = ActionBarItemBaseProps &
   ({ children: NonNullable<ReactNode> } | { children?: null; "aria-label": string });
 
-export function ActionBarItem({ icon, children, active, disabled, ...props }: ActionBarItemProps) {
+export function ActionBarItem({ icon, children, active, disabled, focusableWhenDisabled = false, ...props }: ActionBarItemProps) {
   return (
     <ToolbarPrimitive.Button
       disabled={disabled}
-      focusableWhenDisabled={false}
+      focusableWhenDisabled={focusableWhenDisabled}
       render={
         <Button size="xs" active={active} aria-pressed={active} iconOnly={children == null} {...props}>
           {icon}
@@ -187,7 +192,7 @@ export function ActionBarMeta({ className, ...props }: ActionBarMetaProps) {
       data-control-family="action-bar"
       data-slot="meta"
       {...props}
-      className={cn("inline-flex min-w-0 items-center", className)}
+      className={cn("cui-action-bar inline-flex min-w-0 items-center", className)}
     />
   );
 }

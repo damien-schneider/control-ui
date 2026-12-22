@@ -1,10 +1,11 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, KeyboardEvent, ReactElement, ReactNode, Ref, RefObject } from "react";
+import type { ComponentProps, CSSProperties, KeyboardEvent, ReactElement, ReactNode, RefObject } from "react";
 import {
   Children,
   cloneElement,
   createContext,
+  Fragment,
   isValidElement,
   useContext,
   useEffect,
@@ -16,6 +17,8 @@ import {
 import type { ChatRole } from "@/components/control-ui/hooks/use-chat-message";
 import type { ThreadRailKnobStyle } from "@/components/control-ui/knob-contracts/thread-rail-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import type { SkinIconProps } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 
@@ -61,6 +64,16 @@ function useItem() {
 
 const LayerContext = createContext<number | null>(null);
 
+/** Children as written, with the contents of fragments in place: a turn may map to `<>…</>`. */
+function flattenChildren(children: ReactNode): ReactNode[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child) || child.type !== Fragment) return [child];
+    return flattenChildren(child.props.children).map((nested) =>
+      isValidElement(nested) ? cloneElement(nested, { key: `${child.key}${nested.key}` }) : nested,
+    );
+  });
+}
+
 function containsSummary(node: ReactNode): boolean {
   return Children.toArray(node).some(
     (child) =>
@@ -68,7 +81,15 @@ function containsSummary(node: ReactNode): boolean {
   );
 }
 
-export function ThreadRail({ className, children, style, "aria-label": ariaLabel = "Conversation timeline", ...props }: ThreadRailProps) {
+export function ThreadRail({
+  className,
+  children,
+  style,
+  "aria-label": ariaLabel = "Conversation timeline",
+  ref,
+  ...props
+}: ThreadRailProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const [hovered, setHovered] = useState(0);
   const cardRef = useRef<HTMLDivElement>(null);
   const activeLayerRef = useRef<HTMLDivElement>(null);
@@ -76,16 +97,22 @@ export function ThreadRail({ className, children, style, "aria-label": ariaLabel
   const baseId = useId();
   const lines = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const items = Children.toArray(children).filter((child): child is ReactElement<ThreadRailItemProps & { index?: number }> =>
+  const items = flattenChildren(children).filter((child): child is ReactElement<ThreadRailItemProps & { index?: number }> =>
     isValidElement(child),
   );
   const popovers = items.map((item) => {
-    const popover = Children.toArray(item.props.children).find((child) => isValidElement(child) && child.type === ThreadRailPopover);
+    const popover = flattenChildren(item.props.children).find((child) => isValidElement(child) && child.type === ThreadRailPopover);
     return isValidElement<ThreadRailPopoverProps>(popover) ? popover.props : undefined;
   });
   // A thread that shrinks (an edit or regenerate drops later turns) must not strand the roving tab stop on a missing line.
   const current = Math.min(hovered, Math.max(items.length - 1, 0));
-  const activePopover = popovers[current];
+  const {
+    children: _activeChildren,
+    className: popoverClassName,
+    style: popoverStyle,
+    ref: popoverRef,
+    ...popoverProps
+  } = popovers[current] ?? {};
   const summaries = popovers.map((popover) => containsSummary(popover?.children));
 
   // `transition: height` needs explicit border-box height; offsetHeight ignores cross-fade scale, and offset/client delta re-adds borders whatever skin
@@ -119,33 +146,36 @@ export function ThreadRail({ className, children, style, "aria-label": ariaLabel
       }}
     >
       <nav
+        ref={groupRef}
         data-control-ui="thread-rail"
         data-control-family="thread-rail"
         data-slot="root"
         aria-label={ariaLabel}
         style={railStyle}
         // widest fisheye tick gets — fixed column stops card drifting as ticks resize
-        className={cn("flex flex-col", className)}
+        className={cn("cui-thread-rail flex flex-col", className)}
         {...props}
       >
         {items.map((item, index) => cloneElement(item, { index }))}
 
         {/* Visual preview only: each line takes its name and description from its layer by id. */}
         <div
-          ref={cardRef}
+          {...popoverProps}
+          ref={useMergedRefs(cardRef, popoverRef)}
           aria-hidden="true"
           data-control-ui="thread-rail"
           data-control-family="thread-rail"
           data-slot="popover"
           data-surface="floating"
-          style={{ ...activePopover?.style, height: cardHeight }}
-          className={cn("pointer-events-none z-(--z-sticky) w-72 overflow-hidden", activePopover?.className)}
+          style={{ ...popoverStyle, height: cardHeight }}
+          className={cn("cui-thread-rail pointer-events-none z-(--z-sticky) w-72 overflow-hidden", popoverClassName)}
         >
           {items.map((item, index) => (
             <LayerContext.Provider key={item.key ?? index} value={index}>
               <div
                 data-control-ui="thread-rail"
                 data-control-family="thread-rail"
+                className="cui-thread-rail"
                 data-slot="popover-layer"
                 ref={index === current ? activeLayerRef : undefined}
                 data-active={index === current ? "true" : undefined}
@@ -184,7 +214,7 @@ export function ThreadRailItem({
         // driven by state, not :hover, so card's anchor survives pointer leaving
         data-rail-current={index === rail.current ? "true" : undefined}
         // tiles rows with no gap, so :hover travels tick to tick without ever losing anchor
-        className={cn("relative flex items-center", className)}
+        className={cn("cui-thread-rail relative flex items-center", className)}
         {...props}
       >
         {children}
@@ -203,11 +233,6 @@ function rovingTarget(key: string, index: number, count: number): number | undef
   return targets[key];
 }
 
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
-}
-
 export function ThreadRailLine({
   className,
   onKeyDown,
@@ -219,13 +244,20 @@ export function ThreadRailLine({
 }: ThreadRailLineProps) {
   const { index, active } = useItem();
   const rail = useRail();
+  const { lines } = rail;
+  const lineRef = useRef<HTMLButtonElement>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const registered = lines.current;
+    registered[index] = lineRef.current;
+    return () => {
+      registered[index] = null;
+    };
+  }, [index, lines]);
 
   return (
     <button
-      ref={(node) => {
-        rail.lines.current[index] = node;
-        assignRef(ref, node);
-      }}
+      ref={useMergedRefs(lineRef, ref)}
       data-control-ui="thread-rail"
       data-control-family="thread-rail"
       data-slot="line"
@@ -250,7 +282,7 @@ export function ThreadRailLine({
         event.preventDefault();
         rail.lines.current[target]?.focus();
       }}
-      className={cn("relative block cursor-pointer", className)}
+      className={cn("cui-thread-rail relative block cursor-pointer", className)}
       {...props}
     />
   );
@@ -261,6 +293,7 @@ export type ThreadRailPopoverProps = Omit<ComponentProps<"div">, "style"> & {
   style?: CSSProperties & ThreadRailKnobStyle;
 };
 
+/** Read by `ThreadRail`, which draws one shared card and gives it the current item's popover props and content. */
 export function ThreadRailPopover(_props: ThreadRailPopoverProps) {
   return null;
 }
@@ -283,7 +316,7 @@ export function ThreadRailTitle({ className, ...props }: ThreadRailTitleProps) {
       data-control-ui="thread-rail"
       data-control-family="thread-rail"
       data-slot="title"
-      className={cn("line-clamp-2 text-pretty", className)}
+      className={cn("cui-thread-rail line-clamp-2 text-pretty", className)}
       {...props}
     />
   );
@@ -300,7 +333,7 @@ export function ThreadRailSummary({ className, ...props }: ThreadRailSummaryProp
       data-control-ui="thread-rail"
       data-control-family="thread-rail"
       data-slot="summary"
-      className={cn("line-clamp-3 text-pretty", className)}
+      className={cn("cui-thread-rail line-clamp-3 text-pretty", className)}
       {...props}
     />
   );
@@ -316,7 +349,7 @@ export function ThreadRailFooter({ className, ...props }: ThreadRailFooterProps)
       data-control-ui="thread-rail"
       data-control-family="thread-rail"
       data-slot="footer"
-      className={cn("flex flex-wrap items-center", className)}
+      className={cn("cui-thread-rail flex flex-wrap items-center", className)}
       {...props}
     />
   );
@@ -332,7 +365,7 @@ export function ThreadRailFile({ className, children, ...props }: ThreadRailFile
       data-control-ui="thread-rail"
       data-control-family="thread-rail"
       data-slot="file"
-      className={cn("inline-flex max-w-[180px] items-center truncate", className)}
+      className={cn("cui-thread-rail inline-flex max-w-[180px] items-center truncate", className)}
       {...props}
     >
       {Children.map(children, (child) =>
@@ -367,7 +400,7 @@ export function ThreadRailFileIcon({ className, children, ...props }: ThreadRail
       data-control-ui="thread-rail"
       data-control-family="thread-rail"
       data-slot="file-icon"
-      className={cn("inline-flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-thread-rail inline-flex shrink-0 items-center justify-center", className)}
       aria-hidden
       {...props}
     >
@@ -380,5 +413,13 @@ export type ThreadRailMoreProps = Omit<ComponentProps<"span">, "style"> & {
 };
 
 export function ThreadRailMore({ className, ...props }: ThreadRailMoreProps) {
-  return <span data-control-ui="thread-rail" data-control-family="thread-rail" data-slot="more" className={className} {...props} />;
+  return (
+    <span
+      data-control-ui="thread-rail"
+      data-control-family="thread-rail"
+      data-slot="more"
+      className={cn("cui-thread-rail", className)}
+      {...props}
+    />
+  );
 }

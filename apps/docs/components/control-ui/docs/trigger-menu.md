@@ -23,13 +23,15 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `listbox-name`
+- `merge-refs`
 - `scroll-area`
 - `surface-variants`
 
 ## Exports
 
 - `@/components/control-ui/hooks/use-textarea-trigger-menu`: `useTextareaTriggerMenu`
-- `@/components/control-ui/hooks/use-trigger-menu`: `CLOSED_TRIGGER_MENU`, `triggerMenuReducer`, `isComposingKey`, `triggerMenuKeyIntent`, `useTriggerMenu`, types `TriggerMenuItemData`, `TriggerSelectContext`, `TriggerConfig`, `UseTriggerMenuOptions`, `TriggerMenuInputAria`, `TriggerMenuController`, `TriggerMenuState`, `TriggerMenuAction`, `TriggerMenuKeyIntent`
+- `@/components/control-ui/hooks/use-trigger-menu`: `CLOSED_TRIGGER_MENU`, `triggerMenuReducer`, `isComposingKey`, `triggerMenuKeyIntent`, `useTriggerMenu`, types `TriggerMenuItemData`, `TriggerSelectContext`, `TriggerConfig`, `UseTriggerMenuOptions`, `TriggerMenuInputAria`, `TriggerMenuKeyEvent`, `TriggerMenuController`, `TriggerMenuState`, `TriggerMenuAction`, `TriggerMenuKeyIntent`
 - `@/components/control-ui/knob-contracts/popup-knobs`: `popupKnobs`, types `PopupKnobStyle`
 - `@/components/control-ui/lib/trigger-detect`: `detectTrigger`, `caretRectInTextarea`, types `TriggerMatch`
 - `@/components/control-ui/ui/trigger-menu`: `TriggerMenu`, `TriggerMenuList`, `TriggerMenuItem`, `TriggerMenuIcon`, `TriggerMenuEmpty`, `TriggerMenuGroup`, `TriggerMenuGroupLabel`, types `TriggerMenuProps`, `TriggerMenuListProps`, `TriggerMenuItemProps`, `TriggerMenuEmptyProps`, `TriggerMenuGroupProps`, `TriggerMenuGroupLabelProps`, `TriggerMenuIconProps`
@@ -134,7 +136,7 @@ export function PrimitiveTriggerMenuExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `trigger-menu`
   - `empty`: `data-popup-kind` (`trigger-menu`)
@@ -160,6 +162,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

@@ -26,7 +26,7 @@ export function CheckboxGroup({ className, orientation = "vertical", indicator, 
       data-orientation={orientation}
       data-track={resolvedIndicator}
       className={cn(
-        "flex flex-col data-[orientation=horizontal]:flex-row data-[track=hover]:relative data-[track=hover]:isolate",
+        "cui-checkbox-group flex flex-col data-[orientation=horizontal]:flex-row data-[track=hover]:relative data-[track=hover]:isolate",
         className,
       )}
       {...props}
@@ -45,7 +45,7 @@ export function CheckboxGroupItem({ className, htmlFor, children, ...props }: Co
       data-control-family="checkbox-group"
       data-slot="item"
       data-track-item=""
-      className={cn("flex items-start [&>[data-control-family=choice]]:mt-[calc((1lh_-_var(--cui-choice-size))/2)]", className)}
+      className={cn("cui-checkbox-group flex items-start", className)}
       {...props}
     >
       {children}

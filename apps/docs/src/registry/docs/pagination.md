@@ -126,12 +126,13 @@ export function PrimitivePaginationExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `pagination`
   - `content`
   - `ellipsis`
   - `item`
+  - `label`
   - `link`: `data-active`
   - `root`
 
@@ -145,6 +146,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-pagination-link-background`: `transparent`
 - `--cui-pagination-link-hover-background`: `var(--hover-fill)`
 - `--cui-pagination-link-foreground`: `var(--foreground)`
+- `--cui-pagination-link-active-foreground`: `var(--cui-pagination-link-foreground)`
 - `--cui-pagination-link-shadow`: `0 0 transparent`
 - `--cui-pagination-link-font-size`: `var(--text-body)`
 - `--cui-pagination-link-height`: `var(--control-h-sm)`

@@ -5,6 +5,7 @@
   --apple-fill: oklch(0 0 0 / 0.075);
   --apple-fill-strong: oklch(0 0 0 / 0.1);
   --apple-fill-pressed: oklch(0 0 0 / 0.16);
+  --apple-fill-tinted-press: oklch(0 0 0 / 0.1);
   --apple-track: oklch(0 0 0 / 0.06);
   --apple-box-fill: oklch(0 0 0 / 0.031);
   --apple-box-edge: oklch(0 0 0 / 0.075);
@@ -23,6 +24,7 @@
   --apple-sidebar-icon: var(--primary);
   --apple-glass-refraction: blur(0px);
   --apple-glass-fill: oklch(from var(--popover) l c h / var(--popover-opacity));
+  --apple-panel-fill: var(--apple-glass-fill);
   --apple-glass-filter: blur(var(--backdrop-blur-popover)) saturate(1.8) var(--apple-glass-refraction);
   --apple-glass-rim: 0 0 0 0.5px oklch(0 0 0 / 0.12), inset 0 0 0 1px oklch(1 0 0 / 0.45);
   --apple-menu-shadow: var(--apple-glass-rim), 0 2px 6px oklch(0 0 0 / 0.1), 0 8px 24px oklch(0 0 0 / 0.14);
@@ -37,6 +39,7 @@
   --apple-fill: oklch(1 0 0 / 0.075);
   --apple-fill-strong: oklch(1 0 0 / 0.1);
   --apple-fill-pressed: oklch(1 0 0 / 0.16);
+  --apple-fill-tinted-press: oklch(1 0 0 / 0.09);
   --apple-track: oklch(1 0 0 / 0.08);
   --apple-box-fill: oklch(1 0 0 / 0.035);
   --apple-box-edge: oklch(1 0 0 / 0.08);
@@ -51,6 +54,8 @@
   --apple-tooltip: oklch(0.39 0 0);
   --apple-tooltip-foreground: oklch(0.943 0 0);
   --apple-sidebar-material: oklch(0.274 0.002 248 / 0.95);
+  --apple-sidebar-icon: var(--primary-text);
+  --apple-panel-fill: oklch(from var(--popover) l c h / 0.8);
   --apple-glass-rim: 0 0 0 0.5px oklch(0 0 0 / 0.6), inset 0 0 0 1px oklch(1 0 0 / 0.12);
   --apple-menu-shadow: var(--apple-glass-rim), 0 2px 6px oklch(0 0 0 / 0.25), 0 8px 24px oklch(0 0 0 / 0.35);
   --apple-popover-shadow: var(--apple-glass-rim), 0 4px 16px oklch(0 0 0 / 0.3);
@@ -61,13 +66,13 @@
 }
 
 @layer components {
-  [data-skin="modern-apple"] :where([data-slot="wrapper"][data-control-family="sidebar"]) {
+  [data-skin="modern-apple"] [data-control-family="sidebar"]:where([data-slot="wrapper"]) {
     --cui-sidebar-inset-shadow: none;
     --cui-sidebar-inset-radius: 0px;
     --cui-sidebar-inset-inset: 0px;
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-control-family="sidebar"]) {
+  [data-skin="modern-apple"] [data-control-family="sidebar"]:where([data-slot="root"]) {
     --sidebar: transparent;
     --cui-sidebar-inner-background: var(--apple-sidebar-material);
     --cui-sidebar-inner-backdrop-filter: var(--apple-sidebar-backdrop-filter);
@@ -91,7 +96,7 @@
     --cui-sidebar-menu-button-active-icon-foreground: var(--apple-sidebar-icon);
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-control-family="sidebar"]:focus-within) {
+  [data-skin="modern-apple"] [data-control-family="sidebar"]:where([data-slot="root"]:focus-within) {
     --cui-sidebar-menu-button-active-background: var(--apple-selection);
     --cui-sidebar-menu-button-active-foreground: var(--primary-foreground);
     --cui-sidebar-menu-button-track-active-foreground: var(--primary-foreground);
@@ -100,7 +105,7 @@
 
   [data-skin="modern-apple"]
     :where([data-control-family="sidebar"][data-slot="menu-track"])
-    > :where([data-control-family="track-highlight"][data-slot="root"]) {
+    > [data-control-family="track-highlight"]:where([data-slot="root"]) {
     --cui-track-highlight-background: var(--cui-sidebar-menu-button-active-background);
     --cui-track-highlight-hover-background: var(--cui-sidebar-menu-button-hover-background);
     --cui-track-highlight-radius: var(--cui-sidebar-menu-button-radius);
@@ -108,7 +113,7 @@
     --cui-track-highlight-shadow: 0 0 transparent;
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-control-family="toolbar"]) {
+  [data-skin="modern-apple"] [data-control-family="toolbar"]:where([data-slot="root"]) {
     --cui-toolbar-padding: 0.25rem;
     --cui-toolbar-item-radius: 9999px;
     --cui-toolbar-background: var(--apple-glass-fill);
@@ -122,16 +127,13 @@
     backdrop-filter: var(--apple-glass-filter);
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-control-family="toolbar"][data-chrome="embedded"]) {
+  [data-skin="modern-apple"] [data-control-family="toolbar"]:where([data-slot="root"][data-chrome="embedded"]) {
     --cui-toolbar-background: transparent;
     --cui-toolbar-shadow: none;
   }
 
   [data-skin="modern-apple"]
-    :where(
-      [data-slot="root"][data-variant="inverse"][data-control-family="toolbar"]
-        [data-control-ui="button"][data-slot="root"][data-control-family="button"]
-    ) {
+    [data-control-family="button"]:where([data-slot="root"][data-variant="inverse"][data-control-family="toolbar"] [data-control="true"]) {
     --cui-button-background: transparent;
     --cui-button-foreground: oklch(from var(--background) l c h / 0.7);
     --cui-button-hover-background: oklch(from var(--background) l c h / 0.1);
@@ -145,35 +147,30 @@
   }
 
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-    [data-skin="modern-apple"] :where([data-control-family="sidebar"][data-slot="root"]) {
+    [data-skin="modern-apple"] [data-control-family="sidebar"]:where([data-slot="root"]) {
       --cui-sidebar-inner-background: oklch(from var(--apple-sidebar-material) l c h);
       --cui-sidebar-inner-backdrop-filter: none;
     }
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-control-family="thread-rail"]) {
-    --cui-thread-rail-popover-radius: var(--radius-popover);
-  }
-
-  [data-skin="modern-apple"] :where([data-control-family="thread-rail"][data-slot="popover"][data-surface="floating"]) {
+  [data-skin="modern-apple"] [data-control-family="thread-rail"]:where([data-slot="root"]) {
     --cui-thread-rail-popover-background: var(--apple-glass-fill);
     --cui-thread-rail-popover-border-width: 0px;
     --cui-thread-rail-popover-shadow: var(--apple-menu-shadow);
-    --cui-thread-rail-popover-backdrop-blur: var(--backdrop-blur-popover);
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-layout="bubble"][data-control-family="chat-message"]) {
+  [data-skin="modern-apple"] [data-control-family="chat-message"]:where([data-slot="root"][data-layout="bubble"]) {
     --cui-chat-message-radius: 1.125rem;
     --cui-chat-message-corner-radius: 1.125rem;
     --cui-chat-message-shadow: none;
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-role="user"][data-layout="bubble"][data-control-family="chat-message"]) {
+  [data-skin="modern-apple"] [data-control-family="chat-message"]:where([data-slot="root"][data-role="user"][data-layout="bubble"]) {
     --cui-chat-message-background: var(--primary);
     --cui-chat-message-foreground: var(--primary-foreground);
   }
 
-  [data-skin="modern-apple"] :where([data-control-ui="chat-composer"][data-slot="root"][data-control-family="chat-composer"]) {
+  [data-skin="modern-apple"] [data-control-family="chat-composer"]:where([data-control-ui="chat-composer"][data-slot="root"]) {
     --cui-chat-composer-shell-background: var(--apple-field-fill);
     --cui-chat-composer-shell-backdrop-filter: blur(var(--backdrop-blur-popover)) saturate(1.8);
     --cui-chat-composer-shell-border-color: var(--input);
@@ -181,18 +178,18 @@
     --cui-chat-composer-input-foreground: var(--foreground);
   }
 
-  [data-skin="modern-apple"] :where([data-slot="root"][data-control-family="markdown-block"]) {
+  [data-skin="modern-apple"] [data-control-family="markdown-block"]:where([data-slot="root"]) {
     --cui-markdown-block-border-color: var(--apple-box-edge);
   }
 
   [data-skin="modern-apple"]
-    :where([data-control-ui="chat-layout"][data-slot="root"][data-control-family="chat-layout"][data-chrome="panel"]) {
+    [data-control-family="chat-layout"]:where([data-control-ui="chat-layout"][data-slot="root"][data-chrome="panel"]) {
     --cui-chat-layout-background: var(--card);
     --cui-chat-layout-border-color: var(--border);
     --cui-chat-layout-shadow: none;
   }
 
-  [data-skin="modern-apple"] :where([data-control-ui="chat-layout"][data-slot="root"][data-control-family="chat-layout"]) {
+  [data-skin="modern-apple"] [data-control-family="chat-layout"]:where([data-control-ui="chat-layout"][data-slot="root"]) {
     --cui-chat-layout-veil-background: oklch(from var(--cui-chat-layout-background) l c h / 0.85);
     --cui-chat-layout-veil-backdrop-filter: blur(var(--backdrop-blur-popover)) saturate(1.8);
   }

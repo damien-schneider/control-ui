@@ -1,26 +1,29 @@
 "use client";
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
-import { useEffect, useRef } from "react";
+import type { ComponentProps, CSSProperties } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { OpenChangeEventDetails } from "@/components/control-ui/control-props";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { nameListboxAfterOwner } from "@/components/control-ui/lib/listbox-name";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin } from "@/components/control-ui/skin-provider";
 import { popupItemStructureClasses } from "@/components/control-ui/surface-variants";
 import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 
-export type TriggerMenuProps = {
-  open: boolean;
-  onOpenChange?: (open: boolean, eventDetails: OpenChangeEventDetails) => void;
-  anchorRect: DOMRect | null;
-  side?: "top" | "bottom";
-  align?: "start" | "center" | "end";
-  sideOffset?: number;
-  className?: string;
-  children?: ReactNode;
-} & { style?: CSSProperties & PopupKnobStyle };
+export type TriggerMenuProps = Omit<ComponentProps<"div">, "style"> &
+  Pick<
+    PopoverPrimitive.Positioner.Props,
+    "align" | "alignOffset" | "sideOffset" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
+  > & {
+    open: boolean;
+    onOpenChange?: (open: boolean, eventDetails: OpenChangeEventDetails) => void;
+    anchorRect: DOMRect | null;
+    side?: "top" | "bottom";
+    style?: CSSProperties & PopupKnobStyle;
+  };
 
 export type TriggerMenuListProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
 
@@ -47,9 +50,14 @@ export function TriggerMenu({
   side = "top",
   align = "start",
   sideOffset = 8,
+  alignOffset,
+  collisionBoundary,
+  collisionPadding,
+  collisionAvoidance,
   className,
-  style,
   children,
+  onMouseDown,
+  ...props
 }: TriggerMenuProps) {
   const skin = useSkin();
   return (
@@ -61,11 +69,15 @@ export function TriggerMenu({
           data-control-family="popup"
           data-slot="positioner"
           {...skinScopeAttributes(skin)}
-          anchor={anchorRect === null ? undefined : () => ({ getBoundingClientRect: () => anchorRect })}
+          anchor={anchorRect === null ? undefined : { getBoundingClientRect: () => anchorRect }}
           side={side}
           align={align}
           sideOffset={sideOffset}
-          className="z-(--z-popup)"
+          alignOffset={alignOffset}
+          collisionBoundary={collisionBoundary}
+          collisionPadding={collisionPadding}
+          collisionAvoidance={collisionAvoidance}
+          className="cui-popup z-(--z-popup)"
         >
           <PopoverPrimitive.Popup
             data-control-ui="trigger-menu"
@@ -75,11 +87,14 @@ export function TriggerMenu({
             data-surface="floating"
             data-popup-part="list-surface"
             role="presentation"
+            className={cn("cui-popup grid w-64 grid-rows-[minmax(0,1fr)]", className)}
+            {...props}
             initialFocus={false}
             finalFocus={false}
-            onMouseDown={(event) => event.preventDefault()}
-            style={style}
-            className={cn("grid w-64 grid-rows-[minmax(0,1fr)]", className)}
+            onMouseDown={(event) => {
+              onMouseDown?.(event);
+              event.preventDefault();
+            }}
           >
             <ScrollArea lockAxis="x">{children}</ScrollArea>
           </PopoverPrimitive.Popup>
@@ -89,7 +104,8 @@ export function TriggerMenu({
   );
 }
 
-export function TriggerMenuList({ className, ...props }: TriggerMenuListProps) {
+export function TriggerMenuList({ className, ref, ...props }: TriggerMenuListProps) {
+  const listRef = useMergedRefs(nameListboxAfterOwner, ref);
   return (
     <div
       data-control-ui="trigger-menu"
@@ -98,15 +114,11 @@ export function TriggerMenuList({ className, ...props }: TriggerMenuListProps) {
       data-control-family="popup"
       data-popup-part="list-content"
       role="listbox"
-      className={cn("flex flex-col", className)}
+      className={cn("cui-popup flex flex-col", className)}
       {...props}
+      ref={listRef}
     />
   );
-}
-
-function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
-  if (typeof ref === "function") return ref(value);
-  if (ref) ref.current = value;
 }
 
 // Scrolls only the menu's own scroller; scrollIntoView would also scroll the page whenever the popup sits outside the viewport.
@@ -136,6 +148,7 @@ export function TriggerMenuItem({
   ...props
 }: TriggerMenuItemProps) {
   const itemRef = useRef<HTMLDivElement | null>(null);
+  const mergedRef = useMergedRefs(itemRef, ref);
   useEffect(() => {
     const item = itemRef.current;
     // A hovered item was activated by the pointer and is already under it; only keyboard moves need revealing.
@@ -162,12 +175,9 @@ export function TriggerMenuItem({
         onMouseDown?.(event);
       }}
       onClick={disabled ? undefined : onClick}
-      className={cn(popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...props}
-      ref={(node) => {
-        itemRef.current = node;
-        return setRef(ref, node);
-      }}
+      ref={mergedRef}
     />
   );
 }
@@ -179,7 +189,7 @@ export function TriggerMenuIcon({ className, ...props }: TriggerMenuIconProps) {
       data-control-family="popup"
       data-popup-kind="trigger-menu"
       data-slot="icon"
-      className={cn("flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-popup flex shrink-0 items-center justify-center", className)}
       {...props}
     />
   );
@@ -192,28 +202,41 @@ export function TriggerMenuEmpty({ className, ...props }: TriggerMenuEmptyProps)
       data-control-family="popup"
       data-popup-kind="trigger-menu"
       data-slot="empty"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
 }
+
+const TriggerMenuGroupContext = createContext<((labelId: string | undefined) => void) | null>(null);
 
 export function TriggerMenuGroup({ className, ...props }: TriggerMenuGroupProps) {
+  const [labelId, setLabelId] = useState<string>();
   return (
-    // biome-ignore lint/a11y/useSemanticElements: WAI-ARIA listbox option groups are role="group"; a fieldset is a form grouping.
-    <div
-      data-control-ui="trigger-menu"
-      data-control-family="popup"
-      data-popup-kind="trigger-menu"
-      data-slot="group"
-      role="group"
-      className={cn("flex flex-col", className)}
-      {...props}
-    />
+    <TriggerMenuGroupContext value={setLabelId}>
+      {/* biome-ignore lint/a11y/useSemanticElements: WAI-ARIA listbox option groups are role="group"; a fieldset is a form grouping. */}
+      <div
+        data-control-ui="trigger-menu"
+        data-control-family="popup"
+        data-popup-kind="trigger-menu"
+        data-slot="group"
+        role="group"
+        aria-labelledby={labelId}
+        className={cn("cui-popup flex flex-col", className)}
+        {...props}
+      />
+    </TriggerMenuGroupContext>
   );
 }
 
-export function TriggerMenuGroupLabel({ className, ...props }: TriggerMenuGroupLabelProps) {
+export function TriggerMenuGroupLabel({ className, id: idProp, ...props }: TriggerMenuGroupLabelProps) {
+  const generatedId = useId();
+  const id = idProp ?? generatedId;
+  const setLabelId = useContext(TriggerMenuGroupContext);
+  useLayoutEffect(() => {
+    setLabelId?.(id);
+    return () => setLabelId?.(undefined);
+  }, [id, setLabelId]);
   return (
     <div
       data-control-ui="trigger-menu"
@@ -221,7 +244,8 @@ export function TriggerMenuGroupLabel({ className, ...props }: TriggerMenuGroupL
       data-slot="group-label"
       data-control-family="popup"
       data-popup-part="label"
-      className={className}
+      id={id}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );

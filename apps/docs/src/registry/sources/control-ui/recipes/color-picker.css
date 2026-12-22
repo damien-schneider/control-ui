@@ -1,52 +1,50 @@
-@layer components {
-  :where([data-control-family="color-picker"][data-slot="trigger"]) {
+@layer components.recipes {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="trigger"]) {
     inline-size: var(--control-h-sm);
     block-size: var(--control-h-sm);
   }
 
-  :where(
-    [data-control-family="field"][data-field-kind="input-group"][data-slot="addon"]
-      > [data-control-family="color-picker"][data-slot="trigger"]
-  ) {
+  :where([data-control-family="field"][data-field-kind="input-group"][data-slot="addon"])
+    > .cui-color-picker:where([data-control-family="color-picker"][data-slot="trigger"]) {
     inline-size: calc(var(--cui-field-height) * 0.5);
     block-size: calc(var(--cui-field-height) * 0.5);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="color-picker"][data-popup-part="surface"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="color-picker"][data-popup-part="surface"]) {
     --_popup-padding: calc(var(--spacing) * 3);
     inline-size: calc(var(--spacing) * 64);
     gap: calc(var(--spacing) * 3);
     padding: var(--_popup-padding);
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-track"]),
-  :where([data-control-family="color-picker"][data-slot="trigger-checker"]),
-  :where([data-control-family="color-picker"][data-slot="swatch-checker"]),
-  :where([data-control-family="color-picker"][data-slot="output-checker"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-track"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="trigger-checker"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="swatch-checker"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="output-checker"]) {
     --_color-picker-checker-image: repeating-conic-gradient(var(--border) 0 25%, transparent 0 50%);
     --_color-picker-checker-size: calc(var(--spacing) * 2.5) calc(var(--spacing) * 2.5);
     background-image: var(--_color-picker-checker-image);
     background-size: var(--_color-picker-checker-size);
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-track"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-track"]) {
     block-size: var(--_color-picker-thumb-size);
     border-radius: var(--cui-color-picker-slider-thumb-radius);
     background-image: var(--_color-picker-slider-track-image), var(--_color-picker-checker-image);
     background-size: auto, var(--_color-picker-checker-size);
-    box-shadow: inset 0 0 0 var(--control-rim-width) oklch(from var(--foreground) l c h / 0.1);
+    box-shadow: inset 0 0 0 var(--control-rim-width) var(--cui-color-picker-ring-color);
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-track"]:dir(rtl)) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-track"]:dir(rtl)) {
     --_color-picker-slider-direction: to left;
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-thumb"]),
-  :where([data-control-family="color-picker"][data-slot="area-thumb"]),
-  :where([data-control-family="color-picker"][data-slot="wheel-thumb"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-thumb"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="area-thumb"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="wheel-thumb"]) {
     inline-size: var(--_color-picker-thumb-size);
     block-size: var(--_color-picker-thumb-size);
-    border: 2px solid oklch(1 0 0);
+    border: 2px solid var(--cui-color-picker-slider-thumb-border-color);
     --_color-picker-thumb-elevation: var(--shadow-sm);
     box-shadow:
       inset 0 0 0 1px oklch(0 0 0 / 0.15),
@@ -57,79 +55,80 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="color-picker"][data-slot="area-thumb"]),
-  :where([data-control-family="color-picker"][data-slot="wheel-thumb"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="area-thumb"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="wheel-thumb"]) {
     border-radius: var(--cui-color-picker-slider-thumb-radius);
   }
 
-  :where([data-control-family="color-picker"][data-slot="swatch"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="swatch"]) {
     inline-size: var(--target-min);
     block-size: var(--target-min);
   }
 
-  :where([data-control-family="color-picker"][data-slot="swatches-group"]),
-  :where([data-control-family="color-picker"][data-slot="swatches"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="swatches-group"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="swatches"]) {
     gap: calc(var(--spacing) * 1.5);
   }
 
-  :where([data-control-family="color-picker"][data-slot="channels"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="channels"]) {
     gap: calc(var(--spacing) * 1.5);
   }
 
-  :where([data-control-family="color-picker"][data-slot="channel"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="channel"]) {
     gap: calc(var(--spacing) * 1);
   }
 
-  :where([data-control-family="color-picker"][data-slot="trigger"]),
-  :where([data-control-family="color-picker"][data-slot="area"]),
-  :where([data-control-family="color-picker"][data-slot="slider"]),
-  :where([data-control-family="color-picker"][data-slot="wheel"]),
-  :where([data-control-family="color-picker"][data-slot="swatch"]),
-  :where([data-control-family="color-picker"][data-slot="output"]) {
-    --cui-color-picker-area-radius: var(--radius-field);
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="trigger"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="area"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="wheel"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="swatch"]),
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="output"]) {
+    --cui-color-picker-area-radius: min(var(--radius-field), var(--radius-panel));
     --cui-color-picker-output-swatch-radius: var(--radius-md);
+    --cui-color-picker-ring-color: oklch(from var(--foreground) l c h / 0.1);
     --cui-color-picker-slider-thumb-background: transparent;
+    --cui-color-picker-slider-thumb-border-color: oklch(1 0 0);
     --cui-color-picker-slider-thumb-radius: 9999px;
     --cui-color-picker-swatch-radius: var(--radius-md);
+    --cui-color-picker-swatch-selected-ring-color: var(--foreground);
     --cui-color-picker-trigger-radius: var(--radius-control);
     --cui-color-picker-trigger-shadow: inset 0 0 0 var(--control-rim-width) var(--control-rim);
     --_color-picker-thumb-size: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider"]) {
     block-size: var(--_color-picker-thumb-size);
     min-inline-size: calc(var(--spacing) * 24);
     cursor: pointer;
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider"][data-disabled]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider"][data-disabled]) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-thumb"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-thumb"]) {
     border-radius: var(--cui-color-picker-slider-thumb-radius);
     background: var(--cui-color-picker-slider-thumb-background);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :where([data-control-family="color-picker"][data-slot="slider-thumb"]:hover:not([data-disabled])) {
+    .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-thumb"]:hover:not([data-disabled])) {
       scale: 1.1;
     }
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-thumb"][data-dragging]),
-  :where(
-    [data-control-family="color-picker"][data-slot="area"][data-dragging] [data-control-family="color-picker"][data-slot="area-thumb"]
-  ),
-  :where(
-    [data-control-family="color-picker"][data-slot="wheel"][data-dragging] [data-control-family="color-picker"][data-slot="wheel-thumb"]
-  ) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-thumb"][data-dragging]),
+  :where([data-control-family="color-picker"][data-slot="area"][data-dragging])
+    .cui-color-picker:where([data-control-family="color-picker"][data-slot="area-thumb"]),
+  :where([data-control-family="color-picker"][data-slot="wheel"][data-dragging])
+    .cui-color-picker:where([data-control-family="color-picker"][data-slot="wheel-thumb"]) {
     scale: 1.1;
     --_color-picker-thumb-elevation: var(--shadow-md);
   }
 
-  :where([data-control-family="color-picker"][data-slot="slider-thumb"])::after {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-thumb"])::after {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
@@ -139,13 +138,13 @@
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="color-picker"][data-slot="slider-thumb"])::after {
+    .cui-color-picker:where([data-control-family="color-picker"][data-slot="slider-thumb"])::after {
       inline-size: max(100%, var(--touch-target));
       block-size: max(100%, var(--touch-target));
     }
   }
 
-  :where([data-control-family="color-picker"][data-slot="wheel"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="wheel"]) {
     border-radius: 9999px;
     background-image:
       linear-gradient(oklch(0 0 0 / var(--_color-picker-wheel-shade, 0)) 0 0),
@@ -160,10 +159,10 @@
         hsl(300 100% 50%),
         hsl(360 100% 50%)
       );
-    box-shadow: inset 0 0 0 var(--control-rim-width) oklch(from var(--foreground) l c h / 0.1);
+    box-shadow: inset 0 0 0 var(--control-rim-width) var(--cui-color-picker-ring-color);
   }
 
-  :where([data-control-family="color-picker"][data-slot="area"]) {
+  .cui-color-picker:where([data-control-family="color-picker"][data-slot="area"]) {
     block-size: calc(var(--spacing) * 40);
     border-radius: var(--cui-color-picker-area-radius);
   }
@@ -193,6 +192,24 @@
 }
 
 @property --cui-color-picker-slider-thumb-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-color-picker-ring-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-color-picker-slider-thumb-border-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-color-picker-swatch-selected-ring-color {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;

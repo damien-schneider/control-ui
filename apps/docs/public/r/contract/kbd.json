@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "kbd",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "kbd"
   ],
@@ -16,25 +16,25 @@
       "name": "--cui-kbd-background",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--card) l c h / 0.6)"
+      "defaultValue": "var(--_kbd-background)"
     },
     {
       "name": "--cui-kbd-foreground",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "var(--muted-foreground)"
+      "defaultValue": "var(--_kbd-foreground)"
     },
     {
       "name": "--cui-kbd-border-color",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "var(--control-rim)"
+      "defaultValue": "var(--_kbd-border-color)"
     },
     {
       "name": "--cui-kbd-shadow",
       "syntax": "*",
       "initialValue": "",
-      "defaultValue": "var(--shadow-sm)"
+      "defaultValue": "var(--_kbd-shadow)"
     },
     {
       "name": "--cui-kbd-padding-inline",
@@ -50,7 +50,7 @@
     },
     {
       "name": "--cui-kbd-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     }

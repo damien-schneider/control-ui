@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "tabs",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "emoji-picker",
     "tabs"
@@ -104,6 +104,12 @@
       "defaultValue": "var(--muted-foreground)"
     },
     {
+      "name": "--cui-tabs-xs-font-size",
+      "syntax": "<length-percentage>",
+      "initialValue": "0px",
+      "defaultValue": "var(--text-caption)"
+    },
+    {
       "name": "--cui-tabs-font-size",
       "syntax": "<length-percentage>",
       "initialValue": "0px",
@@ -111,9 +117,27 @@
     },
     {
       "name": "--cui-tabs-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
+    },
+    {
+      "name": "--cui-tabs-browser-list-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "transparent"
+    },
+    {
+      "name": "--cui-tabs-browser-list-shadow",
+      "syntax": "*",
+      "initialValue": "",
+      "defaultValue": "inset 0 calc(-1 * var(--cui-tabs-border-width)) 0 var(--cui-tabs-border-color)"
+    },
+    {
+      "name": "--cui-tabs-browser-active-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
     },
     {
       "name": "--cui-tabs-active-foreground",

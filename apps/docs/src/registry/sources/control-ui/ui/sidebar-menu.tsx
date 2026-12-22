@@ -36,9 +36,18 @@ export type SidebarMenuActionProps = Omit<ComponentProps<"button">, "style"> & {
   style?: CSSProperties & SidebarKnobStyle;
 };
 
+/** An avatar or another component beside the label is left whole: cutting its box would cut a badge that sits on its edge. */
+const truncatedText = "[&>span:where(:not([data-control-ui]),[data-control-ui=typography])]:truncate";
+
 export function SidebarGroupContent({ className, ...props }: SidebarGroupContentProps) {
   return (
-    <div data-control-ui="sidebar" data-control-family="sidebar" data-slot="group-content" className={cn("w-full", className)} {...props} />
+    <div
+      data-control-ui="sidebar"
+      data-control-family="sidebar"
+      data-slot="group-content"
+      className={cn("cui-sidebar w-full", className)}
+      {...props}
+    />
   );
 }
 
@@ -54,7 +63,7 @@ export function SidebarMenuAction({ className, render, showOnHover = false, chil
       "data-slot": "menu-action",
       "data-show-on-hover": showOnHover || undefined,
       className: cn(
-        "end-1 flex size-5 items-center justify-center -translate-y-1/2 group-data-[collapsible=icon]:hidden",
+        "cui-sidebar end-1 flex size-5 items-center justify-center -translate-y-1/2 group-data-[collapsible=icon]:hidden",
         className,
         "absolute",
       ),
@@ -85,7 +94,7 @@ export function SidebarGroup({ className, ...props }: SidebarGroupProps) {
         data-control-ui="sidebar"
         data-control-family="sidebar"
         data-slot="group"
-        className={cn("relative flex w-full min-w-0 flex-col", className)}
+        className={cn("cui-sidebar relative flex w-full min-w-0 flex-col", className)}
         {...props}
       />
     </SidebarGroupLabelContext.Provider>
@@ -114,7 +123,8 @@ export function SidebarGroupLabel({ className, render, children, id, ref, ...pro
       "data-control-family": "sidebar",
       "data-slot": "group-label",
       className: cn(
-        "flex h-control-sm shrink-0 items-center",
+        "cui-sidebar flex h-control-sm shrink-0 items-center",
+        truncatedText,
         "group-data-[collapsible=icon]:invisible group-data-[collapsible=icon]:-mt-control-sm group-data-[collapsible=icon]:opacity-0",
         className,
       ),
@@ -143,7 +153,7 @@ export function SidebarMenu({ className, indicator, style, children, ...props }:
       data-slot="menu"
       data-indicator={resolvedIndicator}
       className={cn(
-        "flex min-w-0 flex-col group-data-[collapsible=icon]:mx-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:px-0",
+        "cui-sidebar flex min-w-0 flex-col group-data-[collapsible=icon]:mx-0 group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:px-0",
         hasHighlight ? undefined : className,
       )}
       style={hasHighlight ? undefined : style}
@@ -162,7 +172,7 @@ export function SidebarMenu({ className, indicator, style, children, ...props }:
       data-slot="menu-track"
       data-indicator={resolvedIndicator}
       data-track={resolvedIndicator}
-      className={cn("relative isolate", className)}
+      className={cn("cui-sidebar relative isolate", className)}
       style={style}
     >
       {list}
@@ -179,7 +189,7 @@ export function SidebarMenuItem({ className, ...props }: SidebarMenuItemProps) {
       data-control-ui="sidebar"
       data-control-family="sidebar"
       data-slot="menu-item"
-      className={cn("group/menu-item relative", className)}
+      className={cn("cui-sidebar group/menu-item relative", className)}
       {...props}
     />
   );
@@ -194,7 +204,7 @@ export function SidebarMenuBadge({ className, ...props }: SidebarMenuBadgeProps)
       data-control-family="sidebar"
       data-slot="menu-badge"
       className={cn(
-        "pointer-events-none absolute flex -translate-y-1/2 select-none items-center justify-center tabular-nums group-data-[collapsible=icon]:hidden",
+        "cui-sidebar pointer-events-none absolute flex -translate-y-1/2 select-none items-center justify-center tabular-nums group-data-[collapsible=icon]:hidden",
         className,
       )}
       {...props}
@@ -239,7 +249,8 @@ export function SidebarMenuButton({
       "data-indicator": indicator,
       "data-track-item": indicator === "slide" ? "" : undefined,
       className: cn(
-        "peer/menu-button flex items-center overflow-hidden text-start aria-disabled:pointer-events-none [&>span]:truncate",
+        "cui-sidebar peer/menu-button flex items-center overflow-hidden text-start aria-disabled:pointer-events-none",
+        truncatedText,
         className,
       ),
       children,

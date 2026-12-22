@@ -28,6 +28,26 @@ test("the dB scale sits beside the meter with 0 dB toward the loud end", async (
   expect(rightTick.x).toBeGreaterThan(leftTick.x);
 });
 
+test("a short dB scale drops the labels it has no room for and keeps both ends", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/components/level-meter");
+  const scale = page.getByRole("meter", { name: "Microphone" }).first().locator('[data-slot="scale"]');
+  await expect(scale).toBeVisible();
+  const labels = await scale.locator('[data-slot="tick"]').evaluateAll((ticks) =>
+    ticks.flatMap((tick) => {
+      const range = document.createRange();
+      range.selectNodeContents(tick);
+      const { left, right } = range.getBoundingClientRect();
+      return right > left ? [{ text: tick.textContent, left, right }] : [];
+    }),
+  );
+  const inOrder = labels.sort((a, b) => a.left - b.left);
+  expect(inOrder[0]?.text).toBe("\u221260");
+  expect(inOrder.at(-1)?.text).toBe("0");
+  expect(inOrder.length).toBeGreaterThan(3);
+  for (const [index, label] of inOrder.slice(1).entries()) expect(label.left).toBeGreaterThan(inOrder[index]?.right ?? 0);
+});
+
 test("channel strip rows line up across the mixer even when a strip has no actions", async ({ page }) => {
   await page.goto("/components/channel-strip");
   const mixer = page.locator('main [data-control-family="channel-strip"][data-slot="mixer"]').first();

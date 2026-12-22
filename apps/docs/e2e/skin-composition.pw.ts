@@ -21,23 +21,23 @@ async function composition(page: Page, skin = "none", dark = false) {
   await page.setContent(`<!doctype html><html data-skin="${skin}" class="${dark ? "dark" : "light"}"><head>
     <style>:root { --spacing: 4px; } * { box-sizing: border-box; } ${coreCss}\n${skinCss}</style>
     </head><body>
-    <div id="tabs" data-control-family="tabs" data-slot="root">
-      <div><div data-control-family="tabs" data-slot="list" data-variant="browser" style="--_tabs-trigger-h: 32px; --active-tab-width: 80px; --active-tab-left: 20px">
-        <div id="indicator" data-control-family="tabs" data-slot="indicator"></div>
+    <div id="tabs" class="cui-tabs" data-control-family="tabs" data-slot="root">
+      <div><div class="cui-tabs" data-control-family="tabs" data-slot="list" data-variant="browser" style="--_tabs-trigger-h: 32px; --active-tab-width: 80px; --active-tab-left: 20px">
+        <div id="indicator" class="cui-tabs" data-control-family="tabs" data-slot="indicator"></div>
       </div></div>
-      <div id="surface" data-control-family="tabs" data-slot="surface">
-        <figure id="code" data-control-family="code" data-slot="root" data-chrome="embedded">const answer = 42;</figure>
+      <div id="surface" class="cui-tabs" data-control-family="tabs" data-slot="surface">
+        <figure id="code" class="cui-code" data-control-family="code" data-slot="root" data-chrome="embedded">const answer = 42;</figure>
       </div>
     </div>
-    <div id="direct-tabs" data-control-family="tabs" data-slot="root">
-      <div data-control-family="tabs" data-slot="list" data-variant="browser"></div>
-      <div id="panel" data-control-family="tabs" data-slot="panel">Panel</div>
+    <div id="direct-tabs" class="cui-tabs" data-control-family="tabs" data-slot="root">
+      <div class="cui-tabs" data-control-family="tabs" data-slot="list" data-variant="browser"></div>
+      <div id="panel" class="cui-tabs" data-control-family="tabs" data-slot="panel">Panel</div>
     </div>
-    <div id="composer" data-control-family="chat-composer" data-slot="root">
-      <div id="shell" data-control-family="chat-composer" data-slot="shell" style="width: 320px; height: 160px; display: flex; flex-direction: column; justify-content: end">
-        <div id="toolbar" data-control-family="chat-composer" data-slot="toolbar" style="display: flex; align-items: end">
-          <button id="button" data-control-family="button" data-control="true" data-size="sm" style="width: 32px">Send</button>
-          <input id="field" data-control-family="field" data-control="true" data-size="sm" style="width: 80px" aria-label="Model" />
+    <div id="composer" class="cui-chat-composer" data-control-family="chat-composer" data-slot="root">
+      <div id="shell" class="cui-chat-composer" data-control-family="chat-composer" data-slot="shell" style="width: 320px; height: 160px; display: flex; flex-direction: column; justify-content: end">
+        <div id="toolbar" class="cui-chat-composer" data-control-family="chat-composer" data-slot="toolbar" style="display: flex; align-items: end">
+          <button id="button" data-control-ui="button" class="cui-button" data-control-family="button" data-slot="root" data-control="true" data-size="sm" style="width: 32px">Send</button>
+          <input id="field" data-control-ui="input" class="cui-field" data-control-family="field" data-slot="root" data-control="true" data-size="sm" style="width: 80px" aria-label="Model" />
         </div>
       </div>
     </div>
@@ -72,13 +72,18 @@ async function expectNestedCorners(page: Page) {
       x: inner.left - outer.left,
       y: outer.bottom - inner.bottom,
       pixel: 1 / window.devicePixelRatio,
+      cut: ["bevel", "superellipse(0)"].includes(getComputedStyle(button).getPropertyValue("corner-bottom-left-shape")),
     };
   });
-  // A skin that rounds its controls fully has no corner left to nest.
-  if (corners.button < corners.pill) {
+  const nested = [corners.x, corners.y].map((inset) => Math.max(0, corners.shell - inset));
+  if (corners.cut) {
+    // A cut corner has no curve to share. It keeps the skin's cut, which must never be squarer than its surface.
+    expect(corners.button).toBeGreaterThan(0);
+    for (const radius of nested) expect(corners.button).toBeGreaterThanOrEqual(radius - corners.pixel);
+  } else if (corners.button < corners.pill) {
+    // A skin that rounds its controls fully has no corner left to nest.
     // Fractional borders snap to device pixels while custom-property lengths retain their precision.
-    expect(Math.abs(corners.button - Math.max(0, corners.shell - corners.x))).toBeLessThanOrEqual(corners.pixel);
-    expect(Math.abs(corners.button - Math.max(0, corners.shell - corners.y))).toBeLessThanOrEqual(corners.pixel);
+    for (const radius of nested) expect(Math.abs(corners.button - radius)).toBeLessThanOrEqual(corners.pixel);
   }
   await expect(page.locator("#field")).toHaveCSS("border-radius", `${corners.button}px`);
 }

@@ -62,7 +62,7 @@ export function PrimitiveInputExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `input`
   - `root`: `data-dirty`, `data-disabled`, `data-filled`, `data-focused`, `data-invalid`, `data-size` (`lg` | `md` | `sm` | `xs`), `data-touched`, `data-valid`

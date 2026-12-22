@@ -4,6 +4,7 @@ import type { Node as ProseMirrorNode, ResolvedPos, Slice } from "@tiptap/pm/mod
 import { NodeSelection } from "@tiptap/pm/state";
 import { createDragPreview, type DragPreview } from "../drag/drag-preview";
 import type { MarkdownBlocks } from "../engine";
+import { placeholderStart } from "./placeholder";
 
 /** A list is not one block to its reader: the deepest list item is the unit you grab, anything else is its top-level block. */
 function draggableBlockStart($pos: ResolvedPos): number {
@@ -62,6 +63,7 @@ export function createRichBlocks(editor: Editor): MarkdownBlocks {
     move(block, direction) {
       const { doc, tr } = editor.state;
       const node = doc.nodeAt(block);
+      if (node && direction === 1 && block + node.nodeSize === placeholderStart(doc)) return null;
       const adjacent = node && (direction === -1 ? doc.resolve(block).nodeBefore : doc.nodeAt(block + node.nodeSize));
       if (!(node && adjacent)) return null;
       const target = direction === -1 ? block - adjacent.nodeSize : block + adjacent.nodeSize;
@@ -83,7 +85,9 @@ export function createRichBlocks(editor: Editor): MarkdownBlocks {
       transfer.setData("text/html", payload.html);
       transfer.setData("text/plain", payload.text);
       transfer.effectAllowed = "copyMove";
-      view.dragging = { slice: payload.slice, move: true };
+      // without the node, a drop removes whatever is selected by then and leaves the dragged block where it was
+      const dragging = { slice: payload.slice, move: true, node: payload.selection };
+      view.dragging = dragging;
       return { preview: payload.preview, origin: payload.source?.getBoundingClientRect() ?? new DOMRect() };
     },
     endDrag() {

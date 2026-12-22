@@ -71,7 +71,7 @@ export function AgentRunSidebar({
   return (
     <Sidebar collapsible="offcanvas">
       <SidebarHeader divider className="gap-1.5">
-        <div className="flex min-w-0 items-center gap-2 px-1 py-1">
+        <div className="flex min-h-10 min-w-0 items-center gap-2 px-1">
           {brand ?? (
             <Avatar size="xs" aria-hidden="true">
               <AvatarFallback>{appName.charAt(0)}</AvatarFallback>

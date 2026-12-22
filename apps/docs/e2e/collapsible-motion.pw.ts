@@ -1,12 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { pinSkin, waitForReactHydration } from "./browser-test-helpers";
 
 test("tool activity opening motion unfolds instead of snapping open", async ({ page }) => {
+  await pinSkin(page, "refined");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/kits/chat-message");
 
   const toolActivity = page.locator('[data-control-ui="activity"][data-slot="root"][data-activity-kind="tool"]');
   const triggerLocator = toolActivity.locator('[data-control-ui="activity"][data-slot="trigger"]');
   await expect(triggerLocator).toHaveAttribute("aria-expanded", "false");
+  await waitForReactHydration(triggerLocator);
 
   await page.addStyleTag({
     content: '[data-control-ui="activity"][data-slot="content"] { transition-duration: 10s !important; }',
@@ -48,6 +51,7 @@ test("tool activity opening motion unfolds instead of snapping open", async ({ p
 });
 
 test("streaming shimmer paints only the message header, never the body text", async ({ page }) => {
+  await pinSkin(page, "refined");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/kits/chat-message");
 

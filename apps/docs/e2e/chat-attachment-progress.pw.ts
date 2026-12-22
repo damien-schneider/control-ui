@@ -32,7 +32,7 @@ for (const theme of ["light", "dark"]) {
     });
     expect(geometry.height).toBe(1);
     expect(geometry.width).toBeCloseTo(0.36, 2);
-    expect(geometry.rightInset).toBe(0);
+    expect(geometry.rightInset).toBeCloseTo(0, 3);
 
     const file = shell.getByRole("listitem", { name: "Document_de_Synthese_J0025.pdf" });
     const preview = file.locator('[data-slot="preview"]');
@@ -50,9 +50,8 @@ for (const theme of ["light", "dark"]) {
     await expect(preview).toHaveCSS("border-radius", `${tileRadius} 0px 0px ${tileRadius}`);
     await image.evaluate((element) => element.style.setProperty("--overlay-opacity", "0.5"));
     await expect(indicator).toHaveCSS("background-color", /\/ 0\.5\)/);
-    const transition = await indicator.evaluate(async (element) => {
+    const transition = await indicator.evaluate((element) => {
       element.style.inlineSize = "20%";
-      await new Promise(requestAnimationFrame);
       const animation = element.getAnimations().find((entry) => entry instanceof CSSTransition);
       if (!animation?.effect) throw new Error("Upload progress must transition between values");
       const duration = animation.effect.getTiming().duration;

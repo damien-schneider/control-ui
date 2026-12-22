@@ -47,7 +47,7 @@ export function ChatWorkspaceExample() {
   return (
     <ChatWorkspace className="h-[36rem] w-full">
       <ChatWorkspaceMain>
-        <ScrollArea aria-label="Document" className="h-full">
+        <ScrollArea lockAxis="x" aria-label="Document" className="h-full">
           <article className="mx-auto flex max-w-prose flex-col gap-4 p-8">
             {sections.map((section) => (
               <p key={section}>{section}</p>

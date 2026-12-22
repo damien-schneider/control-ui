@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "slice": "/r/contract/<family>.json",
   "contrast": "/r/contract/<family>.contrast.json",
   "families": {
@@ -9,7 +9,7 @@
         "accordion"
       ],
       "knobs": 5,
-      "probes": 39
+      "probes": 41
     },
     "action-bar": {
       "registryItems": [
@@ -23,28 +23,28 @@
         "activity"
       ],
       "knobs": 5,
-      "probes": 42
+      "probes": 81
     },
     "alert": {
       "registryItems": [
         "alert"
       ],
       "knobs": 15,
-      "probes": 6
+      "probes": 20
     },
     "app-shell-corner": {
       "registryItems": [
         "app-shell"
       ],
       "knobs": 12,
-      "probes": 10
+      "probes": 96
     },
     "app-shell-header": {
       "registryItems": [
         "app-shell"
       ],
       "knobs": 5,
-      "probes": 1
+      "probes": 2
     },
     "aspect-ratio": {
       "registryItems": [
@@ -65,7 +65,7 @@
         "audio-recorder"
       ],
       "knobs": 6,
-      "probes": 5
+      "probes": 3
     },
     "audio-visualizer": {
       "registryItems": [
@@ -80,23 +80,23 @@
       "registryItems": [
         "avatar"
       ],
-      "knobs": 18,
-      "probes": 20
+      "knobs": 19,
+      "probes": 31
     },
     "badge": {
       "registryItems": [
         "badge",
         "source-badge"
       ],
-      "knobs": 9,
-      "probes": 32
+      "knobs": 10,
+      "probes": 73
     },
     "breadcrumb": {
       "registryItems": [
         "breadcrumb"
       ],
       "knobs": 3,
-      "probes": 2
+      "probes": 9
     },
     "button": {
       "registryItems": [
@@ -107,13 +107,13 @@
         "toggle"
       ],
       "knobs": 33,
-      "probes": 278
+      "probes": 1239
     },
     "button-group": {
       "registryItems": [
         "button-group"
       ],
-      "knobs": 5,
+      "knobs": 7,
       "probes": 1
     },
     "calendar": {
@@ -121,21 +121,21 @@
         "calendar"
       ],
       "knobs": 16,
-      "probes": 15
+      "probes": 22
     },
     "card": {
       "registryItems": [
         "card"
       ],
       "knobs": 13,
-      "probes": 13
+      "probes": 19
     },
     "channel-strip": {
       "registryItems": [
         "channel-strip"
       ],
       "knobs": 4,
-      "probes": 2
+      "probes": 3
     },
     "chart": {
       "registryItems": [
@@ -149,28 +149,28 @@
         "chat-composer"
       ],
       "knobs": 16,
-      "probes": 40
+      "probes": 50
     },
     "chat-composer-attachment": {
       "registryItems": [
         "chat-composer-attachment"
       ],
-      "knobs": 11,
-      "probes": 3
+      "knobs": 13,
+      "probes": 8
     },
     "chat-layout": {
       "registryItems": [
         "chat-layout"
       ],
       "knobs": 11,
-      "probes": 3
+      "probes": 7
     },
     "chat-message": {
       "registryItems": [
         "chat-message"
       ],
-      "knobs": 22,
-      "probes": 46
+      "knobs": 23,
+      "probes": 44
     },
     "chat-workspace": {
       "registryItems": [
@@ -191,43 +191,43 @@
         "checkbox",
         "radio-group"
       ],
-      "knobs": 9,
-      "probes": 0
+      "knobs": 10,
+      "probes": 26
     },
     "code": {
       "registryItems": [
         "code"
       ],
       "knobs": 9,
-      "probes": 24
+      "probes": 40
     },
     "code-diff": {
       "registryItems": [
         "code-diff"
       ],
-      "knobs": 20,
-      "probes": 16
+      "knobs": 22,
+      "probes": 40
     },
     "collapsible": {
       "registryItems": [
         "collapsible"
       ],
       "knobs": 7,
-      "probes": 4
+      "probes": 15
     },
     "color-picker": {
       "registryItems": [
         "color-picker"
       ],
-      "knobs": 7,
-      "probes": 5
+      "knobs": 10,
+      "probes": 6
     },
     "context": {
       "registryItems": [
         "context"
       ],
-      "knobs": 11,
-      "probes": 12
+      "knobs": 14,
+      "probes": 19
     },
     "dockable-panel": {
       "registryItems": [
@@ -240,8 +240,8 @@
       "registryItems": [
         "dropzone"
       ],
-      "knobs": 11,
-      "probes": 2
+      "knobs": 12,
+      "probes": 4
     },
     "dynamic-notification": {
       "registryItems": [
@@ -254,8 +254,8 @@
       "registryItems": [
         "emoji-picker"
       ],
-      "knobs": 9,
-      "probes": 12
+      "knobs": 15,
+      "probes": 31
     },
     "empty": {
       "registryItems": [
@@ -279,21 +279,21 @@
         "textarea"
       ],
       "knobs": 42,
-      "probes": 100
+      "probes": 516
     },
     "filter-bar": {
       "registryItems": [
         "filter-bar"
       ],
       "knobs": 12,
-      "probes": 1
+      "probes": 3
     },
     "flow": {
       "registryItems": [
         "flow"
       ],
       "knobs": 33,
-      "probes": 16
+      "probes": 17
     },
     "gradient-editor": {
       "registryItems": [
@@ -307,35 +307,35 @@
         "icon-picker"
       ],
       "knobs": 6,
-      "probes": 4
+      "probes": 3
     },
     "infinite-canvas": {
       "registryItems": [
         "infinite-canvas"
       ],
       "knobs": 5,
-      "probes": 3
+      "probes": 4
     },
     "inline-attachment": {
       "registryItems": [
         "inline-attachment"
       ],
-      "knobs": 15,
-      "probes": 8
+      "knobs": 16,
+      "probes": 6
     },
     "inline-citation": {
       "registryItems": [
         "inline-citation"
       ],
-      "knobs": 12,
-      "probes": 2
+      "knobs": 13,
+      "probes": 9
     },
     "item": {
       "registryItems": [
         "item"
       ],
       "knobs": 19,
-      "probes": 18
+      "probes": 31
     },
     "kbd": {
       "registryItems": [
@@ -363,7 +363,7 @@
         "markdown"
       ],
       "knobs": 14,
-      "probes": 14
+      "probes": 16
     },
     "markdown-block": {
       "registryItems": [
@@ -379,7 +379,7 @@
         "markdown-editor-parts"
       ],
       "knobs": 16,
-      "probes": 5
+      "probes": 7
     },
     "model-switcher": {
       "registryItems": [
@@ -393,20 +393,20 @@
         "morphing-panel"
       ],
       "knobs": 9,
-      "probes": 2
+      "probes": 4
     },
     "page-layout": {
       "registryItems": [
         "page-layout"
       ],
       "knobs": 16,
-      "probes": 8
+      "probes": 12
     },
     "pagination": {
       "registryItems": [
         "pagination"
       ],
-      "knobs": 10,
+      "knobs": 11,
       "probes": 4
     },
     "phone-input": {
@@ -414,7 +414,7 @@
         "phone-input"
       ],
       "knobs": 6,
-      "probes": 2
+      "probes": 6
     },
     "popup": {
       "registryItems": [
@@ -441,8 +441,8 @@
         "tooltip",
         "trigger-menu"
       ],
-      "knobs": 60,
-      "probes": 178
+      "knobs": 62,
+      "probes": 265
     },
     "progressive-blur": {
       "registryItems": [
@@ -465,8 +465,8 @@
         "progress",
         "slider"
       ],
-      "knobs": 23,
-      "probes": 8
+      "knobs": 28,
+      "probes": 92
     },
     "resizable": {
       "registryItems": [
@@ -492,28 +492,28 @@
     "rich-tooltip": {
       "registryItems": [],
       "knobs": 10,
-      "probes": 10
+      "probes": 30
     },
     "scroll-area": {
       "registryItems": [
         "scroll-area"
       ],
       "knobs": 9,
-      "probes": 48
+      "probes": 257
     },
     "separator": {
       "registryItems": [
         "separator"
       ],
       "knobs": 1,
-      "probes": 7
+      "probes": 6
     },
     "sidebar": {
       "registryItems": [
         "sidebar"
       ],
       "knobs": 75,
-      "probes": 124
+      "probes": 352
     },
     "sidebar-layout": {
       "registryItems": [
@@ -538,15 +538,15 @@
       "registryItems": [
         "spinner"
       ],
-      "knobs": 2,
-      "probes": 5
+      "knobs": 3,
+      "probes": 6
     },
     "stepper": {
       "registryItems": [
         "stepper"
       ],
       "knobs": 15,
-      "probes": 2
+      "probes": 9
     },
     "swap": {
       "registryItems": [
@@ -560,85 +560,85 @@
         "switch"
       ],
       "knobs": 21,
-      "probes": 18
+      "probes": 40
     },
     "table": {
       "registryItems": [
         "table"
       ],
-      "knobs": 12,
-      "probes": 9
+      "knobs": 14,
+      "probes": 11
     },
     "table-of-contents": {
       "registryItems": [
         "table-of-contents"
       ],
       "knobs": 27,
-      "probes": 30
+      "probes": 31
     },
     "tabs": {
       "registryItems": [
         "emoji-picker",
         "tabs"
       ],
-      "knobs": 23,
-      "probes": 55
+      "knobs": 27,
+      "probes": 75
     },
     "task-list": {
       "registryItems": [
         "task-list"
       ],
       "knobs": 14,
-      "probes": 10
+      "probes": 13
     },
     "theme-toggle": {
       "registryItems": [
         "theme-toggle-block"
       ],
       "knobs": 9,
-      "probes": 8
+      "probes": 24
     },
     "thinking-level": {
       "registryItems": [
         "thinking-level"
       ],
-      "knobs": 0,
-      "probes": 0
+      "knobs": 5,
+      "probes": 14
     },
     "thread-rail": {
       "registryItems": [
         "thread-rail"
       ],
-      "knobs": 9,
-      "probes": 3
+      "knobs": 12,
+      "probes": 9
     },
     "timeline": {
       "registryItems": [
         "timeline"
       ],
       "knobs": 12,
-      "probes": 7
+      "probes": 15
     },
     "tool-approval": {
       "registryItems": [
         "tool-approval"
       ],
       "knobs": 27,
-      "probes": 5
+      "probes": 12
     },
     "toolbar": {
       "registryItems": [
         "toolbar"
       ],
       "knobs": 17,
-      "probes": 107
+      "probes": 111
     },
     "track-highlight": {
       "registryItems": [
         "track-highlight"
       ],
       "knobs": 6,
-      "probes": 0
+      "probes": 3
     },
     "transcript-divider": {
       "registryItems": [
@@ -652,7 +652,7 @@
         "tree"
       ],
       "knobs": 12,
-      "probes": 11
+      "probes": 15
     },
     "typography": {
       "registryItems": [
@@ -666,7 +666,7 @@
         "user-ask"
       ],
       "knobs": 19,
-      "probes": 7
+      "probes": 11
     }
   }
 }

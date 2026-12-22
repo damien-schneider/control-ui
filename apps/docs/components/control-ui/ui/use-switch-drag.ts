@@ -2,6 +2,7 @@
 
 import type { Switch as SwitchPrimitive } from "@base-ui/react/switch";
 import { useRef, useState } from "react";
+import { releaseCapture } from "@/components/control-ui/lib/pointer-capture";
 
 type SwitchGesture = {
   pointerId: number;
@@ -34,6 +35,17 @@ export function useSwitchDrag() {
   function cancelDrag(gesture: SwitchGesture) {
     gesture.canceled = true;
     setDragProgress(null);
+  }
+
+  // A drag may end without a click of its own; kept any longer, it would swallow the next click a label forwards.
+  function forgetGestureOnNextPress(root: HTMLElement) {
+    root.ownerDocument.addEventListener(
+      "pointerdown",
+      () => {
+        gestureRef.current = null;
+      },
+      { capture: true, once: true },
+    );
   }
 
   const dragProps: Pick<
@@ -78,7 +90,8 @@ export function useSwitchDrag() {
       const deltaY = event.clientY - gesture.startY;
       if (!gesture.dragged) {
         if (Math.abs(deltaY) > Math.max(dragThresholdPx, Math.abs(deltaX))) {
-          cancelDrag(gesture);
+          gestureRef.current = null;
+          releaseCapture(root, event.pointerId);
           return;
         }
         if (Math.abs(deltaX) < dragThresholdPx) return;
@@ -90,6 +103,7 @@ export function useSwitchDrag() {
       const gesture = gestureRef.current;
       if (!gesture || gesture.pointerId !== event.pointerId) return;
       gesture.released = true;
+      forgetGestureOnNextPress(event.currentTarget);
       setDragProgress(null);
       if (!gesture.dragged || gesture.canceled) return;
       const root = event.currentTarget;
@@ -102,11 +116,13 @@ export function useSwitchDrag() {
       const gesture = gestureRef.current;
       if (!gesture || gesture.pointerId !== event.pointerId) return;
       cancelDrag(gesture);
+      forgetGestureOnNextPress(event.currentTarget);
     },
     onLostPointerCapture(event) {
       const gesture = gestureRef.current;
       if (!gesture || gesture.pointerId !== event.pointerId || gesture.released) return;
       cancelDrag(gesture);
+      forgetGestureOnNextPress(event.currentTarget);
     },
     onKeyDown(event) {
       if (event.key !== "Escape" || !gestureRef.current) return;

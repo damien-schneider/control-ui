@@ -74,9 +74,11 @@ export const componentStyleKey = String.raw`["']?(?:(?:${paintProperties.map(cam
 
 const partAttribute = String.raw`data-(?:control|slot)\b`;
 
-export const componentPartClass = String.raw`\[&[^${classDelimiter}]*?${partAttribute}|(?:^|[${classDelimiter}:])\*{1,2}:data-\[(?:control|slot)\b`;
+const partLookupClass = String.raw`\.cui-`;
 
-export const componentPartSelector = String.raw`(?s).*\[${partAttribute}[^\s>+~]*\s*`;
+export const componentPartClass = String.raw`\[&[^${classDelimiter}]*?(?:${partAttribute}|${partLookupClass})|(?:^|[${classDelimiter}:])\*{1,2}:data-\[(?:control|slot)\b`;
+
+export const componentPartSelector = String.raw`(?s).*(?:\[${partAttribute}|${partLookupClass})[^\s>+~]*\s*`;
 
 export const componentStyleClass = String.raw`[^${classDelimiter}]!${classEnd}|(?:^|[${classDelimiter}])![\w\[-]|(?:^|[^\w-])(?:p[xytrblse]?-|bg-[\w\[]|text-${classSuffixOtherThan(textLayoutSuffixes)}|font-|leading-|tracking-|border|divide-|rounded|shadow|inset-shadow|drop-shadow|ring\b|ring-|inset-ring|outline|opacity-|backdrop-|fill-|stroke-|caret-|accent-|scheme-|mask-|decoration-|underline|no-underline|overline|line-through|italic|not-italic|uppercase|lowercase|capitalize|normal-case|antialiased|subpixel-antialiased|ordinal|slashed-zero|(?:normal|lining|oldstyle|proportional|tabular)-nums|(?:diagonal|stacked)-fractions|blur(?:-|${classEnd})|brightness-|contrast-[\d\[]|grayscale|hue-rotate-|invert|saturate-|sepia|(?:hover|focus|focus-visible|focus-within|active|disabled|enabled|open|checked|indeterminate|visited|target|invalid|valid|user-invalid|user-valid|required|optional|read-only|autofill|placeholder-shown|in-range|out-of-range|inert|starting|dark|placeholder|selection|marker|file|first-letter|first-line|backdrop|details-content|aria-[^:\s]*|data-[^:\s]*|group-[^:\s]*|peer-[^:\s]*|has-[^:\s]*|\*|\[&[^\s]*?\]):)|(?:^|[^\w-])\[${paintProperty}:`;
 

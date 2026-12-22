@@ -1,9 +1,9 @@
-@layer components {
-  :where([data-control-family="audio-device-select"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-audio-device-select:where([data-control-family="audio-device-select"][data-slot="root"]) {
     --cui-audio-device-select-status-foreground: var(--muted-foreground);
   }
 
-  :where([data-control-family="audio-device-select"][data-slot="status"]) {
+  .cui-audio-device-select:where([data-control-family="audio-device-select"][data-slot="status"]) {
     color: var(--cui-audio-device-select-status-foreground);
     font-size: var(--text-caption);
     line-height: var(--text-caption--line-height);

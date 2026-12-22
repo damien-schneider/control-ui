@@ -2,7 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { MODE_LOCKED_SKINS } from "../components/theme";
 import { makePaintMeasurable, restorePaint } from "./contrast-paint";
-import { applyTheme, MODES, openFirstSurface, portalPages, SKINS, settle } from "./theme-sweep";
+import { describeSurface, openSurfaceIn, portalledSurfaces } from "./portalled-surfaces";
+import { applyTheme, MODES, SKINS, settle } from "./theme-sweep";
 
 const galleries = ["/components", "/kits"];
 
@@ -24,9 +25,10 @@ async function highlightFirstItemPerList(page: Page) {
   });
 }
 
-async function contrastOffenders(page: Page, label: string): Promise<string[]> {
+async function contrastOffenders(page: Page, label: string, within = "body"): Promise<string[]> {
   const { violations, incomplete } = await new AxeBuilder({ page })
     .withRules(["color-contrast"])
+    .include(within)
     .exclude("[data-reflet-widget]")
     .exclude("[data-under-surface]")
     .analyze();
@@ -43,15 +45,17 @@ async function contrastOffenders(page: Page, label: string): Promise<string[]> {
   return [...offenders, ...unmeasured];
 }
 
-async function sweep(page: Page, route: string): Promise<string[]> {
+type SweepScope = { within?: string; applySkin?: typeof applyTheme };
+
+async function sweep(page: Page, route: string, { within, applySkin = applyTheme }: SweepScope = {}): Promise<string[]> {
   const offenders: string[] = [];
   for (const skin of SKINS) {
     const lockedMode = MODE_LOCKED_SKINS[skin];
     const modes = lockedMode ? [lockedMode] : MODES;
     for (const mode of modes) {
-      await applyTheme(page, skin, mode);
+      await applySkin(page, skin, mode);
       await makePaintMeasurable(page);
-      offenders.push(...(await contrastOffenders(page, `${route} ${skin}/${mode}`)));
+      offenders.push(...(await contrastOffenders(page, `${route} ${skin}/${mode}`, within)));
       await restorePaint(page);
     }
   }
@@ -100,16 +104,23 @@ test("text clears WCAG AA on guide pages across skins and modes", async ({ page 
   expect(offenders).toEqual([]);
 });
 
-test("text on portalled surfaces clears WCAG AA across skins and modes", async ({ page }) => {
-  const offenders: string[] = [];
-  for (const route of portalPages) {
-    await page.goto(route);
-    await page.waitForLoadState("networkidle");
-    expect(await openFirstSurface(page), `${route} opened no portalled surface`).toBe(true);
-    await highlightFirstItemPerList(page);
-    offenders.push(...(await sweep(page, route)));
-    await page.keyboard.press("Escape");
-    await page.mouse.move(0, 0);
+const SWEPT_SURFACE = "[data-swept-surface]";
+
+test.describe("opened surfaces", () => {
+  // Wide enough that no surface lies half over the docs sidebar, where axe finds two backgrounds behind one text.
+  test.use({ viewport: { width: 1600, height: 900 } });
+
+  for (const target of portalledSurfaces) {
+    test(`text in ${describeSurface(target)} clears WCAG AA across skins and modes`, async ({ page }) => {
+      await page.goto(target.route);
+      await page.waitForLoadState("networkidle");
+      const applySkin: typeof applyTheme = async (_, skin, mode) => {
+        const surface = await openSurfaceIn(page, target, skin, mode);
+        await surface.evaluate((element) => element.setAttribute("data-swept-surface", ""));
+        await highlightFirstItemPerList(page);
+        await settle(page);
+      };
+      expect(await sweep(page, target.route, { within: SWEPT_SURFACE, applySkin })).toEqual([]);
+    });
   }
-  expect(offenders).toEqual([]);
 });

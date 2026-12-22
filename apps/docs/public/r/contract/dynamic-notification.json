@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "dynamic-notification",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "dynamic-notification"
   ],
@@ -294,7 +294,8 @@
   "uncovered": [
     "--cui-dynamic-notification-glass-background",
     "--cui-dynamic-notification-glass-foreground",
-    "--cui-dynamic-notification-liquid-foreground"
+    "--cui-dynamic-notification-liquid-foreground",
+    "--cui-dynamic-notification-title-foreground"
   ],
   "contrast": "/r/contract/dynamic-notification.contrast.json"
 }

@@ -10,6 +10,7 @@ import { ChatThreadAnnounceContext, ChatThreadDockContext } from "@/components/c
 import { useChatThreadScroll } from "@/components/control-ui/hooks/use-chat-thread-scroll";
 import type { ChatLayoutKnobStyle } from "@/components/control-ui/knob-contracts/chat-layout-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { SkinAdornment, useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
@@ -35,7 +36,7 @@ export function ChatLayout({ children, chrome = "panel", className, ...props }: 
       data-slot="root"
       data-chrome={chrome}
       data-surface={chrome === "panel" ? "panel" : undefined}
-      className={cn("relative flex w-full flex-col overflow-hidden", chromeSizing[chrome], className)}
+      className={cn("cui-chat-layout relative flex w-full flex-col overflow-hidden", chromeSizing[chrome], className)}
       {...props}
     >
       {chrome === "panel" ? <SkinAdornment scope="chat-layout" part="titlebar" context={{}} /> : null}
@@ -52,7 +53,7 @@ export function ChatLayoutHeader({ className, ...props }: ChatLayoutHeaderProps)
       data-control-ui="chat-layout"
       data-control-family="chat-layout"
       data-slot="header"
-      className={cn("grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center", className)}
+      className={cn("cui-chat-layout grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center", className)}
       {...props}
     />
   );
@@ -70,7 +71,7 @@ export function ChatLayoutTitle({ render, className, ...props }: ChatLayoutTitle
     render,
     props: {
       ...props,
-      className: cn("col-start-2 min-w-0 truncate", className),
+      className: cn("cui-chat-layout col-start-2 min-w-0 truncate", className),
       "data-control-ui": "chat-layout",
       "data-control-family": "chat-layout",
       "data-slot": "title",
@@ -86,7 +87,7 @@ export function ChatLayoutDescription({ className, ...props }: ChatLayoutDescrip
       data-control-ui="chat-layout"
       data-control-family="chat-layout"
       data-slot="description"
-      className={cn("col-start-2 truncate", className)}
+      className={cn("cui-chat-layout col-start-2 truncate", className)}
       {...props}
     />
   );
@@ -100,7 +101,7 @@ export function ChatLayoutActions({ className, ...props }: ChatLayoutActionsProp
       data-control-ui="chat-layout"
       data-control-family="chat-layout"
       data-slot="actions"
-      className={cn("col-start-3 row-span-2 row-start-1 flex items-center", className)}
+      className={cn("cui-chat-layout col-start-3 row-span-2 row-start-1 flex items-center", className)}
       {...props}
     />
   );
@@ -132,9 +133,11 @@ export function ChatThread({
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
+  ref,
   ...props
 }: ChatThreadProps) {
-  const { rootRef, viewportRef, contentRef, dockRef, atBottom, scrollToBottom, followFromDock } = useChatThreadScroll();
+  const docked = Boolean(composer);
+  const { rootRef, viewportRef, contentRef, dockRef, atBottom, scrollToBottom, followFromDock } = useChatThreadScroll(docked);
   const [anchorLayer, setAnchorLayer] = useState<HTMLDivElement | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [announce] = useState(() => (message: string) => {
@@ -146,13 +149,13 @@ export function ChatThread({
     <ChatThreadAnnounceContext.Provider value={announce}>
       <ChatThreadScrollContext.Provider value={{ atBottom, scrollToBottom, viewportRef, anchorLayer }}>
         <div
-          ref={rootRef}
+          ref={useMergedRefs(rootRef, ref)}
           data-control-ui="chat-thread"
           data-control-family="chat-layout"
           data-chat-layout-kind="thread"
           data-slot="root"
           data-at-bottom={atBottom ? "" : undefined}
-          className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col", className)}
+          className={cn("cui-chat-layout relative flex min-h-0 min-w-0 flex-1 flex-col", className)}
           {...props}
         >
           {/* The viewport is the focusable scroller, so a name belongs there (as a region), not on the role-less root. */}
@@ -170,26 +173,32 @@ export function ChatThread({
               data-control-ui="chat-thread"
               data-control-family="chat-layout"
               data-slot="track"
-              className="relative flex min-w-0 flex-1 flex-col"
+              className="cui-chat-layout relative flex min-w-0 flex-1 flex-col"
             >
-              <div data-control-ui="chat-thread" data-control-family="chat-layout" data-slot="thread-content">
+              <div data-control-ui="chat-thread" data-control-family="chat-layout" className="cui-chat-layout" data-slot="thread-content">
                 {children}
               </div>
-              {composer ? (
+              {docked ? (
                 <div
                   ref={dockRef}
                   data-control-ui="chat-thread"
                   data-control-family="chat-layout"
                   data-slot="dock"
                   data-scroll-area-pinned=""
-                  className="sticky bottom-0 z-1 shrink-0"
+                  className="cui-chat-layout sticky bottom-0 z-1 shrink-0"
                 >
                   <ChatThreadDockContext.Provider value={followFromDock}>{composer}</ChatThreadDockContext.Provider>
                 </div>
               ) : null}
             </div>
           </ScrollArea>
-          <div ref={setAnchorLayer} data-control-ui="chat-thread" data-control-family="chat-layout" data-slot="anchor-layer" />
+          <div
+            ref={setAnchorLayer}
+            data-control-ui="chat-thread"
+            data-control-family="chat-layout"
+            className="cui-chat-layout"
+            data-slot="anchor-layer"
+          />
           <LiveStatus message={announcement} />
         </div>
       </ChatThreadScrollContext.Provider>
@@ -230,14 +239,22 @@ export function ChatThreadScrollButton({
     <div
       data-control-ui="chat-thread"
       data-control-family="chat-layout"
+      className="cui-chat-layout"
       data-slot="scroll-anchor"
       data-hidden={scroll.atBottom ? "" : undefined}
       data-busy={busy ? "" : undefined}
     >
       <Button {...props} type="button" variant={variant} size={size} shape={shape} iconOnly aria-label={label} onClick={handleClick}>
-        <span data-control-family="chat-layout" data-slot="scroll-glyph" aria-hidden="true">
-          <ArrowDownGlyph data-control-family="chat-layout" data-slot="scroll-arrow" />
-          <svg data-control-family="chat-layout" data-slot="scroll-writing" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+        <span data-control-family="chat-layout" className="cui-chat-layout" data-slot="scroll-glyph" aria-hidden="true">
+          <ArrowDownGlyph data-control-family="chat-layout" className="cui-chat-layout" data-slot="scroll-arrow" />
+          <svg
+            data-control-family="chat-layout"
+            className="cui-chat-layout"
+            data-slot="scroll-writing"
+            viewBox="0 0 20 16"
+            fill="none"
+            aria-hidden="true"
+          >
             <path pathLength={1} d={PEN_STROKE} />
           </svg>
         </span>
@@ -258,7 +275,7 @@ export function ChatTurn({ from, children, className, ...props }: ChatTurnProps)
       data-control-family="chat-layout"
       data-slot="turn"
       data-from={from}
-      className={cn("flex w-full flex-col", from === "user" && "items-end", className)}
+      className={cn("cui-chat-layout flex w-full flex-col", from === "user" && "items-end", className)}
       {...props}
     >
       {children}

@@ -78,6 +78,7 @@ const edges: StepEdge[] = [
 ];
 
 const FIT_VIEW_OPTIONS = { padding: "8%" } as const;
+const MIN_ZOOM = 0.25;
 
 export function PrimitiveFlowExample() {
   return (
@@ -88,6 +89,7 @@ export function PrimitiveFlowExample() {
         defaultEdges={edges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
+        minZoom={MIN_ZOOM}
         fitView
         fitViewOptions={FIT_VIEW_OPTIONS}
       >

@@ -73,6 +73,39 @@ describe("ToolApproval", () => {
     expect(html).not.toContain('data-slot="footer"');
   });
 
+  test("a disabled card blocks both decisions but keeps the focused button in the tab order", () => {
+    const html = renderToString(
+      <ToolApproval disabled>
+        <ToolApprovalFooter>
+          <ToolApprovalDeny />
+          <ToolApprovalApprove />
+        </ToolApprovalFooter>
+      </ToolApproval>,
+    );
+    const buttons = html.match(/<button[^>]*>/g) ?? [];
+
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) {
+      expect(button).toContain('aria-disabled="true"');
+      expect(button).not.toContain(' disabled=""');
+    }
+  });
+
+  test("the shortcut hints can be localised or hidden", () => {
+    const html = renderToString(
+      <ToolApproval>
+        <ToolApprovalFooter>
+          <ToolApprovalDeny shortcut={null} />
+          <ToolApprovalApprove shortcut="Strg ⏎" />
+        </ToolApprovalFooter>
+      </ToolApproval>,
+    );
+
+    expect(html).toContain("Strg ⏎");
+    expect(html).not.toContain("Esc</kbd>");
+    expect(html.match(/<kbd/g)).toHaveLength(1);
+  });
+
   test("the decision announcement can be localised", () => {
     const html = renderToString(<ToolApproval state="denied" announcements={{ denied: "Action refusée" }} />);
 

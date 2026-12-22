@@ -22,6 +22,15 @@ describe("model switcher", () => {
     expect(renderToStaticMarkup(<ModelSwitcher models={models} />)).toMatch(/<button[^>]*aria-label="Model: Fast"/);
   });
 
+  test("without a model the label is the whole name", () => {
+    expect(renderToStaticMarkup(<ModelSwitcher models={[]} label="Modèle" />)).toMatch(/<button[^>]*aria-label="Modèle"/);
+  });
+
+  test("a disabled switcher leaves the form, like any disabled control", () => {
+    const html = renderToStaticMarkup(<ModelSwitcher models={models} name="model" disabled />);
+    expect(/<input[^>]*name="model"[^>]*>/.exec(html)?.[0]).toContain('disabled=""');
+  });
+
   test("a name submits the selected model with the form", () => {
     const html = renderToStaticMarkup(<ModelSwitcher models={models} name="model" defaultValue="deep" />);
     expect(html).toMatch(/<input[^>]*name="model"[^>]*value="deep"|<input[^>]*value="deep"[^>]*name="model"/);
@@ -61,8 +70,9 @@ describe("model switcher", () => {
 
       expect(html.match(/<button/g)).toHaveLength(1);
       expect(html).toContain('aria-haspopup="dialog"');
-      expect(html).toContain('aria-label="Model: Deep, Thinking: High"');
-      expect(html.replace(/<[^>]+>/g, "")).toBe("DeepHigh");
+      expect(html).toContain('aria-label="Model: Deep High"');
+      expect(html).toContain('aria-description="Thinking: High"');
+      expect(html.replace(/<[^>]+>/g, "")).toBe("Deep High");
     });
 
     test("the trigger shows how deep it thinks: a brain filled to the level", () => {

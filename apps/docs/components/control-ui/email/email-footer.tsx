@@ -49,17 +49,19 @@ export function EmailFooter({
   align = "start",
   placement = "inside",
   dir,
+  className = "",
 }: {
   children: ReactNode;
   align?: EmailFooterAlign;
   placement?: EmailFooterPlacement;
   dir?: EmailDirection;
+  className?: string;
 }) {
   const alignClass = emailAlignClass(align, dir);
   return (
     <>
       {placement === "inside" ? <EmailDivider /> : null}
-      <Section className={`${placement === "inside" ? "" : "pt-6"} ${alignClass}`}>{children}</Section>
+      <Section className={`${placement === "inside" ? "" : "pt-6"} ${alignClass} ${className}`}>{children}</Section>
     </>
   );
 }
@@ -82,16 +84,18 @@ export function EmailSocialLinks({
   iconBaseUrl,
   iconSize = 24,
   dir,
+  className = "",
 }: {
   links: EmailSocialLink[];
   iconBaseUrl?: string;
   iconSize?: number;
   dir?: EmailDirection;
+  className?: string;
 }) {
   const sides = emailSides(dir);
   if (links.length === 0) return null;
   return (
-    <Section className="mb-4">
+    <Section className={`mb-4 ${className}`}>
       {links.map((link, index) => {
         const { label, iconUrl, alt } = resolveSocialLink(link, iconBaseUrl);
         const spacing = index < links.length - 1 ? socialGapClasses[sides.end] : "";
@@ -109,14 +113,14 @@ export function EmailSocialLinks({
   );
 }
 
-export function EmailFooterLinks({ links }: { links: EmailNavLink[] }) {
+export function EmailFooterLinks({ links, className = "" }: { links: EmailNavLink[]; className?: string }) {
   if (links.length === 0) return null;
-  return <EmailCaption className="mb-2">{separatedLinks(links)}</EmailCaption>;
+  return <EmailCaption className={`mb-2 ${className}`}>{separatedLinks(links)}</EmailCaption>;
 }
 
-export function EmailAddress({ company, lines }: { company: string; lines: string[] }) {
+export function EmailAddress({ company, lines, className = "" }: { company: string; lines: string[]; className?: string }) {
   return (
-    <EmailCaption className="mb-2">
+    <EmailCaption className={`mb-2 ${className}`}>
       <strong className="font-semibold">{company}</strong>
       {lines.map((line, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: address lines are positional content; two may repeat.
@@ -129,18 +133,22 @@ export function EmailAddress({ company, lines }: { company: string; lines: strin
   );
 }
 
+export type EmailUnsubscribeProps = {
+  unsubscribeUrl: string;
+  preferencesUrl?: string;
+  unsubscribeLabel?: string;
+  preferencesLabel?: string;
+  className?: string;
+};
+
 export function EmailUnsubscribe({
   unsubscribeUrl,
   preferencesUrl,
   unsubscribeLabel = "Unsubscribe",
   preferencesLabel = "Manage preferences",
-}: {
-  unsubscribeUrl: string;
-  preferencesUrl?: string;
-  unsubscribeLabel?: string;
-  preferencesLabel?: string;
-}) {
+  className = "",
+}: EmailUnsubscribeProps) {
   const unsubscribe = { label: unsubscribeLabel, href: unsubscribeUrl };
   const links = preferencesUrl ? [unsubscribe, { label: preferencesLabel, href: preferencesUrl }] : [unsubscribe];
-  return <EmailCaption className="mb-2">{separatedLinks(links)}</EmailCaption>;
+  return <EmailCaption className={`mb-2 ${className}`}>{separatedLinks(links)}</EmailCaption>;
 }

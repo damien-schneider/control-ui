@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "code-diff",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "code-diff"
   ],
@@ -65,6 +65,18 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--diff-del-line)"
+    },
+    {
+      "name": "--cui-code-diff-add-gutter-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--diff-add-gutter)"
+    },
+    {
+      "name": "--cui-code-diff-del-gutter-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--diff-del-gutter)"
     },
     {
       "name": "--cui-code-diff-expand-button-radius",

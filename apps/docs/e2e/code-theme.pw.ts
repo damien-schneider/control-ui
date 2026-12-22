@@ -79,9 +79,21 @@ test("shared code colors clear WCAG AA across every skin and mode", async ({ pag
             context: pixel([surface]),
             addition: pixel([surface, addition]),
             deletion: pixel([surface, deletion]),
+            "addition emphasis": pixel([surface, addition, styles.getPropertyValue("--diff-add-emphasis").trim()]),
+            "deletion emphasis": pixel([surface, deletion, styles.getPropertyValue("--diff-del-emphasis").trim()]),
           };
+          const lineNumbers = ["add", "del"].flatMap((side) =>
+            ["--background", "--card"].map((base) => ({
+              token: `--diff-${side}-fg`,
+              background: `--diff-${side}-gutter over ${base}`,
+              ratio: contrast(
+                pixel([styles.getPropertyValue(`--diff-${side}-fg`).trim()]),
+                pixel([base, `--diff-${side}-gutter`].map((token) => styles.getPropertyValue(token).trim())),
+              ),
+            })),
+          );
 
-          return syntaxTokens.flatMap((token) => {
+          const tokens = syntaxTokens.flatMap((token) => {
             const foreground = pixel([styles.getPropertyValue(token).trim()]);
             return Object.entries(backgrounds).map(([background, backgroundColor]) => ({
               token,
@@ -89,6 +101,7 @@ test("shared code colors clear WCAG AA across every skin and mode", async ({ pag
               ratio: contrast(foreground, backgroundColor),
             }));
           });
+          return [...tokens, ...lineNumbers];
         },
         { activeSkin: skin, activeMode: mode, syntaxTokens: SYNTAX_TOKENS },
       );

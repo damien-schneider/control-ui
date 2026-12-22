@@ -56,4 +56,14 @@ describe("registry anatomy discovery", () => {
     expect(Object.keys(ownButtonParts)).toEqual([]);
     expect("root" in installedButtonParts).toBe(true);
   });
+
+  test("an unknown id suggests near misses and an oversized id answers without comparing it to the catalog", () => {
+    const typo = getRegistryItem("buton");
+    if (!("error" in typo)) throw new Error("Expected an unknown item");
+    expect(typo.suggestions.map((suggestion) => suggestion.id)).toContain("button");
+
+    const oversized = getRegistryItem("x".repeat(100_000));
+    if (!("error" in oversized)) throw new Error("Expected an unknown item");
+    expect(oversized.suggestions).toEqual([]);
+  });
 });

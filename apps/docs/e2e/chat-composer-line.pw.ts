@@ -1,4 +1,5 @@
 import { type Browser, type BrowserType, test as base, chromium, expect, type Locator, type Page, webkit } from "@playwright/test";
+import { settleAnimations } from "./browser-test-helpers";
 import { findConcentricOffenders } from "./concentric-geometry";
 import { serveFixture } from "./fixtures/serve-fixture";
 
@@ -31,7 +32,7 @@ async function box(locator: Locator) {
 }
 
 async function settle(page: Page) {
-  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
+  await settleAnimations(page);
   await page.evaluate(() => new Promise(requestAnimationFrame));
 }
 
@@ -90,6 +91,41 @@ for (const engine of [chromium, webkit]) {
       const centre = (part: { y: number; height: number }) => part.y + part.height / 2;
       expect(Math.abs(centre(messageBox) - centre(sendBox))).toBeLessThanOrEqual(1);
     });
+
+    test("gives its tools a line of their own when it is narrow, never Send", async ({ page }) => {
+      await open(page, "?corner=slider");
+      const { form, message, add, model, send } = composer(page);
+      await form.evaluate((element) => {
+        element.style.inlineSize = "360px";
+      });
+      const [messageBox, addBox, modelBox, sendBox] = await Promise.all([box(message), box(add), box(model), box(send)]);
+      expect(addBox.y + addBox.height).toBeLessThanOrEqual(messageBox.y);
+      expect(messageBox.x + messageBox.width).toBeLessThanOrEqual(modelBox.x);
+      expect(modelBox.x + modelBox.width).toBeLessThanOrEqual(sendBox.x);
+      const centre = (part: { y: number; height: number }) => part.y + part.height / 2;
+      expect(Math.abs(centre(messageBox) - centre(sendBox))).toBeLessThanOrEqual(1);
+    });
+
+    for (const direction of ["ltr", "rtl"] as const) {
+      test(`keeps loose controls in their written order beside Send (${direction})`, async ({ page }) => {
+        await open(page, "?loose");
+        await page.evaluate((dir) => {
+          document.documentElement.dir = dir;
+        }, direction);
+        const { form, message, add, model, send } = composer(page);
+        const controls = [
+          add,
+          message,
+          form.getByRole("button", { name: "Search" }),
+          form.getByRole("button", { name: "Reason" }),
+          model,
+          send,
+        ];
+        const starts = (await Promise.all(controls.map(box))).map(({ x }) => x);
+        const written = [...starts].sort((a, b) => (direction === "ltr" ? a - b : b - a));
+        expect(starts).toEqual(written);
+      });
+    }
 
     test("opens upward on focus without moving its tools or Send, then closes back to one line", async ({ page }) => {
       await open(page, "?header");
@@ -187,6 +223,19 @@ for (const engine of [chromium, webkit]) {
       for (let step = 0; step < 6; step += 1) await page.keyboard.press("Shift+Tab");
       await settle(page);
       expect((await box(shell)).height).toBeCloseTo(restHeight, 0);
+    });
+
+    test("keeps keyboard focus on Send once the message has left", async ({ page }) => {
+      await open(page);
+      const { message, send } = composer(page);
+      await message.fill("Ship it");
+      await send.focus();
+      await page.keyboard.press("Enter");
+      await expect(message).toHaveValue("");
+      await expect(send).toBeDisabled();
+      await expect(send).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(composer(page).model).toBeFocused();
     });
 
     test("closes when a press lands in another composer", async ({ page }) => {

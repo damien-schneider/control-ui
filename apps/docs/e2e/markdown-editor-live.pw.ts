@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expectMarkdown } from "./browser-test-helpers";
 import { FIXTURE_ORIGIN, serveFixture } from "./fixtures/serve-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -45,7 +46,7 @@ test("the Markdown a writer types is the Markdown that is saved", async ({ page 
   await editor.click();
   await editor.press("ControlOrMeta+End");
   await editor.pressSequentially("!");
-  await expect(markdownOf(page)).toHaveText(`${source}!`);
+  await expectMarkdown(page, `${source}!`);
 });
 
 test("markup shows only on the line holding the caret", async ({ page }) => {
@@ -81,7 +82,7 @@ test("the gap between two blocks is not a line the caret can open", async ({ pag
   await page.mouse.click(before.x, (headingBox.box.y + headingBox.box.height + before.box.y) / 2);
   expect((await center(paragraph)).box.y).toBe(before.box.y);
   await editor.pressSequentially("New ");
-  await expect.poll(() => markdownOf(page).textContent()).toBe("## First\n\nNew Second paragraph\n\n- [ ] Third task");
+  await expectMarkdown(page, "## First\n\nNew Second paragraph\n\n- [ ] Third task");
 });
 
 test("arrow keys cross the gap between blocks in one press", async ({ page }) => {
@@ -104,7 +105,7 @@ test("Enter after a heading opens a paragraph that stays its own block", async (
   await editor.press("End");
   await editor.press("Enter");
   await editor.pressSequentially("Intro");
-  await expect.poll(() => markdownOf(page).textContent()).toBe("## First\n\nIntro\n\nSecond paragraph\n\n- [ ] Third task");
+  await expectMarkdown(page, "## First\n\nIntro\n\nSecond paragraph\n\n- [ ] Third task");
 });
 
 test("an empty line a writer adds between blocks keeps its place once text follows it", async ({ page }) => {
@@ -116,7 +117,7 @@ test("an empty line a writer adds between blocks keeps its place once text follo
   const caretLine = editor.locator(".cm-line").last();
   const before = await center(caretLine);
   await editor.pressSequentially("B");
-  await expect.poll(() => markdownOf(page).textContent()).toBe("A\n\n\nB");
+  await expectMarkdown(page, "A\n\n\nB");
   expect((await center(editor.getByText("B", { exact: true }))).box.y).toBe(before.box.y);
 });
 
@@ -125,9 +126,9 @@ test("toolbar formatting writes Markdown and undo restores the text", async ({ p
   await editor.fill("Feedback");
   await editor.press("ControlOrMeta+a");
   await page.getByRole("button", { name: "Bold", exact: true }).click();
-  await expect(markdownOf(page)).toHaveText("**Feedback**");
+  await expectMarkdown(page, "**Feedback**");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(markdownOf(page)).toHaveText("Feedback");
+  await expectMarkdown(page, "Feedback");
   await load(page, "Load external value");
   await expect(editor.locator("strong")).toHaveText("update");
 });
@@ -148,9 +149,22 @@ test("a pasted screenshot uploads and renders as an image", async ({ page }) => 
     transfer.items.add(new File([new Uint8Array([137, 80, 78, 71])], "screenshot.png", { type: "image/png" }));
     element.dispatchEvent(new ClipboardEvent("paste", { clipboardData: transfer, bubbles: true, cancelable: true }));
   });
-  await expect(markdownOf(page)).toHaveText("![screenshot.png](/media/screenshot.png)");
+  await expectMarkdown(page, "![screenshot.png](/media/screenshot.png)");
   await page.getByRole("button", { name: "Load blocks" }).focus();
   await expect(editorOf(page).getByRole("img", { name: "screenshot.png" })).toBeVisible();
+});
+
+test("without an uploader, a dropped text file is written into the document", async ({ page }) => {
+  await load(page, "Toggle uploads");
+  const handled = await editorOf(page).evaluate((element) => {
+    const carried = new DataTransfer();
+    carried.items.add(new File(["from a file"], "notes.txt", { type: "text/plain" }));
+    const event = new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: carried });
+    element.dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+  expect(handled).toBe(true);
+  await expectMarkdown(page, "from a file");
 });
 
 test("slash commands and mentions insert Markdown", async ({ page }) => {
@@ -166,7 +180,7 @@ test("slash commands and mentions insert Markdown", async ({ page }) => {
   await editor.pressSequentially("Ship it @");
   await editor.press("ArrowDown");
   await editor.press("Enter");
-  await expect(markdownOf(page)).toHaveText("## A heading\n\n- [ ] Ship it [@Sam Rivera](/people/sam)");
+  await expectMarkdown(page, "## A heading\n\n- [ ] Ship it [@Sam Rivera](/people/sam) ");
   await expect(editor.getByRole("checkbox")).toHaveCount(1);
 });
 
@@ -174,9 +188,9 @@ test("task checkboxes toggle the Markdown marker and undo", async ({ page }) => 
   await load(page, "Load blocks");
   const checkbox = editorOf(page).getByRole("checkbox", { name: "Third task" });
   await checkbox.click();
-  await expect(markdownOf(page)).toHaveText("## First\n\nSecond paragraph\n\n- [x] Third task");
+  await expectMarkdown(page, "## First\n\nSecond paragraph\n\n- [x] Third task");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(markdownOf(page)).toHaveText("## First\n\nSecond paragraph\n\n- [ ] Third task");
+  await expectMarkdown(page, "## First\n\nSecond paragraph\n\n- [ ] Third task");
   await page.getByRole("button", { name: "Toggle disabled" }).click();
   await expect(checkbox).toBeDisabled();
 });
@@ -188,15 +202,15 @@ test("block handles move whole blocks by keyboard and by drag", async ({ page })
   const handle = page.getByRole("button", { name: "Drag to reorder block" });
   await handle.focus();
   await handle.press("Alt+ArrowDown");
-  await expect(markdownOf(page)).toHaveText("Second paragraph\n\n## First\n\n- [ ] Third task");
+  await expectMarkdown(page, "Second paragraph\n\n## First\n\n- [ ] Third task");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(markdownOf(page)).toHaveText("## First\n\nSecond paragraph\n\n- [ ] Third task");
+  await expectMarkdown(page, "## First\n\nSecond paragraph\n\n- [ ] Third task");
 
   await editor.locator('[data-heading="2"]').hover();
   const bounds = await editor.boundingBox();
   if (!bounds) throw new Error("Editor must have a visible drop target");
   await handle.dragTo(editor, { targetPosition: { x: 70, y: bounds.height - 4 } });
-  await expect(markdownOf(page)).toHaveText("Second paragraph\n\n- [ ] Third task\n\n## First");
+  await expectMarkdown(page, "Second paragraph\n\n- [ ] Third task\n\n## First");
   await expect(editor.locator('[data-heading="2"]')).toHaveCount(1);
 });
 
@@ -280,7 +294,7 @@ test("the table slash command inserts a header row table", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(editor.getByRole("columnheader")).toHaveCount(3);
   await expect(editor.getByRole("row")).toHaveCount(3);
-  await expect(markdownOf(page)).toHaveText("|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |");
+  await expectMarkdown(page, "|  |  |  |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |");
 });
 
 test("a disabled editor locks the text and hides block handles", async ({ page }) => {

@@ -13,6 +13,8 @@
     "button",
     "code",
     "core",
+    "keyboard-focus-ring",
+    "merge-refs",
     "scroll-area",
     "tooltip"
   ],

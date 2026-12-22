@@ -45,13 +45,14 @@ export function AudioVisualizer({
       role={labelled ? "img" : undefined}
       aria-hidden={labelled ? undefined : true}
       aria-busy={loading || undefined}
-      className={cn("shrink-0 overflow-hidden", className)}
+      className={cn("cui-audio-visualizer shrink-0 overflow-hidden", className)}
       style={style}
       {...props}
     >
       <span
         data-control-ui="audio-visualizer"
         data-control-family="audio-visualizer"
+        className="cui-audio-visualizer"
         data-slot="track"
         data-active={hasSignal || loading ? "true" : undefined}
       >
@@ -68,6 +69,7 @@ export function AudioVisualizer({
               key={key}
               data-control-ui="audio-visualizer"
               data-control-family="audio-visualizer"
+              className="cui-audio-visualizer"
               data-slot="bar"
               data-index={index}
               style={barStyle}

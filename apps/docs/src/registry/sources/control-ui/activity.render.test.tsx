@@ -26,6 +26,12 @@ describe("Activity", () => {
     expect(html).toContain("Read registry files");
   });
 
+  test("a rich status label can still be announced in the host's language", () => {
+    const html = renderToString(<Activity name="deploy" state="running" statusLabel={<b>En cours</b>} statusText="En cours" />);
+
+    expect(/role="status"[^>]*>([^<]*)/.exec(html)?.[1]).toBe("Deploy: En cours");
+  });
+
   test("renders an explicit static row without disclosure affordances", () => {
     const html = renderToString(
       <Activity state="success">

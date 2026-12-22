@@ -4,8 +4,8 @@ import { Heading, Text } from "@/components/control-ui/ui/typography";
 export default function Page() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-16 text-foreground">
-      <section className="w-full max-w-xl space-y-8">
-        <div className="space-y-3">
+      <section className="flex w-full max-w-xl flex-col gap-8">
+        <div className="flex flex-col gap-3">
           <Text as="p" size="label" weight="medium" tone="muted">
             Control UI
           </Text>

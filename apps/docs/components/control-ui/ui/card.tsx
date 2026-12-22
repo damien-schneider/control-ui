@@ -44,7 +44,7 @@ export function Card({ variant = "default", size = "default", className, ...prop
       data-surface="panel"
       data-variant={variant}
       data-size={size}
-      className={cn("flex flex-col", className)}
+      className={cn("cui-card flex flex-col", className)}
       {...props}
     />
   );
@@ -56,22 +56,31 @@ export function CardHeader({ className, ...props }: CardHeaderProps) {
       data-control-ui="card"
       data-control-family="card"
       data-slot="header"
-      className={cn("grid auto-rows-min grid-rows-[auto_auto] items-start has-[>[data-slot=action]]:grid-cols-[1fr_auto]", className)}
+      className={cn(
+        "cui-card grid auto-rows-min grid-cols-1 grid-rows-[auto_auto] items-start has-[>[data-slot=action]]:grid-cols-[minmax(min(30%,7.5rem),1fr)_auto] has-[>[data-slot=action]:nth-child(2):last-child]:grid-rows-[auto] has-[>[data-slot=action]:nth-child(2):last-child]:items-center",
+        className,
+      )}
       {...props}
     />
   );
 }
 
-export function CardTitle({ render, ...props }: CardTitleProps) {
+export function CardTitle({ render, className, ...props }: CardTitleProps) {
   return useRender({
     defaultTagName: "div",
     render,
-    props: { ...props, "data-control-ui": "card", "data-control-family": "card", "data-slot": "title" },
+    props: {
+      ...props,
+      "data-control-ui": "card",
+      "data-control-family": "card",
+      "data-slot": "title",
+      className: cn("cui-card", className),
+    },
   });
 }
 
 export function CardDescription({ className, ...props }: CardDescriptionProps) {
-  return <div data-control-ui="card" data-control-family="card" data-slot="description" className={className} {...props} />;
+  return <div data-control-ui="card" data-control-family="card" data-slot="description" className={cn("cui-card", className)} {...props} />;
 }
 
 export function CardAction({ className, ...props }: CardActionProps) {
@@ -80,14 +89,17 @@ export function CardAction({ className, ...props }: CardActionProps) {
       data-control-ui="card"
       data-control-family="card"
       data-slot="action"
-      className={cn("col-start-2 row-span-2 row-start-1 self-start justify-self-end", className)}
+      className={cn(
+        "cui-card col-start-2 row-span-2 row-start-1 self-start justify-self-end nth-2:last:row-span-1 nth-2:last:self-center",
+        className,
+      )}
       {...props}
     />
   );
 }
 
 export function CardContent({ className, ...props }: CardContentProps) {
-  return <div data-control-ui="card" data-control-family="card" data-slot="content" className={className} {...props} />;
+  return <div data-control-ui="card" data-control-family="card" data-slot="content" className={cn("cui-card", className)} {...props} />;
 }
 
 export function CardFooter({ className, ...props }: CardFooterProps) {
@@ -96,13 +108,13 @@ export function CardFooter({ className, ...props }: CardFooterProps) {
       data-control-ui="card"
       data-control-family="card"
       data-slot="footer"
-      className={cn("flex items-center [.border-t]:pt-(--cui-card-gap)", className)}
+      className={cn("cui-card flex items-center [.border-t]:pt-(--cui-card-gap)", className)}
       {...props}
     />
   );
 }
 
-export function CardLink({ render, ...props }: CardLinkProps) {
+export function CardLink({ render, className, ...props }: CardLinkProps) {
   return useRender({
     defaultTagName: "button",
     render,
@@ -113,6 +125,7 @@ export function CardLink({ render, ...props }: CardLinkProps) {
       "data-control-family": "card",
       "data-slot": "link",
       "data-focus-ring": "none",
+      className: cn("cui-card", className),
     },
   });
 }

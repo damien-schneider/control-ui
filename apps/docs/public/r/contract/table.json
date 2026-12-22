@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "table",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "table"
   ],
@@ -65,6 +65,18 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "oklch(from var(--foreground) l c h / 0.03)"
+    },
+    {
+      "name": "--cui-table-header-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "transparent"
+    },
+    {
+      "name": "--cui-table-header-shadow",
+      "syntax": "*",
+      "initialValue": "",
+      "defaultValue": "none"
     },
     {
       "name": "--cui-table-header-sticky-background",

@@ -9,14 +9,14 @@ import type { ButtonKnobStyle } from "@/components/control-ui/knob-contracts/but
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { popupItemFocusProps } from "@/components/control-ui/lib/popup-item-focus";
-import { type SkinIconProps, skinScopeAttributes } from "@/components/control-ui/skin";
-import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
+import {
+  MenuCheckGlyph,
+  type MenuPartProps,
+  type MenuPlacementProps,
+  MenuPositioner,
+  MenuSubmenuGlyph,
+} from "@/components/control-ui/menu-parts";
 import { type PopupItemTone, popupItemStructureClasses } from "@/components/control-ui/surface-variants";
-
-type DropdownMenuStyledProps<PrimitiveProps> = Omit<PrimitiveProps, "className" | "style"> & {
-  className?: string;
-  style?: CSSProperties & PopupKnobStyle;
-};
 
 export type DropdownMenuProps<Payload = unknown> = MenuPrimitive.Root.Props<Payload>;
 
@@ -29,7 +29,7 @@ export const dropdownMenuTriggerVariants = ["surface", "ghost", "solid"] as cons
 export type DropdownMenuTriggerVariant = (typeof dropdownMenuTriggerVariants)[number];
 
 export type DropdownMenuTriggerProps<Payload = unknown> = Omit<ComponentProps<"button">, "style"> &
-  Pick<MenuPrimitive.Trigger.Props<Payload>, "nativeButton" | "render" | "handle" | "payload"> & {
+  Pick<MenuPrimitive.Trigger.Props<Payload>, "nativeButton" | "render" | "handle" | "payload" | "openOnHover" | "delay" | "closeDelay"> & {
     style?: CSSProperties & ButtonKnobStyle;
   } & {
     size?: ControlSize;
@@ -37,21 +37,17 @@ export type DropdownMenuTriggerProps<Payload = unknown> = Omit<ComponentProps<"b
     variant?: DropdownMenuTriggerVariant;
   };
 
-export type DropdownMenuContentProps = DropdownMenuStyledProps<MenuPrimitive.Popup.Props> &
-  Pick<
-    MenuPrimitive.Positioner.Props,
-    "side" | "sideOffset" | "align" | "alignOffset" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
-  >;
+export type DropdownMenuContentProps = MenuPartProps<MenuPrimitive.Popup.Props> & MenuPlacementProps;
 
-export type DropdownMenuItemProps = DropdownMenuStyledProps<MenuPrimitive.Item.Props> & { tone?: PopupItemTone; inset?: boolean };
-export type DropdownMenuGroupProps = DropdownMenuStyledProps<MenuPrimitive.Group.Props>;
-export type DropdownMenuCheckboxItemProps = DropdownMenuStyledProps<MenuPrimitive.CheckboxItem.Props>;
-export type DropdownMenuRadioGroupProps = DropdownMenuStyledProps<MenuPrimitive.RadioGroup.Props>;
-export type DropdownMenuRadioItemProps = DropdownMenuStyledProps<MenuPrimitive.RadioItem.Props>;
+export type DropdownMenuItemProps = MenuPartProps<MenuPrimitive.Item.Props> & { tone?: PopupItemTone; inset?: boolean };
+export type DropdownMenuGroupProps = MenuPartProps<MenuPrimitive.Group.Props>;
+export type DropdownMenuCheckboxItemProps = MenuPartProps<MenuPrimitive.CheckboxItem.Props>;
+export type DropdownMenuRadioGroupProps = MenuPartProps<MenuPrimitive.RadioGroup.Props>;
+export type DropdownMenuRadioItemProps = MenuPartProps<MenuPrimitive.RadioItem.Props>;
 export type DropdownMenuSubProps = MenuPrimitive.SubmenuRoot.Props;
-export type DropdownMenuSubTriggerProps = DropdownMenuStyledProps<MenuPrimitive.SubmenuTrigger.Props> & { inset?: boolean };
+export type DropdownMenuSubTriggerProps = MenuPartProps<MenuPrimitive.SubmenuTrigger.Props> & { inset?: boolean };
 export type DropdownMenuSubContentProps = DropdownMenuContentProps;
-export type DropdownMenuShortcutProps = DropdownMenuStyledProps<ComponentProps<"span">>;
+export type DropdownMenuShortcutProps = MenuPartProps<ComponentProps<"span">>;
 
 export type DropdownMenuSeparatorProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & PopupKnobStyle };
 
@@ -93,51 +89,48 @@ export function DropdownMenuTrigger<Payload>({ size, iconOnly, variant, classNam
       data-variant={variant ?? "surface"}
       data-tone="neutral"
       data-shape="default"
-      className={cn("relative isolate inline-flex shrink-0 items-center justify-center overflow-visible", className)}
+      className={cn("cui-button relative isolate inline-flex shrink-0 items-center justify-center overflow-visible", className)}
       {...props}
     />
   );
 }
 
+// Base UI never moves a menu off its side's axis, which leaves one beside a full-width trigger off a phone's screen.
+const besideTriggerCollisionAvoidance: MenuPlacementProps["collisionAvoidance"] = { fallbackAxisSide: "end" };
+
 export function DropdownMenuContent({
   className,
-  children,
   side,
   sideOffset = 6,
   align = "start",
   alignOffset,
+  anchor,
   collisionBoundary,
   collisionPadding,
-  collisionAvoidance,
+  collisionAvoidance = side === undefined || side === "top" || side === "bottom" ? undefined : besideTriggerCollisionAvoidance,
   ...props
 }: DropdownMenuContentProps) {
-  const skin = useSkin();
   return (
-    <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner
-        {...skinScopeAttributes(skin)}
-        side={side}
-        align={align}
-        sideOffset={sideOffset}
-        alignOffset={alignOffset}
-        collisionBoundary={collisionBoundary}
-        collisionPadding={collisionPadding}
-        collisionAvoidance={collisionAvoidance}
-        className="z-(--z-popup)"
-      >
-        <MenuPrimitive.Popup
-          data-control-ui="dropdown-menu"
-          data-slot="content"
-          data-surface="floating"
-          data-control-family="popup"
-          data-popup-part="list-surface"
-          className={cn("min-w-[max(11rem,var(--anchor-width))]", className)}
-          {...props}
-        >
-          {children}
-        </MenuPrimitive.Popup>
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    <MenuPositioner
+      side={side}
+      align={align}
+      sideOffset={sideOffset}
+      alignOffset={alignOffset}
+      anchor={anchor}
+      collisionBoundary={collisionBoundary}
+      collisionPadding={collisionPadding}
+      collisionAvoidance={collisionAvoidance}
+    >
+      <MenuPrimitive.Popup
+        data-control-ui="dropdown-menu"
+        data-slot="content"
+        data-surface="floating"
+        data-control-family="popup"
+        data-popup-part="list-surface"
+        className={cn("cui-popup min-w-[min(max(11rem,var(--anchor-width)),var(--available-width,100vw))]", className)}
+        {...props}
+      />
+    </MenuPositioner>
   );
 }
 
@@ -150,7 +143,7 @@ export function DropdownMenuItem({ tone = "neutral", inset, className, ...props 
       data-popup-part="item"
       data-tone={tone}
       data-inset={inset ? "true" : undefined}
-      className={cn(popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...mergeProps(popupItemFocusProps, props)}
     />
   );
@@ -163,7 +156,7 @@ export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSepar
       data-slot="separator"
       data-control-family="popup"
       data-popup-part="separator"
-      className={cn(className)}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -177,7 +170,7 @@ export function DropdownMenuLabel({ inset, className, ...props }: DropdownMenuLa
       data-control-family="popup"
       data-popup-part="label"
       data-inset={inset ? "true" : undefined}
-      className={cn(className)}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -187,35 +180,54 @@ export function DropdownMenuPortal(props: MenuPrimitive.Portal.Props) {
   return <MenuPrimitive.Portal {...props} />;
 }
 
-export function DropdownMenuGroup(props: DropdownMenuGroupProps) {
-  return <MenuPrimitive.Group data-control-ui="dropdown-menu" data-control-family="popup" data-slot="group" {...props} />;
+export function DropdownMenuGroup({ className, ...props }: DropdownMenuGroupProps) {
+  return (
+    <MenuPrimitive.Group
+      data-control-ui="dropdown-menu"
+      data-control-family="popup"
+      data-slot="group"
+      className={cn("cui-popup", className)}
+      {...props}
+    />
+  );
 }
 
 export function DropdownMenuCheckboxItem({ className, children, ...props }: DropdownMenuCheckboxItemProps) {
-  const CheckGlyph = useSkinIcon("check", DropdownMenuCheck);
   return (
     <MenuPrimitive.CheckboxItem
       data-control-ui="dropdown-menu"
       data-control-family="popup"
       data-popup-part="item"
       data-slot="checkbox-item"
-      className={cn("relative", popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...mergeProps(popupItemFocusProps, props)}
     >
-      <MenuPrimitive.CheckboxItemIndicator className="pointer-events-none absolute start-2 flex size-4 items-center justify-center">
-        <CheckGlyph className="size-3" aria-hidden="true" />
+      <MenuPrimitive.CheckboxItemIndicator
+        data-control-ui="dropdown-menu"
+        data-control-family="popup"
+        className="cui-popup"
+        data-slot="item-indicator"
+      >
+        <MenuCheckGlyph />
       </MenuPrimitive.CheckboxItemIndicator>
       {children}
     </MenuPrimitive.CheckboxItem>
   );
 }
 
-export function DropdownMenuRadioGroup(props: DropdownMenuRadioGroupProps) {
-  return <MenuPrimitive.RadioGroup data-control-ui="dropdown-menu" data-control-family="popup" data-slot="radio-group" {...props} />;
+export function DropdownMenuRadioGroup({ className, ...props }: DropdownMenuRadioGroupProps) {
+  return (
+    <MenuPrimitive.RadioGroup
+      data-control-ui="dropdown-menu"
+      data-control-family="popup"
+      data-slot="radio-group"
+      className={cn("cui-popup", className)}
+      {...props}
+    />
+  );
 }
 
 export function DropdownMenuRadioItem({ className, children, value, ...props }: DropdownMenuRadioItemProps) {
-  const CheckGlyph = useSkinIcon("check", DropdownMenuCheck);
   return (
     <MenuPrimitive.RadioItem
       value={value}
@@ -223,22 +235,19 @@ export function DropdownMenuRadioItem({ className, children, value, ...props }: 
       data-control-family="popup"
       data-popup-part="item"
       data-slot="radio-item"
-      className={cn("relative", popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...mergeProps(popupItemFocusProps, props)}
     >
-      <MenuPrimitive.RadioItemIndicator className="pointer-events-none absolute start-2 flex size-4 items-center justify-center">
-        <CheckGlyph className="size-3" aria-hidden="true" />
+      <MenuPrimitive.RadioItemIndicator
+        data-control-ui="dropdown-menu"
+        data-control-family="popup"
+        className="cui-popup"
+        data-slot="item-indicator"
+      >
+        <MenuCheckGlyph />
       </MenuPrimitive.RadioItemIndicator>
       {children}
     </MenuPrimitive.RadioItem>
-  );
-}
-
-function DropdownMenuCheck(props: SkinIconProps) {
-  return (
-    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" {...props}>
-      <path d="M2.5 6.5 5 9l4.5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
 
@@ -246,16 +255,7 @@ export function DropdownMenuSub(props: DropdownMenuSubProps) {
   return <MenuPrimitive.SubmenuRoot {...props} />;
 }
 
-function DropdownMenuChevronRight(props: SkinIconProps) {
-  return (
-    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" {...props}>
-      <path d="M4.5 2.5 8 6 4.5 9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function DropdownMenuSubTrigger({ inset, className, children, ...props }: DropdownMenuSubTriggerProps) {
-  const ChevronGlyph = useSkinIcon("chevronRight", DropdownMenuChevronRight);
   return (
     <MenuPrimitive.SubmenuTrigger
       data-control-ui="dropdown-menu"
@@ -263,18 +263,19 @@ export function DropdownMenuSubTrigger({ inset, className, children, ...props }:
       data-popup-part="item"
       data-slot="sub-trigger"
       data-inset={inset ? "true" : undefined}
-      className={cn(popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...props}
     >
       {children}
       <span
         data-control-ui="dropdown-menu"
         data-control-family="popup"
+        className="cui-popup"
         data-slot="sub-trigger-indicator"
         data-icon-dir="inline"
         aria-hidden="true"
       >
-        <ChevronGlyph />
+        <MenuSubmenuGlyph />
       </span>
     </MenuPrimitive.SubmenuTrigger>
   );
@@ -284,13 +285,14 @@ export function DropdownMenuSubContent(props: DropdownMenuSubContentProps) {
   return <DropdownMenuContent data-control-ui="dropdown-menu" data-slot="sub-content" sideOffset={0} alignOffset={-3} {...props} />;
 }
 
-export function DropdownMenuShortcut(props: DropdownMenuShortcutProps) {
+export function DropdownMenuShortcut({ className, ...props }: DropdownMenuShortcutProps) {
   return (
     <span
       data-control-ui="dropdown-menu"
       data-control-family="popup"
       data-popup-part="shortcut"
       data-slot="shortcut"
+      className={cn("cui-popup", className)}
       aria-hidden="true"
       {...props}
     />

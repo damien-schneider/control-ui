@@ -31,7 +31,7 @@ export function ResizeHandle({ direction, className, ...props }: ResizeHandlePro
       data-slot="root"
       data-direction={direction}
       aria-label={resizeHandleLabels[direction]}
-      className={cn("absolute touch-none", className)}
+      className={cn("cui-resize-handle absolute touch-none", className)}
       {...props}
     />
   );

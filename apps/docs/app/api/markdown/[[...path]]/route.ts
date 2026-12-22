@@ -9,7 +9,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
   if (!markdown) {
     const redirectTarget = markdownRedirectForPath(pathname);
     if (redirectTarget) return new Response(null, { status: 308, headers: { location: redirectTarget, vary: "Accept" } });
-    return new Response("Not found\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+    return new Response("Not found\n", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", vary: "Accept" } });
   }
 
   return new Response(`${agentSearchFrontMatter}${markdown}`, {

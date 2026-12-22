@@ -52,6 +52,8 @@ export type AudioDeviceSelectProps = Omit<SelectProps, "items" | "children"> & {
   label?: string;
   loadingLabel?: string;
   unknownDeviceLabel?: string;
+  /** Names a device the browser reports without a label, by its position in the list. */
+  unnamedDeviceLabel?: (position: number) => string;
   disconnectedLabel?: (name: string) => string;
   error?: string | null;
   className?: string;
@@ -73,6 +75,7 @@ type AudioDeviceSelectContextValue = {
   label: string;
   loadingLabel: string;
   unknownDeviceLabel: string;
+  unnamedDeviceLabel: (position: number) => string;
   disconnectedLabel: (name: string) => string;
   error: string | null;
   onRequestPermission?: () => void | Promise<void>;
@@ -86,12 +89,12 @@ function useAudioDeviceSelect() {
   return context;
 }
 
-function deviceLabel(device: AudioDevice, kind: AudioDeviceKind, index = 0) {
-  return device.label.trim() || `${AUDIO_DEVICE_COPY[kind].fallbackName} ${index + 1}`;
+function deviceLabel(device: AudioDevice, unnamedDeviceLabel: (position: number) => string, index = 0) {
+  return device.label.trim() || unnamedDeviceLabel(index + 1);
 }
 
 export function AudioDeviceSelect({
-  devices,
+  devices: reportedDevices,
   kind = "input",
   value,
   defaultValue,
@@ -105,6 +108,7 @@ export function AudioDeviceSelect({
   label = AUDIO_DEVICE_COPY[kind].label,
   loadingLabel = "Finding devices…",
   unknownDeviceLabel = "Unknown device",
+  unnamedDeviceLabel = (position) => `${AUDIO_DEVICE_COPY[kind].fallbackName} ${position}`,
   disconnectedLabel = (name) => `${name} (disconnected)`,
   error = null,
   className,
@@ -114,10 +118,12 @@ export function AudioDeviceSelect({
 }: AudioDeviceSelectProps) {
   const [internalValue, setInternalValue] = useState<string | null>(() => defaultValue ?? null);
   const current = value === undefined ? internalValue : value;
+  // Until the microphone is allowed, browsers report one placeholder per kind, with neither id nor label.
+  const devices = reportedDevices.filter((device) => device.deviceId !== "");
   const connected = devices.find((device) => device.deviceId === current) ?? null;
   const [remembered, setRemembered] = useState<AudioDevice | null>(connected);
   if (connected && (remembered?.deviceId !== connected.deviceId || remembered?.label !== connected.label)) setRemembered(connected);
-  const missing = current !== null && !(allowNone && current === "") && !connected && !loading;
+  const missing = current !== null && current !== "" && !connected && !loading;
   const selected = connected ?? (remembered?.deviceId === current ? remembered : null);
 
   function handleValueChange(next: string) {
@@ -141,6 +147,7 @@ export function AudioDeviceSelect({
         label,
         loadingLabel,
         unknownDeviceLabel,
+        unnamedDeviceLabel,
         disconnectedLabel,
         error,
         onRequestPermission,
@@ -150,7 +157,7 @@ export function AudioDeviceSelect({
         data-control-ui="audio-device-select"
         data-control-family="audio-device-select"
         data-slot="root"
-        className={cn("grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2", className)}
+        className={cn("cui-audio-device-select grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2", className)}
         style={style}
       >
         <Select value={current} onValueChange={handleValueChange} disabled={disabled || loading} {...props}>
@@ -203,10 +210,12 @@ export type AudioDeviceSelectValueProps = Omit<ComponentProps<"span">, "children
 export function AudioDeviceSelectValue({ placeholder, className, ...props }: AudioDeviceSelectValueProps) {
   const context = useAudioDeviceSelect();
   let text = placeholder ?? AUDIO_DEVICE_COPY[context.kind].placeholder;
-  if (context.selected) text = deviceLabel(context.selected, context.kind, context.devices.indexOf(context.selected));
+  if (context.selected) text = deviceLabel(context.selected, context.unnamedDeviceLabel, context.devices.indexOf(context.selected));
   if (context.allowNone && context.value === "") text = context.noneLabel;
   if (context.missing) {
-    text = context.disconnectedLabel(context.selected ? deviceLabel(context.selected, context.kind) : context.unknownDeviceLabel);
+    text = context.disconnectedLabel(
+      context.selected ? deviceLabel(context.selected, context.unnamedDeviceLabel) : context.unknownDeviceLabel,
+    );
   }
   if (context.loading) text = context.loadingLabel;
   return (
@@ -241,23 +250,21 @@ export function AudioDeviceSelectContent({
               <AudioDeviceSelectValue />
             </SelectItem>
           ) : null}
-          {context.devices
-            .filter((device) => !context.allowNone || device.deviceId !== "")
-            .map((device, index) => (
-              <AudioDeviceSelectItem
-                key={device.deviceId}
-                value={device.deviceId}
-                label={deviceLabel(device, context.kind, index)}
-                disabled={device.status === "unavailable" || device.status === "permission-required"}
-              >
-                <span className="min-w-0 flex-1 truncate">{deviceLabel(device, context.kind, index)}</span>
-                {device.isDefault || device.deviceId === "default" ? (
-                  <Text size="caption" tone="muted" className="ms-3">
-                    {defaultLabel}
-                  </Text>
-                ) : null}
-              </AudioDeviceSelectItem>
-            ))}
+          {context.devices.map((device, index) => (
+            <AudioDeviceSelectItem
+              key={device.deviceId}
+              value={device.deviceId}
+              label={deviceLabel(device, context.unnamedDeviceLabel, index)}
+              disabled={device.status === "unavailable" || device.status === "permission-required"}
+            >
+              <span className="min-w-0 flex-1 truncate">{deviceLabel(device, context.unnamedDeviceLabel, index)}</span>
+              {device.isDefault || device.deviceId === "default" ? (
+                <Text size="caption" tone="muted" className="ms-3">
+                  {defaultLabel}
+                </Text>
+              ) : null}
+            </AudioDeviceSelectItem>
+          ))}
           {context.devices.length === 0 && !context.missing && !context.allowNone ? (
             <SelectItem value="__audio-device-empty__" disabled>
               {context.permission === "granted" ? noDevicesLabel : permissionLabel}
@@ -300,7 +307,7 @@ export function AudioDeviceSelectStatus({
       data-control-family="audio-device-select"
       data-slot="status"
       role="status"
-      className={cn(!message && "sr-only", className)}
+      className={cn("cui-audio-device-select", !message && "sr-only", className)}
       {...props}
     >
       {message}

@@ -24,7 +24,9 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `combobox`
 - `core`
+- `keyboard-focus-ring`
 - `live-status`
+- `merge-refs`
 - `motion`
 - `typography`
 
@@ -270,7 +272,7 @@ export function FilterBarInputExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `filter-bar`
   - `add-button`

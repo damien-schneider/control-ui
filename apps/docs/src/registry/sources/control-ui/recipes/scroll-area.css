@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="scroll-area"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="root"]) {
     --cui-scroll-area-thumb-radius: 9999px;
     --cui-scroll-area-thumb-background: oklch(from var(--foreground) l c h / 0.4);
     --cui-scroll-area-thumb-background-image: none;
@@ -12,65 +12,64 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]) {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, 1fr) auto;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="root"] > [data-scroll-area-viewport]),
-  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"] > [data-control-family="progressive-blur"]) {
+  :where([data-control-family="scroll-area"][data-slot="root"]) > [data-scroll-area-viewport],
+  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"])
+    > .cui-progressive-blur:where([data-control-family="progressive-blur"]) {
     grid-area: 1 / 1;
     min-inline-size: 0;
     min-block-size: 0;
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]
-      > [data-slot="scrollbar"][data-orientation="vertical"]
-  ) {
+  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"])
+    > [data-orientation="vertical"]:where([data-slot="scrollbar"]) {
     grid-area: 1 / 2;
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]
-      > [data-slot="scrollbar"][data-orientation="horizontal"]
-  ) {
+  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"])
+    > [data-orientation="horizontal"]:where([data-slot="scrollbar"]) {
     grid-area: 2 / 1;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"] > [data-slot="corner"]) {
+  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]) > [data-slot="corner"] {
     grid-area: 2 / 2;
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]
-      > [data-slot="scrollbar"][data-orientation="vertical"]:not([data-has-overflow-y])
-  ),
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]
-      > [data-slot="scrollbar"][data-orientation="horizontal"]:not([data-has-overflow-x])
-  ) {
+  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"])
+    > [data-orientation="vertical"]:where([data-slot="scrollbar"]:not([data-has-overflow-y])),
+  :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"])
+    > [data-orientation="horizontal"]:where([data-slot="scrollbar"]:not([data-has-overflow-x])) {
     visibility: hidden;
   }
 
   @supports (corner-shape: squircle) {
     @container not style(--corner-shape: round) {
-      :where([data-control-family="scroll-area"][data-slot="root"] > [data-control-family="progressive-blur"]) {
+      :where([data-control-family="scroll-area"][data-slot="root"])
+        > .cui-progressive-blur:where([data-control-family="progressive-blur"]) {
         display: none;
       }
     }
   }
 
-  :where([data-control-family="scroll-area"][data-slot="root"] > [data-scroll-area-viewport]) {
+  :where([data-control-family="scroll-area"][data-slot="root"]) > [data-scroll-area-viewport] {
     position: relative;
     z-index: 0;
     border-radius: inherit;
     outline: none;
+    /* Only the edge strips read these. Focus flips them, so content that inherited them would all be restyled each time. */
+    --_scroll-area-scrollbar-opacity: initial;
+    --_scroll-area-edge-visibility: initial;
+    --_scroll-area-edge-enter: initial;
   }
 
-  :where(
+  .cui-scroll-area:where(
     [data-control-family="scroll-area"][data-slot="root"]:not(
       [data-control-family][data-control="true"] *,
       [data-control-family][data-focus-ring="within"] *,
@@ -87,95 +86,94 @@
     pointer-events: none;
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"][data-mask]
-      > [data-scroll-area-viewport]:is([data-overflow-x-start], [data-overflow-x-end], [data-overflow-y-start], [data-overflow-y-end])
-  ) {
-    mask-image:
+  :where([data-control-family="scroll-area"][data-slot="root"][data-mask])
+    > [data-scroll-area-viewport]:where(
+      :is([data-overflow-x-start], [data-overflow-x-end], [data-overflow-y-start], [data-overflow-y-end])
+    ) {
+    --_scroll-area-fades:
       linear-gradient(
         to bottom,
         oklch(0 0 0 / 0),
-        oklch(0 0 0) min(50%, var(--_scroll-area-fade-top)),
-        oklch(0 0 0) calc(100% - var(--scroll-area-inset-end) - min(50%, var(--_scroll-area-fade-bottom))),
+        oklch(0 0 0) min(50%, round(up, var(--_scroll-area-fade-top), var(--_scroll-area-fade-step))),
+        oklch(0 0 0)
+          calc(100% - var(--scroll-area-inset-end) - min(50%, round(up, var(--_scroll-area-fade-bottom), var(--_scroll-area-fade-step)))),
         oklch(0 0 0 / 0) calc(100% - var(--scroll-area-inset-end)),
         oklch(0 0 0) calc(100% - var(--scroll-area-inset-end))
       ),
       linear-gradient(
         to right,
         oklch(0 0 0 / 0),
-        oklch(0 0 0) min(50%, var(--_scroll-area-fade-left)),
-        oklch(0 0 0) calc(100% - min(50%, var(--_scroll-area-fade-right))),
+        oklch(0 0 0) min(50%, round(up, var(--_scroll-area-fade-left), var(--_scroll-area-fade-step))),
+        oklch(0 0 0) calc(100% - min(50%, round(up, var(--_scroll-area-fade-right), var(--_scroll-area-fade-step)))),
         oklch(0 0 0 / 0)
       );
+    mask-image: var(--_scroll-area-fades);
     mask-composite: intersect;
+    --_scroll-area-fade-step: 1px;
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]:not([data-lock-axis="y"], [data-lock-axis="both"]) > [data-scroll-area-viewport]
-  ) {
+  /*
+   * WebKit on Linux, which Tauri apps run in, redraws every row under a mask that changes, and does it on the CPU.
+   * There the fades grow in a few steps instead of with every pixel scrolled.
+   */
+  @supports (hanging-punctuation: first) and (timeline-scope: all) and (not (font: -apple-system-body)) {
+    :where([data-control-family="scroll-area"][data-slot="root"]) > [data-scroll-area-viewport] {
+      --_scroll-area-fade-step: max(1px, calc(var(--scroll-fade-size) / 4));
+    }
+  }
+
+  :where([data-control-family="scroll-area"][data-slot="root"]:not([data-lock-axis="y"], [data-lock-axis="both"], [data-mask="x"]))
+    > [data-scroll-area-viewport] {
     --_scroll-area-fade-top: min(var(--scroll-fade-size), var(--scroll-area-overflow-y-start, 0px));
     --_scroll-area-fade-bottom: min(var(--scroll-fade-size), var(--scroll-area-overflow-y-end, 0px));
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]:not([data-lock-axis="x"], [data-lock-axis="both"]):dir(ltr)
-      > [data-scroll-area-viewport]
-  ) {
+  :where([data-control-family="scroll-area"][data-slot="root"]:not([data-lock-axis="x"], [data-lock-axis="both"], [data-mask="y"]):dir(ltr))
+    > [data-scroll-area-viewport] {
     --_scroll-area-fade-left: min(var(--scroll-fade-size), var(--scroll-area-overflow-x-start, 0px));
     --_scroll-area-fade-right: min(var(--scroll-fade-size), var(--scroll-area-overflow-x-end, 0px));
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]:not([data-lock-axis="x"], [data-lock-axis="both"]):dir(rtl)
-      > [data-scroll-area-viewport]
-  ) {
+  :where([data-control-family="scroll-area"][data-slot="root"]:not([data-lock-axis="x"], [data-lock-axis="both"], [data-mask="y"]):dir(rtl))
+    > [data-scroll-area-viewport] {
     --_scroll-area-fade-left: min(var(--scroll-fade-size), var(--scroll-area-overflow-x-end, 0px));
     --_scroll-area-fade-right: min(var(--scroll-fade-size), var(--scroll-area-overflow-x-start, 0px));
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]
-      > [data-scroll-area-viewport][data-overflow-y-start]
-      ~ [data-control-family="progressive-blur"][data-side="top"]
-  ),
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]
-      > [data-scroll-area-viewport][data-overflow-y-end]
-      ~ [data-control-family="progressive-blur"][data-side="bottom"]
-  ),
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]
-      > [data-scroll-area-viewport][data-overflow-x-start]
-      ~ [data-control-family="progressive-blur"][data-side="inline-start"]
-  ),
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"]
-      > [data-scroll-area-viewport][data-overflow-x-end]
-      ~ [data-control-family="progressive-blur"][data-side="inline-end"]
-  ) {
+  :where([data-control-family="scroll-area"][data-slot="root"][data-overflow-y-start])
+    > .cui-progressive-blur:where([data-control-family="progressive-blur"][data-side="top"]),
+  :where([data-control-family="scroll-area"][data-slot="root"][data-overflow-y-end])
+    > .cui-progressive-blur:where([data-control-family="progressive-blur"][data-side="bottom"]),
+  :where([data-control-family="scroll-area"][data-slot="root"][data-overflow-x-start])
+    > .cui-progressive-blur:where([data-control-family="progressive-blur"][data-side="inline-start"]),
+  :where([data-control-family="scroll-area"][data-slot="root"][data-overflow-x-end])
+    > .cui-progressive-blur:where([data-control-family="progressive-blur"][data-side="inline-end"]) {
     --_progressive-blur-visibility: var(--_scroll-area-edge-visibility);
     --_progressive-blur-enter: var(--_scroll-area-edge-enter);
   }
 
+  :where([data-control-family="scroll-area"][data-slot="root"][data-mask])
+    > [data-scroll-area-viewport]:where(:focus-visible, :has(:focus-visible)) {
+    mask-image: none;
+  }
+
+  :where([data-control-family="scroll-area"][data-slot="root"][data-mask])
+    > [data-scroll-area-viewport]:where(:has([data-scroll-area-pinned] :focus-visible)) {
+    mask-image: var(--_scroll-area-fades);
+  }
+
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-    :where([data-control-family="scroll-area"][data-slot="root"][data-mask] > [data-scroll-area-viewport]) {
+    :where([data-control-family="scroll-area"][data-slot="root"][data-mask]) > [data-scroll-area-viewport] {
       mask-image: none;
     }
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="root"][data-mask]
-      > [data-scroll-area-viewport]:is(:focus-visible, :has(:focus-visible:not([data-scroll-area-pinned] *)))
-  ) {
-    mask-image: none;
-  }
-
-  :where([data-control-family="scroll-area"][data-slot="root"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="root"]) {
     --_scroll-area-edge-visibility: visible;
     --_scroll-area-edge-enter: 1;
   }
 
-  :where(
+  .cui-scroll-area:where(
     [data-control-family="scroll-area"][data-slot="root"]:has(
       > [data-scroll-area-viewport]:focus-visible,
       > [data-scroll-area-viewport] :focus-visible
@@ -185,27 +183,43 @@
     --_scroll-area-edge-enter: 0;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="content"]) {
-    --scroll-area-inset-end: initial;
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="root"]:has(> [data-scroll-area-viewport]:focus-visible)) {
+    --_scroll-area-scrollbar-opacity: 1;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="vertical"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="content"]) {
+    --scroll-area-inset-end: initial;
+    --_scroll-area-curve: initial;
+  }
+
+  /* A container whose rounded corners the scroll area fills hands its curve down, so the thumb stops short of them. */
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"]) {
+    display: flex;
+    --_scroll-area-scrollbar-inset: max(1px, calc(var(--_scroll-area-curve, 0px) - var(--cui-scroll-area-scrollbar-size) / 2));
+    margin: 1px;
+  }
+
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="vertical"]) {
+    justify-content: center;
+    margin-block: var(--_scroll-area-scrollbar-inset);
     inline-size: var(--cui-scroll-area-scrollbar-size);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="horizontal"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="horizontal"]) {
+    flex-direction: column;
+    margin-inline: var(--_scroll-area-scrollbar-inset);
     block-size: var(--cui-scroll-area-scrollbar-size);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="vertical"][data-buttons]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="vertical"][data-buttons]) {
     padding-block: var(--cui-scroll-area-scrollbar-size);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="horizontal"][data-buttons]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"][data-orientation="horizontal"][data-buttons]) {
     padding-inline: var(--cui-scroll-area-scrollbar-size);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar-button"]) {
     position: absolute;
     display: grid;
     place-items: center;
@@ -215,11 +229,11 @@
     color: var(--cui-scroll-area-button-foreground);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"]:hover) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar-button"]:hover) {
     background-color: var(--cui-scroll-area-button-hover-background);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"] > svg) {
+  [data-control-family="scroll-area"]:where([data-slot="scrollbar-button"]) > :where(svg) {
     inline-size: 50%;
     block-size: 50%;
     fill: none;
@@ -227,80 +241,93 @@
     stroke-width: 2;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"]) {
     inset-inline: 0;
     block-size: var(--cui-scroll-area-scrollbar-size);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"][data-edge="start"]) {
+  .cui-scroll-area:where(
+    [data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"][data-edge="start"]
+  ) {
     inset-block-start: 0;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"][data-edge="end"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"][data-edge="end"]) {
     inset-block-end: 0;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="vertical"][data-edge="end"] > svg) {
+  [data-control-family="scroll-area"]:where([data-slot="scrollbar-button"][data-orientation="vertical"][data-edge="end"]) > :where(svg) {
     rotate: 180deg;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"]) {
     inset-block: 0;
     inline-size: var(--cui-scroll-area-scrollbar-size);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="start"]) {
+  .cui-scroll-area:where(
+    [data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="start"]
+  ) {
     inset-inline-start: 0;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="end"]) {
+  .cui-scroll-area:where(
+    [data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="end"]
+  ) {
     inset-inline-end: 0;
   }
 
-  :where(
-    [data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="start"]:dir(ltr) > svg
-  ),
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="end"]:dir(rtl) > svg) {
+  [data-control-family="scroll-area"]:where([data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="start"]:dir(ltr))
+    > :where(svg),
+  [data-control-family="scroll-area"]:where([data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="end"]:dir(rtl))
+    > :where(svg) {
     rotate: -90deg;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="end"]:dir(ltr) > svg),
-  :where(
-    [data-control-family="scroll-area"][data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="start"]:dir(rtl) > svg
-  ) {
+  [data-control-family="scroll-area"]:where([data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="end"]:dir(ltr))
+    > :where(svg),
+  [data-control-family="scroll-area"]:where([data-slot="scrollbar-button"][data-orientation="horizontal"][data-edge="start"]:dir(rtl))
+    > :where(svg) {
     rotate: 90deg;
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"]) {
     z-index: 1;
-    opacity: 0;
+    opacity: var(--_scroll-area-scrollbar-opacity, 0);
+    transition: opacity var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-visibility="always"]),
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-visibility="hover"]:is([data-hovering], [data-scrolling])),
-  :where([data-control-family="scroll-area"][data-slot="scrollbar"][data-visibility="scroll"][data-scrolling]),
-  :where([data-control-family="scroll-area"][data-slot="root"] > [data-scroll-area-viewport]:focus-visible ~ [data-slot="scrollbar"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"][data-visibility="always"]),
+  .cui-scroll-area:where(
+    [data-control-family="scroll-area"][data-slot="scrollbar"][data-visibility="hover"]:is([data-hovering], [data-scrolling])
+  ),
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="scrollbar"][data-visibility="scroll"][data-scrolling]) {
     opacity: 1;
   }
 
   @media (hover: none) {
-    :where([data-control-family="scroll-area"][data-slot="scrollbar"]) {
+    :where([data-control-family="scroll-area"][data-slot="root"][data-scrollbar-gutter="stable"]) > [data-slot="scrollbar"] {
       opacity: 1;
+    }
+
+    :where([data-control-family="scroll-area"][data-slot="root"]:not([data-scrollbar-gutter="stable"]))
+      > [data-slot="scrollbar"]:where(:not([data-visibility="always"], [data-scrolling])) {
+      pointer-events: none;
     }
   }
 
-  :where([data-control-family="scroll-area"][data-slot="thumb"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="thumb"]) {
     border-radius: var(--cui-scroll-area-thumb-radius);
     background: var(--cui-scroll-area-thumb-background);
     background-image: var(--cui-scroll-area-thumb-background-image);
   }
 
-  :where([data-control-family="scroll-area"][data-slot="corner"]) {
+  .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="corner"]) {
     background: var(--cui-scroll-area-corner-background);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="scroll-area"][data-slot="thumb"]) {
+    .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="thumb"]) {
       background: CanvasText;
     }
   }
@@ -310,6 +337,11 @@
   syntax: "<length-percentage>";
   inherits: true;
   initial-value: 0px;
+}
+
+@property --_scroll-area-fades {
+  syntax: "*";
+  inherits: false;
 }
 
 @property --_scroll-area-fade-top {

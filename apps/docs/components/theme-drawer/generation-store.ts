@@ -15,7 +15,9 @@ type GenerationState = {
 // A generated theme may select a skin that scrolls the page instead of an inset viewport, and that
 // choice remounts everything under PageLayout — this drawer included. Keeping the log and the open flag
 // outside React means the drawer comes back up where it left off instead of vanishing at the finish line.
+// The abort handle lives here for the same reason: a remounted drawer still has to stop the run it shows.
 let state: GenerationState = { skinId: null, generations: [], isOpen: false, isRunning: false };
+let activeRun: AbortController | null = null;
 const listeners = new Set<() => void>();
 
 function setState(next: GenerationState) {
@@ -42,8 +44,19 @@ export function setDrawerOpen(isOpen: boolean) {
   setState({ ...state, isOpen });
 }
 
-export function setRunning(isRunning: boolean) {
-  setState({ ...state, isRunning });
+export function startRun(): AbortSignal {
+  activeRun = new AbortController();
+  setState({ ...state, isRunning: true });
+  return activeRun.signal;
+}
+
+export function stopRun() {
+  activeRun?.abort();
+}
+
+export function finishRun() {
+  activeRun = null;
+  setState({ ...state, isRunning: false });
 }
 
 export function generationState() {

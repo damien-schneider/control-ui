@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRightIcon, FolderIcon, HashIcon, LayersIcon, MoreHorizontalIcon, SettingsIcon, SparklesIcon } from "lucide-react";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import type { SidebarLayout } from "@/components/control-ui/skin";
 import { Avatar, AvatarFallback } from "@/components/control-ui/ui/avatar";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/control-ui/ui/card";
@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/control-ui/ui/dropdown-menu";
 import { Label } from "@/components/control-ui/ui/label";
 import { NativeSelect } from "@/components/control-ui/ui/native-select";
+import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 import {
   Sidebar,
   SidebarContent,
@@ -143,6 +144,7 @@ function WorkspaceNavigation({
 }
 
 function Workspace({
+  label,
   variant,
   indicator,
   nested,
@@ -150,6 +152,7 @@ function Workspace({
   side,
   collapsible,
 }: {
+  label: string;
   variant: SidebarLayout;
   resizable: boolean;
   side: "left" | "right";
@@ -200,12 +203,17 @@ function Workspace({
             {active}
           </Text>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-5">
+        <ScrollArea
+          lockAxis="x"
+          aria-label={`${label} content`}
+          className="min-h-0 flex-1"
+          contentClassName="flex flex-col gap-4 p-3 sm:p-5"
+        >
           <div>
             <Text as="p" size="caption" tone="muted">
               Acme workspace
             </Text>
-            <Heading level={3} className="mt-1">
+            <Heading level={2} size="heading-3" className="mt-1">
               {active}
             </Heading>
           </div>
@@ -215,7 +223,7 @@ function Workspace({
               <CardDescription>Browse your team’s agents, workflows, and projects from the sidebar.</CardDescription>
             </CardHeader>
           </Card>
-          <Table aria-label="Projects">
+          <Table aria-label={`${label} projects`}>
             <TableHeader>
               <TableRow>
                 <TableHead>Project</TableHead>
@@ -233,9 +241,20 @@ function Workspace({
               </TableRow>
             </TableBody>
           </Table>
-        </div>
+        </ScrollArea>
       </SidebarInset>
     </>
+  );
+}
+
+function ControlField({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <Label htmlFor={htmlFor} className="shrink-0">
+        {label}
+      </Label>
+      {children}
+    </div>
   );
 }
 
@@ -267,69 +286,69 @@ function SidebarExample({
   return (
     <fieldset aria-label={label} className="w-full min-w-0">
       {controls ? (
-        <div className="mb-3 flex flex-wrap items-center justify-end gap-2">
-          <Label htmlFor={layoutId} className="shrink-0">
-            Layout
-          </Label>
-          <NativeSelect
-            id={layoutId}
-            className="w-32"
-            value={layout ?? variant}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (value === "sidebar" || value === "floating" || value === "inset" || value === "page") setLayout(value);
-            }}
-          >
-            <option value="sidebar">Sidebar</option>
-            <option value="floating">Floating</option>
-            <option value="inset">Inset</option>
-            <option value="page">Page</option>
-          </NativeSelect>
-          <Label htmlFor={highlightId} className="shrink-0">
-            Menu highlight
-          </Label>
-          <NativeSelect
-            id={highlightId}
-            className="w-40"
-            value={indicator ?? "skin"}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (value === "none" || value === "slide" || value === "hover") setIndicator(value);
-              else setIndicator(undefined);
-            }}
-          >
-            <option value="skin">Skin default</option>
-            <option value="none">Static</option>
-            <option value="slide">Sliding selection</option>
-            <option value="hover">Fluid hover</option>
-          </NativeSelect>
-          <Label htmlFor={sideId}>Side</Label>
-          <NativeSelect
-            id={sideId}
-            className="w-24"
-            value={sidebarSide}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (value === "left" || value === "right") setSidebarSide(value);
-            }}
-          >
-            <option value="left">Left</option>
-            <option value="right">Right</option>
-          </NativeSelect>
-          <Label htmlFor={collapseId}>Collapse</Label>
-          <NativeSelect
-            id={collapseId}
-            className="w-32"
-            value={collapsible}
-            onChange={(event) => {
-              const value = event.target.value;
-              if (value === "icon" || value === "offcanvas" || value === "none") setCollapsible(value);
-            }}
-          >
-            <option value="icon">Icon rail</option>
-            <option value="offcanvas">Off-canvas</option>
-            <option value="none">Fixed</option>
-          </NativeSelect>
+        <div className="mb-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+          <ControlField label="Layout" htmlFor={layoutId}>
+            <NativeSelect
+              id={layoutId}
+              className="w-32"
+              value={layout ?? variant}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "sidebar" || value === "floating" || value === "inset" || value === "page") setLayout(value);
+              }}
+            >
+              <option value="sidebar">Sidebar</option>
+              <option value="floating">Floating</option>
+              <option value="inset">Inset</option>
+              <option value="page">Page</option>
+            </NativeSelect>
+          </ControlField>
+          <ControlField label="Menu highlight" htmlFor={highlightId}>
+            <NativeSelect
+              id={highlightId}
+              className="w-40"
+              value={indicator ?? "skin"}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "none" || value === "slide" || value === "hover") setIndicator(value);
+                else setIndicator(undefined);
+              }}
+            >
+              <option value="skin">Skin default</option>
+              <option value="none">Static</option>
+              <option value="slide">Sliding selection</option>
+              <option value="hover">Fluid hover</option>
+            </NativeSelect>
+          </ControlField>
+          <ControlField label="Side" htmlFor={sideId}>
+            <NativeSelect
+              id={sideId}
+              className="w-24"
+              value={sidebarSide}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "left" || value === "right") setSidebarSide(value);
+              }}
+            >
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </NativeSelect>
+          </ControlField>
+          <ControlField label="Collapse" htmlFor={collapseId}>
+            <NativeSelect
+              id={collapseId}
+              className="w-32"
+              value={collapsible}
+              onChange={(event) => {
+                const value = event.target.value;
+                if (value === "icon" || value === "offcanvas" || value === "none") setCollapsible(value);
+              }}
+            >
+              <option value="icon">Icon rail</option>
+              <option value="offcanvas">Off-canvas</option>
+              <option value="none">Fixed</option>
+            </NativeSelect>
+          </ControlField>
         </div>
       ) : null}
       <div className="relative isolate h-[30rem] w-full overflow-hidden rounded-(--radius-panel) border border-border bg-canvas [transform:translateZ(0)]">
@@ -342,6 +361,7 @@ function SidebarExample({
           defaultWidth={224}
         >
           <Workspace
+            label={label}
             variant={layout ?? variant}
             indicator={indicator}
             nested={nested}

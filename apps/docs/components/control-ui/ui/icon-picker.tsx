@@ -16,6 +16,8 @@ import {
 import type { ControlledChoice } from "@/components/control-ui/control-props";
 import type { IconPickerKnobStyle } from "@/components/control-ui/knob-contracts/icon-picker-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { Input } from "@/components/control-ui/ui/input";
 import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 
@@ -78,7 +80,7 @@ export function IconPicker({
         data-control-ui="icon-picker"
         data-control-family="icon-picker"
         data-slot="root"
-        className={className}
+        className={cn("cui-icon-picker", className)}
         style={pickerStyle}
         {...props}
       >
@@ -150,17 +152,20 @@ export function IconPickerContent({
     <ScrollArea
       lockAxis="x"
       className={className}
+      viewportClassName="cui-icon-picker"
       viewportRef={ref}
       viewportProps={{ "data-control-ui": "icon-picker", "data-control-family": "icon-picker", "data-slot": "content", ...props }}
     >
       {filteredItems.length === 0 ? (
-        <div data-control-ui="icon-picker" data-control-family="icon-picker" data-slot="empty" role="status">
+        <div data-control-ui="icon-picker" data-control-family="icon-picker" className="cui-icon-picker" data-slot="empty" role="status">
           {empty}
         </div>
       ) : (
         <ToolbarPrimitive.Root
+          ref={keepRingOnKeyboardFocus}
           data-control-ui="icon-picker"
           data-control-family="icon-picker"
+          className="cui-icon-picker"
           data-slot="grid"
           aria-label={ariaLabel}
           loopFocus={false}
@@ -174,6 +179,7 @@ export function IconPickerContent({
               aria-pressed={picker.selectedValue === item.value}
               data-control-ui="icon-picker"
               data-control-family="icon-picker"
+              className="cui-icon-picker"
               data-slot="icon"
               ref={(button) => {
                 if (!button) return;
@@ -199,12 +205,15 @@ export type IconPickerColorsProps = Omit<ComponentProps<"div">, "style" | "defau
     colors: readonly IconPickerColor[];
   };
 
-export function IconPickerColors({ colors, "aria-label": ariaLabel = "Icon color", ...props }: IconPickerColorsProps) {
+export function IconPickerColors({ colors, "aria-label": ariaLabel = "Icon color", className, ref, ...props }: IconPickerColorsProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   return (
     <RadioGroupPrimitive
+      ref={groupRef}
       data-control-ui="icon-picker"
       data-control-family="icon-picker"
       data-slot="colors"
+      className={cn("cui-icon-picker", className)}
       aria-label={ariaLabel}
       {...props}
     >
@@ -215,6 +224,7 @@ export function IconPickerColors({ colors, "aria-label": ariaLabel = "Icon color
           aria-label={color.label}
           data-control-ui="icon-picker"
           data-control-family="icon-picker"
+          className="cui-icon-picker"
           data-slot="color"
           style={{ color: color.color }}
         >

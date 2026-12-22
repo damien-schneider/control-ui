@@ -1,3 +1,4 @@
+import { familyAttribute, familyClass } from "@/scripts/control-anatomy";
 import {
   THEME_AUDIT_PAIRS,
   type ThemeAuditAnatomy,
@@ -47,7 +48,25 @@ function rgbCss([red, green, blue]: Rgb): string {
   return `rgb(${red} ${green} ${blue})`;
 }
 
-function paintPixel(context: CanvasRenderingContext2D, layers: string[], topOpacity = 1): Rgb {
+type PixelPainter = (layers: string[], topOpacity?: number) => Rgb;
+
+/** Reading a pixel back stalls on the canvas, and a theme paints the same few stacks over and over. */
+function createPixelPainter(): PixelPainter {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("Canvas 2D context unavailable");
+  const knownPixels = new Map<string, Rgb>();
+  return (layers, topOpacity = 1) => {
+    const stack = `${topOpacity} ${layers.join(" / ")}`;
+    const pixel = knownPixels.get(stack) ?? paintPixel(context, layers, topOpacity);
+    knownPixels.set(stack, pixel);
+    return pixel;
+  };
+}
+
+function paintPixel(context: CanvasRenderingContext2D, layers: string[], topOpacity: number): Rgb {
   context.clearRect(0, 0, 1, 1);
   context.fillStyle = "#fff";
   context.fillRect(0, 0, 1, 1);
@@ -114,28 +133,28 @@ function interpolatePixels(from: Rgb, to: Rgb): Rgb[] {
   });
 }
 
-function sampleBackground(element: HTMLElement, backdrops: Rgb[], context: CanvasRenderingContext2D): ResolvedPaint | null {
+function sampleBackground(element: HTMLElement, backdrops: Rgb[], paintLayers: PixelPainter): ResolvedPaint | null {
   const styles = getComputedStyle(element);
   const color = styles.backgroundColor;
   const image = styles.backgroundImage;
-  const colorPixels = backdrops.map((backdrop) => paintPixel(context, [rgbCss(backdrop), color]));
+  const colorPixels = backdrops.map((backdrop) => paintLayers([rgbCss(backdrop), color]));
   if (image === "none") return { css: color, pixels: uniquePixels(colorPixels) };
   if (image.includes("url(")) return null;
 
   const gradientColors = extractCssColors(image);
   if (gradientColors.length === 0) return null;
   const pixels = colorPixels.flatMap((colorPixel) => {
-    const stops = gradientColors.map((gradientColor) => paintPixel(context, [rgbCss(colorPixel), gradientColor]));
+    const stops = gradientColors.map((gradientColor) => paintLayers([rgbCss(colorPixel), gradientColor]));
     if (stops.length === 1) return stops;
     return stops.slice(0, -1).flatMap((stop, index) => interpolatePixels(stop, stops[index + 1]));
   });
   return { css: image, pixels: uniquePixels(pixels) };
 }
 
-function minimumContrast(foreground: string, opacity: number, backgrounds: Rgb[], context: CanvasRenderingContext2D): number {
+function minimumContrast(foreground: string, opacity: number, backgrounds: Rgb[], paintLayers: PixelPainter): number {
   return Math.min(
     ...backgrounds.map((background) => {
-      const foregroundPixel = paintPixel(context, [rgbCss(background), foreground], opacity);
+      const foregroundPixel = paintLayers([rgbCss(background), foreground], opacity);
       return contrastRatio(foregroundPixel, background);
     }),
   );
@@ -158,6 +177,8 @@ function buildAnatomy(parent: HTMLElement, anatomy: ThemeAuditAnatomy, tag: stri
   const build = (node: ThemeAuditNode, host: HTMLElement, last: boolean) => {
     const element = document.createElement(last ? tag : "div");
     for (const [name, value] of Object.entries(node.attributes)) element.setAttribute(name, value);
+    const family = node.attributes[familyAttribute];
+    if (family) element.classList.add(familyClass(family));
     if (node.style) element.style.cssText = node.style;
     host.append(element);
     return element;
@@ -232,12 +253,16 @@ function resolveForeground(
   };
 }
 
-function resolveBackground(elements: readonly PaintElement[], context: CanvasRenderingContext2D): ResolvedPaint | null {
+/** Such a part paints its letters with its background and leaves the box around them empty. */
+const clipsBackgroundToText = (element: HTMLElement) => getComputedStyle(element).backgroundClip === "text";
+
+function resolveBackground(elements: readonly PaintElement[], paintLayers: PixelPainter): ResolvedPaint | null {
   let pixels = [WHITE];
   let css: string | null = null;
   for (const { element, token } of elements) {
     if (token && getComputedStyle(element).getPropertyValue(token).trim().length === 0) return null;
-    const paint = sampleBackground(element, pixels, context);
+    if (clipsBackgroundToText(element)) continue;
+    const paint = sampleBackground(element, pixels, paintLayers);
     if (!paint) return null;
     pixels = paint.pixels;
     css = paint.css;
@@ -253,33 +278,50 @@ const samePixels = (left: Rgb[], right: Rgb[]) =>
  * tab paints its own face is read on that face, not on the indicator the core geometry puts underneath.
  * A part that fills nothing keeps the chain, css label included, so the report still names the paint it sees.
  */
-function backdropUnder(element: HTMLElement, chain: ResolvedPaint, context: CanvasRenderingContext2D): ResolvedPaint | null {
-  const own = sampleBackground(element, chain.pixels, context);
+function backdropUnder(element: HTMLElement, chain: ResolvedPaint, paintLayers: PixelPainter): ResolvedPaint | null {
+  if (clipsBackgroundToText(element)) return chain;
+  const own = sampleBackground(element, chain.pixels, paintLayers);
   if (!own) return null;
   return samePixels(own.pixels, chain.pixels) ? chain : own;
 }
 
-function auditTokenPair(root: HTMLElement, pair: ThemeAuditPair, context: CanvasRenderingContext2D): ThemeAuditResult {
-  const mount = root === document.documentElement ? document.body : root;
-  const container = document.createElement("div");
-  container.style.cssText = "position:fixed;left:-10000px;top:0;width:64px;height:64px;overflow:hidden;pointer-events:none";
-  const { parent, elements } = buildPaintElements(container, pair);
-  const measuresOutline = pair.measure === "outline";
-  const foreground = buildForeground(parent, pair, measuresOutline);
-  mount.append(container);
-  if (measuresOutline) foreground.focus();
+/** The letters a clipped background paints, with the text color over it. */
+function clippedLetters(element: HTMLElement, behind: Rgb[], textColor: string, paintLayers: PixelPainter): Rgb[] {
+  const paint = sampleBackground(element, behind, paintLayers);
+  return (paint?.pixels ?? []).map((pixel) => paintLayers([rgbCss(pixel), textColor]));
+}
 
+type AuditSpecimen = {
+  pair: ThemeAuditPair;
+  container: HTMLElement;
+  parent: HTMLElement;
+  elements: PaintElement[];
+  foreground: HTMLElement;
+};
+
+function buildSpecimen(pair: ThemeAuditPair): AuditSpecimen {
+  const container = document.createElement("div");
+  container.style.cssText = "position:fixed;left:-10000px;top:0;width:64px;height:64px;contain:strict;pointer-events:none";
+  const { parent, elements } = buildPaintElements(container, pair);
+  return { pair, container, parent, elements, foreground: buildForeground(parent, pair, pair.measure === "outline") };
+}
+
+function measureSpecimen({ pair, parent, elements, foreground }: AuditSpecimen, paintLayers: PixelPainter): ThemeAuditResult {
+  const measuresOutline = pair.measure === "outline";
   const resolvedForeground = resolveForeground(pair, foreground, measuresOutline);
-  const resolvedBackground = resolveBackground(elements, context);
+  const resolvedBackground = resolveBackground(elements, paintLayers);
   const paintsOverChain = !measuresOutline || resolvedForeground.insideOutline;
   const comparisonBackground =
-    resolvedBackground && paintsOverChain ? backdropUnder(foreground, resolvedBackground, context) : resolvedBackground;
+    resolvedBackground && paintsOverChain ? backdropUnder(foreground, resolvedBackground, paintLayers) : resolvedBackground;
   const opacity = opacityAbove(foreground, parent);
-  container.remove();
   if (!resolvedForeground.paint || !resolvedForeground.dependenciesResolve || !comparisonBackground) {
     return unresolvedResult(pair, resolvedForeground.paint, comparisonBackground?.css ?? null);
   }
-  const ratio = minimumContrast(resolvedForeground.paint, opacity, comparisonBackground.pixels, context);
+  const clipped = measuresOutline ? undefined : [...elements.map(({ element }) => element), foreground].findLast(clipsBackgroundToText);
+  const letters = clipped
+    ? clippedLetters(clipped, comparisonBackground.pixels, resolvedForeground.paint, paintLayers).map(rgbCss)
+    : [resolvedForeground.paint];
+  const ratio = Math.min(...letters.map((letter) => minimumContrast(letter, opacity, comparisonBackground.pixels, paintLayers)));
   return {
     ...pair,
     ratio,
@@ -302,11 +344,83 @@ function outlineIndicator(element: HTMLElement, styles: CSSStyleDeclaration): st
   return styles.outlineColor;
 }
 
+/** Focused before its first style, so a part that transitions its outline is read at rest. */
+function auditFocusedSpecimen(mount: HTMLElement, specimen: AuditSpecimen, paintLayers: PixelPainter): ThemeAuditResult {
+  mount.append(specimen.container);
+  specimen.foreground.focus();
+  const result = measureSpecimen(specimen, paintLayers);
+  specimen.container.remove();
+  return result;
+}
+
 export function auditTheme(root: HTMLElement, pairs: readonly ThemeAuditPair[] = THEME_AUDIT_PAIRS): ThemeAuditResult[] {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1;
-  canvas.height = 1;
-  const context = canvas.getContext("2d", { willReadFrequently: true });
-  if (!context) throw new Error("Canvas 2D context unavailable");
-  return pairs.map((pair) => auditTokenPair(root, pair, context));
+  const paintLayers = createPixelPainter();
+  const mount = root === document.documentElement ? document.body : root;
+  const specimens = pairs.map(buildSpecimen);
+
+  // Mounting and reading pair by pair restyles the document once per pair, so every color is read from one mount.
+  const colorSpecimens = specimens.filter(({ pair }) => pair.measure !== "outline");
+  mount.append(...colorSpecimens.map(({ container }) => container));
+  const results = new Map(colorSpecimens.map((specimen) => [specimen.pair, measureSpecimen(specimen, paintLayers)]));
+  for (const { container } of colorSpecimens) container.remove();
+
+  return specimens.map((specimen) => results.get(specimen.pair) ?? auditFocusedSpecimen(mount, specimen, paintLayers));
+}
+
+/** Pairs that read one part on several surfaces share its specimen: only the surface under it has to change. */
+function pairsByAnatomy(pairs: readonly ThemeAuditPair[]): ThemeAuditPair[][] {
+  const groups = new Map<ThemeAuditPair | ThemeAuditAnatomy, ThemeAuditPair[]>();
+  for (const pair of pairs) {
+    const part = pair.backgroundAnatomy ?? pair;
+    const group = groups.get(part);
+    if (group) group.push(pair);
+    else groups.set(part, [pair]);
+  }
+  return [...groups.values()];
+}
+
+function onSurfaceOf(pair: ThemeAuditPair, specimen: AuditSpecimen): AuditSpecimen {
+  if (pair === specimen.pair) return specimen;
+  const [surface, ...part] = specimen.elements;
+  surface.element.style.background = pair.surfacePaint ?? `var(${pair.surface})`;
+  return {
+    ...specimen,
+    pair,
+    elements: [
+      { ...surface, token: pair.surface },
+      ...part.map((painter) => (painter.element === specimen.parent ? { ...painter, token: pair.background } : painter)),
+    ],
+  };
+}
+
+const PARTS_PER_SLICE = 20;
+
+/**
+ * The same color audit, handed back after every slice so that the caller decides when the next one may hold the page.
+ * A slice mounts its own specimens alone: the page lays out everything that is mounted each time it draws.
+ */
+export function* auditThemeInSlices(pairs: readonly ThemeAuditPair[]): Generator<undefined, ThemeAuditResult[], undefined> {
+  const paintLayers = createPixelPainter();
+  const parts = pairsByAnatomy(pairs);
+  const results = new Map<ThemeAuditPair, ThemeAuditResult>();
+  // Outside the body, where no skin runtime decorates the specimens.
+  const mount = document.createElement("div");
+  document.documentElement.append(mount);
+  try {
+    for (let start = 0; start < parts.length; start += PARTS_PER_SLICE) {
+      const slice = parts.slice(start, start + PARTS_PER_SLICE).map((group) => ({ group, specimen: buildSpecimen(group[0]) }));
+      mount.replaceChildren(...slice.map(({ specimen }) => specimen.container));
+      // Every surface of the slice changes before any is read, so the page restyles once per surface and not once per part.
+      const surfaceCount = Math.max(...slice.map(({ group }) => group.length));
+      for (let surface = 0; surface < surfaceCount; surface += 1) {
+        const surfaced = slice.flatMap(({ group, specimen }) => (group[surface] ? [onSurfaceOf(group[surface], specimen)] : []));
+        for (const specimen of surfaced) results.set(specimen.pair, measureSpecimen(specimen, paintLayers));
+      }
+      mount.replaceChildren();
+      yield;
+    }
+    return pairs.flatMap((pair) => results.get(pair) ?? []);
+  } finally {
+    mount.remove();
+  }
 }

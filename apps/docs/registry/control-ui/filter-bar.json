@@ -12,7 +12,9 @@
     "button",
     "combobox",
     "core",
+    "keyboard-focus-ring",
     "live-status",
+    "merge-refs",
     "motion",
     "typography"
   ],

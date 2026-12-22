@@ -55,6 +55,27 @@ test("clicking the only selected line clears the selection", async ({ page }) =>
   await expect(selection(page)).toHaveText("");
 });
 
+test("a click without a pointer, as assistive technology sends it, toggles the line once", async ({ page }) => {
+  await open(page);
+  const line = lineNumber(page, "Unchanged line 2");
+  await line.evaluate((button: HTMLElement) => button.click());
+  await expect(selection(page)).toHaveText("new2-new2");
+  await line.evaluate((button: HTMLElement) => button.click());
+  await expect(selection(page)).toHaveText("");
+});
+
+test("a second finger does not end the drag of the first", async ({ page }) => {
+  await open(page);
+  const start = await center(lineNumber(page, "Unchanged line 1"));
+  const end = await center(lineNumber(page, "Unchanged line 2"));
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent("pointerup", { pointerId: 99 })));
+  await page.mouse.move(end.x, end.y, { steps: 4 });
+  await page.mouse.up();
+  await expect(selection(page)).toHaveText("new1-new2");
+});
+
 test("the keyboard moves, extends and adds through one tab stop", async ({ page }) => {
   await open(page);
   await expect(page.locator('[data-slot="line-button"][tabindex="0"]')).toHaveCount(1);

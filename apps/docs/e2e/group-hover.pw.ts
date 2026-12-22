@@ -39,7 +39,8 @@ for (const positioning of ["anchors", "fallback"]) {
       await right.click();
       await expect(right).toHaveAttribute("data-active", "true");
       await expect(center).not.toHaveAttribute("data-active");
-      await page.keyboard.press("Shift+Tab");
+      await left.focus();
+      await page.keyboard.press("Tab");
       await expect(center).toBeFocused();
       await expectHighlightOn(highlight, center);
       await expect(highlight).toHaveCSS("border-radius", await center.evaluate((node) => getComputedStyle(node).borderRadius));
@@ -63,11 +64,12 @@ for (const positioning of ["anchors", "fallback"]) {
       await expectHighlightOn(highlight, first);
       await expect(highlight).toHaveCSS("border-radius", await first.evaluate((node) => getComputedStyle(node).borderRadius));
       await group.getByRole("button", { name: "Duplicate" }).hover({ force: true });
-      if (positioning === "anchors") await expect(highlight).toBeHidden();
-      else await expect(highlight).toHaveCSS("opacity", "0");
+      await expect
+        .poll(() => highlight.evaluate((node) => node.checkVisibility({ opacityProperty: true, visibilityProperty: true })))
+        .toBe(false);
       await last.hover();
       await expectHighlightOn(highlight, last);
-      await first.click();
+      await first.focus();
       await page.keyboard.press("Tab");
       await expect(last).toBeFocused();
       await expectHighlightOn(highlight, last);
@@ -150,6 +152,7 @@ test("Refined enables fluid sidebar and checkbox navigation without per-instance
   await page.goto("/components/checkbox-group");
   const checkboxes = page.getByRole("group", { name: "Notification channels" });
   await expect(checkboxes).toHaveAttribute("data-track", "hover");
+  await waitForReactHydration(checkboxes);
   await checkboxes.getByText("Critical alerts only", { exact: true }).hover();
   await expectHighlightOn(checkboxes.locator('[data-control-family="track-highlight"]'), checkboxes.locator('label[for="channel-sms"]'));
 });

@@ -17,10 +17,10 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `merge-refs`
 
 ## Exports
 
-- `@/components/control-ui/ui/markdown-heading`: `markdownHeadingAttributes`
 - `@/components/control-ui/ui/typography`: `headingClassName`, `Heading`, `Text`, `TextLink`, types `TypeSize`, `TypeTone`, `TextWeight`, `HeadingLevel`, `HeadingProps`, `TextTag`, `TextProps`, `TextLinkProps`
 
 ## Composition
@@ -109,7 +109,7 @@ export function TypographyTokensExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `typography`
   - `heading`

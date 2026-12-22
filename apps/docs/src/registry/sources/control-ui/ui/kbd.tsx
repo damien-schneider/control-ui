@@ -16,7 +16,7 @@ export function Kbd({ variant = "default", className, ...props }: KbdProps) {
       data-control-family="kbd"
       data-slot="root"
       data-variant={variant}
-      className={cn("inline-flex select-none items-center justify-center", className)}
+      className={cn("cui-kbd inline-flex select-none items-center justify-center", className)}
       {...props}
     />
   );
@@ -30,7 +30,7 @@ export function KbdGroup({ className, ...props }: KbdGroupProps) {
       data-control-ui="kbd"
       data-control-family="kbd"
       data-slot="group"
-      className={cn("inline-flex items-center", className)}
+      className={cn("cui-kbd inline-flex items-center", className)}
       {...props}
     />
   );

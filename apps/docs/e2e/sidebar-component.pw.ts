@@ -1,8 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+/** The docs column is centred, so an odd width starts the preview on a whole pixel, where any engine's pointer can land. */
+const WHOLE_PIXEL_VIEWPORT = { width: 1441, height: 1000 };
+
 for (const side of ["left", "right"] as const) {
   test(`${side} sidebar resizes and restores its width without docs handlers`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.setViewportSize(WHOLE_PIXEL_VIEWPORT);
     await page.goto("/components/sidebar");
     const preview = page.getByRole("group", { name: side === "left" ? "Resizable" : "Right sidebar", exact: true });
     const rail = preview.getByRole("separator", { name: "Resize sidebar", exact: true });

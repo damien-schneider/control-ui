@@ -1,23 +1,23 @@
-@layer components {
-  :where([data-control-family="chat-message"][data-slot="editable"]) {
+@layer components.recipes {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="editable"]) {
     min-inline-size: 0;
     max-inline-size: 100%;
   }
 
-  :where([data-control-family="chat-message"][data-slot="content"][data-editable]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="content"][data-editable]) {
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
     position: relative;
     display: grid;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"] :is([data-slot="edit-value"], [data-slot="edit-sizer"])) {
+  [data-control-family="chat-message"]:where([data-slot="editable"]) :where(:is([data-slot="edit-value"], [data-slot="edit-sizer"])) {
     grid-area: 1 / 1;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     min-inline-size: 0;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"] [data-slot="edit-sizer"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"]) [data-slot="edit-sizer"] {
     visibility: hidden;
     contain: inline-size;
     min-inline-size: 100%;
@@ -27,18 +27,18 @@
     overflow: hidden;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"][data-editing] [data-slot="edit-sizer"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"][data-editing]) [data-slot="edit-sizer"] {
     block-size: auto;
   }
 
   @supports (interpolate-size: allow-keywords) {
-    :where([data-control-family="chat-message"][data-slot="editable"] [data-slot="edit-sizer"]) {
+    :where([data-control-family="chat-message"][data-slot="editable"]) [data-slot="edit-sizer"] {
       interpolate-size: allow-keywords;
       transition: block-size var(--duration-fast) var(--ease-standard);
     }
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"] [data-slot="edit-input"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"]) [data-slot="edit-input"] {
     position: absolute;
     inset: 0;
     box-sizing: border-box;
@@ -60,31 +60,31 @@
     visibility: hidden;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"][data-editing] [data-slot="edit-input"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"][data-editing]) [data-slot="edit-input"] {
     visibility: visible;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"][data-editing] [data-slot="edit-value"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"][data-editing]) [data-slot="edit-value"] {
     visibility: hidden;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"] :is([data-slot="read-actions"], [data-slot="edit-actions"])) {
+  [data-control-family="chat-message"]:where([data-slot="editable"]) :where(:is([data-slot="read-actions"], [data-slot="edit-actions"])) {
     contain: inline-size;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"][data-editing] [data-slot="read-actions"]),
-  :where([data-control-family="chat-message"][data-slot="editable"]:not([data-editing]) [data-slot="edit-actions"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"][data-editing]) [data-slot="read-actions"],
+  :where([data-control-family="chat-message"][data-slot="editable"]:not([data-editing])) [data-slot="edit-actions"] {
     display: none;
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"] [data-slot="edit-error"]) {
+  :where([data-control-family="chat-message"][data-slot="editable"]) [data-slot="edit-error"] {
     display: block;
     margin-block-start: calc(var(--spacing) * 1);
     color: var(--destructive);
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="chat-message"][data-slot="editable"] [data-slot="edit-error"][hidden]) {
+  :where([data-control-family="chat-message"][data-slot="editable"]) [data-slot="edit-error"]:where([hidden]) {
     display: none;
   }
 }

@@ -4,7 +4,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { IntentLink } from "@/app/(features)/client/intent-link";
 import { PreviewFrame } from "@/app/(features)/components/preview-frame";
-import { CatalogGalleryItemPreview } from "@/app/(features)/components/previews";
+import { GalleryItemPreview } from "@/app/(features)/components/previews";
 import type { ComponentItem } from "@/app/(features)/home/home-content";
 import { annotationTagClassName } from "@/app/(features)/home/shared/annotation-tag";
 import type { IntegrationId } from "@/app/(features)/model/types";
@@ -61,7 +61,7 @@ function TilePreview({ item, live, integration }: { item: ComponentItem; live: b
         {live ? (
           <div className={cn("grid size-full place-items-center [zoom:0.8]", item.previewClassName)}>
             <PreviewFrame layout={item.previewLayout}>
-              <CatalogGalleryItemPreview item={item} integration={integration} />
+              <GalleryItemPreview item={item} integration={integration} />
             </PreviewFrame>
           </div>
         ) : (

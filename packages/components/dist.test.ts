@@ -9,6 +9,7 @@ import pkg from "./package.json";
 import { closure, skinFiles } from "./registry-closure";
 
 const { files, dependencies } = closure();
+const readme = readFileSync(path.join(import.meta.dir, "README.md"), "utf8");
 const dist = path.join(import.meta.dir, "dist");
 const read = (name: string) => readFileSync(path.join(dist, name), "utf8");
 const modules = [...files.keys()].filter((name) => /\.tsx?$/.test(name)).map((name) => name.replace(/\.tsx?$/, ""));
@@ -22,8 +23,16 @@ test("every closure module ships with its declaration", () => {
   }
 });
 
-test("client directives survive unbundling", () => {
-  expect(read("ui/accordion.js").startsWith('"use client";')).toBe(true);
+const startsClientModule = (source: string) => /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/.*\n\s*)*"use client"/.test(source);
+
+test("a published module is a client module exactly when its source is", () => {
+  const isClientSource = (name: string) => {
+    const source = files.get(`${name}.tsx`) ?? files.get(`${name}.ts`);
+    return source ? startsClientModule(readFileSync(source, "utf8")) : false;
+  };
+  const clientSources = modules.filter(isClientSource);
+  expect(clientSources.length).toBeGreaterThan(100);
+  expect(modules.filter((name) => startsClientModule(read(`${name}.js`)))).toEqual(clientSources);
 });
 
 test("the docs alias never reaches published output", () => {
@@ -50,13 +59,36 @@ function externalImports(entry: string): Set<string> {
 
 const optionalPeers = Object.keys(pkg.peerDependenciesMeta);
 const optionalPeerImports = (entry: string) =>
-  [...externalImports(entry)].filter((specifier) => optionalPeers.some((peer) => specifier === peer || specifier.startsWith(`${peer}/`)));
+  optionalPeers.filter((peer) => [...externalImports(entry)].some((specifier) => specifier === peer || specifier.startsWith(`${peer}/`)));
 const peerFreeEntries = ["ui/markdown-elements.js", "ui/typography.js", "ui/button.js", "ui/card.js", "ui/field.js", "ui/input.js"];
 
 test("light entries install without any optional peer", () => {
   expect(optionalPeerImports("ui/markdown.js")).toContain("streamdown");
   expect(optionalPeerImports("ui/markdown-components.js")).toContain("@tanstack/react-virtual");
   for (const entry of peerFreeEntries) expect({ entry, peers: optionalPeerImports(entry) }).toEqual({ entry, peers: [] });
+});
+
+const typeOnlyPeers = new Set(["@lezer/common"]);
+const internalModule = /^(?:(?:chat-composer-editor|hooks|knob-contracts|lib|markdown-editor|scripts)\/|email\/markdown-links$)/;
+
+function documentedPeers() {
+  const names = (cell: string) => [...cell.matchAll(/`([^`]+)`/g)].map(([, name = ""]) => name);
+  const table = readme.slice(readme.indexOf("| Entry | Peers |"));
+  const rows = [...table.slice(0, table.indexOf("\n\n")).matchAll(/^\| (`.+) \| (`.+) \|$/gm)];
+  return new Map(
+    rows.flatMap(([, entries = "", peers = ""]) =>
+      names(entries).map((entry) => [entry, names(peers).filter((peer) => !typeOnlyPeers.has(peer))] as const),
+    ),
+  );
+}
+
+test("the README names the exact optional peers of every entry that needs one", () => {
+  const documented = documentedPeers();
+  const entries = new Set([...modules.filter((name) => !internalModule.test(name)), ...documented.keys()]);
+  const required = [...entries]
+    .map((entry) => [entry, optionalPeerImports(`${entry}.js`)] as const)
+    .filter(([, peers]) => peers.length > 0);
+  expect(Object.fromEntries(documented)).toEqual(Object.fromEntries(required));
 });
 
 test("the package works without a skin config or preset stylesheet", () => {
@@ -72,6 +104,8 @@ test("the refined skin ships as an opt-in entry, byte-identical to its pack", as
     if (name.endsWith(".css")) expect(read(name)).toBe(readFileSync(source, "utf8"));
   }
   expect(read("styles/index.css")).not.toInclude("skins/");
+  const documentedEntries = [...readme.matchAll(/"@ctrl-ui\/react\/((?:styles\/)?skins\/[^"]+)"/g)].map(([, entry = ""]) => entry).sort();
+  expect(documentedEntries).toEqual([...skinFiles().keys()].map((name) => name.replace(/\.tsx$/, "")).sort());
 });
 
 test("the stylesheet entry imports every shipped stylesheet, theme first, without a skin", () => {

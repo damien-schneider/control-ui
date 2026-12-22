@@ -9,7 +9,7 @@ import { Text } from "@/components/control-ui/ui/typography";
 
 function Pane({ label, hint }: { label: string; hint?: string }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
+    <div className="flex h-full flex-col items-center justify-center gap-1 px-3 text-center">
       <Text weight="medium">{label}</Text>
       {hint ? (
         <Text size="caption" tone="muted">

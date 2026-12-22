@@ -80,7 +80,7 @@ function LadderRung({ rung }: { rung: Rung }) {
       className="grid min-w-0 gap-3.5 border-t py-5.5 @4xl/home:grid-cols-[10.625rem_minmax(0,1fr)] @4xl/home:gap-0 @4xl/home:pb-6"
     >
       <div className="flex min-w-0 items-baseline gap-2.5 @4xl/home:items-start">
-        <span className="home-agent-workspace-rung-badge inline-flex size-4.5 shrink-0 items-center justify-center self-center rounded-sm bg-info text-white transition-shadow duration-(--duration-fast) ease-(--ease-standard) @4xl/home:self-start">
+        <span className="home-agent-workspace-rung-badge inline-flex size-4.5 shrink-0 items-center justify-center self-center rounded-sm bg-info-text text-background transition-shadow duration-(--duration-fast) ease-(--ease-standard) @4xl/home:self-start">
           <Text size="caption" weight="bold" mono>
             {rung.level}
           </Text>

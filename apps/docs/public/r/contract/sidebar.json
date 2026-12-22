@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "sidebar",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "sidebar"
   ],
@@ -416,13 +416,13 @@
     },
     {
       "name": "--cui-sidebar-menu-button-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-normal)"
     },
     {
       "name": "--cui-sidebar-menu-button-active-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
@@ -434,13 +434,13 @@
     },
     {
       "name": "--cui-sidebar-group-label-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
     {
       "name": "--cui-sidebar-group-label-letter-spacing",
-      "syntax": "<length>",
+      "syntax": "<length> | normal",
       "initialValue": "0px",
       "defaultValue": "0em"
     },
@@ -514,12 +514,6 @@
       },
       "container": {
         "family": "sidebar",
-        "registryItems": [
-          "sidebar"
-        ],
-        "states": []
-      },
-      "content": {
         "registryItems": [
           "sidebar"
         ],
@@ -903,14 +897,9 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-sidebar-menu-badge-background",
-    "--cui-sidebar-menu-badge-foreground",
-    "--cui-sidebar-menu-button-hover-background",
-    "--cui-sidebar-menu-button-hover-foreground",
-    "--cui-sidebar-nav-background",
-    "--cui-sidebar-nav-foreground",
-    "--cui-sidebar-nav-item-active-background",
-    "--cui-sidebar-nav-item-active-foreground",
+    "--cui-sidebar-inner-background",
+    "--cui-sidebar-menu-button-track-active-foreground",
+    "--cui-sidebar-rail-divider-background",
     "--cui-sidebar-skip-link-background",
     "--cui-sidebar-skip-link-foreground"
   ],

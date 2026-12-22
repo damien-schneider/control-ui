@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { blockEntries, templateKinds } from "@/app/(features)/catalog/blocks";
+import { blockEntries } from "@/app/(features)/catalog/blocks";
 import { catalogCategories, categoriesWithEntries } from "@/app/(features)/catalog/categories";
 import { componentEntries } from "@/app/(features)/catalog/components";
 import { kitEntries } from "@/app/(features)/catalog/kits";
 import { docsPageManifest } from "@/app/(features)/catalog/pages";
+import { templateKinds } from "@/app/(features)/catalog/template-kinds";
 import { pageLinks } from "@/app/(features)/client/page-links";
 import { sidebarPaneForActivePage } from "@/app/(features)/sidebar/nav-items";
 import { componentGalleryGroups, kitGalleryGroups, templateGalleryGroups } from "./catalog-gallery";

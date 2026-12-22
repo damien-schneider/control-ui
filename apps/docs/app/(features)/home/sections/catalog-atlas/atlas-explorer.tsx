@@ -2,7 +2,8 @@
 
 import { lazy, Suspense, useState } from "react";
 import { IntentLink } from "@/app/(features)/client/intent-link";
-import { type ComponentCategory, capitalize, countWord } from "@/app/(features)/home/home-content";
+import { capitalize, countWord } from "@/app/(features)/home/count-words";
+import type { ComponentCategory } from "@/app/(features)/home/home-content";
 import { annotationTagClassName } from "@/app/(features)/home/shared/annotation-tag";
 import { MountWhenNear } from "@/app/(features)/home/shared/mount-when-near";
 import { cn } from "@/components/control-ui/lib/cn";

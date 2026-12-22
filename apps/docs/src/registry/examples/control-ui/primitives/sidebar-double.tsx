@@ -234,7 +234,7 @@ function LayerSelect<Value extends string>({
 }) {
   const id = useId();
   return (
-    <>
+    <div className="flex items-center gap-2">
       <Label htmlFor={id} className="shrink-0">
         {label}
       </Label>
@@ -253,7 +253,7 @@ function LayerSelect<Value extends string>({
           </option>
         ))}
       </NativeSelect>
-    </>
+    </div>
   );
 }
 
@@ -286,7 +286,7 @@ function DoubleSidebarExample({
   return (
     <fieldset aria-label={label} className="w-full min-w-0">
       {controls ? (
-        <div className="mb-3 flex flex-wrap items-center justify-end gap-2">
+        <div className="mb-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <LayerSelect label="Layout" value={variant} options={layouts} onChange={setVariant} />
           <LayerSelect label="Rail layer" value={railLayer} options={railLayers} onChange={setRailLayer} />
           <LayerSelect label="Panel layer" value={panelLayer} options={panelLayers} onChange={setPanelLayer} />

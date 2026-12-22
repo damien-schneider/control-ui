@@ -24,12 +24,12 @@ function slidesTo(item: Locator) {
   return item.evaluate(async (node) => {
     const thumb = node.parentElement?.querySelector('[data-control-family="track-highlight"]');
     if (!(thumb instanceof HTMLElement && node instanceof HTMLElement)) return { animated: false, landed: false };
-    node.click();
     let animated = false;
-    for (let frame = 0; frame < 20; frame++) {
-      await new Promise(requestAnimationFrame);
-      animated ||= thumb.getAnimations().length > 0;
-    }
+    thumb.addEventListener("transitionrun", () => {
+      animated = true;
+    });
+    node.click();
+    for (let frame = 0; frame < 20; frame++) await new Promise(requestAnimationFrame);
     const thumbBox = thumb.getBoundingClientRect();
     const itemBox = node.getBoundingClientRect();
     return { animated, landed: Math.abs(thumbBox.left - itemBox.left) < 1 && Math.abs(thumbBox.width - itemBox.width) < 1 };

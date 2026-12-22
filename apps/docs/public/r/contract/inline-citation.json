@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "inline-citation",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "inline-citation"
   ],
@@ -71,6 +71,12 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--muted)"
+    },
+    {
+      "name": "--cui-inline-citation-favicon-gap",
+      "syntax": "<length-percentage>",
+      "initialValue": "0px",
+      "defaultValue": "calc(var(--spacing) * -1)"
     },
     {
       "name": "--cui-inline-citation-favicon-radius",
@@ -245,10 +251,7 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-inline-citation-navigation-background",
-    "--cui-inline-citation-quote-background",
-    "--cui-inline-citation-trigger-hover-background",
-    "--cui-inline-citation-trigger-hover-foreground"
+    "--cui-inline-citation-quote-background"
   ],
   "contrast": "/r/contract/inline-citation.contrast.json"
 }

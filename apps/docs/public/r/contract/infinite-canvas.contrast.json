@@ -5,11 +5,42 @@
     [
       {
         "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
         }
       },
       {
@@ -17,6 +48,7 @@
           "data-chrome": "embedded",
           "data-control-family": "infinite-canvas",
           "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
           "data-slot": "root",
           "role": "application",
           "tabindex": "0"
@@ -26,11 +58,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -38,6 +69,7 @@
           "data-chrome": "standalone",
           "data-control-family": "infinite-canvas",
           "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
           "data-slot": "root",
           "role": "application",
           "tabindex": "0"
@@ -47,11 +79,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -69,6 +100,7 @@
           "data-chrome": "embedded",
           "data-control-family": "infinite-canvas",
           "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
           "data-slot": "root",
           "role": "application",
           "tabindex": "0"
@@ -98,6 +130,14 @@
         "fill": "--cui-infinite-canvas-background"
       },
       "anatomy": 2,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-infinite-canvas-background"
+      },
+      "anatomy": 3,
       "rendersText": true,
       "state": false
     }

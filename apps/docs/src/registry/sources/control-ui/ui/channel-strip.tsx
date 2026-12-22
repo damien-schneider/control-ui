@@ -25,7 +25,7 @@ export type ChannelStripValueProps = ChannelStripPartProps;
 
 export type ChannelStripControlsProps = ChannelStripPartProps;
 
-type ChannelStripTitleRegistry = { id: string; register: () => () => void };
+type ChannelStripTitleRegistry = { defaultId: string; register: (id: string) => () => void };
 
 const ChannelStripTitleContext = createContext<ChannelStripTitleRegistry | null>(null);
 
@@ -41,20 +41,20 @@ export function Mixer({ className, ...props }: MixerProps) {
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="mixer"
-      className={className}
+      className={cn("cui-channel-strip", className)}
       {...props}
     />
   );
 }
 
 export function ChannelStrip({ variant = "default", className, "aria-label": ariaLabel, ...props }: ChannelStripProps) {
-  const titleId = useId();
-  const [titleCount, setTitleCount] = useState(0);
+  const defaultTitleId = useId();
+  const [titleId, setTitleId] = useState<string>();
   const [titleRegistry] = useState<ChannelStripTitleRegistry>(() => ({
-    id: titleId,
-    register: () => {
-      setTitleCount((count) => count + 1);
-      return () => setTitleCount((count) => count - 1);
+    defaultId: defaultTitleId,
+    register: (id) => {
+      setTitleId(id);
+      return () => setTitleId((current) => (current === id ? undefined : current));
     },
   }));
   // the server cannot see a title nested in the header, so it references one; the client drops the reference when none mounted
@@ -63,19 +63,19 @@ export function ChannelStrip({ variant = "default", className, "aria-label": ari
     () => true,
     () => false,
   );
-  const titled = titleCount > 0 || !hydrated;
+  const labelledBy = hydrated ? titleId : defaultTitleId;
   return (
     <ChannelStripTitleContext value={titleRegistry}>
       {/* biome-ignore lint/a11y/useSemanticElements: a channel strip is a labelled group of controls, not a fieldset form group. */}
       <div
         role="group"
         aria-label={ariaLabel}
-        aria-labelledby={ariaLabel === undefined && titled ? titleId : undefined}
+        aria-labelledby={ariaLabel === undefined ? labelledBy : undefined}
         data-control-ui="channel-strip"
         data-control-family="channel-strip"
         data-slot="root"
         data-variant={variant}
-        className={cn("min-w-0", className)}
+        className={cn("cui-channel-strip min-w-0", className)}
         {...props}
       />
     </ChannelStripTitleContext>
@@ -88,7 +88,7 @@ export function ChannelStripHeader({ className, ...props }: ChannelStripHeaderPr
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="header"
-      className={cn("flex min-w-0 items-center", className)}
+      className={cn("cui-channel-strip flex min-w-0 items-center", className)}
       {...props}
     />
   );
@@ -97,15 +97,16 @@ export function ChannelStripHeader({ className, ...props }: ChannelStripHeaderPr
 export function ChannelStripTitle({ className, id, ...props }: ChannelStripTitleProps) {
   const registry = use(ChannelStripTitleContext);
   const register = registry?.register;
-  useLayoutEffect(() => register?.(), [register]);
+  const titleId = id ?? registry?.defaultId;
+  useLayoutEffect(() => (titleId === undefined ? undefined : register?.(titleId)), [register, titleId]);
   return (
     <span
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="title"
-      className={cn("min-w-0 flex-1 truncate", className)}
+      className={cn("cui-channel-strip min-w-0 flex-1 truncate", className)}
       {...props}
-      id={registry?.id ?? id}
+      id={titleId}
     />
   );
 }
@@ -116,7 +117,7 @@ export function ChannelStripActions({ className, ...props }: ChannelStripActions
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="actions"
-      className={cn("flex shrink-0 items-center", className)}
+      className={cn("cui-channel-strip flex shrink-0 items-center", className)}
       {...props}
     />
   );
@@ -128,7 +129,7 @@ export function ChannelStripBody({ className, ...props }: ChannelStripBodyProps)
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="body"
-      className={cn("flex items-stretch justify-center", className)}
+      className={cn("cui-channel-strip flex items-stretch justify-center", className)}
       {...props}
     />
   );
@@ -140,7 +141,7 @@ export function ChannelStripValue({ className, ...props }: ChannelStripValueProp
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="value"
-      className={cn("tabular-nums", className)}
+      className={cn("cui-channel-strip tabular-nums", className)}
       {...props}
     />
   );
@@ -152,7 +153,7 @@ export function ChannelStripControls({ className, ...props }: ChannelStripContro
       data-control-ui="channel-strip"
       data-control-family="channel-strip"
       data-slot="controls"
-      className={cn("flex flex-wrap content-start items-center justify-center", className)}
+      className={cn("cui-channel-strip flex flex-wrap content-start items-center justify-center", className)}
       {...props}
     />
   );

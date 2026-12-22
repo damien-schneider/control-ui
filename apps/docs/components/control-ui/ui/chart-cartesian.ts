@@ -42,7 +42,9 @@ import {
   type ChartXValue,
   chartFormatters,
   chartSeriesRows,
+  chartXKey,
   chartXScale,
+  isChartXValue,
   type ResolvedChartSeries,
   resolveChartSeries,
 } from "@/components/control-ui/ui/chart-series";
@@ -144,7 +146,9 @@ export function areaChart<TDatum>(options: AreaChartOptions<TDatum>) {
     }
     const seriesRows = rows.filter((row) => row.seriesKey === entry.key);
     return [
-      decorative(chartPart(areaY(seriesRows, { id: `area-${entry.key}`, key: "id", x: "x", y: "value", fill, curve }), ...areaParts)),
+      decorative(
+        chartPart(areaY(seriesRows, { id: `area-${entry.key}`, key: "id", x: "x", y1: 0, y2: "value", fill, curve }), ...areaParts),
+      ),
       decorative(chartPart(lineY(seriesRows, { ...line, y: "value" }), "line")),
     ];
   });
@@ -281,8 +285,10 @@ export type ScatterChartOptions<TDatum> = {
   colors?: Partial<Record<string, ChartColor>>;
   xLabel?: string;
   yLabel?: string;
+  sizeLabel?: string;
   formatX?: (value: number) => string;
   formatValue?: (value: number) => string;
+  formatSize?: (value: number) => string;
   locale?: Intl.LocalesArgument;
   xScale?: Partial<ChartPositionScaleOptions>;
   yScale?: Partial<ChartPositionScaleOptions>;
@@ -302,8 +308,7 @@ function scatterRows<TDatum>(options: ScatterChartOptions<TDatum>): ScatterRow[]
     if (x === undefined || y === undefined) return [];
     const size = options.size === undefined ? 0 : (finiteNumber(datum[options.size]) ?? 0);
     const groupValue: unknown = options.group ? datum[options.group] : "";
-    const groupName = groupValue instanceof Date ? groupValue.toISOString() : String(groupValue ?? "");
-    return { id: String(index), x, y, size, group: groupName };
+    return { id: String(index), x, y, size, group: isChartXValue(groupValue) ? chartXKey(groupValue) : "" };
   });
 }
 
@@ -317,6 +322,7 @@ export function scatterChart<TDatum>(options: ScatterChartOptions<TDatum>) {
   const xLabel = options.xLabel ?? options.x;
   const yLabel = options.yLabel ?? options.y;
   const sizeKey = options.size;
+  const formatSize = options.formatSize ?? formatValue;
   const radius = sizeKey ? (row: ScatterRow) => 3 + 11 * Math.sqrt(Math.max(0, row.size) / maxSize) : 4;
   const dots = groups.map((groupName, groupIndex) => {
     const color = chartColor(options.colors?.[groupName] ?? chartSeriesColor(groupIndex));
@@ -359,7 +365,7 @@ export function scatterChart<TDatum>(options: ScatterChartOptions<TDatum>) {
           rows: [
             { label: xLabel, value: formatX(point.x), color },
             { label: yLabel, value: formatValue(point.y), color },
-            ...(sizeKey ? [{ label: sizeKey, value: formatValue(point.size), color }] : []),
+            ...(sizeKey ? [{ label: options.sizeLabel ?? sizeKey, value: formatSize(point.size), color }] : []),
           ],
         };
       },

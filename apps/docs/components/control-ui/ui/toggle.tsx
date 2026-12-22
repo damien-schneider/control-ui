@@ -6,6 +6,8 @@ import { type ComponentProps, useContext } from "react";
 import type { ControlledMultiChoice, HoverIndicator, SelectionIndicator } from "@/components/control-ui/control-props";
 import { TrackHighlight } from "@/components/control-ui/extensions/track-highlight";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { type SkinIconProps, skinAdornment } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
 
@@ -31,6 +33,7 @@ export type ToggleGroupProps<TValue extends string = string> = Omit<ComponentPro
   ControlledMultiChoice<TValue> & {
     multiple?: boolean;
     disabled?: boolean;
+    loopFocus?: boolean;
     orientation?: "horizontal" | "vertical";
     indicator?: ToggleGroupIndicator;
   };
@@ -93,13 +96,23 @@ export function Toggle({
             data-icon-only={iconOnly ? "true" : undefined}
             data-shape={shape}
             data-layout={layout}
-            className={cn(buttonStructureClasses, renderProps.className, className)}
+            className={cn("cui-button", buttonStructureClasses, renderProps.className, className)}
           >
             {layer}
-            <span data-control-ui="toggle" data-control-family="button" data-slot="content" className={buttonContentClasses}>
+            <span
+              data-control-ui="toggle"
+              data-control-family="button"
+              data-slot="content"
+              className={cn("cui-button", buttonContentClasses)}
+            >
               {showCheck ? (
-                <span data-control-ui="toggle" data-slot="check" className="flex size-3.5 shrink-0 items-center justify-center">
-                  {isActive ? <CheckGlyph className="size-3" aria-hidden="true" /> : null}
+                <span
+                  data-control-ui="toggle"
+                  data-control-family="button"
+                  data-slot="check"
+                  className="cui-button flex shrink-0 items-center justify-center"
+                >
+                  {isActive ? <CheckGlyph aria-hidden="true" /> : null}
                 </span>
               ) : null}
               {renderProps.children}
@@ -120,9 +133,11 @@ export function ToggleGroup<TValue extends string = string>({
   multiple = false,
   indicator,
   children,
+  ref,
   ...props
 }: ToggleGroupProps<TValue>) {
   const skin = useSkin();
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const requestedIndicator = indicator ?? skin.indicators?.["toggle-group"] ?? "none";
   const resolvedIndicator = multiple && requestedIndicator === "slide" ? "none" : requestedIndicator;
   const tracksHover = resolvedIndicator === "hover";
@@ -130,6 +145,7 @@ export function ToggleGroup<TValue extends string = string>({
   return (
     <ButtonTrackContext value={tracksHover}>
       <ToggleGroupPrimitive
+        ref={groupRef}
         data-control-ui="toggle"
         data-control-family="button"
         data-slot="group"
@@ -138,6 +154,7 @@ export function ToggleGroup<TValue extends string = string>({
         orientation={orientation}
         multiple={multiple}
         className={cn(
+          "cui-button",
           buttonTrackStructureClasses,
           "inline-flex items-center",
           orientation === "vertical" && "flex-col",

@@ -23,7 +23,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `button`
 - `core`
-- `dialog`
+- `popup-parts`
 - `spinner`
 
 ## Exports
@@ -93,7 +93,7 @@ export function PrimitiveToastExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `toast`
   - `content`: `data-behind`, `data-expanded`, `data-popup-kind` (`toast`)
@@ -101,7 +101,7 @@ Scopes, their parts, and the state attributes each part carries. Selector patter
   - `indicator`: `data-popup-kind` (`toast`)
   - `root`: `data-ending-style`, `data-expanded`, `data-limited`, `data-popup-kind` (`toast`), `data-starting-style`, `data-swipe-direction` (`down` | `left` | `right` | `up`), `data-swiping`, `data-type`
   - `title`: `data-popup-kind` (`toast`), `data-type`
-  - `viewport`: `data-expanded`, `data-popup-kind` (`toast`)
+  - `viewport`: `data-align` (any value), `data-expanded`, `data-popup-kind` (`toast`), `data-side` (any value)
 
 ## Knobs
 
@@ -117,6 +117,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

@@ -1,4 +1,5 @@
-import type { Page } from "@playwright/test";
+import type { JSHandle, Page } from "@playwright/test";
+import { colorsIn, type GradientLine, type ImagePaint, imagePaint } from "./css-paint-values";
 
 /**
  * Page text an open portalled surface paints over is hidden from the reader, so only the surface itself is
@@ -18,7 +19,8 @@ async function markContentUnderSurfaces(page: Page) {
       const box = element.getBoundingClientRect();
       if (!overlaps(box)) continue;
       element.setAttribute("data-under-surface", "");
-      if (inside(box)) element.style.visibility = "hidden";
+      // Hiding the focused trigger would take its focus, and close the surface that focus holds open.
+      if (inside(box) && !element.contains(document.activeElement)) element.style.visibility = "hidden";
     }
   });
 }
@@ -81,12 +83,57 @@ async function unclipCroppedContent(page: Page) {
   });
 }
 
+/** A pseudo-element can draw small marks around the content, such as rig's corner ticks, and leave the text's own background alone. */
+async function hideSmallMarks(page: Page) {
+  await page.evaluate(() => {
+    const SMALL_MARK_PX = 16;
+    const isSmallMark = ({ content, backgroundColor, backgroundImage, backgroundRepeat, backgroundSize }: CSSStyleDeclaration) =>
+      content !== "none" &&
+      backgroundColor === "rgba(0, 0, 0, 0)" &&
+      backgroundImage !== "none" &&
+      backgroundRepeat.split(", ").every((repeat) => repeat === "no-repeat") &&
+      backgroundSize.split(/,? /).every((length) => length.endsWith("px") && Number.parseFloat(length) <= SMALL_MARK_PX);
+
+    for (const host of document.querySelectorAll<HTMLElement>("*")) {
+      const marks = ["before", "after"].filter((name) => isSmallMark(getComputedStyle(host, `::${name}`)));
+      if (marks.length > 0) host.setAttribute("data-hidden-marks", marks.join(" "));
+    }
+  });
+}
+
+/** A part can paint its fill on a pseudo-element behind its content, such as the sidebar's blurred panel. */
+async function moveBackdropsOntoTheirHosts(page: Page) {
+  await page.evaluate(() => {
+    const isUnpainted = (style: CSSStyleDeclaration) => style.backgroundColor === "rgba(0, 0, 0, 0)" && style.backgroundImage === "none";
+    const isBackdrop = (style: CSSStyleDeclaration) =>
+      style.content !== "none" && style.position === "absolute" && Number(style.zIndex) < 0 && !isUnpainted(style);
+
+    for (const host of document.querySelectorAll<HTMLElement>("*")) {
+      const pseudo = ["before", "after"].find((name) => isBackdrop(getComputedStyle(host, `::${name}`)));
+      if (!pseudo || !isUnpainted(getComputedStyle(host))) continue;
+      const { backgroundColor, backgroundImage } = getComputedStyle(host, `::${pseudo}`);
+      host.style.backgroundColor = backgroundColor;
+      host.style.backgroundImage = backgroundImage;
+      host.setAttribute("data-moved-backdrop", pseudo);
+    }
+    const hidden = document.createElement("style");
+    hidden.setAttribute("data-hides-read-pseudo-elements", "");
+    hidden.textContent = ["before", "after"]
+      .map((name) => `:is([data-moved-backdrop="${name}"], [data-hidden-marks~="${name}"])::${name} { content: none !important }`)
+      .join("\n");
+    document.head.append(hidden);
+  });
+}
+
 /**
- * axe rates only text whose background it can resolve, so four shapes are neutralised first: a gradient,
- * which it refuses outright, is replaced by the opaque composite of its worst-reading position; a stretched
+ * axe rates only text whose background it can resolve, so seven shapes are neutralised first: a gradient,
+ * which it refuses outright, is replaced by the opaque composite of its worst-reading spot under the text; a text shadow,
+ * which it refuses once it is layered, joins that composite wherever it reads worse than the fill; a stretched
  * link, which paints nothing yet hides everything under it, steps out of the way; a cropped preview, whose
  * off-window rect still counts as an overlap, is let out of its window; and a color Chrome serialises with an
- * exponent, which axe's parser rejects, is respelled in rgb. The composite lands on the text element, or on
+ * exponent, which axe's parser rejects, is respelled in rgb; and a backdrop painted by a pseudo-element, which
+ * axe never reads, moves onto the part that owns it, unless it draws
+ * only small marks, which step out of the way. The composite lands on the text element, or on
  * the nearest ancestor that encloses its glyphs when `leading-none` lets them spill past its box, because axe
  * refuses a background that leaves part of the text uncovered.
  */
@@ -94,7 +141,36 @@ export async function makePaintMeasurable(page: Page) {
   await hideEmptyOverlays(page);
   await unclipCroppedContent(page);
   await markContentUnderSurfaces(page);
-  await page.evaluate(() => {
+  await hideSmallMarks(page);
+  await moveBackdropsOntoTheirHosts(page);
+  const paintSources = await page.evaluateHandle(() => {
+    const sources = new Map<Element, { image: string; shadow: string }>();
+    for (const element of document.querySelectorAll("*")) {
+      const style = getComputedStyle(element);
+      sources.set(element, { image: style.backgroundImage, shadow: style.textShadow });
+    }
+    return sources;
+  });
+  const used = await paintSources.evaluate((sources) => ({
+    images: [...new Set([...sources.values()].map(({ image }) => image))],
+    shadows: [...new Set([...sources.values()].map(({ shadow }) => shadow))],
+  }));
+  await flattenPaint(page, {
+    paintSources,
+    images: Object.fromEntries(used.images.map((image) => [image, imagePaint(image)])),
+    shadows: Object.fromEntries(used.shadows.map((shadow) => [shadow, colorsIn(shadow)])),
+  });
+  await paintSources.dispose();
+}
+
+type NamedPaint = {
+  paintSources: JSHandle<Map<Element, { image: string; shadow: string }>>;
+  images: Record<string, ImagePaint>;
+  shadows: Record<string, string[]>;
+};
+
+async function flattenPaint(page: Page, named: NamedPaint) {
+  await page.evaluate(({ paintSources, images, shadows: namedShadows }) => {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d", { willReadFrequently: true });
     if (!context) throw new Error("no 2d context to resolve colors with");
@@ -122,38 +198,6 @@ export async function makePaintMeasurable(page: Page) {
     const opaque = ([red, green, blue]: Pixel) => `rgb(${red} ${green} ${blue})`;
     const css = ([red, green, blue, alpha]: Pixel) => `rgb(${red} ${green} ${blue} / ${alpha / 255})`;
 
-    const closingParenthesis = (source: string, open: number) => {
-      let depth = 0;
-      for (let index = open; index < source.length; index += 1) {
-        if (source[index] === "(") depth += 1;
-        if (source[index] !== ")") continue;
-        depth -= 1;
-        if (depth === 0) return index + 1;
-      }
-      return -1;
-    };
-
-    const COLOR_FUNCTIONS = new Set(["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "color", "color-mix"]);
-    const functionCallAt = (source: string, cursor: number) => {
-      const offset = source.slice(cursor).search(/[a-z][a-z0-9-]*\(/i);
-      if (offset < 0) return null;
-      const start = cursor + offset;
-      const open = source.indexOf("(", start);
-      const close = closingParenthesis(source, open);
-      if (close < 0) return null;
-      if (!COLOR_FUNCTIONS.has(source.slice(start, open).toLowerCase())) return { color: null, cursor: open + 1 };
-      return { color: source.slice(start, close), cursor: close };
-    };
-
-    const gradientStops = (image: string) => {
-      if (image === "none" || image.includes("url(")) return [];
-      const stops: Pixel[] = [];
-      for (let call = functionCallAt(image, 0); call; call = functionCallAt(image, call.cursor)) {
-        if (call.color) stops.push(pixel(call.color));
-      }
-      return stops;
-    };
-
     // CSS interpolates gradients with alpha premultiplied, so a fade to transparent keeps its hue instead of sliding to black.
     const premultiplied = ([red, green, blue, alpha]: Pixel): Pixel => [
       (red * alpha) / 255,
@@ -166,17 +210,53 @@ export async function makePaintMeasurable(page: Page) {
         ? [0, 0, 0, 0]
         : [Math.round((red * 255) / alpha), Math.round((green * 255) / alpha), Math.round((blue * 255) / alpha), alpha];
 
-    const stopAt = (stops: Pixel[], position: number): Pixel => {
-      const span = (stops.length - 1) * position;
-      const index = Math.min(Math.floor(span), stops.length - 2);
-      const progress = span - index;
-      const from = premultiplied(stops[index]);
-      const to = premultiplied(stops[index + 1]);
-      const mix = (band: number, other: number) => band + (other - band) * progress;
+    const mixed = (one: Pixel, other: Pixel, progress: number): Pixel => {
+      const [from, to] = [premultiplied(one), premultiplied(other)];
+      const mix = (band: number, end: number) => band + (end - band) * progress;
       return straight([mix(from[0], to[0]), mix(from[1], to[1]), mix(from[2], to[2]), mix(from[3], to[3])]);
     };
 
-    type Layer = { node: HTMLElement; color: string; stops: Pixel[] };
+    const stopAt = (stops: Pixel[], position: number): Pixel => {
+      const span = (stops.length - 1) * position;
+      const index = Math.min(Math.floor(span), stops.length - 2);
+      return mixed(stops[index], stops[index + 1], span - index);
+    };
+
+    type Point = { x: number; y: number };
+    type PlacedGradient = { stops: { color: Pixel; at: number }[]; progressAt: (point: Point) => number };
+
+    const placedGradient = (node: HTMLElement, { angle, stops }: GradientLine): PlacedGradient => {
+      const radians = (angle * Math.PI) / 180;
+      const [across, down] = [Math.sin(radians), -Math.cos(radians)];
+      const box = node.getBoundingClientRect();
+      const length = Math.max(Math.abs(box.width * across) + Math.abs(box.height * down), 1);
+      const progressAt = ({ x, y }: Point) =>
+        0.5 + ((x - box.left - box.width / 2) * across + (y - box.top - box.height / 2) * down) / length;
+      return { stops: stops.map(({ color, at }) => ({ color: pixel(color), at })), progressAt };
+    };
+
+    const placedColor = ({ stops, progressAt }: PlacedGradient, point: Point) => {
+      const progress = progressAt(point);
+      const next = stops.findIndex(({ at }) => at >= progress);
+      if (next === -1) return stops[stops.length - 1].color;
+      if (next === 0) return stops[0].color;
+      const [from, to] = [stops[next - 1], stops[next]];
+      return mixed(from.color, to.color, (progress - from.at) / (to.at - from.at));
+    };
+
+    type Layer = { node: HTMLElement; color: string; stops: Pixel[]; placed: PlacedGradient | null };
+
+    const layerOf = (node: HTMLElement): Layer => {
+      const style = getComputedStyle(node);
+      const paint = images[paintSources.get(node)?.image ?? "none"];
+      const line = style.backgroundSize === "auto" ? paint?.line : null;
+      return {
+        node,
+        color: style.backgroundColor,
+        stops: paint?.colors.map((color) => pixel(color)) ?? [],
+        placed: line ? placedGradient(node, line) : null,
+      };
+    };
 
     const contains = (box: DOMRect, x: number, y: number) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
 
@@ -185,9 +265,9 @@ export async function makePaintMeasurable(page: Page) {
       if (!(child instanceof HTMLElement) || child.textContent?.trim()) return [];
       const style = getComputedStyle(child);
       if (style.position !== "absolute" || style.visibility === "hidden") return [];
-      const stops = gradientStops(style.backgroundImage);
-      if (stops.length === 0 && pixel(style.backgroundColor)[3] === 0) return [];
-      return [{ box: child.getBoundingClientRect(), layer: { node: child, color: style.backgroundColor, stops } }];
+      const layer = layerOf(child);
+      if (layer.stops.length === 0 && pixel(layer.color)[3] === 0) return [];
+      return [{ box: child.getBoundingClientRect(), layer }];
     };
     const paintingChildren = new Map<HTMLElement, { box: DOMRect; layer: Layer }[]>();
     const positionedBackdrops = (node: HTMLElement, chain: Element | null, x: number, y: number) => {
@@ -203,68 +283,120 @@ export async function makePaintMeasurable(page: Page) {
       const [x, y] = [box.left + box.width / 2, box.top + box.height / 2];
       let chain: Element | null = null;
       for (let node: HTMLElement | null = element; node; chain = node, node = node.parentElement) {
-        const style = getComputedStyle(node);
-        layers.push(...positionedBackdrops(node, chain, x, y));
-        layers.push({ node, color: style.backgroundColor, stops: gradientStops(style.backgroundImage) });
-        if (pixel(style.backgroundColor)[3] === 255) return layers;
+        const layer = layerOf(node);
+        layers.push(...positionedBackdrops(node, chain, x, y), layer);
+        if (pixel(layer.color)[3] === 255) return layers;
       }
       return null;
     };
 
-    const backdropAt = (layers: Layer[], position: number) => {
+    type Spot = { point: Point; position: number; shadows: Pixel[] };
+
+    const layerPaint = (layer: Layer, { point, position }: Spot) => {
+      if (layer.placed) return placedColor(layer.placed, point);
+      return layer.stops.length > 1 ? stopAt(layer.stops, position) : layer.stops[0];
+    };
+
+    const backdropAt = (layers: Layer[], spot: Spot) => {
       const paints: string[] = [];
       for (const layer of [...layers].reverse()) {
         paints.push(layer.color);
-        if (layer.stops.length > 1) paints.push(css(stopAt(layer.stops, position)));
-        else if (layer.stops.length === 1) paints.push(css(layer.stops[0]));
+        if (layer.stops.length > 0) paints.push(css(layerPaint(layer, spot)));
       }
-      return pixel(...paints);
+      return spot.shadows.reduce((under, shadow) => pixel(opaque(under), css(shadow)), pixel(...paints));
+    };
+
+    const glyphBoxes = (element: HTMLElement) => {
+      const range = document.createRange();
+      return [...element.childNodes].flatMap((child) => {
+        if (child.nodeType !== Node.TEXT_NODE) return [];
+        range.selectNodeContents(child);
+        return [...range.getClientRects()];
+      });
     };
 
     const SAMPLE_POSITIONS = [0, 0.25, 0.5, 0.75, 1];
+    const samplePoints = (element: HTMLElement): Point[] => {
+      const boxes = glyphBoxes(element);
+      const left = Math.min(...boxes.map((box) => box.left));
+      const right = Math.max(...boxes.map((box) => box.right));
+      const top = Math.min(...boxes.map((box) => box.top));
+      const bottom = Math.max(...boxes.map((box) => box.bottom));
+      return SAMPLE_POSITIONS.flatMap((across) =>
+        SAMPLE_POSITIONS.map((down) => ({ x: left + (right - left) * across, y: top + (bottom - top) * down })),
+      );
+    };
 
-    const worstReading = (element: HTMLElement, layers: Layer[]) => {
+    /** The glyph's edge meets the plain fill on one side and its own shadow on the other, so both are read. */
+    const sampleSpots = (element: HTMLElement, layers: Layer[], shadows: Pixel[]): Spot[] => {
+      const points = layers.some((layer) => layer.placed) ? samplePoints(element) : [{ x: 0, y: 0 }];
+      const positions = layers.some((layer) => layer.stops.length > 1 && !layer.placed) ? SAMPLE_POSITIONS : [0];
+      const shadings = shadows.length > 0 ? [[], shadows] : [[]];
+      return points.flatMap((point) => positions.flatMap((position) => shadings.map((shading) => ({ point, position, shadows: shading }))));
+    };
+
+    const worstReading = (element: HTMLElement, layers: Layer[], shadows: Pixel[]) => {
       const glyph = getComputedStyle(element).color;
-      const readability = (at: number) => {
-        const backdrop = backdropAt(layers, at);
-        return contrast(luminance(pixel(opaque(backdrop), glyph)), luminance(backdrop));
-      };
-      const position = SAMPLE_POSITIONS.reduce((lowest, candidate) => (readability(candidate) < readability(lowest) ? candidate : lowest));
-      return { position, readability: readability(position) };
+      const readings = sampleSpots(element, layers, shadows).map((spot) => {
+        const backdrop = backdropAt(layers, spot);
+        return { spot, readability: contrast(luminance(pixel(opaque(backdrop), glyph)), luminance(backdrop)) };
+      });
+      return readings.reduce((lowest, candidate) => (candidate.readability < lowest.readability ? candidate : lowest));
     };
 
     const enclosesOwnGlyphs = (node: HTMLElement, element: HTMLElement) => {
       const box = node.getBoundingClientRect();
-      const range = document.createRange();
-      return [...element.childNodes].every((child) => {
-        if (child.nodeType !== Node.TEXT_NODE) return true;
-        range.selectNodeContents(child);
-        return [...range.getClientRects()].every(
-          (glyphs) => glyphs.top >= box.top && glyphs.bottom <= box.bottom && glyphs.left >= box.left && glyphs.right <= box.right,
-        );
-      });
+      return glyphBoxes(element).every(
+        (glyphs) => glyphs.top >= box.top && glyphs.bottom <= box.bottom && glyphs.left >= box.left && glyphs.right <= box.right,
+      );
     };
 
     const paintDepth = (element: HTMLElement, layers: Layer[]) => {
-      const shallowestGradient = layers.findIndex((layer) => layer.stops.length > 1);
-      const enclosing = layers.slice(0, shallowestGradient).findIndex((layer) => enclosesOwnGlyphs(layer.node, element));
-      return enclosing === -1 ? shallowestGradient : enclosing;
+      const gradient = layers.findIndex((layer) => layer.stops.length > 1);
+      const deepest = gradient === -1 ? layers.length - 1 : gradient;
+      const enclosing = layers.slice(0, deepest).findIndex((layer) => enclosesOwnGlyphs(layer.node, element));
+      return enclosing === -1 ? deepest : enclosing;
     };
 
     const flattenings = new Map<HTMLElement, { readability: number; color: string }>();
+    const shadowed: HTMLElement[] = [];
+    const shadowsBehind = (element: HTMLElement) =>
+      (namedShadows[paintSources.get(element)?.shadow ?? "none"] ?? []).map((color) => pixel(color));
+    const writesText = (element: HTMLElement) =>
+      [...element.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim());
+
+    const keepWorst = (node: HTMLElement, readability: number, color: string) => {
+      const kept = flattenings.get(node);
+      if (!kept || readability < kept.readability) flattenings.set(node, { readability, color });
+    };
+
     const recordFlattening = (element: HTMLElement) => {
-      const writesText = [...element.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim());
-      if (!writesText) return;
-      const layers = paintStack(element);
-      if (!layers?.some((layer) => layer.stops.length > 1)) return;
-      const reading = worstReading(element, layers);
+      const layers = writesText(element) ? paintStack(element) : null;
+      if (!layers) return;
+      const shadows = shadowsBehind(element);
+      if (shadows.length > 0) shadowed.push(element);
+      else if (!layers.some((layer) => layer.stops.length > 1)) return;
+      const worst = worstReading(element, layers, shadows);
       const depth = paintDepth(element, layers);
-      const target = layers[depth].node;
-      const current = flattenings.get(target);
-      if (current && current.readability <= reading.readability) return;
-      flattenings.set(target, { readability: reading.readability, color: opaque(backdropAt(layers.slice(depth), reading.position)) });
+      keepWorst(layers[depth].node, worst.readability, opaque(backdropAt(layers.slice(depth), worst.spot)));
     };
     for (const element of document.querySelectorAll<HTMLElement>("*")) recordFlattening(element);
+
+    /** axe looks behind a scroll container at its center only, which can be another part of the page than the one behind the text. */
+    const fillTransparentScroller = (element: HTMLElement) => {
+      const style = getComputedStyle(element);
+      const scrolls = [style.overflowX, style.overflowY].some((overflow) => overflow === "auto" || overflow === "scroll");
+      if (!scrolls || flattenings.has(element) || pixel(style.backgroundColor)[3] === 255) return;
+      const layers = paintStack(element);
+      if (!layers || layers.some((layer) => layer.stops.length > 0)) return;
+      flattenings.set(element, { readability: 0, color: opaque(backdropAt(layers, { point: { x: 0, y: 0 }, position: 0, shadows: [] })) });
+    };
+    for (const element of document.querySelectorAll<HTMLElement>("*")) fillTransparentScroller(element);
+
+    for (const element of shadowed) {
+      element.setAttribute("data-dropped-shadow", "");
+      element.style.textShadow = "none";
+    }
 
     for (const [node, { color }] of flattenings) {
       node.setAttribute("data-flattened-gradient", "");
@@ -284,39 +416,28 @@ export async function makePaintMeasurable(page: Page) {
       }
     };
     for (const element of document.querySelectorAll<HTMLElement>("*")) respellExponentColors(element);
-  });
+  }, named);
 }
 
 export async function restorePaint(page: Page) {
   await page.evaluate(() => {
-    for (const element of document.querySelectorAll<HTMLElement>("[data-flattened-gradient]")) {
-      element.style.removeProperty("background-color");
-      element.style.removeProperty("background-image");
-      element.removeAttribute("data-flattened-gradient");
-    }
-    for (const element of document.querySelectorAll<HTMLElement>("[data-respelled-color]")) {
-      element.style.removeProperty("color");
-      element.style.removeProperty("background-color");
-      element.removeAttribute("data-respelled-color");
-    }
-    for (const element of document.querySelectorAll<HTMLElement>("[data-hidden-overlay]")) {
-      element.style.removeProperty("display");
-      element.removeAttribute("data-hidden-overlay");
-    }
-    for (const element of document.querySelectorAll<HTMLElement>("[data-under-surface]")) {
-      element.style.removeProperty("visibility");
-      element.removeAttribute("data-under-surface");
-    }
-    for (const element of document.querySelectorAll<HTMLElement>("[data-unskipped]")) {
-      element.style.removeProperty("content-visibility");
-      element.removeAttribute("data-unskipped");
-    }
-    for (const element of document.querySelectorAll<HTMLElement>("[data-unclipped]")) {
-      element.style.removeProperty("overflow");
-      element.style.removeProperty("height");
-      element.style.removeProperty("max-height");
-      element.style.removeProperty("min-height");
-      element.removeAttribute("data-unclipped");
+    document.querySelector("[data-hides-read-pseudo-elements]")?.remove();
+    const borrowedStyles = {
+      "data-hidden-marks": [],
+      "data-moved-backdrop": ["background-color", "background-image"],
+      "data-flattened-gradient": ["background-color", "background-image"],
+      "data-dropped-shadow": ["text-shadow"],
+      "data-respelled-color": ["color", "background-color"],
+      "data-hidden-overlay": ["display"],
+      "data-under-surface": ["visibility"],
+      "data-unskipped": ["content-visibility"],
+      "data-unclipped": ["overflow", "height", "max-height", "min-height"],
+    };
+    for (const [mark, properties] of Object.entries(borrowedStyles)) {
+      for (const element of document.querySelectorAll<HTMLElement>(`[${mark}]`)) {
+        for (const property of properties) element.style.removeProperty(property);
+        element.removeAttribute(mark);
+      }
     }
   });
 }

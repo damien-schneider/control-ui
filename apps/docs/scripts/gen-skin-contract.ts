@@ -14,8 +14,8 @@ const targets = [
   { path: publicPayloadPath(publicPayloads.themeContract), content: `${JSON.stringify(collectThemeContract(), null, 2)}\n` },
 ];
 const contract = targets[0].content.trim();
-// Annotated with SkinContract instead of frozen with `as const`: emitted data is checked against model
-// collector builds it from, and consumers read contract's declared shape rather than 100 literal scopes.
+// Annotated with SkinContract instead of frozen with `as const`, so the data is checked against the model and
+// consumers read the declared shape rather than 100 literal scopes.
 targets.push({
   path: "app/(features)/model/generated-skin-contract.ts",
   content: formatGeneratedTypeScript(

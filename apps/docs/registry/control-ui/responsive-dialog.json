@@ -9,7 +9,8 @@
     "button",
     "core",
     "dialog",
-    "drawer"
+    "drawer",
+    "popup-parts"
   ],
   "files": [
     {

@@ -1,12 +1,12 @@
-@layer components {
-  :where([data-control-family="dynamic-notification"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="root"]) {
     --_dynamic-notification-word-stagger: calc(var(--duration-fast) * 0.35);
     --_dynamic-notification-ink-mid: var(--cui-dynamic-notification-glass-background);
     --_dynamic-notification-ink-low: var(--cui-dynamic-notification-glass-background);
     --_dynamic-notification-ink-tail: var(--cui-dynamic-notification-glass-background);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="root"][data-state="thinking"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="root"][data-state="thinking"]) {
     --_dynamic-notification-ink-plateau: calc(50% - 10%);
     --_dynamic-notification-ink-mid-stop: calc(50% - 3%);
     --_dynamic-notification-ink-low-stop: calc(50% + 3%);
@@ -16,7 +16,7 @@
     --_dynamic-notification-ink-tail: oklch(from var(--cui-dynamic-notification-glass-background) l c h / 0.1);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="root"][data-state="expanded"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="root"][data-state="expanded"]) {
     --_dynamic-notification-ink-plateau: 70%;
     --_dynamic-notification-ink-mid-stop: 82%;
     --_dynamic-notification-ink-low-stop: 92%;
@@ -26,7 +26,7 @@
     --_dynamic-notification-ink-tail: oklch(from var(--cui-dynamic-notification-glass-background) l c h / 0.4);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="island"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="island"]) {
     interpolate-size: allow-keywords;
     inline-size: 8.5rem;
     block-size: var(--control-h-lg);
@@ -54,7 +54,7 @@
   }
 
   @starting-style {
-    :where([data-control-family="dynamic-notification"][data-slot="island"]) {
+    .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="island"]) {
       opacity: 0;
       scale: 0.85;
       translate: 0 -0.4rem;
@@ -62,19 +62,19 @@
     }
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="island"][data-state="thinking"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="island"][data-state="thinking"]) {
     inline-size: min(10rem, 100%);
     block-size: 5.75rem;
     border-radius: var(--cui-dynamic-notification-thinking-radius);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="island"][data-state="expanded"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="island"][data-state="expanded"]) {
     inline-size: min(22.5rem, 100%);
     block-size: auto;
     border-radius: var(--cui-dynamic-notification-expanded-radius);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="pill"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="pill"]) {
     opacity: 1;
     filter: blur(0);
     scale: 1;
@@ -84,15 +84,13 @@
       scale var(--duration-base) var(--ease-emphasized) calc(var(--duration-slow) * 0.55);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="pill"]:disabled) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="pill"]:disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where(
-    [data-control-family="dynamic-notification"][data-slot="island"]:not([data-state="collapsed"])
-      :where([data-control-family="dynamic-notification"][data-slot="pill"])
-  ) {
+  :where([data-control-family="dynamic-notification"][data-slot="island"]:not([data-state="collapsed"]))
+    .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="pill"]) {
     opacity: 0;
     filter: blur(6px);
     scale: 0.8;
@@ -101,7 +99,7 @@
     transition-delay: initial;
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="content"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="content"]) {
     inline-size: min(22.5rem, 100%);
     opacity: 1;
     filter: blur(0);
@@ -115,10 +113,8 @@
       scale calc(var(--duration-slow) * 2) var(--cui-dynamic-notification-content-easing) calc(var(--duration-fast) * 0.6);
   }
 
-  :where(
-    [data-control-family="dynamic-notification"][data-slot="island"]:not([data-state="expanded"])
-      :where([data-control-family="dynamic-notification"][data-slot="content"])
-  ) {
+  :where([data-control-family="dynamic-notification"][data-slot="island"]:not([data-state="expanded"]))
+    .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="content"]) {
     opacity: 0;
     filter: blur(10px);
     translate: 0 calc(var(--spacing) * -2);
@@ -130,16 +126,17 @@
       scale var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="message"] [data-control-family="dynamic-notification"][data-slot="word"]) {
+  :where([data-control-family="dynamic-notification"][data-slot="message"])
+    .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="word"]) {
     display: inline-block;
     max-inline-size: 100%;
   }
 
   :where(
-    [data-control-family="dynamic-notification"][data-slot="island"][data-state="expanded"]
-      :where([data-control-family="dynamic-notification"][data-slot="message"])
-      [data-control-family="dynamic-notification"][data-slot="word"]
-  ) {
+      [data-control-family="dynamic-notification"][data-slot="island"][data-state="expanded"]
+        [data-control-family="dynamic-notification"][data-slot="message"]
+    )
+    .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="word"]) {
     animation: cui-dynamic-notification-word-in calc(var(--duration-slow) * 1.8) var(--cui-dynamic-notification-content-easing) both;
     animation-delay: calc(
       var(--duration-base) *
@@ -149,7 +146,7 @@
     );
   }
 
-  :where([data-control-family="dynamic-notification"][data-slot="indicator"]) {
+  .cui-dynamic-notification:where([data-control-family="dynamic-notification"][data-slot="indicator"]) {
     background:
       radial-gradient(
         circle at 30% 30%,

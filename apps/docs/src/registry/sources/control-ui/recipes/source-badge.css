@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="badge"][data-source-badge][data-slot="root"]) {
+@layer components.recipes {
+  .cui-badge:where([data-control-family="badge"][data-source-badge][data-slot="root"]) {
     block-size: var(--target-min);
     gap: calc(var(--spacing) * 1.5);
     padding-block: 0;
@@ -22,22 +22,22 @@
   }
 
   @media (hover: hover) {
-    :where([data-control-family="badge"][data-source-badge][data-slot="root"]:hover) {
+    .cui-badge:where([data-control-family="badge"][data-source-badge][data-slot="root"]:hover) {
       background: var(--cui-source-badge-hover-background);
       color: var(--cui-source-badge-hover-foreground);
     }
   }
 
-  :where([data-control-family="badge"][data-source-badge][data-slot="root"]:focus-visible) {
+  .cui-badge:where([data-control-family="badge"][data-source-badge][data-slot="root"]:focus-visible) {
     background: var(--cui-source-badge-hover-background);
     color: var(--cui-source-badge-hover-foreground);
   }
 
-  :where([data-control-family="badge"][data-source-badge][data-slot="root"] [data-slot="label"]) {
+  :where([data-control-family="badge"][data-source-badge][data-slot="root"]) [data-slot="label"] {
     max-inline-size: calc(var(--spacing) * 44);
   }
 
-  :where([data-control-family="avatar"][data-source-badge-favicon][data-slot="root"]) {
+  .cui-avatar:where([data-control-family="avatar"][data-source-badge-favicon][data-slot="root"]) {
     --cui-avatar-size: calc(var(--spacing) * 3.5);
     --_source-badge-favicon-radius: calc(
       max(0px, var(--_source-badge-favicon-nest)) +

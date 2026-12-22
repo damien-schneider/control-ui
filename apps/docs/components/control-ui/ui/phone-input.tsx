@@ -1,12 +1,13 @@
 "use client";
 
 import type { ChangeEventHandler, ComponentProps, ComponentType, CSSProperties, Ref, SVGProps } from "react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { EmbeddedFlagProps, Labels } from "react-phone-number-input";
-import flags from "react-phone-number-input/flags";
 import PhoneNumberInput, { type Country, getCountryCallingCode, parsePhoneNumber, type Value } from "react-phone-number-input/max";
 
+import { knobOverrides } from "@/components/control-ui/control-props";
 import type { ControlSize } from "@/components/control-ui/control-variants";
+import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/field-knobs";
 import type { PhoneInputKnobStyle } from "@/components/control-ui/knob-contracts/phone-input-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { normalizePhoneInputText, normalizePhoneInputValue } from "@/components/control-ui/lib/phone-input-format";
@@ -40,7 +41,7 @@ export type PhoneInputProps = Omit<ComponentProps<"input">, "defaultValue" | "si
   countryEmptyMessage?: string;
   countrySelectedLabel?: string;
   "data-invalid"?: boolean | string;
-  style?: CSSProperties & PhoneInputKnobStyle;
+  style?: CSSProperties & FieldKnobStyle & PhoneInputKnobStyle;
 };
 
 type CountrySelectOption = {
@@ -61,7 +62,7 @@ type PhoneCountrySelectProps = {
   searchLabel?: string;
   emptyMessage?: string;
   selectedLabel?: string;
-  knobStyle?: CSSProperties & PhoneInputKnobStyle;
+  knobStyle?: CSSProperties;
 };
 
 type PhoneInputControlProps = ComponentProps<typeof Input> & {
@@ -72,13 +73,14 @@ type PhoneInputControlProps = ComponentProps<typeof Input> & {
 
 // country-flag-icons accepts SVG props; react-phone-number-input requires title.
 type FlagComponent = ComponentType<SVGProps<SVGSVGElement> & EmbeddedFlagProps>;
-const FLAG_COMPONENTS: Partial<Record<PhoneInputCountry, FlagComponent>> = flags;
+// every country's artwork is 52 kB compressed, so it loads beside the input instead of ahead of it
+const FlagArtwork = lazy(async () => {
+  const { default: artwork } = await import("react-phone-number-input/flags");
+  const flags: Partial<Record<PhoneInputCountry, FlagComponent>> = artwork;
+  return { default: ({ country }: { country: PhoneInputCountry }) => <CountryArtwork country={country} Flag={flags[country]} /> };
+});
 const PhoneNumberInputWithRef: ComponentType<ComponentProps<typeof PhoneNumberInput> & { inputRef?: Ref<HTMLInputElement> }> =
   PhoneNumberInput;
-function phoneInputKnobs(style: (CSSProperties & PhoneInputKnobStyle) | undefined): (CSSProperties & PhoneInputKnobStyle) | undefined {
-  if (!style) return undefined;
-  return Object.fromEntries(Object.entries(style).filter(([property]) => property.startsWith("--cui-phone-input-")));
-}
 
 function PhoneInputContainer({ className, ...props }: ComponentProps<typeof InputGroup>) {
   return <InputGroup data-field-kind="phone-input" className={cn("gap-0 p-0", className)} {...props} />;
@@ -146,19 +148,26 @@ function PhoneCountrySelect({
           aria-label={accessibleLabel}
           onFocus={onFocus}
           onBlur={onBlur}
-          className="inline-flex h-full items-center justify-center"
+          className="cui-phone-input inline-flex h-full items-center justify-center"
         >
           <CountryFlag country={value} />
           <ChevronDownGlyph
             data-control-ui="phone-input"
             data-control-family="phone-input"
+            className="cui-phone-input"
             data-slot="chevron"
             data-open={open ? "true" : undefined}
             aria-hidden="true"
           />
         </PopoverTrigger>
         <PopoverContent align="start" padding="none" className="w-[min(20rem,calc(100vw-2rem))]">
-          <div data-control-ui="phone-input" data-control-family="phone-input" data-slot="root" className="contents" style={knobStyle}>
+          <div
+            data-control-ui="phone-input"
+            data-control-family="phone-input"
+            data-slot="root"
+            className="cui-phone-input contents"
+            style={knobStyle}
+          >
             <Command chrome="embedded">
               <CommandInput aria-label={searchLabel} placeholder={searchPlaceholder} />
               <CommandList>
@@ -181,7 +190,12 @@ function PhoneCountrySelect({
                         <CountryFlag country={option.value} />
                         <span className="min-w-0 flex-1 truncate">{option.label}</span>
                         {callingCode ? (
-                          <span data-control-ui="phone-input" data-control-family="phone-input" data-slot="metadata" className="min-w-0">
+                          <span
+                            data-control-ui="phone-input"
+                            data-control-family="phone-input"
+                            data-slot="metadata"
+                            className="cui-phone-input min-w-0"
+                          >
                             {callingCode}
                           </span>
                         ) : null}
@@ -208,12 +222,29 @@ function CountryFlag({ country }: { country?: PhoneInputCountry }) {
         data-control-ui="phone-input"
         data-control-family="phone-input"
         data-slot="flag"
-        className="size-4 shrink-0"
+        className="cui-phone-input shrink-0"
         aria-hidden="true"
       />
     );
   }
-  const Flag = FLAG_COMPONENTS[country];
+  return (
+    <Suspense
+      fallback={
+        <span
+          aria-hidden="true"
+          data-control-ui="phone-input"
+          data-control-family="phone-input"
+          data-slot="flag"
+          className="cui-phone-input shrink-0"
+        />
+      }
+    >
+      <FlagArtwork country={country} />
+    </Suspense>
+  );
+}
+
+function CountryArtwork({ country, Flag }: { country: PhoneInputCountry; Flag?: FlagComponent }) {
   // empty title renders no <title>, keeping flag decorative beside country name
   return Flag ? (
     <Flag
@@ -222,17 +253,13 @@ function CountryFlag({ country }: { country?: PhoneInputCountry }) {
       data-control-ui="phone-input"
       data-control-family="phone-input"
       data-slot="flag"
-      className="shrink-0"
+      className="cui-phone-input shrink-0"
     />
   ) : (
-    <span data-control-ui="phone-input" data-control-family="phone-input" data-slot="country-code">
+    <span data-control-ui="phone-input" data-control-family="phone-input" className="cui-phone-input" data-slot="country-code">
       {country}
     </span>
   );
-}
-
-function PhoneFlag({ country }: { country: PhoneInputCountry; countryName: string }) {
-  return <CountryFlag country={country} />;
 }
 
 export function PhoneInput(props: PhoneInputProps) {
@@ -265,7 +292,7 @@ export function PhoneInput(props: PhoneInputProps) {
     "data-invalid": dataInvalid,
     ...inputProps
   } = props;
-  const knobStyle = phoneInputKnobs(style);
+  const knobStyle = knobOverrides(style, "--cui-phone-input-");
   const [internalValue, setInternalValue] = useState<PhoneInputValue | string | undefined>(defaultValue);
   const [selectedCountry, setSelectedCountry] = useState(defaultCountry);
   const currentValue = controlled ? value : internalValue;
@@ -326,7 +353,6 @@ export function PhoneInput(props: PhoneInputProps) {
         selectedLabel: countrySelectedLabel,
         knobStyle,
       }}
-      flagComponent={PhoneFlag}
     />
   );
 }
@@ -355,7 +381,7 @@ function CountryCheck({ visible }: { visible: boolean }) {
       data-control-family="phone-input"
       data-slot="check"
       data-visible={visible || undefined}
-      className="flex shrink-0 items-center justify-center"
+      className="cui-phone-input flex shrink-0 items-center justify-center"
       aria-hidden="true"
     >
       <CheckGlyph aria-hidden="true" />

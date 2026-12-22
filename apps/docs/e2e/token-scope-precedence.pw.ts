@@ -56,7 +56,7 @@ test("a generated knob override reaches the component the recipe declares it on"
   if (!sheet) throw new Error("The editor emitted no sheet for a valid knob override");
 
   await page.setContent(
-    `<!doctype html><html data-skin="${SKIN}"><body><button id="target" data-control-family="button" data-control="true"></button></body></html>`,
+    `<!doctype html><html data-skin="${SKIN}"><body><button id="target" class="cui-button" data-control-family="button" data-control="true"></button></body></html>`,
   );
   // With the core theme loaded the recipe's own radius resolves, so a value set only on the root cannot leak in.
   await page.addStyleTag({ content: CORE_THEME });

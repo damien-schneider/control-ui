@@ -31,7 +31,9 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `input`
 - `input-group`
 - `item`
+- `keyboard-focus-ring`
 - `live-status`
+- `merge-refs`
 - `resizable`
 - `scroll-area`
 - `sidebar`

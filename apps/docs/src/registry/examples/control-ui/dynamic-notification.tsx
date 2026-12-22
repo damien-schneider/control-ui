@@ -91,7 +91,7 @@ export function DynamicNotificationExample() {
             Send a notification
           </DynamicNotificationDemoButton>
           <div className="min-w-0 text-white/75">
-            <Text as="p" size="caption" className="truncate">
+            <Text as="p" size="caption" className="text-end wrap-break-word">
               {statusMessage}
             </Text>
           </div>

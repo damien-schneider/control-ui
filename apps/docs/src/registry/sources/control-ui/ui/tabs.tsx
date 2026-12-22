@@ -2,13 +2,26 @@
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { XIcon } from "lucide-react";
-import type { ComponentProps, CSSProperties, ReactNode, Ref } from "react";
-import { Children, createContext, Fragment, isValidElement, useContext, useEffect, useImperativeHandle, useRef, useState } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import {
+  Children,
+  createContext,
+  Fragment,
+  isValidElement,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { flushSync } from "react-dom";
 import type { ControlledChoice, RenderProp } from "@/components/control-ui/control-props";
 import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { TabsKnobStyle } from "@/components/control-ui/knob-contracts/tabs-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { mergeRefs, useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 
@@ -43,11 +56,22 @@ export type TabsPanelProps = Omit<ComponentProps<"div">, "style"> & { style?: CS
   keepMounted?: boolean;
 };
 
-export type TabsSurfaceProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & TabsKnobStyle };
+export type TabsSurfaceProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & TabsKnobStyle } & {
+  /** Turned off, the surface is a plain wrapper. The panels stay mounted either way. */
+  framed?: boolean;
+};
 
-export function TabsSurface({ className, ...props }: TabsSurfaceProps) {
+export function TabsSurface({ framed = true, className, ...props }: TabsSurfaceProps) {
+  if (!framed) return <div className={className} {...props} />;
   return (
-    <div data-control-ui="tabs" data-control-family="tabs" data-slot="surface" data-surface="panel" className={className} {...props} />
+    <div
+      data-control-ui="tabs"
+      data-control-family="tabs"
+      data-slot="surface"
+      data-surface="panel"
+      className={cn("cui-tabs", className)}
+      {...props}
+    />
   );
 }
 
@@ -55,7 +79,12 @@ type RegisterTabsPanel = (value: string, node: HTMLDivElement | null) => (() => 
 
 type ActiveTabsPanel = { value: string; node: HTMLDivElement; height: number };
 
-type TabsContextValue = { registerPanel: RegisterTabsPanel; exitingValue: string | null; tabElements: Set<HTMLElement> };
+type TabsContextValue = {
+  registerPanel: RegisterTabsPanel;
+  registerTab: (node: HTMLElement | null) => (() => void) | undefined;
+  exitingValue: string | null;
+  tabElements: Set<HTMLElement>;
+};
 
 function refreshTabsPanelHeight(panel: ActiveTabsPanel) {
   if (panel.node.inert || panel.node.hidden) return;
@@ -74,11 +103,6 @@ function useTabsContext() {
   return context;
 }
 
-function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
-  if (typeof ref === "function") return ref(value);
-  if (ref) ref.current = value;
-}
-
 export function Tabs<TValue extends string = string>({ className, onValueChange, children, ref, ...props }: TabsProps<TValue>) {
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => {
@@ -91,6 +115,13 @@ export function Tabs<TValue extends string = string>({ className, onValueChange,
   const clearPreviousHeightFrame = useRef(0);
   const [exitingValue, setExitingValue] = useState<string | null>(null);
   const [tabElements] = useState(() => new Set<HTMLElement>());
+  const [registerTab] = useState(() => (node: HTMLElement | null) => {
+    if (!node) return;
+    tabElements.add(node);
+    return () => {
+      tabElements.delete(node);
+    };
+  });
   const [holdPreviousHeight] = useState(() => (height: string) => {
     const root = rootRef.current;
     if (!root) return;
@@ -146,13 +177,13 @@ export function Tabs<TValue extends string = string>({ className, onValueChange,
   };
 
   return (
-    <TabsContext.Provider value={{ registerPanel, exitingValue, tabElements }}>
+    <TabsContext.Provider value={{ registerPanel, registerTab, exitingValue, tabElements }}>
       <TabsPrimitive.Root
         data-control-ui="tabs"
         data-control-family="tabs"
         data-slot="root"
         data-slide="scope"
-        className={className}
+        className={cn("cui-tabs", className)}
         onValueChange={handleValueChange}
         {...props}
         ref={rootRef}
@@ -172,11 +203,21 @@ function countTabs(children: ReactNode): number {
   }, 0);
 }
 
-export function TabsList({ size = "sm", variant = "default", scrollable, className, children, ...props }: TabsListProps) {
+/** The indicator measures the active tab as it renders, so it has to render once more after a new layout reaches the page. */
+function useAppliedLayout(layout: string) {
+  const [appliedLayout, setAppliedLayout] = useState(layout);
+  useLayoutEffect(() => setAppliedLayout(layout), [layout]);
+  return appliedLayout;
+}
+
+export function TabsList({ size = "sm", variant = "default", scrollable, className, children, ref, ...props }: TabsListProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const isSingle = countTabs(children) === 1;
+  const appliedLayout = useAppliedLayout(`${variant} ${size}`);
 
   return (
     <TabsPrimitive.List
+      ref={groupRef}
       data-control-ui="tabs"
       data-control-family="tabs"
       data-slot="list"
@@ -184,20 +225,22 @@ export function TabsList({ size = "sm", variant = "default", scrollable, classNa
       data-variant={variant}
       data-single={isSingle ? "true" : undefined}
       data-scrollable={scrollable ? "true" : undefined}
-      className={cn(variant === "browser" && "gap-0 p-0 px-(--_tabs-browser-inset) pt-(--cui-tabs-list-padding)", className)}
+      className={cn("cui-tabs", variant === "browser" && "gap-0 p-0 px-(--_tabs-browser-inset) pt-(--cui-tabs-list-padding)", className)}
       {...props}
     >
       {children}
       {isSingle ? null : (
         <TabsPrimitive.Indicator
+          key={appliedLayout}
           data-control-ui="tabs"
           data-control-family="tabs"
           data-slot="indicator"
-          className={
+          className={cn(
+            "cui-tabs",
             variant === "browser"
               ? "top-auto bottom-0 left-(--_tabs-browser-indicator-x) z-0 h-(--cui-tabs-trigger-height) w-(--_tabs-browser-indicator-width) transform-none"
-              : undefined
-          }
+              : undefined,
+          )}
         />
       )}
     </TabsPrimitive.List>
@@ -206,17 +249,8 @@ export function TabsList({ size = "sm", variant = "default", scrollable, classNa
 
 export function TabsTab({ className, onClose, closeLabel = "Close tab", onKeyDown, ref, ...props }: TabsTabProps) {
   const CloseGlyph = useSkinIcon("close", XIcon);
-  const tabElements = useContext(TabsContext)?.tabElements;
-  const tabRef = (node: HTMLButtonElement | null) => {
-    const cleanup = setRef(ref, node);
-    if (!node) return;
-    tabElements?.add(node);
-    return () => {
-      tabElements?.delete(node);
-      if (typeof cleanup === "function") cleanup();
-      else setRef(ref, null);
-    };
-  };
+  const tabs = useContext(TabsContext);
+  const tabRef = useMergedRefs<HTMLElement>(tabs?.registerTab, ref);
   const tab = (
     <TabsPrimitive.Tab
       ref={tabRef}
@@ -225,12 +259,12 @@ export function TabsTab({ className, onClose, closeLabel = "Close tab", onKeyDow
       data-slot="tab"
       data-closable={onClose ? "true" : undefined}
       aria-keyshortcuts={onClose ? "Delete" : undefined}
-      className={className}
+      className={cn("cui-tabs", className)}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         if (!onClose || event.defaultPrevented || (event.key !== "Delete" && event.key !== "Backspace")) return;
         flushSync(onClose);
-        [...(tabElements ?? [])].find((element) => element.getAttribute("aria-selected") === "true")?.focus();
+        [...(tabs?.tabElements ?? [])].find((element) => element.getAttribute("aria-selected") === "true")?.focus();
       }}
       {...props}
     />
@@ -238,7 +272,7 @@ export function TabsTab({ className, onClose, closeLabel = "Close tab", onKeyDow
   if (!onClose) return tab;
 
   return (
-    <span data-control-ui="tabs" data-control-family="tabs" data-slot="tab-frame" className="relative inline-flex items-center">
+    <span data-control-ui="tabs" data-control-family="tabs" data-slot="tab-frame" className="cui-tabs relative inline-flex items-center">
       {tab}
       {/* a tablist may only own tabs, so the button stays pointer-only and Delete closes from the keyboard */}
       <Button
@@ -260,17 +294,11 @@ export function TabsTab({ className, onClose, closeLabel = "Close tab", onKeyDow
 
 export function TabsPanel({ className, value, ref, ...props }: TabsPanelProps) {
   const { registerPanel, exitingValue } = useTabsContext();
-  const panelRef = (node: HTMLDivElement | null) => {
-    const unregister = registerPanel(value, node);
-    const cleanup = setRef(ref, node);
-    if (!node) return;
-    node.parentElement?.toggleAttribute("data-slide-viewport", true);
-    return () => {
-      unregister?.();
-      if (typeof cleanup === "function") cleanup();
-      else setRef(ref, null);
-    };
-  };
+  // Attaching again on every render is what tells the root that this panel became the visible one.
+  const panelRef = mergeRefs<HTMLDivElement>((node) => {
+    node?.parentElement?.toggleAttribute("data-slide-viewport", true);
+    return registerPanel(value, node);
+  }, ref);
 
   return (
     <TabsPrimitive.Panel
@@ -282,7 +310,7 @@ export function TabsPanel({ className, value, ref, ...props }: TabsPanelProps) {
       data-slide="panel"
       data-slide-exiting={exitingValue === value ? "" : undefined}
       className={cn(
-        "data-[hidden]:hidden [&[hidden]]:hidden [&[inert]:not([data-slide=panel][data-slide-exiting][data-ending-style])]:hidden [&[inert][data-ending-style]]:m-0",
+        "cui-tabs data-[hidden]:hidden [&[hidden]]:hidden [&[inert]:not([data-slide=panel][data-slide-exiting][data-ending-style])]:hidden [&[inert][data-ending-style]]:m-0",
         "not-supports-[anchor-name:--aui-slide-panel]:[&[inert]]:hidden not-supports-[anchor-scope:--aui-slide-panel]:[&[inert]]:hidden",
         className,
       )}

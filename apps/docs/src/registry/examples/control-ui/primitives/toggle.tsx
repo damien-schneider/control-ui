@@ -32,13 +32,13 @@ export function PrimitiveToggleExample() {
 
       <Row label="Multi-select group">
         <ToggleGroup multiple value={format} onValueChange={setFormat} aria-label="Text formatting">
-          <Toggle value="bold" aria-label="Bold">
+          <Toggle value="bold" iconOnly aria-label="Bold">
             <BoldIcon />
           </Toggle>
-          <Toggle value="italic" aria-label="Italic">
+          <Toggle value="italic" iconOnly aria-label="Italic">
             <ItalicIcon />
           </Toggle>
-          <Toggle value="underline" aria-label="Underline">
+          <Toggle value="underline" iconOnly aria-label="Underline">
             <UnderlineIcon />
           </Toggle>
         </ToggleGroup>

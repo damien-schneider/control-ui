@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { unpaintedShadow } from "./browser-test-helpers";
+import { expectMarkdown, unpaintedShadow } from "./browser-test-helpers";
 import { FIXTURE_ORIGIN, serveFixture } from "./fixtures/serve-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -27,7 +27,7 @@ test("format, publish and reopen a comment without losing Markdown", async ({ pa
   await editor.fill("Feedback");
   await editor.press("ControlOrMeta+a");
   await page.getByRole("button", { name: "Bold", exact: true }).click();
-  await expect(page.getByLabel("Markdown value")).toHaveText("**Feedback**");
+  await expectMarkdown(page, "**Feedback**");
   await editor.press("ControlOrMeta+Enter");
   await expect(page.locator('[data-slot="content"] strong').last()).toHaveText("Feedback");
   await expect(editor).toHaveText("");
@@ -53,7 +53,7 @@ test("preserves cursor and undo while the controlled value updates", async ({ pa
 test("opening a draft and placing the caret changes nothing, and the line after a closing list types new Markdown", async ({ page }) => {
   const draft = "## First\n\nSecond paragraph\n\n- [ ] Third task";
   await serveFixture(page, "markdown-editor", { search: `?draft=${encodeURIComponent(draft)}` });
-  const editor = page.getByRole("textbox", { name: "Comment", exact: true });
+  const editor = page.locator(".tiptap");
   const value = page.getByLabel("Markdown value");
   await editor.getByText("Second paragraph").click();
   await editor.getByText("Third task").click();
@@ -63,6 +63,32 @@ test("opening a draft and placing the caret changes nothing, and the line after 
   await editor.pressSequentially("After");
   await expect.poll(() => value.textContent()).toBe(`${draft}\n\nAfter`);
 });
+
+test("focus placed on the stand-in while the editor's code loads moves to the editor", async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      const standIn = document.querySelector<HTMLTextAreaElement>('[data-slot="source"][data-stand-in] textarea');
+      if (!standIn) return;
+      standIn.focus();
+      observer.disconnect();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await serveFixture(page, "markdown-editor");
+  await expect(page.locator(".tiptap").first()).toBeFocused();
+});
+
+for (const { editor, content } of [
+  { editor: "rich", content: ".tiptap" },
+  { editor: "live", content: ".cm-content" },
+]) {
+  test(`focus placed on the server-rendered stand-in moves to the ${editor} editor`, async ({ page }) => {
+    await serveFixture(page, "markdown-editor-hydration", { search: `?editor=${editor}` });
+    await expect(page.locator("#root")).toHaveAttribute("data-focused-before-hydration", "TEXTAREA");
+    await expect(page.locator(content)).toBeFocused();
+    await page.keyboard.type(" there");
+    await expect(page.locator(content)).toHaveText("Hello there");
+  });
+}
 
 test("failed publication keeps the draft and source-only content is preserved", async ({ page }) => {
   await page.getByRole("button", { name: "Load HTML source" }).click();
@@ -78,11 +104,23 @@ test("failed publication keeps the draft and source-only content is preserved", 
 
 test("uploads a pasted screenshot and publishes an image-only comment", async ({ page }) => {
   await pasteImage(page);
-  await expect(page.getByLabel("Markdown value")).toHaveText("![screenshot.png](/media/screenshot.png)");
+  await expectMarkdown(page, "![screenshot.png](/media/screenshot.png)");
   await page.getByRole("button", { name: "Post", exact: true }).click();
   await expect(page.locator('[data-control-family="markdown"] img')).toHaveAttribute("src", "/media/screenshot.png");
   await page.getByRole("button", { name: "Edit saved comment" }).click();
   await expect(page.locator(".tiptap img[src]")).toHaveAttribute("src", "/media/screenshot.png");
+});
+
+test.describe("in Safari, which reports the editor's focus at once", () => {
+  test.use({
+    userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+  });
+
+  test("uploads a screenshot pasted before the editor has focus", async ({ page }) => {
+    await expect(page.getByRole("textbox", { name: "Comment", exact: true })).not.toBeFocused();
+    await pasteImage(page);
+    await expectMarkdown(page, "![screenshot.png](/media/screenshot.png)");
+  });
 });
 
 test("blocks publication on failed upload and supports retry", async ({ page }) => {
@@ -114,14 +152,14 @@ test("removing an upload prevents late completion from inserting an image", asyn
   finish?.();
   await expect(page.locator("[data-image-upload]")).toHaveCount(0);
   await expect(page.locator(".tiptap img[src]")).toHaveCount(0);
-  await expect(page.getByLabel("Markdown value")).toHaveText("");
+  await expectMarkdown(page, "");
 });
 
 test("IME confirmation never publishes a comment", async ({ page }) => {
   const editor = page.getByRole("textbox", { name: "Comment", exact: true });
   await editor.fill("日本語");
   await editor.dispatchEvent("keydown", { key: "Enter", ctrlKey: true, isComposing: true, keyCode: 229 });
-  await expect(page.getByLabel("Markdown value")).toHaveText("日本語");
+  await expectMarkdown(page, "日本語");
 });
 
 test("pastes Markdown structure and keeps controls usable on a narrow screen", async ({ page }) => {
@@ -191,7 +229,7 @@ test("dropped images keep their order when uploads finish out of order", async (
   await expect(page.getByRole("button", { name: "Post", exact: true })).toBeDisabled();
   finishFirst?.();
   await expect(page.locator(".tiptap img[src]")).toHaveCount(2);
-  await expect(page.getByLabel("Markdown value")).toHaveText("![first.png](/media/first.png)\n\n![second.png](/media/second.png)");
+  await expectMarkdown(page, "![first.png](/media/first.png)\n\n![second.png](/media/second.png)");
 });
 
 test("publishing source Markdown preserves significant leading spaces", async ({ page }) => {
@@ -211,7 +249,7 @@ test("slash commands filter, keep editor focus, and support keyboard and pointer
   await editor.press("Enter");
   await editor.pressSequentially("A heading");
   await expect(editor.locator("h2")).toHaveText("A heading");
-  await expect(page.getByLabel("Markdown value")).toHaveText("## A heading");
+  await expectMarkdown(page, "## A heading");
   await expect(page.getByRole("listbox")).toHaveCount(0);
   await editor.press("Enter");
   await editor.pressSequentially("/task");
@@ -279,11 +317,13 @@ test("block handles reorder complete blocks by keyboard and preserve undo", asyn
   const handle = page.getByRole("button", { name: "Drag to reorder block" });
   await handle.focus();
   await handle.press("Alt+ArrowUp");
-  await expect(page.getByLabel("Markdown value")).toHaveText("## First\n\nSecond paragraph\n\n- [ ] Third task");
+  await expectMarkdown(page, "## First\n\nSecond paragraph\n\n- [ ] Third task");
   await handle.press("Alt+ArrowDown");
-  await expect(page.getByLabel("Markdown value")).toHaveText("Second paragraph\n\n## First\n\n- [ ] Third task");
+  await expectMarkdown(page, "Second paragraph\n\n## First\n\n- [ ] Third task");
   await handle.press("Alt+ArrowDown");
-  await expect(page.getByLabel("Markdown value")).toHaveText("Second paragraph\n\n- [ ] Third task\n\n## First");
+  await expectMarkdown(page, "Second paragraph\n\n- [ ] Third task\n\n## First");
+  await handle.press("Alt+ArrowDown");
+  await expectMarkdown(page, "Second paragraph\n\n- [ ] Third task\n\n## First");
   await expect(editor.locator("h2")).toHaveCount(1);
   await page.getByRole("button", { name: "Undo", exact: true }).click();
   await expect(page.getByLabel("Markdown value")).toContainText("## First\n\n- [ ] Third task");
@@ -299,9 +339,9 @@ test("dragging a handle moves a block instead of copying it", async ({ page }) =
   await handle.dragTo(editor, { targetPosition: { x: 70, y: bounds.height - 4 } });
   await expect(editor.locator("h2")).toHaveCount(1);
   await expect(editor.locator("h2")).toHaveText("First");
-  await expect(page.getByLabel("Markdown value")).toHaveText("Second paragraph\n\n- [ ] Third task\n\n## First");
+  await expectMarkdown(page, "Second paragraph\n\n- [ ] Third task\n\n## First");
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(page.getByLabel("Markdown value")).toHaveText("## First\n\nSecond paragraph\n\n- [ ] Third task");
+  await expectMarkdown(page, "## First\n\nSecond paragraph\n\n- [ ] Third task");
 });
 
 test("each list item gets its own handle and reorders within its list", async ({ page }) => {
@@ -312,7 +352,7 @@ test("each list item gets its own handle and reorders within its list", async ({
   await editor.pressSequentially("Two");
   await editor.press("Enter");
   await editor.pressSequentially("Three");
-  await expect(page.getByLabel("Markdown value")).toHaveText("- One\n- Two\n- Three");
+  await expectMarkdown(page, "- One\n- Two\n- Three");
   const handle = page.getByRole("button", { name: "Drag to reorder block" });
   const item = editor.getByRole("listitem").filter({ hasText: "Two" });
   await item.hover();
@@ -321,7 +361,7 @@ test("each list item gets its own handle and reorders within its list", async ({
   await expect.poll(async () => Math.abs((await handle.evaluate(top)) - (await item.evaluate(top)))).toBeLessThan(12);
   await handle.focus();
   await handle.press("Alt+ArrowUp");
-  await expect(page.getByLabel("Markdown value")).toHaveText("- Two\n- One\n- Three");
+  await expectMarkdown(page, "- Two\n- One\n- Three");
 });
 
 test("the block handle glides between blocks but appears in place", async ({ page }) => {
@@ -407,7 +447,7 @@ test("heading menu preserves selection and shares typography with rendered Markd
     await page.getByRole("menuitemradio", { name: `Heading ${level}`, exact: true }).click();
     await expect(editor).toBeFocused();
     await expect(editor.locator(`h${level}`)).toHaveText("Shared heading");
-    await expect(page.getByLabel("Markdown value")).toHaveText(`${"#".repeat(level)} Shared heading`);
+    await expectMarkdown(page, `${"#".repeat(level)} Shared heading`);
   }
   const styles = await editor.locator("h6").evaluate((element) => {
     const style = getComputedStyle(element);
@@ -424,7 +464,7 @@ test("heading menu preserves selection and shares typography with rendered Markd
   await page.getByRole("button", { name: "Edit saved comment" }).click();
   await page.getByRole("button", { name: "Text style" }).click();
   await page.getByRole("menuitemradio", { name: "Paragraph", exact: true }).click();
-  await expect(page.getByLabel("Markdown value")).toHaveText("Shared heading");
+  await expectMarkdown(page, "Shared heading");
 });
 
 test("link popover preserves text selection and supports keyboard removal", async ({ page }) => {
@@ -440,7 +480,7 @@ test("link popover preserves text selection and supports keyboard removal", asyn
   await expect(page.getByRole("textbox", { name: "URL", exact: true })).toHaveValue("https://example.com/guide");
   await page.getByRole("button", { name: "Remove link", exact: true }).press("Enter");
   await expect(editor.getByRole("link")).toHaveCount(0);
-  await expect(page.getByLabel("Markdown value")).toHaveText("Read the guide");
+  await expectMarkdown(page, "Read the guide");
   await expect(editor).toBeFocused();
 });
 
@@ -469,6 +509,26 @@ test("shared task checkboxes support keyboard, undo, nested content, save and di
   await page.getByRole("button", { name: "Edit saved comment" }).click();
   await expect(parent).not.toBeChecked();
   await expect(child).not.toBeChecked();
+});
+
+test("opening tasks nested in each other never moves the text of a task, which would lay out all tasks below it", async ({ page }) => {
+  const draft = Array.from({ length: 40 }, (_, level) => `${"  ".repeat(level)}- [ ] Task ${level}`).join("\n");
+  await page.addInitScript(() => {
+    const placed = new Set<Element>();
+    const moved: string[] = [];
+    Object.assign(window, { movedTasks: moved });
+    const textsIn = (node: Node) => (node instanceof Element ? [...node.querySelectorAll('li[data-type="taskItem"] p')] : []);
+    new MutationObserver((records) => {
+      const texts = records.flatMap((record) => [...record.addedNodes].flatMap(textsIn));
+      moved.push(...texts.filter((text) => placed.has(text)).map((text) => text.textContent));
+      for (const text of texts) placed.add(text);
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await serveFixture(page, "markdown-editor", { search: `?draft=${encodeURIComponent(draft)}` });
+  const editor = page.getByRole("textbox", { name: "Comment", exact: true });
+  await expect(editor.getByRole("checkbox")).toHaveCount(40);
+  await expect(editor.getByRole("checkbox", { name: "Task 39", exact: true })).not.toBeChecked();
+  expect(await page.evaluate(() => Reflect.get(window, "movedTasks"))).toEqual([]);
 });
 
 test("dragging lifts a copy of the block onto a card surface at its own size", async ({ page }) => {
@@ -515,7 +575,9 @@ test("a pointer drop shows a quiet drop line and leaves no focus ring, even when
   if (!(grip && target)) throw new Error("Handle and drop target must be visible");
   await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
   await page.mouse.down();
-  await page.mouse.move(target.x + 40, target.y + 2, { steps: 8 });
+  await page.mouse.move(target.x + 2, target.y + 2, { steps: 8 });
+  // WebKit reports a drag over an element only once the pointer moves again inside it.
+  await page.mouse.move(target.x + 4, target.y + 2);
   const line = page.locator(".prosemirror-dropcursor-block");
   await expect(line).toHaveCount(1);
   const muted = await page.locator('[data-control-family="markdown-editor"][data-slot="root"]').evaluate((root) => {
@@ -532,6 +594,36 @@ test("a pointer drop shows a quiet drop line and leaves no focus ring, even when
   const dropped = editor.locator(".ProseMirror-selectednode");
   await expect(dropped).toHaveCount(1);
   await expect(dropped).toHaveCSS("outline-style", "none");
+  await expectMarkdown(page, "Second paragraph\n\n## First\n\n- [ ] Third task");
+});
+
+test("the cursor before a leading table shows in the text color, without the caret of the line it sits on", async ({ page }) => {
+  await serveFixture(page, "markdown-editor", { search: `?draft=${encodeURIComponent("| A |\n| --- |\n| c |")}` });
+  const editor = page.getByRole("textbox", { name: "Comment", exact: true });
+  await editor.getByText("A", { exact: true }).click();
+  await editor.press("Home");
+  await editor.press("ArrowLeft");
+  const cursor = editor.locator(".ProseMirror-gapcursor");
+  await expect(cursor).toHaveCSS("display", "block");
+  const colors = await cursor.evaluate((element) => ({
+    line: getComputedStyle(element, "::after").borderTopColor,
+    text: getComputedStyle(element).color,
+  }));
+  expect(colors.line).toBe(colors.text);
+  await expect(editor).toHaveCSS("caret-color", "rgba(0, 0, 0, 0)");
+});
+
+test("a grabbed block hides the text selection under it, even one the app colors itself", async ({ page }) => {
+  await page.addStyleTag({ content: "::selection { background: rgb(255 0 0); }" });
+  await page.getByRole("button", { name: "Load long task list" }).click();
+  const editor = page.getByRole("textbox", { name: "Comment", exact: true });
+  await editor.getByRole("checkbox", { name: "Task 1", exact: true }).hover();
+  await page.getByRole("button", { name: "Drag to reorder block" }).click();
+  const selected = editor.locator(".ProseMirror-selectednode");
+  await expect(selected).toHaveCount(1);
+  const selectionColor = (element: Element) => getComputedStyle(element.querySelector("p") ?? element, "::selection").backgroundColor;
+  expect(await selected.evaluate(selectionColor)).toBe("rgba(0, 0, 0, 0)");
+  expect(await editor.getByRole("listitem").last().evaluate(selectionColor)).toBe("rgb(255, 0, 0)");
 });
 
 test("first drag in a long task list stays responsive and transfers only the grabbed task", async ({ page }) => {
@@ -541,12 +633,14 @@ test("first drag in a long task list stays responsive and transfers only the gra
   await editor.getByRole("checkbox", { name: "Task 1", exact: true }).hover();
   const handle = page.getByRole("button", { name: "Drag to reorder block" });
   await expect(handle).toHaveAttribute("data-visible", "");
-  const sample = await handle.evaluate((element) => {
+  const sample = await handle.evaluate(async (element) => {
     const transfer = new DataTransfer();
     const started = performance.now();
     element.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
     const prepared = performance.now();
     element.dispatchEvent(new DragEvent("dragstart", { dataTransfer: transfer, bubbles: true, cancelable: true }));
+    // Chromium redraws only once this script yields, and the reader waits for that redraw too.
+    await new Promise((resolve) => setTimeout(resolve));
     const elapsed = performance.now() - prepared;
     const preview = document.querySelector("[data-markdown-drag-preview]");
     const previewElements = preview?.querySelectorAll("*").length ?? 0;
@@ -565,6 +659,32 @@ test("first drag in a long task list stays responsive and transfers only the gra
   expect(sample.prepareMs + sample.dragMs).toBeLessThan(150);
   await expect(page.locator("[data-markdown-drag-preview]")).toHaveCount(0);
   await expect(editor.getByRole("checkbox")).toHaveCount(200);
+});
+
+test("typing, moving the caret and dragging redraw no task but the one that changes", async ({ page }) => {
+  await serveFixture(page, "markdown-editor", { search: "?example=counted" });
+  const editor = page.getByRole("textbox", { name: "Notes", exact: true });
+  await expect(editor.getByRole("checkbox")).toHaveCount(60);
+  await editor.getByText("Task 5", { exact: true }).click();
+  await expect(editor).toBeFocused();
+  const draws = async (act: () => Promise<unknown>) => {
+    await page.evaluate(() => performance.clearMarks());
+    await act();
+    return page.evaluate(async () => {
+      for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
+      const count = (name: string) => performance.getEntriesByName(name).length;
+      return { checkboxes: count("checkbox-draw"), toolbars: count("toolbar-draw") };
+    });
+  };
+
+  expect((await draws(() => editor.press("End").then(() => editor.press("!")))).checkboxes).toBe(1);
+  await expect(editor.getByRole("checkbox", { name: "Task 5!", exact: true })).toBeVisible();
+  expect(await draws(() => editor.press("ArrowDown"))).toEqual({ checkboxes: 0, toolbars: 0 });
+  await editor.getByText("Task 9", { exact: true }).hover();
+  const handle = page.getByRole("button", { name: "Drag to reorder block" });
+  await expect(handle).toHaveAttribute("data-visible", "");
+  const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
+  expect((await draws(() => handle.dispatchEvent("dragstart", { dataTransfer }))).checkboxes).toBe(0);
 });
 
 for (const skin of ["modern-apple", "refined"]) {

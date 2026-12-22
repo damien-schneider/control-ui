@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
-import { ServerLoadedPreviewsProvider } from "@/app/(features)/components/previews";
+import { PagePreviewsProvider } from "@/app/(features)/components/previews";
 import { kitPagePreviews } from "@/app/(features)/components/server-previews";
 import { getDocsData } from "@/app/(features)/model/data";
 import { isKitPageId, kitPageIds } from "@/app/(features)/model/page-ids";
-import { RoutedKitPage } from "@/app/(features)/page-templates/routed-page";
+import { KitPage } from "@/app/(features)/page-templates/kit-page";
 import { DocsPageStructuredData, metadataForDocsPath } from "@/app/(features)/seo/seo";
 
 type PageProps = { params: Promise<{ kitId: string }> };
@@ -31,9 +31,9 @@ export default async function KitDocsPage({ params }: PageProps) {
   );
 
   return (
-    <ServerLoadedPreviewsProvider previews={previews}>
+    <PagePreviewsProvider previews={previews}>
       <DocsPageStructuredData pathname={`/kits/${kitId}`} />
-      <RoutedKitPage kit={kit} extensions={extensions} />
-    </ServerLoadedPreviewsProvider>
+      <KitPage kit={kit} extensions={extensions} />
+    </PagePreviewsProvider>
   );
 }

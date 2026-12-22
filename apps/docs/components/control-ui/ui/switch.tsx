@@ -60,7 +60,7 @@ export function Switch({
       style={{ ...style, ...dragStyle }}
       nativeButton
       render={<button type="button" />}
-      className={cn("relative inline-flex shrink-0 items-center", className)}
+      className={cn("cui-switch relative inline-flex shrink-0 items-center", className)}
       {...props}
       onPointerDown={chainHandlers(dragProps.onPointerDown, onPointerDown)}
       onPointerMove={chainHandlers(dragProps.onPointerMove, onPointerMove)}
@@ -75,7 +75,7 @@ export function Switch({
         data-control-ui="switch"
         data-control-family="switch"
         data-slot="thumb"
-        className="pointer-events-none relative block"
+        className="cui-switch pointer-events-none relative block"
       >
         {hasIcon ? <SwitchThumbIcon icon={singleIcon} checkedIcon={onIcon} uncheckedIcon={offIcon} /> : null}
       </SwitchPrimitive.Thumb>
@@ -88,7 +88,7 @@ function SwitchThumbIcon({ icon, checkedIcon, uncheckedIcon }: { icon?: ReactNod
 
   if (icon !== undefined) {
     return (
-      <span aria-hidden data-control-ui="switch" data-control-family="switch" data-slot="thumb-icon" className={base}>
+      <span aria-hidden data-control-ui="switch" data-control-family="switch" data-slot="thumb-icon" className={cn("cui-switch", base)}>
         {icon}
       </span>
     );
@@ -103,7 +103,7 @@ function SwitchThumbIcon({ icon, checkedIcon, uncheckedIcon }: { icon?: ReactNod
           data-control-family="switch"
           data-slot="thumb-icon"
           data-switch-icon="unchecked"
-          className={base}
+          className={cn("cui-switch", base)}
         >
           {uncheckedIcon}
         </span>
@@ -115,7 +115,7 @@ function SwitchThumbIcon({ icon, checkedIcon, uncheckedIcon }: { icon?: ReactNod
           data-control-family="switch"
           data-slot="thumb-icon"
           data-switch-icon="checked"
-          className={base}
+          className={cn("cui-switch", base)}
         >
           {checkedIcon}
         </span>

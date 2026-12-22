@@ -4,12 +4,14 @@ import type { TooltipPopupProps, TooltipPositionerProps } from "@base-ui/react/t
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { type ComponentProps, type CSSProperties, createContext, type Ref, useContext, useEffect, useId, useMemo, useState } from "react";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { stateClassName } from "@/components/control-ui/lib/cn";
 import { PopupArrowShape } from "@/components/control-ui/popup-parts";
 import { skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin } from "@/components/control-ui/skin-provider";
 
-export function TooltipProvider({ delay = 500, ...props }: ComponentProps<typeof TooltipPrimitive.Provider>) {
+export type TooltipProviderProps = ComponentProps<typeof TooltipPrimitive.Provider>;
+
+export function TooltipProvider({ delay = 500, ...props }: TooltipProviderProps) {
   return <TooltipPrimitive.Provider delay={delay} {...props} />;
 }
 
@@ -18,7 +20,9 @@ type TooltipDescriptionContextValue = { contentId: string | undefined; setConten
 // The popup only exists while the tooltip is open, so it names itself here and the trigger never points at a missing id.
 const TooltipDescriptionContext = createContext<TooltipDescriptionContextValue | null>(null);
 
-export function Tooltip(props: ComponentProps<typeof TooltipPrimitive.Root>) {
+export type TooltipProps<Payload = unknown> = TooltipPrimitive.Root.Props<Payload>;
+
+export function Tooltip<Payload>(props: TooltipProps<Payload>) {
   const [contentId, setContentId] = useState<string>();
   const description = useMemo(() => ({ contentId, setContentId }), [contentId]);
   return (
@@ -115,7 +119,7 @@ export function TooltipContent({
         data-control-family="popup"
         data-slot="positioner"
         {...skinScopeAttributes(skin)}
-        className="z-(--z-tooltip)"
+        className="cui-popup z-(--z-tooltip)"
         {...positionerProps}
       >
         <TooltipPrimitive.Popup
@@ -128,7 +132,7 @@ export function TooltipContent({
           data-popup-part="surface"
           data-slot="content"
           data-arrow={arrow ? "true" : undefined}
-          className={cn("relative flex w-fit max-w-xs flex-col", className)}
+          className={stateClassName("cui-popup relative flex w-fit max-w-xs flex-col", className)}
           {...props}
         >
           <TooltipDescriptionLink id={contentId} />
@@ -139,7 +143,7 @@ export function TooltipContent({
               data-control-family="popup"
               data-popup-kind="tooltip"
               data-slot="arrow"
-              className="flex"
+              className="cui-popup flex"
             >
               <PopupArrowShape />
             </TooltipPrimitive.Arrow>

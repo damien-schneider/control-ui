@@ -1,7 +1,8 @@
 import { type Browser, test as base, expect, type Page } from "@playwright/test";
+import { settleAnimations } from "./browser-test-helpers";
 import { serveFixture } from "./fixtures/serve-fixture";
 
-type Recorded = { widths: number[]; docked: boolean[]; expanded: boolean[] };
+type Recorded = { widths: number[]; docked: boolean[]; expanded: boolean[]; refs: Record<string, string> };
 type WorkspaceRemote = { setDocked: (docked: boolean) => void };
 
 const windowSize = { width: 1400, height: 900 };
@@ -38,7 +39,7 @@ function recorded(page: Page) {
 }
 
 async function settle(page: Page) {
-  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
+  await settleAnimations(page);
   await page.evaluate(() => new Promise(requestAnimationFrame));
 }
 
@@ -129,6 +130,7 @@ for (const browserName of ["chromium", "webkit"] as const) {
       const shell = panel.locator('[data-control-family="chat-composer"][data-slot="shell"]');
       expect(await transcript.evaluate((viewport, element) => viewport.contains(element), await dock.elementHandle())).toBe(true);
       await transcript.evaluate((viewport) => viewport.scrollTo({ top: 0 }));
+      await expect(transcript).toHaveAttribute("data-overflow-y-end", "");
       const inset = () =>
         transcript.evaluate((viewport) => Number.parseFloat(getComputedStyle(viewport).getPropertyValue("--scroll-area-inset-end")));
       await expect.poll(inset).toBeCloseTo((await box(dock)).height, 0);
@@ -363,6 +365,84 @@ for (const browserName of ["chromium", "webkit"] as const) {
       await handle.focus();
       await page.keyboard.press("ArrowRight");
       await expect(handle).toHaveAttribute("aria-valuenow", "400");
+    });
+
+    test("in a right-to-left page the handle sits on the panel's inner edge, and dragging away from it widens", async ({ page }) => {
+      await open(page, "?docked=1");
+      await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+      await settle(page);
+      const { root, panel, handle } = parts(page);
+      const panelBox = await box(panel);
+      const handleBox = await box(handle);
+      expect(panelBox.x).toBeCloseTo((await box(root)).x, 0);
+      expect(Math.abs(handleBox.x + handleBox.width - (panelBox.x + panelBox.width))).toBeLessThanOrEqual(1);
+
+      const y = handleBox.y + handleBox.height / 2;
+      const x = handleBox.x + handleBox.width / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 100, y, { steps: 4 });
+      await page.mouse.up();
+      expect((await box(panel)).width).toBeCloseTo(484, 0);
+      await page.keyboard.press("ArrowRight");
+      await expect(handle).toHaveAttribute("aria-valuenow", "500");
+    });
+
+    test("undocking in the middle of a drag leaves the island at its own width", async ({ page }) => {
+      await open(page);
+      const { root, panel, handle, pin } = parts(page);
+      const islandWidth = (await box(panel)).width;
+      await pin.click();
+      await settle(page);
+      const start = await box(handle);
+      const y = start.y + start.height / 2;
+      await page.mouse.move(start.x + start.width / 2, y);
+      await page.mouse.down();
+      await page.mouse.move(start.x - 100, y, { steps: 4 });
+      await page.evaluate(() => (window as unknown as { workspace: WorkspaceRemote }).workspace.setDocked(false));
+      await expect(root).not.toHaveAttribute("data-docked");
+      await page.mouse.move(start.x - 200, y, { steps: 4 });
+      await page.mouse.up();
+      await settle(page);
+      expect((await box(panel)).width).toBeCloseTo(islandWidth, 0);
+      await expect(page.locator('[data-slot="resize-shield"]')).toHaveCount(0);
+      expect((await recorded(page)).widths).toEqual([]);
+    });
+
+    test("undocking still works when the browser has already dropped the dragging pointer", async ({ page }) => {
+      await open(page, "?docked=1");
+      const { panel, handle } = parts(page);
+      const start = await box(handle);
+      const y = start.y + start.height / 2;
+      await page.mouse.move(start.x + start.width / 2, y);
+      await page.mouse.down();
+      await page.mouse.move(start.x - 100, y, { steps: 4 });
+      // Firefox throws this for a pointer lifted outside the window, while the handle still reports its capture.
+      await page.evaluate(() => {
+        Element.prototype.releasePointerCapture = () => {
+          throw new DOMException("Invalid pointer id", "NotFoundError");
+        };
+        (window as unknown as { workspace: WorkspaceRemote }).workspace.setDocked(false);
+      });
+      await settle(page);
+      await expect(panel).toBeVisible();
+      await expect(page.locator('[data-slot="resize-shield"]')).toHaveCount(0);
+    });
+
+    test("the first keyboard step moves a panel the main content already holds below its requested width", async ({ page }) => {
+      await open(page, "?docked=1&frame=640");
+      const { panel, handle } = parts(page);
+      expect((await box(panel)).width).toBeCloseTo(320, 0);
+      await handle.focus();
+      await page.keyboard.press("Alt+ArrowRight");
+      expect((await recorded(page)).widths).toEqual([]);
+      await page.keyboard.press("ArrowRight");
+      expect((await box(panel)).width).toBeCloseTo(304, 0);
+    });
+
+    test("hands each part's element to the caller's ref", async ({ page }) => {
+      await open(page);
+      expect((await recorded(page)).refs).toEqual({ root: "root", main: "main", panel: "panel", inset: "inset" });
     });
 
     test("the inset lets the end of the content scroll clear of the island, and folds away when docked", async ({ page }) => {

@@ -11,6 +11,7 @@
     "button",
     "core",
     "listbox-name",
+    "merge-refs",
     "popup-item-focus",
     "scroll-area",
     "surface-variants"

@@ -248,7 +248,7 @@ function AttachmentComposer() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `chat-composer-attachment`
   - `content`
@@ -282,6 +282,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-chat-composer-attachment-progress-background`: `transparent`
 - `--cui-chat-composer-attachment-progress-foreground`: `oklch(from var(--background) l c h / var(--overlay-opacity))`
 - `--cui-chat-composer-attachment-image-outline-color`: `var(--image-outline)`
+- `--cui-chat-composer-attachment-preview-background`: `var(--muted)`
+- `--cui-chat-composer-attachment-preview-foreground`: `var(--muted-foreground)`
 
 ## Links
 

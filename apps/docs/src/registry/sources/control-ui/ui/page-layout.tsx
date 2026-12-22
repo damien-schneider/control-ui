@@ -1,9 +1,11 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import { createContext, useContext } from "react";
+import type { ComponentProps, CSSProperties, ReactNode, RefObject } from "react";
+import { createContext, useContext, useLayoutEffect, useRef } from "react";
 import type { PageLayoutKnobStyle } from "@/components/control-ui/knob-contracts/page-layout-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
+import type { ControlUiSkin } from "@/components/control-ui/skin";
 import { useSkin } from "@/components/control-ui/skin-provider";
 import { ScrollArea, type ScrollAreaProps } from "@/components/control-ui/ui/scroll-area";
 
@@ -32,6 +34,40 @@ export function usePageScroll(scroll: PageScroll = "auto"): PageScrollMode {
   return skin.sidebarLayout === "page" ? "page" : "inset";
 }
 
+type ScrollPlace = { top: number; scroll: PageScrollMode; skin: ControlUiSkin };
+
+type Scrollers = { scroll: PageScrollMode; viewport: RefObject<HTMLDivElement | null> };
+
+function scrollerIn({ scroll, viewport }: Scrollers) {
+  if (scroll === "page") return document.documentElement;
+  return scroll === "inset" ? viewport.current : null;
+}
+
+/** Notes the reader's place in the scroller that leaves. Rendered before the content, so it looks while the content still lies in that scroller. */
+function LeavingScrollPlace({ place, scroll, viewport }: Scrollers & { place: RefObject<ScrollPlace | null> }) {
+  const skin = useSkin();
+  useLayoutEffect(
+    () => () => {
+      const scroller = scrollerIn({ scroll, viewport });
+      if (scroller) place.current = { top: scroller.scrollTop, scroll, skin };
+    },
+    [place, scroll, skin, viewport],
+  );
+  return null;
+}
+
+/** The scroller that arrives resumes the reader's place when the skin changed the mode. Under the same skin it is another page, which opens at its top. */
+function useArrivingScrollPlace(place: RefObject<ScrollPlace | null>, { scroll, viewport }: Scrollers) {
+  const skin = useSkin();
+  useLayoutEffect(() => {
+    const left = place.current;
+    if (!left || left.scroll === scroll) return;
+    const isAnotherPage = left.skin === skin;
+    if (isAnotherPage && scroll === "page") return;
+    scrollerIn({ scroll, viewport })?.scrollTo({ top: isAnotherPage ? 0 : left.top, behavior: "instant" });
+  }, [place, scroll, skin, viewport]);
+}
+
 export type PageLayoutProps = Omit<ComponentProps<"div">, "style"> & {
   scroll?: PageScroll;
   width?: PageWidth;
@@ -41,7 +77,10 @@ export type PageLayoutProps = Omit<ComponentProps<"div">, "style"> & {
 
 export function PageLayout({ scroll = "auto", width = "prose", scrollViewportRef, children, className, ...props }: PageLayoutProps) {
   const resolvedScroll = usePageScroll(scroll);
-  const scrollsInset = resolvedScroll === "inset";
+  const place = useRef<ScrollPlace | null>(null);
+  const viewport = useRef<HTMLDivElement | null>(null);
+  const viewportRef = useMergedRefs(viewport, scrollViewportRef);
+  useArrivingScrollPlace(place, { scroll: resolvedScroll, viewport });
 
   return (
     <div
@@ -50,21 +89,23 @@ export function PageLayout({ scroll = "auto", width = "prose", scrollViewportRef
       data-slot="root"
       data-scroll={resolvedScroll}
       data-width={width}
-      className={cn("flex min-w-0 w-full flex-col", resolvedScroll === "page" ? "grow" : "min-h-0 flex-1 overflow-hidden", className)}
+      className={cn(
+        "cui-page-layout flex min-w-0 w-full flex-col",
+        resolvedScroll === "page" ? "grow" : "min-h-0 flex-1 overflow-hidden",
+        className,
+      )}
       {...props}
     >
-      {scrollsInset ? (
-        <ScrollArea
-          className="min-h-0 flex-1"
-          viewportClassName="scroll-smooth motion-reduce:scroll-auto"
-          viewportRef={scrollViewportRef}
-          lockAxis="x"
-        >
-          {children}
-        </ScrollArea>
-      ) : (
-        children
-      )}
+      <LeavingScrollPlace place={place} scroll={resolvedScroll} viewport={viewport} />
+      <ScrollArea
+        className="min-h-0 flex-1"
+        viewportClassName="scroll-smooth motion-reduce:scroll-auto"
+        viewportRef={viewportRef}
+        lockAxis="x"
+        scrolls={resolvedScroll === "inset"}
+      >
+        {children}
+      </ScrollArea>
     </div>
   );
 }
@@ -81,7 +122,7 @@ export function PageHeader({ variant = "flow", className, ...props }: PageHeader
       data-control-family="page-layout"
       data-slot="header"
       data-variant={variant}
-      className={className}
+      className={cn("cui-page-layout", className)}
       {...props}
     />
   );
@@ -89,14 +130,30 @@ export function PageHeader({ variant = "flow", className, ...props }: PageHeader
 
 export type PageTitleProps = Omit<ComponentProps<"h1">, "style"> & { style?: PageStyle };
 
-export function PageTitle(props: PageTitleProps) {
-  return <h1 data-control-ui="page-layout" data-control-family="page-layout" data-slot="title" {...props} />;
+export function PageTitle({ className, ...props }: PageTitleProps) {
+  return (
+    <h1
+      data-control-ui="page-layout"
+      data-control-family="page-layout"
+      data-slot="title"
+      className={cn("cui-page-layout", className)}
+      {...props}
+    />
+  );
 }
 
 export type PageDescriptionProps = Omit<ComponentProps<"p">, "style"> & { style?: PageStyle };
 
-export function PageDescription(props: PageDescriptionProps) {
-  return <p data-control-ui="page-layout" data-control-family="page-layout" data-slot="description" {...props} />;
+export function PageDescription({ className, ...props }: PageDescriptionProps) {
+  return (
+    <p
+      data-control-ui="page-layout"
+      data-control-family="page-layout"
+      data-slot="description"
+      className={cn("cui-page-layout", className)}
+      {...props}
+    />
+  );
 }
 
 export type PageActionsProps = Omit<ComponentProps<"div">, "style"> & { style?: PageStyle };
@@ -107,7 +164,7 @@ export function PageActions({ className, ...props }: PageActionsProps) {
       data-control-ui="page-layout"
       data-control-family="page-layout"
       data-slot="actions"
-      className={cn("flex items-center gap-2", className)}
+      className={cn("cui-page-layout flex items-center gap-2 max-sm:flex-wrap", className)}
       {...props}
     />
   );
@@ -128,14 +185,19 @@ export function PageBody({ aside, asideWidth = "narrow", contentClassName, child
       data-slot="body"
       data-aside={aside ? "" : undefined}
       data-aside-width={aside ? asideWidth : undefined}
-      className={className}
+      className={cn("cui-page-layout", className)}
       {...props}
     >
-      <div data-control-ui="page-layout" data-control-family="page-layout" data-slot="content" className={cn("min-w-0", contentClassName)}>
+      <div
+        data-control-ui="page-layout"
+        data-control-family="page-layout"
+        data-slot="content"
+        className={cn("cui-page-layout min-w-0", contentClassName)}
+      >
         {children}
       </div>
       {aside ? (
-        <aside data-control-ui="page-layout" data-control-family="page-layout" data-slot="aside">
+        <aside data-control-ui="page-layout" data-control-family="page-layout" className="cui-page-layout" data-slot="aside">
           {aside}
         </aside>
       ) : null}

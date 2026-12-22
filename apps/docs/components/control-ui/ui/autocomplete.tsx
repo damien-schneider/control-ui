@@ -3,12 +3,13 @@
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import type { OpenChangeEventDetails } from "@/components/control-ui/control-props";
+import { knobOverrides } from "@/components/control-ui/control-props";
 import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/field-knobs";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
-import { listboxNameRef } from "@/components/control-ui/lib/listbox-name";
+import { nameListboxAfterOwner } from "@/components/control-ui/lib/listbox-name";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { popupItemFocusProps } from "@/components/control-ui/lib/popup-item-focus";
 import { type SkinIconProps, skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
@@ -22,25 +23,42 @@ import {
 } from "@/components/control-ui/ui/input-group";
 import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 
-export type AutocompleteProps<Value = string> = {
-  children?: ReactNode;
+export type AutocompleteProps<Value = string> = Pick<
+  AutocompletePrimitive.Root.Props<Value>,
+  | "children"
+  | "onValueChange"
+  | "open"
+  | "defaultOpen"
+  | "onOpenChange"
+  | "onOpenChangeComplete"
+  | "actionsRef"
+  | "modal"
+  | "disabled"
+  | "readOnly"
+  | "required"
+  | "id"
+  | "name"
+  | "form"
+  | "inputRef"
+  | "submitOnItemClick"
+  | "mode"
+  | "autoHighlight"
+  | "keepHighlight"
+  | "highlightItemOnHover"
+  | "onItemHighlighted"
+  | "loopFocus"
+  | "grid"
+  | "virtualized"
+  | "limit"
+  | "openOnInputClick"
+  | "filter"
+  | "filteredItems"
+  | "locale"
+  | "itemToStringValue"
+> & {
   items?: readonly Value[];
   value?: string;
   defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean, eventDetails: OpenChangeEventDetails) => void;
-  disabled?: boolean;
-  readOnly?: boolean;
-  required?: boolean;
-  name?: string;
-  mode?: "list" | "both" | "inline" | "none";
-  autoHighlight?: boolean | "always";
-  limit?: number;
-  openOnInputClick?: boolean;
-  filter?: ((itemValue: Value, query: string, itemToString?: (itemValue: Value) => string) => boolean) | null;
-  itemToStringValue?: (itemValue: Value) => string;
 };
 
 export type AutocompleteInputProps = Omit<Omit<ComponentProps<"input">, "size">, "style"> & { style?: CSSProperties & FieldKnobStyle } & {
@@ -56,7 +74,7 @@ export type AutocompleteClearProps = ComponentProps<"button"> & { style?: CSSPro
 export type AutocompleteContentProps = Omit<ComponentProps<"div">, "style"> &
   Pick<
     ComponentProps<typeof AutocompletePrimitive.Positioner>,
-    "side" | "sideOffset" | "align" | "alignOffset" | "anchor" | "collisionBoundary" | "collisionPadding"
+    "side" | "sideOffset" | "align" | "alignOffset" | "anchor" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
   > & { style?: CSSProperties & PopupKnobStyle };
 
 export type AutocompleteListProps<Value = unknown> = Omit<ComponentProps<"div">, "children"> & {
@@ -102,7 +120,7 @@ export function AutocompleteClear({ className, children, "aria-label": ariaLabel
       data-field-kind="autocomplete"
       data-slot="clear"
       aria-label={ariaLabel}
-      className={cn("inline-flex size-6 shrink-0 items-center justify-center", className)}
+      className={cn("cui-field inline-flex size-6 shrink-0 items-center justify-center", className)}
       {...props}
     >
       {children ?? <CloseGlyph aria-hidden="true" />}
@@ -115,6 +133,7 @@ export function AutocompleteInputGroup(props: AutocompleteInputGroupProps) {
 }
 
 export function AutocompleteInput({ ref, size = "md", className, clearLabel, ...props }: AutocompleteInputProps) {
+  const clearStyle = knobOverrides(props.style);
   const groupControlRef = useInputGroupControlRef(ref);
   if (useIsInsideInputGroup()) {
     return (
@@ -126,10 +145,10 @@ export function AutocompleteInput({ ref, size = "md", className, clearLabel, ...
           data-control-family="field"
           data-field-kind="input-group"
           data-slot="input"
-          className={cn("h-full min-w-0 flex-1", className)}
+          className={cn("cui-field h-full min-w-0 flex-1", className)}
         />
         <InputGroupAddon>
-          <AutocompleteClear aria-label={clearLabel} />
+          <AutocompleteClear aria-label={clearLabel} style={clearStyle} />
         </InputGroupAddon>
       </>
     );
@@ -140,7 +159,7 @@ export function AutocompleteInput({ ref, size = "md", className, clearLabel, ...
       data-control-family="field"
       data-field-kind="autocomplete"
       data-slot="root"
-      className="relative flex w-full items-center"
+      className="cui-field relative flex w-full items-center"
     >
       <AutocompletePrimitive.Input
         ref={ref}
@@ -150,10 +169,10 @@ export function AutocompleteInput({ ref, size = "md", className, clearLabel, ...
         data-control="true"
         data-control-family="field"
         data-size={size}
-        className={cn("w-full min-w-0", className)}
+        className={cn("cui-field w-full min-w-0", className)}
         {...props}
       />
-      <AutocompleteClear aria-label={clearLabel} className="absolute end-1.5 top-1/2 -translate-y-1/2" />
+      <AutocompleteClear aria-label={clearLabel} className="absolute end-1.5 top-1/2 -translate-y-1/2" style={clearStyle} />
     </AutocompletePrimitive.InputGroup>
   );
 }
@@ -168,6 +187,7 @@ export function AutocompleteContent({
   anchor,
   collisionBoundary,
   collisionPadding,
+  collisionAvoidance,
   ...props
 }: AutocompleteContentProps) {
   const skin = useSkin();
@@ -186,7 +206,8 @@ export function AutocompleteContent({
         anchor={anchor}
         collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
-        className="z-(--z-popup)"
+        collisionAvoidance={collisionAvoidance}
+        className="cui-popup z-(--z-popup)"
       >
         <AutocompletePrimitive.Popup
           data-control-ui="autocomplete"
@@ -195,7 +216,7 @@ export function AutocompleteContent({
           data-slot="content"
           data-surface="floating"
           data-popup-part="list-surface"
-          className={cn("w-[var(--anchor-width)]", className)}
+          className={cn("cui-popup w-[var(--anchor-width)]", className)}
           {...props}
         >
           {children}
@@ -206,7 +227,7 @@ export function AutocompleteContent({
 }
 
 export function AutocompleteList<Value = unknown>({ className, children, ref, ...props }: AutocompleteListProps<Value>) {
-  const listRef = listboxNameRef(ref);
+  const listRef = useMergedRefs(nameListboxAfterOwner, ref);
   return (
     <ScrollArea
       className="w-full"
@@ -220,7 +241,7 @@ export function AutocompleteList<Value = unknown>({ className, children, ref, ..
         data-slot="list"
         data-control-family="popup"
         data-popup-part="list-content"
-        className={className}
+        className={cn("cui-popup", className)}
         {...props}
         ref={listRef}
       >
@@ -237,7 +258,7 @@ export function AutocompleteEmpty({ className, children, ...props }: Autocomplet
       data-control-family="popup"
       data-popup-kind="autocomplete"
       data-slot="empty"
-      className={cn("empty:h-0 empty:overflow-hidden empty:p-0", className)}
+      className={cn("cui-popup empty:h-0 empty:overflow-hidden empty:p-0", className)}
       {...props}
     >
       {children}
@@ -254,7 +275,7 @@ export function AutocompleteItem<Value = unknown>({ className, children, disable
       data-slot="item"
       data-popup-part="item"
       disabled={disabled}
-      className={cn(popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...mergeProps(popupItemFocusProps, props)}
     >
       <span
@@ -262,7 +283,7 @@ export function AutocompleteItem<Value = unknown>({ className, children, disable
         data-control-family="popup"
         data-popup-kind="autocomplete"
         data-slot="item-text"
-        className="flex min-w-0 flex-1 items-center truncate"
+        className="cui-popup flex min-w-0 flex-1 items-center"
       >
         {children}
       </span>
@@ -277,7 +298,7 @@ export function AutocompleteGroup({ className, children, ...props }: Autocomplet
       data-control-family="field"
       data-field-kind="autocomplete"
       data-slot="group"
-      className={className}
+      className={cn("cui-field", className)}
       {...props}
     >
       {children}
@@ -293,7 +314,7 @@ export function AutocompleteGroupLabel({ className, children, ...props }: Autoco
       data-slot="group-label"
       data-control-family="popup"
       data-popup-part="label"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     >
       {children}

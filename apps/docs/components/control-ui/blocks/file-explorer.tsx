@@ -1,9 +1,11 @@
 "use client";
 
 import { ChevronLeftIcon, ChevronRightIcon, FileIcon, FolderIcon, MoreHorizontalIcon, SearchIcon, XIcon } from "lucide-react";
-import type { ComponentProps, KeyboardEvent, ReactNode, RefCallback } from "react";
+import type { ComponentProps, KeyboardEvent, MouseEvent, ReactNode, Ref, RefCallback, RefObject } from "react";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import {
   Breadcrumb,
@@ -63,44 +65,42 @@ export type {
   FileExplorerSearchResult,
 } from "./file-explorer-data";
 
-export type FileExplorerBlockProps = Omit<ComponentProps<"div">, "children" | "defaultValue" | "onChange"> &
-  Pick<SidebarProviderProps, "persistOpen" | "keyboardShortcut"> & {
-    locations: readonly FileExplorerLocation[];
-    activeLocationId?: string;
-    defaultActiveLocationId?: string;
-    selectedPath?: readonly string[];
-    defaultSelectedPath?: readonly string[];
-    searchValue?: string;
-    defaultSearchValue?: string;
-    onActiveLocationChange?: (location: FileExplorerLocation) => void;
-    onSelectedPathChange?: (path: readonly string[], entry: FileExplorerEntry | undefined) => void;
-    onSearchValueChange?: (value: string) => void;
-    onOpenEntry?: (entry: FileExplorerEntry, path: readonly string[]) => void;
-    sidebarTop?: ReactNode;
-    sidebarFooter?: ReactNode;
-    headerActions?: ReactNode;
-    headerMenuItems?: ReactNode;
-    searchPlaceholder?: string | false;
-    searchLabel?: string;
-    clearSearchLabel?: string;
-    searchResultsLabel?: string;
-    searchStatusLabel?: (count: number, query: string) => string;
-    backLabel?: string;
-    moreActionsLabel?: string;
-    detailsLabel?: string;
-    addressLabel?: string;
-    topLevelLabel?: string;
-    itemCountLabel?: (count: number) => string;
-    noSelectionLabel?: string;
-    noSelectionTitle?: string;
-    noSelectionDescription?: string;
-    emptyFolderTitle?: string;
-    emptyFolderDescription?: (folderLabel: string) => string;
-    noResultsDescription?: string;
-    noLocationsTitle?: string;
-    noLocationsDescription?: string;
-    layout?: "viewport" | "contained";
-  };
+export type FileExplorerBlockProps = Omit<SidebarProviderProps, "children" | "defaultValue" | "onChange"> & {
+  locations: readonly FileExplorerLocation[];
+  activeLocationId?: string;
+  defaultActiveLocationId?: string;
+  selectedPath?: readonly string[];
+  defaultSelectedPath?: readonly string[];
+  searchValue?: string;
+  defaultSearchValue?: string;
+  onActiveLocationChange?: (location: FileExplorerLocation) => void;
+  onSelectedPathChange?: (path: readonly string[], entry: FileExplorerEntry | undefined) => void;
+  onSearchValueChange?: (value: string) => void;
+  onOpenEntry?: (entry: FileExplorerEntry, path: readonly string[]) => void;
+  sidebarTop?: ReactNode;
+  sidebarFooter?: ReactNode;
+  headerActions?: ReactNode;
+  headerMenuItems?: ReactNode;
+  searchPlaceholder?: string | false;
+  searchLabel?: string;
+  clearSearchLabel?: string;
+  searchResultsLabel?: string;
+  searchStatusLabel?: (count: number, query: string) => string;
+  backLabel?: string;
+  moreActionsLabel?: string;
+  detailsLabel?: string;
+  addressLabel?: string;
+  topLevelLabel?: string;
+  itemCountLabel?: (count: number) => string;
+  noSelectionLabel?: string;
+  noSelectionTitle?: string;
+  noSelectionDescription?: string;
+  emptyFolderTitle?: string;
+  emptyFolderDescription?: (folderLabel: string) => string;
+  noResultsDescription?: string;
+  noLocationsTitle?: string;
+  noLocationsDescription?: string;
+};
 
 type OptionTarget = { columnIndex: number; entryId: string };
 
@@ -153,21 +153,29 @@ export function FileExplorerBlock({
   noLocationsTitle = "No locations",
   noLocationsDescription = "Add at least one location to populate the file explorer.",
   layout = "viewport",
-  persistOpen,
-  keyboardShortcut,
   className,
-  style,
   ...props
 }: FileExplorerBlockProps) {
   const [internalLocationId, setInternalLocationId] = useState(defaultActiveLocationId ?? locations[0]?.id);
   const [internalSelectedPath, setInternalSelectedPath] = useState<readonly string[]>(defaultSelectedPath);
   const [internalSearchValue, setInternalSearchValue] = useState(defaultSearchValue);
+  const [selectionFocusRequest, setSelectionFocusRequest] = useState(0);
+  const handledFocusRequest = useRef(0);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const pickedResultRef = useRef<FileExplorerSearchResult | null>(null);
   const currentLocationId = activeLocationId ?? internalLocationId;
   const currentPath = selectedPath ?? internalSelectedPath;
   const query = searchValue ?? internalSearchValue;
   const trimmedQuery = query.trim();
   const activeLocation = locations.find((location) => location.id === currentLocationId) ?? locations[0];
   const contained = layout === "contained";
+  const shellProps = {
+    layout,
+    surface: "background",
+    defaultWidth: 232,
+    className: cn(!contained && "h-svh overflow-hidden", className),
+    ...props,
+  } satisfies SidebarProviderProps;
 
   function changePath(path: readonly string[], entry: FileExplorerEntry | undefined) {
     if (selectedPath === undefined) setInternalSelectedPath(path);
@@ -176,7 +184,17 @@ export function FileExplorerBlock({
 
   function changeQuery(value: string) {
     if (searchValue === undefined) setInternalSearchValue(value);
+    setSelectionFocusRequest(0);
     onSearchValueChange?.(value);
+  }
+
+  function clearSearch() {
+    changeQuery("");
+    searchInputRef.current?.focus();
+  }
+
+  function requestSelectionFocus() {
+    setSelectionFocusRequest((request) => request + 1);
   }
 
   function changeLocation(location: FileExplorerLocation) {
@@ -188,13 +206,11 @@ export function FileExplorerBlock({
 
   if (!activeLocation) {
     return (
-      <FileExplorerUnavailable
-        emptyTitle={noLocationsTitle}
-        emptyDescription={noLocationsDescription}
-        className={className}
-        style={style}
-        {...props}
-      />
+      <SidebarProvider {...shellProps}>
+        <SidebarInset className="h-full min-h-0 min-w-0">
+          <FileExplorerUnavailable title={noLocationsTitle} description={noLocationsDescription} />
+        </SidebarInset>
+      </SidebarProvider>
     );
   }
 
@@ -203,8 +219,29 @@ export function FileExplorerBlock({
   const searchStatus = trimmedQuery ? searchStatusLabel(searchResults.length, trimmedQuery) : "";
 
   function selectSearchResult(result: FileExplorerSearchResult) {
+    pickedResultRef.current = result;
     changePath(result.path, result.entry);
     changeQuery("");
+    requestSelectionFocus();
+  }
+
+  // Picking a result swaps the list for the columns, so a double-click's second half lands on whatever replaced the result.
+  function holdSecondClick(event: MouseEvent<HTMLElement>) {
+    if (event.detail !== 2) pickedResultRef.current = null;
+    else if (pickedResultRef.current) event.stopPropagation();
+  }
+
+  function openPickedResult(event: MouseEvent<HTMLElement>) {
+    const picked = pickedResultRef.current;
+    if (!picked) return;
+    pickedResultRef.current = null;
+    event.stopPropagation();
+    openEntry(picked.entry, picked.path);
+  }
+
+  function selectBreadcrumb(breadcrumb: FileExplorerBreadcrumb) {
+    changePath(breadcrumb.path, breadcrumb.entry);
+    requestSelectionFocus();
   }
 
   function openEntry(entry: FileExplorerEntry, path: readonly string[]) {
@@ -212,16 +249,7 @@ export function FileExplorerBlock({
   }
 
   return (
-    <SidebarProvider
-      layout={layout}
-      persistOpen={persistOpen}
-      keyboardShortcut={keyboardShortcut}
-      surface="background"
-      defaultWidth={232}
-      className={cn(!contained && "h-svh overflow-hidden", className)}
-      style={style}
-      {...props}
-    >
+    <SidebarProvider {...shellProps}>
       <FileExplorerSidebar
         locations={locations}
         activeLocationId={activeLocation.id}
@@ -246,11 +274,13 @@ export function FileExplorerBlock({
           headerActions={headerActions}
           headerMenuItems={headerMenuItems}
           onBack={() => changePath(resolution.validPath.slice(0, -1), resolution.breadcrumbs.at(-2)?.entry)}
-          onBreadcrumbSelect={(breadcrumb) => changePath(breadcrumb.path, breadcrumb.entry)}
+          onBreadcrumbSelect={selectBreadcrumb}
+          searchInputRef={searchInputRef}
           onQueryChange={changeQuery}
+          onClearSearch={clearSearch}
         />
 
-        <div className="min-h-0 flex-1 overflow-hidden">
+        <div className="min-h-0 flex-1 overflow-hidden" onClickCapture={holdSecondClick} onDoubleClickCapture={openPickedResult}>
           {trimmedQuery ? (
             <FileExplorerSearchResults
               label={searchResultsLabel}
@@ -261,7 +291,7 @@ export function FileExplorerBlock({
               results={searchResults}
               onSelect={selectSearchResult}
               onOpen={openEntry}
-              onClear={() => changeQuery("")}
+              onClear={clearSearch}
             />
           ) : (
             <FileExplorerColumns
@@ -275,6 +305,8 @@ export function FileExplorerBlock({
               noSelectionDescription={noSelectionDescription}
               emptyFolderTitle={emptyFolderTitle}
               emptyFolderDescription={emptyFolderDescription}
+              focusRequest={selectionFocusRequest}
+              handledFocusRequest={handledFocusRequest}
               onNavigate={changePath}
               onOpen={openEntry}
             />
@@ -293,21 +325,16 @@ export function FileExplorerBlock({
   );
 }
 
-function FileExplorerUnavailable({
-  emptyTitle,
-  emptyDescription,
-  className,
-  ...props
-}: ComponentProps<typeof Empty> & { emptyTitle: string; emptyDescription: string }) {
+function FileExplorerUnavailable({ title, description }: { title: string; description: string }) {
   const FolderGlyph = useSkinIcon("folder", FolderIcon);
   return (
-    <Empty className={cn("min-h-96", className)} {...props}>
+    <Empty className="h-full">
       <EmptyHeader>
         <EmptyMedia>
           <FolderGlyph />
         </EmptyMedia>
-        <EmptyTitle>{emptyTitle}</EmptyTitle>
-        <EmptyDescription>{emptyDescription}</EmptyDescription>
+        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
       </EmptyHeader>
     </Empty>
   );
@@ -379,7 +406,9 @@ function FileExplorerHeader({
   headerMenuItems,
   onBack,
   onBreadcrumbSelect,
+  searchInputRef,
   onQueryChange,
+  onClearSearch,
 }: {
   location: FileExplorerLocation;
   headingLevel: HeadingLevel;
@@ -396,7 +425,9 @@ function FileExplorerHeader({
   headerMenuItems?: ReactNode;
   onBack: () => void;
   onBreadcrumbSelect: (breadcrumb: FileExplorerBreadcrumb) => void;
+  searchInputRef: Ref<HTMLInputElement>;
   onQueryChange: (value: string) => void;
+  onClearSearch: () => void;
 }) {
   const ChevronLeftGlyph = useSkinIcon("chevronLeft", ChevronLeftIcon);
   const MoreGlyph = useSkinIcon("more", MoreHorizontalIcon);
@@ -443,6 +474,7 @@ function FileExplorerHeader({
               <SearchGlyph aria-hidden="true" />
             </InputGroupAddon>
             <Input
+              ref={searchInputRef}
               type="search"
               aria-label={searchLabel}
               placeholder={searchPlaceholder}
@@ -450,7 +482,7 @@ function FileExplorerHeader({
               onChange={(event) => onQueryChange(event.currentTarget.value)}
             />
             {query ? (
-              <Button variant="ghost" size="xs" iconOnly className="me-1" aria-label={clearSearchLabel} onClick={() => onQueryChange("")}>
+              <Button variant="ghost" size="xs" iconOnly className="me-1" aria-label={clearSearchLabel} onClick={onClearSearch}>
                 <CloseGlyph />
               </Button>
             ) : null}
@@ -475,6 +507,8 @@ function FileExplorerColumns({
   noSelectionDescription,
   emptyFolderTitle,
   emptyFolderDescription,
+  focusRequest,
+  handledFocusRequest,
   onNavigate,
   onOpen,
 }: {
@@ -488,6 +522,8 @@ function FileExplorerColumns({
   noSelectionDescription: string;
   emptyFolderTitle: string;
   emptyFolderDescription: (folderLabel: string) => string;
+  focusRequest: number;
+  handledFocusRequest: RefObject<number>;
   onNavigate: (path: readonly string[], entry: FileExplorerEntry | undefined) => void;
   onOpen: (entry: FileExplorerEntry, path: readonly string[]) => void;
 }) {
@@ -508,10 +544,18 @@ function FileExplorerColumns({
   const columnSize = `${Math.max(18, Math.floor(68 / paneCount))}%`;
 
   useEffect(() => {
+    if (handledFocusRequest.current !== focusRequest) {
+      handledFocusRequest.current = focusRequest;
+      const selectedId = selectedPath.at(-1);
+      restoreFocus.current = focusRequest > 0;
+      pendingFocus.current =
+        focusRequest > 0 && selectedId !== undefined ? { columnIndex: selectedPath.length - 1, entryId: selectedId } : null;
+    }
     const target = pendingFocus.current;
     if (target && focusOption(target)) pendingFocus.current = null;
     if (!restoreFocus.current) return;
     restoreFocus.current = false;
+    pendingFocus.current = null;
     if (rootRef.current?.contains(document.activeElement)) return;
     const tabStop = [...optionElements.current.values()].find((option) => option.tabIndex === 0 && option.checkVisibility());
     (tabStop ?? backRef.current)?.focus();
@@ -614,7 +658,7 @@ function FileExplorerColumns({
   }
 
   return (
-    <div ref={rootRef} className="h-full min-h-0">
+    <div ref={useMergedRefs(rootRef, keepRingOnKeyboardFocus)} className="h-full min-h-0">
       <div ref={narrowRef} className="flex h-full min-h-0 flex-col @xl/explorer:hidden">
         {narrowDisplayed ? (
           <>
@@ -936,7 +980,7 @@ function FileExplorerSearchResults({
         <Text as="div" size="caption" tone="muted" numeric className="mx-2 mb-2">
           {status}
         </Text>
-        <ItemGroup role="listbox" aria-label={label} className="gap-1">
+        <ItemGroup ref={keepRingOnKeyboardFocus} role="listbox" aria-label={label} className="gap-1">
           {results.map((result, index) => (
             <Item
               key={result.path.join("/")}
@@ -949,7 +993,6 @@ function FileExplorerSearchResults({
               render={<button type="button" />}
               className="w-full text-start"
               onClick={() => onSelect(result)}
-              onDoubleClick={() => onOpen(result.entry, result.path)}
               onFocus={() => setActiveIndex(index)}
               onKeyDown={(event) => handleKeyDown(event, index, result)}
             >
@@ -1020,11 +1063,11 @@ function FileExplorerAddressBar({
                   ) : (
                     <BreadcrumbLink
                       render={<button type="button" />}
-                      className="min-w-0 truncate"
+                      className="flex min-w-0"
                       title={breadcrumb.label}
                       onClick={() => onSelect(breadcrumb)}
                     >
-                      {breadcrumb.label}
+                      <span className="truncate">{breadcrumb.label}</span>
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>

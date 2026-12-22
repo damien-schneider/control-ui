@@ -8,7 +8,7 @@ import { prefersReducedMotion, readDurationMs } from "@/components/control-ui/li
 const REMOVE_MARGIN_MS = 50;
 
 // .ProseMirror is styled by scoped utilities on its mount wrapper, which a clone outside that wrapper never inherits
-const MESSAGE_INHERIT = [
+export const MESSAGE_GHOST_INHERIT = [
   "font-family",
   "font-size",
   "font-weight",
@@ -70,5 +70,3 @@ export function spawnExitGhost(source: HTMLElement, inherit: readonly string[] =
   ghost.addEventListener("animationend", remove, { once: true });
   window.setTimeout(remove, readDurationMs(ghost, "animation-duration") + REMOVE_MARGIN_MS);
 }
-
-export const MESSAGE_GHOST_INHERIT = MESSAGE_INHERIT;

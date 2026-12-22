@@ -159,7 +159,7 @@ export function PrimitiveAppShellExample() {
           </PageHeader>
           <PageBody>
             {loading ? (
-              <div role="status" className="space-y-3">
+              <div role="status" className="flex flex-col gap-3">
                 <span className="sr-only">Loading inbox…</span>
                 <Skeleton className="h-5 w-48" />
                 <Skeleton className="h-20 w-full" />
@@ -179,7 +179,7 @@ export function PrimitiveAppShellExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `app-shell`
   - `corner`: `data-placement` (`bottom-end` | `bottom-start` | `top-end` | `top-start`)

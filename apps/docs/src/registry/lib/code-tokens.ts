@@ -20,7 +20,24 @@ export type CodeTokenEmphasisRun = CodeToken & { emphasis: boolean; start: numbe
 export const CODE_THEME_NAME = "agent-code";
 export const CODE_VARIABLE_PREFIX = "--code-";
 
-const languageAliases: Record<string, string> = {
+const languageLoaders = {
+  bash: () => import("shiki/langs/bash.mjs"),
+  css: () => import("shiki/langs/css.mjs"),
+  diff: () => import("shiki/langs/diff.mjs"),
+  html: () => import("shiki/langs/html.mjs"),
+  javascript: () => import("shiki/langs/javascript.mjs"),
+  json: () => import("shiki/langs/json.mjs"),
+  jsx: () => import("shiki/langs/jsx.mjs"),
+  markdown: () => import("shiki/langs/markdown.mjs"),
+  python: () => import("shiki/langs/python.mjs"),
+  tsx: () => import("shiki/langs/tsx.mjs"),
+  typescript: () => import("shiki/langs/typescript.mjs"),
+  yaml: () => import("shiki/langs/yaml.mjs"),
+};
+
+type CodeLanguage = keyof typeof languageLoaders;
+
+const languageAliases: Partial<Record<string, CodeLanguage>> = {
   bash: "bash",
   cjs: "javascript",
   css: "css",
@@ -53,9 +70,9 @@ const FONT_STYLE_UNDERLINE = 4;
 
 let highlighterPromise: Promise<HighlighterCore> | null = null;
 
-export function normalizeLanguage(language?: string | null): string | undefined {
-  if (!language) return undefined;
-  return languageAliases[language.toLowerCase()];
+export function normalizeLanguage(language?: string | null): CodeLanguage | undefined {
+  const alias = language?.toLowerCase();
+  return alias && Object.hasOwn(languageAliases, alias) ? languageAliases[alias] : undefined;
 }
 
 function getHighlighter(): Promise<HighlighterCore> {
@@ -74,20 +91,7 @@ function getHighlighter(): Promise<HighlighterCore> {
 
       return createHighlighterCore({
         themes: [theme],
-        langs: [
-          import("shiki/langs/javascript.mjs"),
-          import("shiki/langs/typescript.mjs"),
-          import("shiki/langs/tsx.mjs"),
-          import("shiki/langs/jsx.mjs"),
-          import("shiki/langs/json.mjs"),
-          import("shiki/langs/bash.mjs"),
-          import("shiki/langs/markdown.mjs"),
-          import("shiki/langs/python.mjs"),
-          import("shiki/langs/css.mjs"),
-          import("shiki/langs/html.mjs"),
-          import("shiki/langs/yaml.mjs"),
-          import("shiki/langs/diff.mjs"),
-        ],
+        langs: [],
         engine: createJavaScriptRegexEngine(),
       });
     })();
@@ -98,6 +102,29 @@ function getHighlighter(): Promise<HighlighterCore> {
   }
 
   return highlighterPromise;
+}
+
+// Past Shiki's default time limit a line ends in the middle of a string or tag, which then colors every line below it.
+const TOKENIZER_LIMITS = { tokenizeTimeLimit: 0, tokenizeMaxLineLength: 20_000 };
+
+const FENCE_LANGUAGE = /^[ \t]*(?:`{3,}|~{3,})[ \t]*([\w-]+)/gm;
+
+// Markdown colors a fence only when the grammar of its language is loaded too
+function languagesIn(code: string, lang: CodeLanguage): CodeLanguage[] {
+  if (lang !== "markdown") return [lang];
+  return [lang, ...[...code.matchAll(FENCE_LANGUAGE)].flatMap((match) => normalizeLanguage(match[1]) ?? [])];
+}
+
+const languageLoads = new Map<CodeLanguage, Promise<void>>();
+
+function loadLanguage(highlighter: HighlighterCore, language: CodeLanguage): Promise<void> {
+  const pending = languageLoads.get(language);
+  if (pending) return pending;
+  const load = highlighter.loadLanguage(languageLoaders[language]);
+  languageLoads.set(language, load);
+  // as with the highlighter, a failed chunk load is retried by the next highlight
+  load.catch(() => languageLoads.delete(language));
+  return load;
 }
 
 function tokenStyle(token: ThemedToken): CodeTokenStyle | undefined {
@@ -212,10 +239,11 @@ export async function highlightToTokens(code: string, language?: string | null):
   if (cached !== undefined) return cached;
 
   const highlighter = await getHighlighter();
+  await Promise.all(languagesIn(code, lang).map((needed) => loadLanguage(highlighter, needed)));
   // Concurrent callers can populate the cache while this call awaits the shared highlighter.
   const shared = cacheGet(key);
   if (shared !== undefined) return shared;
-  const { tokens } = highlighter.codeToTokens(code, { lang, theme: CODE_THEME_NAME });
+  const { tokens } = highlighter.codeToTokens(code, { lang, theme: CODE_THEME_NAME, ...TOKENIZER_LIMITS });
   const lines: CodeTokenLines = tokens.map((line) => line.map((token) => ({ content: token.content, style: tokenStyle(token) })));
 
   cacheSet(key, lines);

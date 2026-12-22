@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="infinite-canvas"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"]) {
     --_infinite-canvas-controls-item-radius: min(var(--radius-sm), calc(var(--control-h-sm) / 2));
     --_infinite-canvas-controls-radius: calc(
       var(--_infinite-canvas-controls-item-radius) +
@@ -25,58 +25,57 @@
     box-shadow: 0 0 0 var(--_infinite-canvas-rim-width) var(--cui-infinite-canvas-border-color);
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="root"][data-grid="none"]) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"][data-grid="none"]) {
     background-image: none;
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="root"][data-chrome="embedded"]) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"][data-chrome="embedded"]) {
     --_infinite-canvas-radius: 0px;
     --_infinite-canvas-rim-width: 0px;
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="infinite-canvas"][data-slot="root"]:not([data-chrome="embedded"], :focus-visible)) {
+    .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"]:not([data-chrome="embedded"], :focus-visible)) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="root"]:focus-visible) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"]:focus-visible) {
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="root"][data-pan-ready]:not([data-panning])) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"][data-pan-ready]:not([data-panning])) {
     cursor: grab;
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="root"][data-panning]) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"][data-panning]) {
     cursor: grabbing;
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="root"][data-easing]) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="root"][data-easing]) {
     transition-property: background-position, background-size;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-standard);
   }
 
-  :where(
-    [data-control-family="infinite-canvas"][data-slot="root"][data-easing] [data-control-family="infinite-canvas"][data-slot="content"]
-  ) {
+  :where([data-control-family="infinite-canvas"][data-slot="root"][data-easing])
+    .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="content"]) {
     transition: transform var(--duration-base) var(--ease-standard);
   }
 
-  :where(
-    [data-control-family="infinite-canvas"][data-slot="root"][data-moving] [data-control-family="infinite-canvas"][data-slot="content"]
-  ) {
+  :where([data-control-family="infinite-canvas"][data-slot="root"][data-moving])
+    .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="content"]) {
     will-change: transform;
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="controls"]) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="controls"]) {
     inset-inline-end: var(--cui-infinite-canvas-padding);
     inset-block-end: var(--cui-infinite-canvas-padding);
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="controls"] > [data-control-family="toolbar"][data-slot="root"]) {
+  :where([data-control-family="infinite-canvas"][data-slot="controls"])
+    > .cui-toolbar:where([data-control-family="toolbar"][data-slot="root"]) {
     --cui-toolbar-item-radius: max(
       0px,
       calc(
@@ -88,7 +87,7 @@
     );
   }
 
-  :where([data-control-family="infinite-canvas"][data-slot="content"]) {
+  .cui-infinite-canvas:where([data-control-family="infinite-canvas"][data-slot="content"]) {
     --nest-radius: initial;
     transform-origin: 0 0;
   }

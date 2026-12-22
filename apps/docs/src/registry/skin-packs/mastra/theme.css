@@ -40,7 +40,7 @@
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.56 0.22 24);
   --destructive-foreground: oklch(0.97 0.013 24);
-  --destructive-text: oklch(0.56 0.22 24);
+  --destructive-text: oklch(0.52 0.22 24);
   --success-text: oklch(0.39 0.1 150);
   --warning-text: oklch(0.5 0.12 54);
   --info-text: oklch(0.39 0.14 260);

@@ -16,8 +16,10 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ## Registry dependencies
 
-- `chat-message`
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
+- `use-chat-message`
 
 ## Exports
 
@@ -185,7 +187,7 @@ export function ThreadRailExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `thread-rail`
   - `file`
@@ -209,6 +211,9 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-thread-rail-item-radius`: `9999px`
 - `--cui-thread-rail-item-background`: `transparent`
 - `--cui-thread-rail-line-radius`: `9999px`
+- `--cui-thread-rail-line-background`: `oklch(from var(--foreground) l c h / 0.2)`
+- `--cui-thread-rail-line-in-view-background`: `oklch(from var(--foreground) l c h / 0.6)`
+- `--cui-thread-rail-line-hover-background`: `var(--foreground)`
 - `--cui-thread-rail-popover-radius`: `var(--radius-popover)`
 - `--cui-thread-rail-popover-background`: `var(--popover)`
 - `--cui-thread-rail-popover-border-color`: `var(--border)`

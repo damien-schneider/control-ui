@@ -11,7 +11,9 @@
   "registryDependencies": [
     "button",
     "core",
+    "keyboard-focus-ring",
     "live-status",
+    "merge-refs",
     "swap",
     "use-copy-to-clipboard"
   ],

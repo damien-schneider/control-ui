@@ -10,8 +10,9 @@
   ],
   "registryDependencies": [
     "core",
-    "dialog",
+    "merge-refs",
     "motion",
+    "popup-parts",
     "surface-variants"
   ],
   "files": [

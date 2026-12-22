@@ -347,10 +347,11 @@ test("flags stylesheets that paint Control UI parts, and leaves knobs, layout an
       `[data-slot="icon"] { @apply bg-muted p-1; }`,
       `[data-slot="icon"] { @apply size-4 shrink-0; }`,
       `.brand-mark, [data-control="true"]::after { border-radius: 0; }`,
+      ".cui-button { background: none; }",
     ].join("\n"),
   );
   expect(biomeFlaggedLines({ plugins: ["./node_modules/@ctrl-ui/react/lint/no-component-part-css.grit"] }, "app.css")).toEqual([
-    1, 3, 4, 5, 7,
+    1, 3, 4, 5, 7, 8,
   ]);
 });
 

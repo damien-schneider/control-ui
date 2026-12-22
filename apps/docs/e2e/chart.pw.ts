@@ -69,11 +69,14 @@ test("reveals each area once and morphs the same paths when data changes", async
   expect(starts.length).toBeGreaterThan(0);
   expect(new Set(starts)).toEqual(new Set([1]));
 
+  const areaShapes = () => page.locator(AREA_PATH).evaluateAll((paths) => paths.map((path) => path.getAttribute("d")));
+  const shapes = await areaShapes();
   await page.evaluate((selector) => {
     Reflect.set(window, "__chartPaths", [...document.querySelectorAll(selector)]);
   }, AREA_PATH);
   await page.getByRole("button", { name: "Next period" }).click();
-  await expect.poll(async () => (await chartAnimations(page)).includes("transition:d")).toBe(true);
+  await expect.poll(async () => (await areaShapes()).some((shape, index) => shape !== shapes[index])).toBe(true);
+  if (await page.evaluate(() => CSS.supports("d", 'path("M0 0")'))) expect(await chartAnimations(page)).toContain("transition:d");
   const sameNodes = await page.evaluate((selector) => {
     const before: Element[] = Reflect.get(window, "__chartPaths");
     const after = [...document.querySelectorAll(selector)];

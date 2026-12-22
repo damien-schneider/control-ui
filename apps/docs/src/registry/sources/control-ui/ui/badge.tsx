@@ -40,7 +40,7 @@ export function Badge({ variant = "default", size = "md", color, render, classNa
       "data-variant": variant,
       "data-size": size,
       "data-color": resolvedColor,
-      className: cn("inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap", className),
+      className: cn("cui-badge inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap", className),
       children,
     },
   });

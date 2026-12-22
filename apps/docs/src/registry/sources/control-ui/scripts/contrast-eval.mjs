@@ -1,5 +1,7 @@
 export const stripComments = (css) => css.replaceAll(/\/\*[\s\S]*?\*\//g, " ");
 
+export const importSpecifiers = (css) => [...stripComments(css).matchAll(/@import\s+(["'])([^"']+)\1/g)].map((match) => match[2]);
+
 export function parseBlocks(css) {
   const blocks = [];
   let depth = 0;

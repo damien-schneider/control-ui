@@ -3,6 +3,7 @@
 import { BotIcon, LayoutDashboardIcon, SettingsIcon, SquareTerminalIcon, WorkflowIcon } from "lucide-react";
 import { useState } from "react";
 import { Card, CardContent } from "@/components/control-ui/ui/card";
+import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 import {
   Sidebar,
   SidebarContent,
@@ -94,8 +95,15 @@ function MobileWorkspace({ floating }: { floating: boolean }) {
             Acme workspace
           </Text>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto p-5">
-          <Heading level={3}>{activeLabel}</Heading>
+        <ScrollArea
+          lockAxis="x"
+          aria-label={floating ? "Workspace page with floating navigation" : "Workspace page"}
+          className="min-h-0 flex-1"
+          contentClassName="flex flex-col gap-4 p-5"
+        >
+          <Heading level={2} size="heading-3">
+            {activeLabel}
+          </Heading>
           <Text as="p" size="body" tone="muted">
             {floating
               ? "Open the complete navigation from the Menu button below."
@@ -110,9 +118,12 @@ function MobileWorkspace({ floating }: { floating: boolean }) {
               </CardContent>
             </Card>
           ))}
-        </div>
+        </ScrollArea>
       </SidebarInset>
-      <SidebarMobileNav variant={floating ? "floating" : "bar"} aria-label="Workspace mobile navigation">
+      <SidebarMobileNav
+        variant={floating ? "floating" : "bar"}
+        aria-label={floating ? "Floating workspace mobile navigation" : "Workspace mobile navigation"}
+      >
         {!floating &&
           navigation
             .filter((item) => item.mobilePrimary)

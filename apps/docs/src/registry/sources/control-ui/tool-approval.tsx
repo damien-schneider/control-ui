@@ -3,10 +3,11 @@
 import { useRender } from "@base-ui/react/use-render";
 import { Check, Clock, ShieldAlert, X } from "lucide-react";
 import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
-import { createContext, useContext, useEffect, useId, useRef } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useSyncExternalStore } from "react";
 import type { RenderProp } from "@/components/control-ui/control-props";
 import type { ToolApprovalKnobStyle } from "@/components/control-ui/knob-contracts/tool-approval-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import type { SkinIconComponent, SkinIconName } from "@/components/control-ui/skin";
 import { SkinIcon, useSkinIcon } from "@/components/control-ui/skin-provider";
 import type { BadgeColor } from "@/components/control-ui/ui/badge";
@@ -26,6 +27,8 @@ export type ToolApprovalProps = ToolApprovalStyleProps<ComponentProps<"section">
   risk?: ToolApprovalRiskLevel;
   onApprove?: () => void;
   onDeny?: () => void;
+  /** Blocks the buttons and their keyboard shortcuts, for the time a decision takes to reach the server. */
+  disabled?: boolean;
   autoFocus?: boolean;
   /** Screen-reader announcement made once the request is decided. */
   announcements?: Partial<Record<Exclude<ToolApprovalState, "pending">, string>>;
@@ -35,6 +38,7 @@ type ToolApprovalContextValue = {
   state: ToolApprovalState;
   risk: ToolApprovalRiskLevel;
   titleId: string;
+  disabled: boolean;
   approve: () => void;
   deny: () => void;
 };
@@ -58,6 +62,7 @@ export function ToolApproval({
   risk = "medium",
   onApprove,
   onDeny,
+  disabled = false,
   autoFocus = false,
   announcements,
   className,
@@ -67,13 +72,13 @@ export function ToolApproval({
   ...props
 }: ToolApprovalProps) {
   const titleId = useId();
-  const rootRef = useRef<HTMLElement | null>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const decidedFromInside = useRef(false);
   const isPending = state === "pending";
   const announcement = isPending ? "" : (announcements?.[state] ?? decisionAnnouncements[state]);
 
   const decide = (callback: (() => void) | undefined) => {
-    if (!isPending) return;
+    if (!isPending || disabled) return;
     decidedFromInside.current = rootRef.current?.contains(document.activeElement) === true;
     callback?.();
   };
@@ -96,6 +101,8 @@ export function ToolApproval({
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     onKeyDown?.(event);
     if (event.defaultPrevented || !isPending || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    // React bubbles keys out of portals: the submit chord in a popup opened from the card is not a decision.
+    if (!(event.target instanceof Node && event.currentTarget.contains(event.target))) return;
     if (event.key === "Escape") {
       event.preventDefault();
       deny();
@@ -109,13 +116,9 @@ export function ToolApproval({
   }
 
   return (
-    <ToolApprovalContext.Provider value={{ state, risk, titleId, approve, deny }}>
+    <ToolApprovalContext.Provider value={{ state, risk, titleId, disabled, approve, deny }}>
       <section
-        ref={(node) => {
-          rootRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        }}
+        ref={useMergedRefs(rootRef, ref)}
         data-control-ui="tool-approval"
         data-control-family="tool-approval"
         data-slot="root"
@@ -124,7 +127,7 @@ export function ToolApproval({
         aria-labelledby={titleId}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        className={cn("relative w-full min-w-0", className)}
+        className={cn("cui-tool-approval relative w-full min-w-0", className)}
         {...props}
       >
         {children}
@@ -142,7 +145,7 @@ export function ToolApprovalBody({ className, ...props }: ToolApprovalBodyProps)
       data-control-ui="tool-approval"
       data-control-family="tool-approval"
       data-slot="body"
-      className={cn("min-w-0", className)}
+      className={cn("cui-tool-approval min-w-0", className)}
       {...props}
     />
   );
@@ -156,7 +159,7 @@ export function ToolApprovalHeader({ className, ...props }: ToolApprovalHeaderPr
       data-control-ui="tool-approval"
       data-control-family="tool-approval"
       data-slot="header"
-      className={cn("flex items-start gap-2", className)}
+      className={cn("cui-tool-approval flex items-start gap-2", className)}
       {...props}
     />
   );
@@ -172,7 +175,7 @@ export function ToolApprovalIcon({ className, children, ...props }: ToolApproval
       data-control-family="tool-approval"
       data-slot="icon"
       aria-hidden="true"
-      className={cn("inline-flex size-5 shrink-0 items-center justify-center", className)}
+      className={cn("cui-tool-approval inline-flex size-5 shrink-0 items-center justify-center", className)}
       {...props}
     >
       {children ?? <PermissionGlyph />}
@@ -195,7 +198,7 @@ export function ToolApprovalTitle({ render, className, ...props }: ToolApprovalT
       "data-control-ui": "tool-approval",
       "data-control-family": "tool-approval",
       "data-slot": "title",
-      className: cn("min-w-0 flex-1", className),
+      className: cn("cui-tool-approval min-w-0 flex-1", className),
     },
   });
 }
@@ -251,10 +254,16 @@ export function ToolApprovalStatus({ labels, className, children, ...props }: To
       data-control-ui="tool-approval"
       data-control-family="tool-approval"
       data-slot="status"
-      className={cn("shrink-0", className)}
+      className={cn("cui-tool-approval shrink-0", className)}
       {...props}
     >
-      <span data-control-ui="tool-approval" data-control-family="tool-approval" data-slot="status-icon" aria-hidden="true">
+      <span
+        data-control-ui="tool-approval"
+        data-control-family="tool-approval"
+        className="cui-tool-approval"
+        data-slot="status-icon"
+        aria-hidden="true"
+      >
         <SkinIcon {...decisionIcon} />
       </span>
       {children ?? labels?.[state] ?? decisionLabels[state]}
@@ -267,7 +276,15 @@ export type ToolApprovalDescriptionProps = ToolApprovalStyleProps<ComponentProps
 export function ToolApprovalDescription({ className, ...props }: ToolApprovalDescriptionProps) {
   const { state } = useToolApprovalContext();
   if (state !== "pending") return null;
-  return <p data-control-ui="tool-approval" data-control-family="tool-approval" data-slot="description" className={className} {...props} />;
+  return (
+    <p
+      data-control-ui="tool-approval"
+      data-control-family="tool-approval"
+      data-slot="description"
+      className={cn("cui-tool-approval", className)}
+      {...props}
+    />
+  );
 }
 
 export type ToolApprovalPreviewProps = ToolApprovalStyleProps<ComponentProps<"dl">>;
@@ -280,7 +297,7 @@ export function ToolApprovalPreview({ className, ...props }: ToolApprovalPreview
       data-control-ui="tool-approval"
       data-control-family="tool-approval"
       data-slot="preview"
-      className={cn("min-w-0", className)}
+      className={cn("cui-tool-approval min-w-0", className)}
       {...props}
     />
   );
@@ -293,11 +310,22 @@ export type ToolApprovalFieldProps = Omit<ToolApprovalStyleProps<ComponentProps<
 
 export function ToolApprovalField({ label, children, className, ...props }: ToolApprovalFieldProps) {
   return (
-    <div data-control-ui="tool-approval" data-control-family="tool-approval" data-slot="field" className={className} {...props}>
-      <dt data-control-ui="tool-approval" data-control-family="tool-approval" data-slot="field-label">
+    <div
+      data-control-ui="tool-approval"
+      data-control-family="tool-approval"
+      data-slot="field"
+      className={cn("cui-tool-approval", className)}
+      {...props}
+    >
+      <dt data-control-ui="tool-approval" data-control-family="tool-approval" className="cui-tool-approval" data-slot="field-label">
         {label}
       </dt>
-      <dd data-control-ui="tool-approval" data-control-family="tool-approval" data-slot="field-value" className="min-w-0 break-words">
+      <dd
+        data-control-ui="tool-approval"
+        data-control-family="tool-approval"
+        data-slot="field-value"
+        className="cui-tool-approval min-w-0 break-words"
+      >
         {children}
       </dd>
     </div>
@@ -309,13 +337,25 @@ export type ToolApprovalFooterProps = ToolApprovalStyleProps<ComponentProps<"div
 export function ToolApprovalFooter({ className, ...props }: ToolApprovalFooterProps) {
   const { state } = useToolApprovalContext();
   if (state !== "pending") return null;
-  return <div data-control-ui="tool-approval" data-control-family="tool-approval" data-slot="footer" className={className} {...props} />;
+  return (
+    <div
+      data-control-ui="tool-approval"
+      data-control-family="tool-approval"
+      data-slot="footer"
+      className={cn("cui-tool-approval", className)}
+      {...props}
+    />
+  );
 }
 
-export type ToolApprovalDenyProps = ComponentProps<typeof Button> & { label?: string };
+export type ToolApprovalDenyProps = ComponentProps<typeof Button> & {
+  label?: string;
+  /** The key shown after the label; `null` hides it. */
+  shortcut?: ReactNode;
+};
 
-export function ToolApprovalDeny({ label = "Deny", children, onClick, ...props }: ToolApprovalDenyProps) {
-  const { deny } = useToolApprovalContext();
+export function ToolApprovalDeny({ label = "Deny", shortcut = "Esc", disabled, children, onClick, ...props }: ToolApprovalDenyProps) {
+  const { disabled: cardDisabled, deny } = useToolApprovalContext();
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     onClick?.(event);
@@ -329,6 +369,8 @@ export function ToolApprovalDeny({ label = "Deny", children, onClick, ...props }
       type="button"
       variant="quiet"
       size="xs"
+      disabled={disabled || cardDisabled}
+      focusableWhenDisabled={cardDisabled}
       aria-keyshortcuts="Escape"
       onClick={handleClick}
       {...props}
@@ -336,17 +378,26 @@ export function ToolApprovalDeny({ label = "Deny", children, onClick, ...props }
       {children ?? (
         <>
           {label}
-          <Kbd aria-hidden="true">Esc</Kbd>
+          {shortcut ? <Kbd aria-hidden="true">{shortcut}</Kbd> : null}
         </>
       )}
     </Button>
   );
 }
 
-export type ToolApprovalApproveProps = ComponentProps<typeof Button> & { label?: string };
+const subscribeToNothing = () => () => {};
+const usesCommandKey = () => /mac|iphone|ipad/i.test(navigator.platform);
 
-export function ToolApprovalApprove({ label = "Approve", children, onClick, ...props }: ToolApprovalApproveProps) {
-  const { approve } = useToolApprovalContext();
+export type ToolApprovalApproveProps = ComponentProps<typeof Button> & {
+  label?: string;
+  /** The key shown after the label, by default the one for the visitor's platform; `null` hides it. */
+  shortcut?: ReactNode;
+};
+
+export function ToolApprovalApprove({ label = "Approve", shortcut, disabled, children, onClick, ...props }: ToolApprovalApproveProps) {
+  const { disabled: cardDisabled, approve } = useToolApprovalContext();
+  const platformShortcut = useSyncExternalStore(subscribeToNothing, usesCommandKey, () => true) ? "⌘⏎" : "Ctrl⏎";
+  const shownShortcut = shortcut === undefined ? platformShortcut : shortcut;
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     onClick?.(event);
@@ -361,6 +412,8 @@ export function ToolApprovalApprove({ label = "Approve", children, onClick, ...p
       variant="solid"
       tone="primary"
       size="xs"
+      disabled={disabled || cardDisabled}
+      focusableWhenDisabled={cardDisabled}
       aria-keyshortcuts="Meta+Enter Control+Enter"
       onClick={handleClick}
       {...props}
@@ -368,7 +421,7 @@ export function ToolApprovalApprove({ label = "Approve", children, onClick, ...p
       {children ?? (
         <>
           {label}
-          <Kbd aria-hidden="true">⌘⏎</Kbd>
+          {shownShortcut ? <Kbd aria-hidden="true">{shownShortcut}</Kbd> : null}
         </>
       )}
     </Button>

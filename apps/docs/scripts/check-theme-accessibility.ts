@@ -57,6 +57,7 @@ async function labelFocusProbe(page: Page): Promise<RenderedFocusProbe> {
     const label = document.createElement("label");
     label.dataset.controlUi = "button";
     label.dataset.controlFamily = "button";
+    label.classList.add("cui-button");
     label.dataset.slot = "root";
     label.dataset.control = "true";
     const input = document.createElement("input");
@@ -93,6 +94,7 @@ async function textFieldFocusProbe(page: Page): Promise<TextFieldFocusProbe> {
     const input = document.createElement("input");
     input.dataset.controlUi = "input";
     input.dataset.controlFamily = "field";
+    input.classList.add("cui-field");
     input.dataset.slot = "root";
     input.dataset.control = "true";
     input.style.transition = "none";
@@ -184,6 +186,7 @@ try {
       const control = document.createElement("button");
       control.dataset.controlUi = "button";
       control.dataset.controlFamily = "button";
+      control.classList.add("cui-button");
       control.dataset.slot = "root";
       control.dataset.control = "true";
       document.body.append(control);
@@ -225,6 +228,7 @@ try {
       const input = document.createElement("input");
       input.dataset.controlUi = "input";
       input.dataset.controlFamily = "field";
+      input.classList.add("cui-field");
       input.dataset.slot = "root";
       input.dataset.control = "true";
       document.body.append(input);

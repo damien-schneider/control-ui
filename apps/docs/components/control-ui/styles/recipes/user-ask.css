@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="user-ask"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="root"]) {
     --cui-user-ask-background: var(--popover);
     --cui-user-ask-backdrop-filter: blur(var(--backdrop-blur-popover));
     --cui-user-ask-border-color: var(--control-rim);
@@ -38,34 +38,34 @@
   }
 
   @starting-style {
-    :where([data-control-family="user-ask"][data-slot="root"]) {
+    .cui-user-ask:where([data-control-family="user-ask"][data-slot="root"]) {
       opacity: 0;
       translate: 0 calc(var(--spacing) * 2);
     }
   }
 
-  :where([data-control-family="user-ask"][data-slot="header"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="header"]) {
     gap: calc(var(--spacing) * 3);
     padding-inline: calc(var(--spacing) * 1);
     padding-block-end: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="user-ask"][data-slot="title"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="title"]) {
     color: var(--cui-user-ask-foreground);
     font-size: var(--text-body);
   }
 
-  :where([data-control-family="user-ask"][data-slot="pagination"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="pagination"]) {
     gap: calc(var(--spacing) * 1);
     color: var(--muted-foreground);
     font-size: var(--text-micro);
   }
 
-  :where([data-control-family="user-ask"][data-slot="question"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="question"]) {
     gap: calc(var(--spacing) * 0.5);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option"]) {
     gap: calc(var(--spacing) * 2.5);
     padding-inline: calc(var(--spacing) * 2);
     padding-block: calc(var(--spacing) * 1.5);
@@ -73,31 +73,31 @@
     text-align: start;
   }
 
-  :where([data-control-family="user-ask"][data-slot="option"][data-selected]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option"][data-selected]) {
     background: var(--cui-user-ask-option-selected-background);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="user-ask"][data-slot="option"]:not(:disabled):hover) {
+    .cui-user-ask:where([data-control-family="user-ask"][data-slot="option"]:not(:disabled):hover) {
       background: var(--cui-user-ask-option-hover-background);
     }
   }
 
-  :where([data-control-family="user-ask"][data-slot="option"]:focus-visible) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option"]:focus-visible) {
     background: var(--cui-user-ask-option-hover-background);
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="user-ask"][data-slot="option"]) {
+    .cui-user-ask:where([data-control-family="user-ask"][data-slot="option"]) {
       min-block-size: var(--touch-target);
     }
 
-    :where([data-control-family="user-ask"][data-slot="option"][data-freeform][data-selected] > [data-slot="option-indicator"]) {
+    :where([data-control-family="user-ask"][data-slot="option"][data-freeform][data-selected]) > [data-slot="option-indicator"] {
       position: relative;
     }
 
     /* Sized to the row's own padding and gap so the area never reaches the input or a neighbouring option. */
-    :where([data-control-family="user-ask"][data-slot="option"][data-freeform][data-selected] > [data-slot="option-indicator"])::after {
+    :where([data-control-family="user-ask"][data-slot="option"][data-freeform][data-selected]) > [data-slot="option-indicator"]::after {
       content: "";
       position: absolute;
       inset: 50% auto auto 50%;
@@ -107,12 +107,12 @@
     }
   }
 
-  :where([data-control-family="user-ask"][data-slot="option"]:disabled) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option"]:disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-indicator"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-indicator"]) {
     margin-block-start: 1px;
     inline-size: calc(var(--spacing) * 5);
     block-size: calc(var(--spacing) * 5);
@@ -122,52 +122,61 @@
     font-size: var(--text-micro);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-indicator"] > svg) {
+  [data-control-family="user-ask"]:where([data-slot="option-indicator"]) > :where(svg) {
     inline-size: calc(var(--spacing) * 3);
     block-size: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-indicator"][data-selected]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-indicator"][data-selected]) {
     background: var(--cui-user-ask-indicator-selected-background);
     color: var(--cui-user-ask-indicator-selected-foreground);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-indicator"][data-multiple]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-indicator"][data-multiple]) {
     border-radius: var(--cui-user-ask-indicator-multiple-radius);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-label"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-label"]) {
     color: var(--cui-user-ask-foreground);
   }
 
-  :where([data-control-family="user-ask"]:is([data-slot="recommended"], [data-slot="option-description"], [data-slot="freeform-label"])) {
+  .cui-user-ask:where(
+    [data-control-family="user-ask"]:is([data-slot="recommended"], [data-slot="option-description"], [data-slot="freeform-label"])
+  ) {
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-description"]) {
+  /* The selected fill eats into the contrast of quiet text, so on it that text steps up towards the label's colour. */
+  :where([data-control-family="user-ask"][data-slot="option"][data-selected])
+    .cui-user-ask:where([data-control-family="user-ask"]:is([data-slot="recommended"], [data-slot="option-description"])) {
+    color: oklch(from var(--cui-user-ask-foreground) l c h / 0.85);
+  }
+
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-description"]) {
     padding-block-start: calc(var(--spacing) * 0.5);
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="user-ask"][data-slot="footer"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="footer"]) {
     gap: calc(var(--spacing) * 2);
     padding-inline: calc(var(--spacing) * 1);
     padding-block-start: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="button"][data-user-ask-dismiss="true"]) {
+  .cui-button:where([data-control-family="button"][data-user-ask-dismiss="true"]) {
     --cui-button-foreground: var(--muted-foreground);
     gap: calc(var(--spacing) * 1.5);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-input"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-input"]) {
     --_user-ask-input-placeholder-paint: var(--muted-foreground);
     border: 0;
     background: var(--cui-user-ask-input-background);
     color: var(--cui-user-ask-input-foreground);
+    text-overflow: ellipsis;
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-input"])::placeholder {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-input"])::placeholder {
     color: var(--_user-ask-input-placeholder-paint);
     font-weight: var(--font-weight-normal);
   }

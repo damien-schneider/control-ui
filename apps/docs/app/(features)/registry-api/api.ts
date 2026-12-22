@@ -168,7 +168,7 @@ function filesForItem(item: SearchItem): SourceFile[] {
   }
 }
 
-// Levenshtein distance, capped — cheap enough for small id set, only hit on miss.
+// Levenshtein distance, only hit on miss. Callers skip pairs whose lengths alone exceed the allowed distance.
 function editDistance(a: string, b: string): number {
   const rows = Array.from({ length: a.length + 1 }, (_, i) => [i, ...new Array(b.length).fill(0)]);
   for (let j = 0; j <= b.length; j++) rows[0][j] = j;
@@ -186,6 +186,7 @@ function suggestionsFor(id: string): RegistryError["suggestions"] {
   const candidates: { id: string; distance: number }[] = [];
   const maxDistance = Math.max(2, Math.ceil(query.length / 2));
   for (const item of allSearchItems()) {
+    if (Math.abs(query.length - item.id.length) > maxDistance) continue;
     const candidate = { id: String(item.id), distance: editDistance(query, String(item.id).toLowerCase()) };
     if (candidate.distance <= maxDistance) candidates.push(candidate);
   }

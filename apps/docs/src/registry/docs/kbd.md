@@ -73,7 +73,7 @@ export function PrimitiveKbdExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `kbd`
   - `group`
@@ -86,10 +86,10 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 ### kbd
 
 - `--cui-kbd-radius`: `var(--radius-control)`
-- `--cui-kbd-background`: `oklch(from var(--card) l c h / 0.6)`
-- `--cui-kbd-foreground`: `var(--muted-foreground)`
-- `--cui-kbd-border-color`: `var(--control-rim)`
-- `--cui-kbd-shadow`: `var(--shadow-sm)`
+- `--cui-kbd-background`: `var(--_kbd-background)`
+- `--cui-kbd-foreground`: `var(--_kbd-foreground)`
+- `--cui-kbd-border-color`: `var(--_kbd-border-color)`
+- `--cui-kbd-shadow`: `var(--_kbd-shadow)`
 - `--cui-kbd-padding-inline`: `calc(var(--spacing) * 1.5)`
 - `--cui-kbd-font-size`: `var(--text-micro)`
 - `--cui-kbd-font-weight`: `var(--font-weight-medium)`

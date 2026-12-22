@@ -24,7 +24,9 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `core`
 - `kbd`
+- `keyboard-focus-ring`
 - `live-status`
+- `merge-refs`
 
 ## Exports
 
@@ -91,12 +93,12 @@ export function UserAskExample() {
   }
 
   return (
-    <div className="flex h-[440px] flex-col justify-end">
+    <div className="flex min-h-[440px] flex-col justify-end">
       <div className="w-full">
         {asking ? (
           <UserAsk onComplete={completeAsk} onDismiss={() => setAsking(false)}>
             <UserAskHeader>
-              <UserAskTitle />
+              <UserAskTitle render={(titleProps) => <h2 {...titleProps} />} />
               <UserAskPagination />
             </UserAskHeader>
             <UserAskQuestion
@@ -184,7 +186,7 @@ export function UserAskExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `user-ask`
   - `dismiss`: `data-user-ask-dismiss`

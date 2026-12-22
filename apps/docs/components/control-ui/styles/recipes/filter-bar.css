@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="filter-bar"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="root"]) {
     --cui-filter-bar-background: var(--control-fill);
     --cui-filter-bar-foreground: var(--foreground);
     --cui-filter-bar-border-color: var(--control-rim);
@@ -19,11 +19,11 @@
     margin: 0;
   }
 
-  :where([data-control-family="filter-bar"][data-slot="root"]:dir(rtl)) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="root"]:dir(rtl)) {
     --_filter-bar-inline-sign: -1;
   }
 
-  :where([data-control-family="filter-bar"][data-slot="chip"]) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="chip"]) {
     --_filter-bar-inner-radius: max(0px, calc(var(--cui-filter-bar-radius) - var(--cui-filter-bar-border-width)));
     border: var(--cui-filter-bar-border-width) solid var(--cui-filter-bar-border-color);
     border-radius: var(--cui-filter-bar-radius);
@@ -33,7 +33,7 @@
     font-size: var(--cui-filter-bar-font-size);
   }
 
-  :where([data-control-family="filter-bar"]:is([data-slot="segment"], [data-slot="remove"])) {
+  .cui-filter-bar:where([data-control-family="filter-bar"]:is([data-slot="segment"], [data-slot="remove"])) {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -49,11 +49,11 @@
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
   }
 
-  :where([data-control-family="filter-bar"][data-control="true"]:is([data-slot="segment"], [data-slot="remove"])) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-control="true"]:is([data-slot="segment"], [data-slot="remove"])) {
     cursor: pointer;
   }
 
-  :where(
+  .cui-filter-bar:where(
     [data-control-family="filter-bar"]:is([data-slot="segment"], [data-slot="remove"]):is(
       :disabled,
       [data-disabled],
@@ -63,42 +63,42 @@
     cursor: not-allowed;
   }
 
-  :where([data-control-family="filter-bar"][data-slot="remove"] svg) {
+  [data-control-family="filter-bar"]:where([data-slot="remove"]) :where(svg) {
     flex-shrink: 0;
     inline-size: var(--cui-filter-bar-remove-icon);
     block-size: var(--cui-filter-bar-remove-icon);
   }
 
-  :where([data-control-family="filter-bar"][data-slot="segment"] svg) {
+  [data-control-family="filter-bar"]:where([data-slot="segment"]) :where(svg) {
     flex-shrink: 0;
     inline-size: var(--cui-filter-bar-icon);
     block-size: var(--cui-filter-bar-icon);
   }
 
-  :where([data-control-family="filter-bar"][data-slot="root"] [data-control-family="button"][data-slot="add-button"]) {
+  :where([data-control-family="filter-bar"][data-slot="root"]) .cui-button:where([data-control-family="button"][data-slot="add-button"]) {
     --cui-button-icon: 0.875rem;
   }
 
-  :where([data-control-family="filter-bar"][data-slot="chip"] > :first-child) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="chip"]) > :where(:first-child) {
     border-start-start-radius: var(--_filter-bar-inner-radius);
     border-end-start-radius: var(--_filter-bar-inner-radius);
   }
 
-  :where([data-control-family="filter-bar"][data-slot="chip"] > :last-child) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="chip"]) > :where(:last-child) {
     border-start-end-radius: var(--_filter-bar-inner-radius);
     border-end-end-radius: var(--_filter-bar-inner-radius);
   }
 
-  :where([data-control-family="filter-bar"][data-slot="chip"] > :not(:first-child)) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="chip"]) > :where(:not(:first-child)) {
     border-inline-start: var(--cui-filter-bar-border-width) solid var(--cui-filter-bar-border-color);
   }
 
-  :where([data-control-family="filter-bar"][data-slot="segment"][aria-expanded="true"]) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="segment"][aria-expanded="true"]) {
     background: var(--cui-filter-bar-hover-background);
   }
 
   @media (hover: hover) {
-    :where(
+    .cui-filter-bar:where(
         [data-control-family="filter-bar"]:is([data-slot="segment"], [data-slot="remove"]):not(
           :disabled,
           [data-disabled],
@@ -110,7 +110,7 @@
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="filter-bar"][data-control="true"]:is([data-slot="segment"], [data-slot="remove"]))::after {
+    .cui-filter-bar:where([data-control-family="filter-bar"][data-control="true"]:is([data-slot="segment"], [data-slot="remove"]))::after {
       content: "";
       position: absolute;
       inset: 50% auto auto 50%;
@@ -120,22 +120,22 @@
     }
   }
 
-  :where([data-control-family="filter-bar"][data-draft] [data-slot="segment"]) {
+  :where([data-control-family="filter-bar"][data-draft]) [data-slot="segment"] {
     opacity: 1;
     animation: cui-filter-bar-segment-enter var(--duration-fast) var(--ease-emphasized);
   }
 
-  :where([data-control-family="filter-bar"][data-slot="exit"]) {
+  .cui-filter-bar:where([data-control-family="filter-bar"][data-slot="exit"]) {
     pointer-events: none;
     transform-origin: calc(50% - 50% * var(--_filter-bar-inline-sign)) center;
     animation: cui-filter-bar-chip-exit var(--duration-fast) var(--ease-standard) forwards;
   }
 
-  :where([data-control-family="filter-bar"][data-slot="exit"] [data-slot="chip"]) {
+  :where([data-control-family="filter-bar"][data-slot="exit"]) [data-slot="chip"] {
     block-size: 100%;
   }
 
-  :where([data-control-family="filter-bar"][data-slot="root"][data-disabled] [data-slot="chip"]) {
+  :where([data-control-family="filter-bar"][data-slot="root"][data-disabled]) [data-slot="chip"] {
     opacity: var(--disabled-opacity);
   }
 

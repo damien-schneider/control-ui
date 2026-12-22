@@ -11,5 +11,8 @@ export const contextKnobs = [
   "--cui-context-segment-reasoning-fill",
   "--cui-context-overage-fill",
   "--cui-context-limit-marker-color",
+  "--cui-context-segment-other-fill",
+  "--cui-context-trigger-track-stroke",
+  "--cui-context-trigger-value-stroke",
 ] as const;
 export type ContextKnobStyle = Partial<Record<(typeof contextKnobs)[number], string>>;

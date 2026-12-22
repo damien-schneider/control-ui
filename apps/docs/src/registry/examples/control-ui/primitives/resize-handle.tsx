@@ -12,7 +12,7 @@ type DragSession = { pointerId: number; startX: number; startY: number; startFra
 const MIN_FRAME_SIZE_PX = 64;
 const KEYBOARD_STEP_PX = 1;
 const KEYBOARD_SHIFT_STEP_PX = 10;
-const INITIAL_FRAME: Frame = { x: 96, y: 48, width: 240, height: 144 };
+const INITIAL_FRAME: Frame = { x: -112, y: -72, width: 224, height: 144 };
 
 const DIRECTION_LABELS: Record<ResizeHandleDirection, string> = {
   n: "top edge",
@@ -77,25 +77,27 @@ export function PrimitiveResizeHandleExample() {
 
   return (
     <div className="relative h-80 w-full max-w-xl overflow-hidden rounded-[var(--radius-panel)] bg-canvas ring-1 ring-border">
-      <div
-        className="absolute flex items-center justify-center rounded-sm bg-card ring-1 ring-primary"
-        style={{ left: frame.x, top: frame.y, width: frame.width, height: frame.height }}
-      >
-        <Text size="caption" tone="muted" numeric>
-          {Math.round(frame.width)} × {Math.round(frame.height)}
-        </Text>
-        {resizeHandleDirections.map((direction) => (
-          <ResizeHandle
-            key={direction}
-            direction={direction}
-            aria-label={`Resize ${DIRECTION_LABELS[direction]}`}
-            onPointerDown={startDrag}
-            onPointerMove={(event) => drag(event, direction)}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            onKeyDown={(event) => resizeWithKeyboard(event, direction)}
-          />
-        ))}
+      <div className="absolute top-1/2 left-1/2">
+        <div
+          className="absolute flex items-center justify-center rounded-sm bg-card ring-1 ring-primary"
+          style={{ left: frame.x, top: frame.y, width: frame.width, height: frame.height }}
+        >
+          <Text size="caption" tone="muted" numeric>
+            {Math.round(frame.width)} × {Math.round(frame.height)}
+          </Text>
+          {resizeHandleDirections.map((direction) => (
+            <ResizeHandle
+              key={direction}
+              direction={direction}
+              aria-label={`Resize ${DIRECTION_LABELS[direction]}`}
+              onPointerDown={startDrag}
+              onPointerMove={(event) => drag(event, direction)}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              onKeyDown={(event) => resizeWithKeyboard(event, direction)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

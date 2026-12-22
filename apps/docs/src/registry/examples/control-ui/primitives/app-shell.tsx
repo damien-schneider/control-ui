@@ -73,7 +73,7 @@ export function PrimitiveAppShellExample() {
           </PageHeader>
           <PageBody>
             {loading ? (
-              <div role="status" className="space-y-3">
+              <div role="status" className="flex flex-col gap-3">
                 <span className="sr-only">Loading inbox…</span>
                 <Skeleton className="h-5 w-48" />
                 <Skeleton className="h-20 w-full" />

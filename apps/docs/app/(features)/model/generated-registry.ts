@@ -29,7 +29,7 @@ export const registryMetadata = {
   },
   "action-bar": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "live-status", "swap", "use-copy-to-clipboard"],
+    registryDependencies: ["button", "core", "keyboard-focus-ring", "live-status", "merge-refs", "swap", "use-copy-to-clipboard"],
     sourceManifestPath: "registry/control-ui/action-bar.json",
     files: [
       {
@@ -154,7 +154,7 @@ export const registryMetadata = {
   },
   "alert-dialog": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["button", "core", "dialog", "surface-variants"],
+    registryDependencies: ["button", "core", "popup-parts", "surface-variants"],
     sourceManifestPath: "registry/control-ui/alert-dialog.json",
     files: [
       {
@@ -1695,7 +1695,7 @@ export const registryMetadata = {
   },
   "audio-recorder": {
     dependencies: ["lucide-react@^1.78.0"],
-    registryDependencies: ["audio-visualizer", "button", "core", "live-status"],
+    registryDependencies: ["audio-visualizer", "button", "core", "live-status", "merge-refs"],
     sourceManifestPath: "registry/control-ui/audio-recorder.json",
     files: [
       {
@@ -1818,7 +1818,7 @@ export const registryMetadata = {
   },
   autocomplete: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "input-group", "listbox-name", "popup-item-focus", "scroll-area", "surface-variants"],
+    registryDependencies: ["core", "input-group", "listbox-name", "merge-refs", "popup-item-focus", "scroll-area", "surface-variants"],
     sourceManifestPath: "registry/control-ui/autocomplete.json",
     files: [
       {
@@ -2020,7 +2020,7 @@ export const registryMetadata = {
   },
   calendar: {
     dependencies: ["react-day-picker@^10.0.2"],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "keyboard-focus-ring"],
     sourceManifestPath: "registry/control-ui/calendar.json",
     files: [
       {
@@ -2225,15 +2225,16 @@ export const registryMetadata = {
     ],
     registryDependencies: [
       "button",
-      "chat-message",
       "composer-engagement",
       "core",
       "file-paste",
       "live-status",
+      "merge-refs",
       "motion",
       "press-focus",
       "spinner",
       "trigger-menu",
+      "use-chat-message",
     ],
     sourceManifestPath: "registry/control-ui/chat-composer.json",
     files: [
@@ -2338,7 +2339,7 @@ export const registryMetadata = {
   },
   "chat-layout": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "chat-message", "core", "live-status", "motion", "scroll-area"],
+    registryDependencies: ["button", "core", "live-status", "merge-refs", "motion", "scroll-area", "use-chat-message"],
     sourceManifestPath: "registry/control-ui/chat-layout.json",
     files: [
       {
@@ -2370,18 +2371,13 @@ export const registryMetadata = {
   },
   "chat-message": {
     dependencies: [],
-    registryDependencies: ["action-bar", "core", "effects", "live-status"],
+    registryDependencies: ["action-bar", "core", "effects", "live-status", "use-chat-message"],
     sourceManifestPath: "registry/control-ui/chat-message.json",
     files: [
       {
         path: "src/registry/docs/chat-message.md",
         target: "@components/control-ui/docs/chat-message.md",
         type: "registry:file",
-      },
-      {
-        path: "src/registry/hooks/use-chat-message.ts",
-        target: "@components/control-ui/hooks/use-chat-message.ts",
-        type: "registry:hook",
       },
       {
         path: "src/registry/knob-contracts/chat-message-knobs.ts",
@@ -2417,7 +2413,7 @@ export const registryMetadata = {
   },
   "chat-workspace": {
     dependencies: ["lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "motion", "view-transition"],
+    registryDependencies: ["button", "core", "merge-refs", "motion", "offscreen-branches", "pointer-capture", "view-transition"],
     sourceManifestPath: "registry/control-ui/chat-workspace.json",
     files: [
       {
@@ -2498,7 +2494,7 @@ export const registryMetadata = {
   },
   code: {
     dependencies: ["@tanstack/react-virtual@^3.14.28", "lucide-react@^1.78.0", "shiki@^4.6.0"],
-    registryDependencies: ["button", "core", "live-status", "scroll-area", "swap", "tooltip", "use-copy-to-clipboard"],
+    registryDependencies: ["button", "core", "live-status", "merge-refs", "scroll-area", "swap", "tooltip", "use-copy-to-clipboard"],
     sourceManifestPath: "registry/control-ui/code.json",
     files: [
       {
@@ -2535,7 +2531,7 @@ export const registryMetadata = {
   },
   "code-diff": {
     dependencies: ["@tanstack/react-virtual@^3.14.28", "diff@^9.0.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "code", "core", "scroll-area", "tooltip"],
+    registryDependencies: ["button", "code", "core", "keyboard-focus-ring", "merge-refs", "scroll-area", "tooltip"],
     sourceManifestPath: "registry/control-ui/code-diff.json",
     files: [
       {
@@ -2616,7 +2612,7 @@ export const registryMetadata = {
   },
   "color-picker": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["button", "core", "input", "number-field", "select", "surface-variants"],
+    registryDependencies: ["button", "core", "input", "keyboard-focus-ring", "merge-refs", "number-field", "select", "surface-variants"],
     sourceManifestPath: "registry/control-ui/color-picker.json",
     files: [
       {
@@ -2753,7 +2749,7 @@ export const registryMetadata = {
   },
   combobox: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "input-group", "listbox-name", "popup-item-focus", "scroll-area", "surface-variants"],
+    registryDependencies: ["core", "input-group", "listbox-name", "merge-refs", "popup-item-focus", "scroll-area", "surface-variants"],
     sourceManifestPath: "registry/control-ui/combobox.json",
     files: [
       {
@@ -2921,7 +2917,7 @@ export const registryMetadata = {
   },
   "context-menu": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "popup-item-focus", "surface-variants"],
+    registryDependencies: ["core", "menu-parts", "popup-item-focus", "surface-variants"],
     sourceManifestPath: "registry/control-ui/context-menu.json",
     files: [
       {
@@ -3093,7 +3089,7 @@ export const registryMetadata = {
   },
   dialog: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["button", "core"],
+    registryDependencies: ["button", "core", "popup-parts"],
     sourceManifestPath: "registry/control-ui/dialog.json",
     files: [
       {
@@ -3104,11 +3100,6 @@ export const registryMetadata = {
       {
         path: "src/registry/knob-contracts/popup-knobs.ts",
         target: "@components/control-ui/knob-contracts/popup-knobs.ts",
-        type: "registry:component",
-      },
-      {
-        path: "src/registry/sources/control-ui/popup-parts.tsx",
-        target: "@components/control-ui/popup-parts.tsx",
         type: "registry:component",
       },
       {
@@ -3171,8 +3162,18 @@ export const registryMetadata = {
     ],
   },
   "dockable-panel": {
-    dependencies: [],
-    registryDependencies: ["button", "core", "drawer", "live-status", "scroll-area", "sidebar", "typography"],
+    dependencies: ["lucide-react@^1.78.0"],
+    registryDependencies: [
+      "button",
+      "core",
+      "drawer",
+      "live-status",
+      "merge-refs",
+      "pointer-capture",
+      "scroll-area",
+      "typography",
+      "use-mobile",
+    ],
     sourceManifestPath: "registry/control-ui/dockable-panel.json",
     files: [
       {
@@ -3209,7 +3210,7 @@ export const registryMetadata = {
   },
   drawer: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "dialog"],
+    registryDependencies: ["core", "popup-parts"],
     sourceManifestPath: "registry/control-ui/drawer.json",
     files: [
       {
@@ -3256,7 +3257,7 @@ export const registryMetadata = {
   },
   "dropdown-menu": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "popup-item-focus", "surface-variants"],
+    registryDependencies: ["core", "menu-parts", "popup-item-focus", "surface-variants"],
     sourceManifestPath: "registry/control-ui/dropdown-menu.json",
     files: [
       {
@@ -3313,7 +3314,7 @@ export const registryMetadata = {
   },
   dropzone: {
     dependencies: ["lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "effects", "file-paste", "item"],
+    registryDependencies: ["button", "core", "effects", "file-paste", "item", "keyboard-focus-ring", "merge-refs"],
     sourceManifestPath: "registry/control-ui/dropzone.json",
     files: [
       {
@@ -3350,7 +3351,7 @@ export const registryMetadata = {
   },
   "dynamic-notification": {
     dependencies: [],
-    registryDependencies: ["button", "core", "liquid-glass-optics", "live-status", "motion"],
+    registryDependencies: ["button", "core", "liquid-glass-optics", "live-status", "merge-refs", "motion"],
     sourceManifestPath: "registry/control-ui/dynamic-notification.json",
     files: [
       {
@@ -3423,7 +3424,7 @@ export const registryMetadata = {
     ],
   },
   email: {
-    dependencies: ["react-email@^6.11.16"],
+    dependencies: ["@lezer/common@1.5.6", "@lezer/markdown@1.8.1", "react-email@^6.11.16"],
     registryDependencies: ["core"],
     sourceManifestPath: "registry/control-ui/email.json",
     files: [
@@ -3463,6 +3464,11 @@ export const registryMetadata = {
         type: "registry:component",
       },
       {
+        path: "src/registry/sources/control-ui/email/markdown-links.ts",
+        target: "@components/control-ui/email/markdown-links.ts",
+        type: "registry:component",
+      },
+      {
         path: "src/registry/sources/control-ui/email/templates.tsx",
         target: "@components/control-ui/email/templates.tsx",
         type: "registry:component",
@@ -3476,7 +3482,7 @@ export const registryMetadata = {
   },
   "emoji-picker": {
     dependencies: ["@base-ui/react@^1.9.0", "frimousse@^0.4.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["core", "icon-picker", "popover", "scroll-area", "spinner", "tabs"],
+    registryDependencies: ["core", "icon-picker", "keyboard-focus-ring", "merge-refs", "popover", "scroll-area", "spinner", "tabs"],
     sourceManifestPath: "registry/control-ui/emoji-picker.json",
     files: [
       {
@@ -3577,7 +3583,9 @@ export const registryMetadata = {
       "input",
       "input-group",
       "item",
+      "keyboard-focus-ring",
       "live-status",
+      "merge-refs",
       "resizable",
       "scroll-area",
       "sidebar",
@@ -3616,7 +3624,7 @@ export const registryMetadata = {
   },
   "filter-bar": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "combobox", "core", "live-status", "motion", "typography"],
+    registryDependencies: ["button", "combobox", "core", "keyboard-focus-ring", "live-status", "merge-refs", "motion", "typography"],
     sourceManifestPath: "registry/control-ui/filter-bar.json",
     files: [
       {
@@ -3759,7 +3767,7 @@ export const registryMetadata = {
   },
   "icon-picker": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "input", "scroll-area"],
+    registryDependencies: ["core", "input", "keyboard-focus-ring", "merge-refs", "scroll-area"],
     sourceManifestPath: "registry/control-ui/icon-picker.json",
     files: [
       {
@@ -3786,7 +3794,7 @@ export const registryMetadata = {
   },
   "infinite-canvas": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "canvas-grid", "core", "toolbar"],
+    registryDependencies: ["button", "canvas-grid", "core", "pointer-capture", "toolbar"],
     sourceManifestPath: "registry/control-ui/infinite-canvas.json",
     files: [
       {
@@ -3855,7 +3863,7 @@ export const registryMetadata = {
   },
   "inline-citation": {
     dependencies: ["lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "live-status", "popover", "source-badge"],
+    registryDependencies: ["button", "core", "live-status", "merge-refs", "popover", "source-badge"],
     sourceManifestPath: "registry/control-ui/inline-citation.json",
     files: [
       {
@@ -3919,7 +3927,7 @@ export const registryMetadata = {
   },
   "input-group": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "press-focus"],
+    registryDependencies: ["core", "merge-refs", "press-focus"],
     sourceManifestPath: "registry/control-ui/input-group.json",
     files: [
       {
@@ -4045,6 +4053,18 @@ export const registryMetadata = {
       },
     ],
   },
+  "keyboard-focus-ring": {
+    dependencies: [],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/keyboard-focus-ring.json",
+    files: [
+      {
+        path: "src/registry/lib/keyboard-focus-ring.ts",
+        target: "@components/control-ui/lib/keyboard-focus-ring.ts",
+        type: "registry:lib",
+      },
+    ],
+  },
   label: {
     dependencies: [],
     registryDependencies: ["core"],
@@ -4147,7 +4167,7 @@ export const registryMetadata = {
   },
   markdown: {
     dependencies: ["streamdown@^2.8.0"],
-    registryDependencies: ["checkbox", "code", "code-diff", "core", "scroll-area", "typography"],
+    registryDependencies: ["checkbox", "code", "code-diff", "core", "markdown-heading", "scroll-area", "typography"],
     sourceManifestPath: "registry/control-ui/markdown.json",
     files: [
       {
@@ -4212,6 +4232,8 @@ export const registryMetadata = {
   "markdown-editor": {
     dependencies: [
       "@base-ui/react@^1.9.0",
+      "@lezer/common@1.5.6",
+      "@lezer/markdown@1.8.1",
       "@tiptap/core@3.35.0",
       "@tiptap/extension-image@3.35.0",
       "@tiptap/extension-list@3.35.0",
@@ -4222,7 +4244,7 @@ export const registryMetadata = {
       "@tiptap/react@3.35.0",
       "@tiptap/starter-kit@3.35.0",
     ],
-    registryDependencies: ["checkbox", "core", "markdown-editor-parts", "typography"],
+    registryDependencies: ["checkbox", "core", "markdown-editor-parts", "markdown-heading"],
     sourceManifestPath: "registry/control-ui/markdown-editor.json",
     files: [
       {
@@ -4251,8 +4273,38 @@ export const registryMetadata = {
         type: "registry:component",
       },
       {
+        path: "src/registry/sources/control-ui/markdown-editor/rich/lists.ts",
+        target: "@components/control-ui/markdown-editor/rich/lists.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/markdown-editor/rich/meaning.ts",
+        target: "@components/control-ui/markdown-editor/rich/meaning.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/markdown-editor/rich/outline.ts",
+        target: "@components/control-ui/markdown-editor/rich/outline.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/markdown-editor/rich/placeholder.ts",
+        target: "@components/control-ui/markdown-editor/rich/placeholder.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/markdown-editor/rich/table-markdown.ts",
+        target: "@components/control-ui/markdown-editor/rich/table-markdown.ts",
+        type: "registry:component",
+      },
+      {
         path: "src/registry/sources/control-ui/markdown-editor/rich/tables.ts",
         target: "@components/control-ui/markdown-editor/rich/tables.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/markdown-editor/rich/tabs.ts",
+        target: "@components/control-ui/markdown-editor/rich/tabs.ts",
         type: "registry:component",
       },
       {
@@ -4288,7 +4340,7 @@ export const registryMetadata = {
       "@lezer/common@1.5.6",
       "@lezer/markdown@1.8.1",
     ],
-    registryDependencies: ["checkbox", "core", "markdown-editor-parts", "typography"],
+    registryDependencies: ["checkbox", "core", "markdown-editor-parts", "markdown-heading"],
     sourceManifestPath: "registry/control-ui/markdown-editor-live.json",
     files: [
       {
@@ -4410,9 +4462,11 @@ export const registryMetadata = {
       "chat-composer-attachment",
       "core",
       "dropdown-menu",
+      "file-paste",
       "input",
       "label",
       "live-status",
+      "merge-refs",
       "popover",
       "scroll-area",
       "textarea",
@@ -4505,9 +4559,38 @@ export const registryMetadata = {
       },
     ],
   },
+  "markdown-heading": {
+    dependencies: [],
+    registryDependencies: ["core", "typography"],
+    sourceManifestPath: "registry/control-ui/markdown-heading.json",
+    files: [
+      {
+        path: "src/registry/sources/control-ui/ui/markdown-heading.ts",
+        target: "@components/control-ui/ui/markdown-heading.ts",
+        type: "registry:ui",
+      },
+    ],
+  },
+  "menu-parts": {
+    dependencies: ["@base-ui/react@^1.9.0"],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/menu-parts.json",
+    files: [
+      {
+        path: "src/registry/knob-contracts/popup-knobs.ts",
+        target: "@components/control-ui/knob-contracts/popup-knobs.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/menu-parts.tsx",
+        target: "@components/control-ui/menu-parts.tsx",
+        type: "registry:component",
+      },
+    ],
+  },
   menubar: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "popup-item-focus", "surface-variants"],
+    registryDependencies: ["core", "keyboard-focus-ring", "menu-parts", "merge-refs", "popup-item-focus", "surface-variants"],
     sourceManifestPath: "registry/control-ui/menubar.json",
     files: [
       {
@@ -4559,6 +4642,18 @@ export const registryMetadata = {
         path: "src/registry/sources/control-ui/ui/menubar.tsx",
         target: "@components/control-ui/ui/menubar.tsx",
         type: "registry:ui",
+      },
+    ],
+  },
+  "merge-refs": {
+    dependencies: [],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/merge-refs.json",
+    files: [
+      {
+        path: "src/registry/lib/merge-refs.ts",
+        target: "@components/control-ui/lib/merge-refs.ts",
+        type: "registry:lib",
       },
     ],
   },
@@ -4696,7 +4791,7 @@ export const registryMetadata = {
   },
   "navigation-menu": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "keyboard-focus-ring", "merge-refs"],
     sourceManifestPath: "registry/control-ui/navigation-menu.json",
     files: [
       {
@@ -4805,9 +4900,21 @@ export const registryMetadata = {
       },
     ],
   },
+  "offscreen-branches": {
+    dependencies: [],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/offscreen-branches.json",
+    files: [
+      {
+        path: "src/registry/lib/offscreen-branches.ts",
+        target: "@components/control-ui/lib/offscreen-branches.ts",
+        type: "registry:lib",
+      },
+    ],
+  },
   "page-layout": {
     dependencies: [],
-    registryDependencies: ["core", "scroll-area"],
+    registryDependencies: ["core", "merge-refs", "scroll-area"],
     sourceManifestPath: "registry/control-ui/page-layout.json",
     files: [
       {
@@ -4870,6 +4977,11 @@ export const registryMetadata = {
         type: "registry:file",
       },
       {
+        path: "src/registry/knob-contracts/field-knobs.ts",
+        target: "@components/control-ui/knob-contracts/field-knobs.ts",
+        type: "registry:component",
+      },
+      {
         path: "src/registry/knob-contracts/phone-input-knobs.ts",
         target: "@components/control-ui/knob-contracts/phone-input-knobs.ts",
         type: "registry:component",
@@ -4896,9 +5008,21 @@ export const registryMetadata = {
       },
     ],
   },
+  "pointer-capture": {
+    dependencies: [],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/pointer-capture.json",
+    files: [
+      {
+        path: "src/registry/lib/pointer-capture.ts",
+        target: "@components/control-ui/lib/pointer-capture.ts",
+        type: "registry:lib",
+      },
+    ],
+  },
   popover: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "merge-refs"],
     sourceManifestPath: "registry/control-ui/popover.json",
     files: [
       {
@@ -4947,6 +5071,23 @@ export const registryMetadata = {
         path: "src/registry/lib/popup-item-focus.ts",
         target: "@components/control-ui/lib/popup-item-focus.ts",
         type: "registry:lib",
+      },
+    ],
+  },
+  "popup-parts": {
+    dependencies: [],
+    registryDependencies: ["button", "core"],
+    sourceManifestPath: "registry/control-ui/popup-parts.json",
+    files: [
+      {
+        path: "src/registry/knob-contracts/popup-knobs.ts",
+        target: "@components/control-ui/knob-contracts/popup-knobs.ts",
+        type: "registry:component",
+      },
+      {
+        path: "src/registry/sources/control-ui/popup-parts.tsx",
+        target: "@components/control-ui/popup-parts.tsx",
+        type: "registry:component",
       },
     ],
   },
@@ -5035,7 +5176,7 @@ export const registryMetadata = {
   },
   "radio-group": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "track-highlight"],
+    registryDependencies: ["core", "keyboard-focus-ring", "merge-refs", "track-highlight"],
     sourceManifestPath: "registry/control-ui/radio-group.json",
     files: [
       {
@@ -5062,7 +5203,7 @@ export const registryMetadata = {
   },
   resizable: {
     dependencies: ["react-resizable-panels@^4.24.1"],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "merge-refs", "offscreen-branches"],
     sourceManifestPath: "registry/control-ui/resizable.json",
     files: [
       {
@@ -5116,7 +5257,7 @@ export const registryMetadata = {
   },
   "responsive-dialog": {
     dependencies: [],
-    registryDependencies: ["button", "core", "dialog", "drawer"],
+    registryDependencies: ["button", "core", "dialog", "drawer", "popup-parts"],
     sourceManifestPath: "registry/control-ui/responsive-dialog.json",
     files: [
       {
@@ -5172,7 +5313,7 @@ export const registryMetadata = {
   },
   "rich-tooltip": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["core", "dialog", "motion", "surface-variants"],
+    registryDependencies: ["core", "merge-refs", "motion", "popup-parts", "surface-variants"],
     sourceManifestPath: "registry/control-ui/rich-tooltip.json",
     files: [
       {
@@ -5229,7 +5370,7 @@ export const registryMetadata = {
   },
   "scroll-area": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "progressive-blur"],
+    registryDependencies: ["core", "merge-refs", "progressive-blur"],
     sourceManifestPath: "registry/control-ui/scroll-area.json",
     files: [
       {
@@ -5256,7 +5397,7 @@ export const registryMetadata = {
   },
   select: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["button", "core", "listbox-name", "popup-item-focus", "scroll-area", "surface-variants"],
+    registryDependencies: ["button", "core", "listbox-name", "merge-refs", "popup-item-focus", "scroll-area", "surface-variants"],
     sourceManifestPath: "registry/control-ui/select.json",
     files: [
       {
@@ -5368,6 +5509,7 @@ export const registryMetadata = {
   "settings-block": {
     dependencies: ["lucide-react@^1.78.0"],
     registryDependencies: [
+      "app-shell",
       "button",
       "core",
       "empty",
@@ -5401,7 +5543,7 @@ export const registryMetadata = {
   },
   sheet: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "dialog"],
+    registryDependencies: ["core", "popup-parts"],
     sourceManifestPath: "registry/control-ui/sheet.json",
     files: [
       {
@@ -5418,18 +5560,24 @@ export const registryMetadata = {
   },
   sidebar: {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "drawer", "scroll-area", "sheet", "tooltip", "track-highlight"],
+    registryDependencies: [
+      "button",
+      "core",
+      "drawer",
+      "offscreen-branches",
+      "pointer-capture",
+      "scroll-area",
+      "sheet",
+      "tooltip",
+      "track-highlight",
+      "use-mobile",
+    ],
     sourceManifestPath: "registry/control-ui/sidebar.json",
     files: [
       {
         path: "src/registry/docs/sidebar.md",
         target: "@components/control-ui/docs/sidebar.md",
         type: "registry:file",
-      },
-      {
-        path: "src/registry/hooks/use-mobile.ts",
-        target: "@components/control-ui/hooks/use-mobile.ts",
-        type: "registry:hook",
       },
       {
         path: "src/registry/knob-contracts/sidebar-knobs.ts",
@@ -5969,7 +6117,7 @@ export const registryMetadata = {
   },
   swap: {
     dependencies: [],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "merge-refs"],
     sourceManifestPath: "registry/control-ui/swap.json",
     files: [
       {
@@ -5996,7 +6144,7 @@ export const registryMetadata = {
   },
   switch: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "pointer-capture"],
     sourceManifestPath: "registry/control-ui/switch.json",
     files: [
       {
@@ -6082,7 +6230,7 @@ export const registryMetadata = {
   },
   tabs: {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core"],
+    registryDependencies: ["button", "core", "keyboard-focus-ring", "merge-refs"],
     sourceManifestPath: "registry/control-ui/tabs.json",
     files: [
       {
@@ -6119,7 +6267,7 @@ export const registryMetadata = {
   },
   "task-list": {
     dependencies: ["lucide-react@^1.78.0"],
-    registryDependencies: ["collapsible", "core", "effects", "live-status"],
+    registryDependencies: ["collapsible", "core", "effects", "live-status", "merge-refs"],
     sourceManifestPath: "registry/control-ui/task-list.json",
     files: [
       {
@@ -6226,6 +6374,11 @@ export const registryMetadata = {
     sourceManifestPath: "registry/control-ui/thinking-level.json",
     files: [
       {
+        path: "src/registry/knob-contracts/thinking-level-knobs.ts",
+        target: "@components/control-ui/knob-contracts/thinking-level-knobs.ts",
+        type: "registry:component",
+      },
+      {
         path: "src/registry/sources/control-ui/recipes/thinking-level.css",
         target: "@components/control-ui/styles/recipes/thinking-level.css",
         type: "registry:file",
@@ -6239,7 +6392,7 @@ export const registryMetadata = {
   },
   "thread-rail": {
     dependencies: [],
-    registryDependencies: ["chat-message", "core"],
+    registryDependencies: ["core", "keyboard-focus-ring", "merge-refs", "use-chat-message"],
     sourceManifestPath: "registry/control-ui/thread-rail.json",
     files: [
       {
@@ -6293,7 +6446,7 @@ export const registryMetadata = {
   },
   toast: {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "dialog", "spinner"],
+    registryDependencies: ["button", "core", "popup-parts", "spinner"],
     sourceManifestPath: "registry/control-ui/toast.json",
     files: [
       {
@@ -6340,7 +6493,7 @@ export const registryMetadata = {
   },
   toggle: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["button", "core", "track-highlight"],
+    registryDependencies: ["button", "core", "keyboard-focus-ring", "merge-refs", "track-highlight"],
     sourceManifestPath: "registry/control-ui/toggle.json",
     files: [
       {
@@ -6367,7 +6520,7 @@ export const registryMetadata = {
   },
   "tool-approval": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["badge", "button", "core", "kbd", "live-status"],
+    registryDependencies: ["badge", "button", "core", "kbd", "live-status", "merge-refs"],
     sourceManifestPath: "registry/control-ui/tool-approval.json",
     files: [
       {
@@ -6394,7 +6547,7 @@ export const registryMetadata = {
   },
   toolbar: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "keyboard-focus-ring", "merge-refs"],
     sourceManifestPath: "registry/control-ui/toolbar.json",
     files: [
       {
@@ -6441,7 +6594,7 @@ export const registryMetadata = {
   },
   tooltip: {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "dialog"],
+    registryDependencies: ["core", "popup-parts"],
     sourceManifestPath: "registry/control-ui/tooltip.json",
     files: [
       {
@@ -6547,7 +6700,7 @@ export const registryMetadata = {
   },
   tree: {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["core", "track-highlight"],
+    registryDependencies: ["core", "keyboard-focus-ring", "merge-refs", "track-highlight"],
     sourceManifestPath: "registry/control-ui/tree.json",
     files: [
       {
@@ -6574,7 +6727,7 @@ export const registryMetadata = {
   },
   "trigger-menu": {
     dependencies: ["@base-ui/react@^1.9.0"],
-    registryDependencies: ["core", "scroll-area", "surface-variants"],
+    registryDependencies: ["core", "listbox-name", "merge-refs", "scroll-area", "surface-variants"],
     sourceManifestPath: "registry/control-ui/trigger-menu.json",
     files: [
       {
@@ -6631,18 +6784,13 @@ export const registryMetadata = {
   },
   typography: {
     dependencies: [],
-    registryDependencies: ["core"],
+    registryDependencies: ["core", "merge-refs"],
     sourceManifestPath: "registry/control-ui/typography.json",
     files: [
       {
         path: "src/registry/docs/typography.md",
         target: "@components/control-ui/docs/typography.md",
         type: "registry:file",
-      },
-      {
-        path: "src/registry/sources/control-ui/ui/markdown-heading.ts",
-        target: "@components/control-ui/ui/markdown-heading.ts",
-        type: "registry:ui",
       },
       {
         path: "src/registry/sources/control-ui/ui/typography.tsx",
@@ -6779,6 +6927,23 @@ export const registryMetadata = {
     sourceManifestPath: "registry/control-ui/update.json",
     files: [],
   },
+  "use-chat-message": {
+    dependencies: [],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/use-chat-message.json",
+    files: [
+      {
+        path: "src/registry/hooks/use-chat-message.ts",
+        target: "@components/control-ui/hooks/use-chat-message.ts",
+        type: "registry:hook",
+      },
+      {
+        path: "src/registry/knob-contracts/chat-message-knobs.ts",
+        target: "@components/control-ui/knob-contracts/chat-message-knobs.ts",
+        type: "registry:component",
+      },
+    ],
+  },
   "use-copy-to-clipboard": {
     dependencies: [],
     registryDependencies: ["core"],
@@ -6791,9 +6956,21 @@ export const registryMetadata = {
       },
     ],
   },
+  "use-mobile": {
+    dependencies: [],
+    registryDependencies: ["core"],
+    sourceManifestPath: "registry/control-ui/use-mobile.json",
+    files: [
+      {
+        path: "src/registry/hooks/use-mobile.ts",
+        target: "@components/control-ui/hooks/use-mobile.ts",
+        type: "registry:hook",
+      },
+    ],
+  },
   "user-ask": {
     dependencies: ["@base-ui/react@^1.9.0", "lucide-react@^1.78.0"],
-    registryDependencies: ["button", "core", "kbd", "live-status"],
+    registryDependencies: ["button", "core", "kbd", "keyboard-focus-ring", "live-status", "merge-refs"],
     sourceManifestPath: "registry/control-ui/user-ask.json",
     files: [
       {

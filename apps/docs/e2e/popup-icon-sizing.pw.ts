@@ -10,8 +10,8 @@ for (const popupKind of ["dropdown-menu", "context-menu", "menubar", "command", 
       <style>${stylesheet}
       @layer utilities { .size-3 { width: 12px; height: 12px; } .size-5 { width: 20px; height: 20px; } }
       </style>
-      <div data-control-family="popup" data-popup-part="list-surface">
-      <div data-control-family="popup" data-popup-kind="${popupKind}" data-popup-part="item" style="display:flex;width:100px">
+      <div class="cui-popup" data-control-family="popup" data-popup-part="list-surface">
+      <div class="cui-popup" data-control-family="popup" data-popup-kind="${popupKind}" data-popup-part="item" style="display:flex;width:100px">
         <svg id="default-icon" width="24" height="24"></svg>
         <span>Long item label</span>
         <svg id="custom-icon" class="size-5" width="24" height="24"></svg>

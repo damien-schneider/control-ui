@@ -1,7 +1,8 @@
-@layer components {
-  :where([data-control-family="dropzone"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="root"]) {
     --_dropzone-icon-size: calc(var(--spacing) * 6);
     --cui-dropzone-surface-radius: var(--radius-panel);
+    --cui-dropzone-surface-background: var(--card);
     --cui-dropzone-surface-foreground: var(--foreground);
     --cui-dropzone-surface-border-color: var(--border);
     --cui-dropzone-surface-border-width: var(--control-rim-width);
@@ -14,7 +15,7 @@
     --cui-dropzone-surface-gap: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="dropzone"][data-slot="root"][data-size="sm"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="root"][data-size="sm"]) {
     --_dropzone-icon-size: calc(var(--spacing) * 4);
     --cui-dropzone-surface-min-block-size: var(--control-h-md);
     --cui-dropzone-surface-padding-block: calc(var(--spacing) * 2);
@@ -22,19 +23,19 @@
     --cui-dropzone-surface-gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="dropzone"][data-slot="trigger"]),
-  :where([data-control-family="dropzone"][data-slot="overlay"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"]),
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"]) {
     border: var(--cui-dropzone-surface-border-width) dashed var(--cui-dropzone-surface-border-color);
     border-radius: var(--cui-dropzone-surface-radius);
     color: var(--cui-dropzone-surface-foreground);
   }
 
-  :where([data-control-family="dropzone"][data-slot="trigger"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"]) {
     min-block-size: var(--cui-dropzone-surface-min-block-size);
     gap: var(--cui-dropzone-surface-gap);
     padding-block: var(--cui-dropzone-surface-padding-block);
     padding-inline: var(--cui-dropzone-surface-padding-inline);
-    background-color: var(--card);
+    background-color: var(--cui-dropzone-surface-background);
     font-size: var(--text-body);
     text-align: center;
     cursor: pointer;
@@ -43,45 +44,47 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="dropzone"][data-slot="root"][data-size="sm"] [data-control-family="dropzone"][data-slot="trigger"]) {
+  :where([data-control-family="dropzone"][data-slot="root"][data-size="sm"])
+    .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"]) {
     text-align: start;
   }
 
-  :where([data-control-family="dropzone"][data-slot="feedback-icon"] > svg),
-  :where([data-control-family="dropzone"][data-slot="root"][data-size="sm"] [data-control-family="dropzone"][data-slot="trigger"] > svg) {
+  [data-control-family="dropzone"]:where([data-slot="feedback-icon"]) > :where(svg),
+  :where([data-control-family="dropzone"][data-slot="root"][data-size="sm"])
+    [data-control-family="dropzone"]:where([data-slot="trigger"])
+    > :where(svg) {
     flex-shrink: 0;
     inline-size: var(--_dropzone-icon-size);
     block-size: var(--_dropzone-icon-size);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="dropzone"][data-slot="trigger"]:hover:not(:disabled, [aria-disabled="true"])) {
+    .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"]:hover:not(:disabled, [aria-disabled="true"])) {
       background-image: linear-gradient(var(--hover-fill), var(--hover-fill));
     }
   }
 
-  :where([data-control-family="dropzone"][data-slot="trigger"]:is(:disabled, [aria-disabled="true"])) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"]:is(:disabled, [aria-disabled="true"])) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where([data-control-family="dropzone"][data-slot="file-list"]),
-  :where([data-control-family="dropzone"][data-slot="rejection-list"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="file-list"]),
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="rejection-list"]) {
     margin-block-start: calc(var(--spacing) * 3);
     gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="dropzone"][data-slot="feedback"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="feedback"]) {
     gap: calc(var(--spacing) * 2);
   }
 
-  :where(
-    [data-control-family="dropzone"]:is([data-slot="file"], [data-slot="rejection"]) > [data-control-family="item"][data-slot="root"]
-  ) {
+  :where([data-control-family="dropzone"]:is([data-slot="file"], [data-slot="rejection"]))
+    > .cui-item:where([data-control-family="item"][data-slot="root"]) {
     padding-block: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="dropzone"][data-slot="overlay"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"]) {
     padding-block: var(--cui-dropzone-surface-padding-block);
     padding-inline: var(--cui-dropzone-surface-padding-inline);
     border-style: solid;
@@ -94,50 +97,51 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="dropzone"][data-slot="overlay"][data-active="true"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"][data-active="true"]) {
     opacity: 1;
   }
 
-  :where([data-control-family="dropzone"][data-slot="trigger"][data-state="accept"]),
-  :where([data-control-family="dropzone"][data-slot="overlay"][data-state="accept"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"][data-state="accept"]),
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"][data-state="accept"]) {
     border-color: var(--cui-dropzone-accept-border-color);
     color: var(--primary-text);
   }
 
-  :where([data-control-family="dropzone"][data-slot="trigger"][data-state="reject"]),
-  :where([data-control-family="dropzone"][data-slot="overlay"][data-state="reject"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"][data-state="reject"]),
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"][data-state="reject"]) {
     border-color: var(--cui-dropzone-reject-border-color);
     color: var(--destructive-text);
   }
 
-  :where([data-control-family="dropzone"][data-slot="trigger"][data-state="unknown"]),
-  :where([data-control-family="dropzone"][data-slot="overlay"][data-state="unknown"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="trigger"][data-state="unknown"]),
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"][data-state="unknown"]) {
     border-color: var(--muted-foreground);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="dropzone"][data-slot="status"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="status"]) {
     margin-block-start: calc(var(--spacing) * 3);
     color: var(--muted-foreground);
     font-size: var(--text-body);
   }
 
-  :where([data-control-family="dropzone"][data-slot="feedback-message"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="feedback-message"]) {
+    overflow-wrap: anywhere;
     font-size: var(--text-body);
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="dropzone"][data-slot="feedback-spinner"]) {
+  .cui-dropzone:where([data-control-family="dropzone"][data-slot="feedback-spinner"]) {
     animation: cui-spin var(--duration-loop) linear infinite;
   }
 
   @starting-style {
-    :where([data-control-family="dropzone"][data-slot="overlay"]) {
+    .cui-dropzone:where([data-control-family="dropzone"][data-slot="overlay"]) {
       opacity: 0%;
     }
   }
 
-  :where([data-control-family="dropzone"] [data-control-family="item"][data-slot="title"]) {
+  :where([data-control-family="dropzone"]) .cui-item:where([data-control-family="item"][data-slot="title"]) {
     line-height: normal;
   }
 }
@@ -146,6 +150,12 @@
   syntax: "<length-percentage>";
   inherits: true;
   initial-value: 0px;
+}
+
+@property --cui-dropzone-surface-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 @property --cui-dropzone-surface-foreground {

@@ -10,6 +10,7 @@
     "core",
     "liquid-glass-optics",
     "live-status",
+    "merge-refs",
     "motion"
   ],
   "files": [

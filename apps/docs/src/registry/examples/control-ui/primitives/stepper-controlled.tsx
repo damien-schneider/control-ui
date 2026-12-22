@@ -63,10 +63,21 @@ export function PrimitiveControlledStepperExample() {
       </StepperContent>
 
       <div className="mt-4 flex items-center gap-2">
-        <Button variant="surface" disabled={step === 0} onClick={() => setStep((current) => Math.max(0, current - 1))}>
+        <Button
+          variant="surface"
+          disabled={step === 0}
+          focusableWhenDisabled
+          onClick={() => setStep((current) => Math.max(0, current - 1))}
+        >
           Back
         </Button>
-        <Button variant="solid" tone="primary" disabled={step === 2} onClick={() => setStep((current) => Math.min(2, current + 1))}>
+        <Button
+          variant="solid"
+          tone="primary"
+          disabled={step === 2}
+          focusableWhenDisabled
+          onClick={() => setStep((current) => Math.min(2, current + 1))}
+        >
           Continue
         </Button>
       </div>

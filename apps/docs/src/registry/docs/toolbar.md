@@ -21,6 +21,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 
 ## Exports
 
@@ -73,7 +75,7 @@ export function PrimitiveToolbarExample() {
   const [alignment, setAlignment] = useState<Alignment>("left");
 
   return (
-    <Toolbar aria-label="Text formatting">
+    <Toolbar aria-label="Text formatting" className="flex-wrap">
       <ToolbarGroup aria-label="Text style">
         {MARKS.map((entry) => (
           <ToolbarButton
@@ -114,7 +116,7 @@ export function PrimitiveToolbarExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `toolbar`
   - `button`: `data-disabled`, `data-focusable`, `data-icon-only`, `data-orientation` (`horizontal` | `vertical`), `data-size` (`sm`)
@@ -139,6 +141,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

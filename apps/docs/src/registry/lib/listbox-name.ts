@@ -1,9 +1,11 @@
-import type { Ref } from "react";
-
 const MAX_FRAMES = 30;
 
-/** Names the listbox once Base UI has given it an id and pointed its owner's aria-controls at it, a few renders after mount. */
-function nameListboxAfterOwner(node: HTMLElement) {
+/**
+ * A ref that names the listbox at or inside its node after the control that owns it, unless the listbox already has a name:
+ * ARIA requires one and Base UI leaves popup listboxes without. The owner's aria-controls appears a few renders after mount.
+ */
+export function nameListboxAfterOwner(node: HTMLElement | null) {
+  if (!node) return;
   let frame = 0;
   let attempts = 0;
   const attempt = () => {
@@ -14,6 +16,10 @@ function nameListboxAfterOwner(node: HTMLElement) {
   };
   frame = requestAnimationFrame(attempt);
   return () => cancelAnimationFrame(frame);
+}
+
+function isLabelable(element: HTMLElement): element is HTMLInputElement | HTMLButtonElement | HTMLTextAreaElement {
+  return element.matches("input, button, textarea");
 }
 
 function nameListbox(list: HTMLElement, owner: HTMLElement) {
@@ -28,27 +34,8 @@ function nameListbox(list: HTMLElement, owner: HTMLElement) {
     list.setAttribute("aria-labelledby", labelledBy);
     return;
   }
-  const [labelElement] = (owner as HTMLInputElement).labels ?? [];
+  const labelElement = isLabelable(owner) ? owner.labels?.[0] : undefined;
   if (!labelElement) return;
   labelElement.id ||= `${list.id}-label`;
   list.setAttribute("aria-labelledby", labelElement.id);
-}
-
-/**
- * Base UI leaves popup listboxes unnamed, while ARIA requires a name. The returned ref names the listbox at or inside
- * its node after the combobox that controls it, unless the listbox already has a name, and forwards the node to `ref`.
- */
-export function listboxNameRef<T extends HTMLElement>(ref: Ref<T> | undefined) {
-  return (node: T | null) => {
-    if (!node) return;
-    const stop = nameListboxAfterOwner(node);
-    const release = typeof ref === "function" ? ref(node) : undefined;
-    if (ref && typeof ref !== "function") ref.current = node;
-    return () => {
-      stop();
-      if (typeof release === "function") release();
-      else if (typeof ref === "function") ref(null);
-      else if (ref) ref.current = null;
-    };
-  };
 }

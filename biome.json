@@ -14,6 +14,7 @@
       "!**/playwright-report",
       "!**/test-results",
       "!apps/docs/public/r/**/*.json",
+      "!**/generated-contrast-anatomy.ts",
       "!registry.json",
       "!apps/docs/registry.json",
       "!apps/docs/registry/**/*.json",

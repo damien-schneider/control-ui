@@ -4,7 +4,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { type ComponentProps, type CSSProperties, createContext, useContext } from "react";
 import type { RenderProp } from "@/components/control-ui/control-props";
 import type { ItemKnobStyle } from "@/components/control-ui/knob-contracts/item-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
 import { Separator } from "@/components/control-ui/ui/separator";
 
 export const itemVariants = ["default", "outline", "muted"] as const;
@@ -24,6 +24,10 @@ export type ItemDescriptionProps = Omit<ComponentProps<"p">, "style"> & { style?
 export type ItemFooterProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & ItemKnobStyle };
 
 export type ItemMediaProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & ItemKnobStyle };
+
+export type ItemContentProps = ComponentProps<"div"> & { style?: CSSProperties & ItemKnobStyle };
+
+export type ItemHeaderProps = ComponentProps<"div"> & { style?: CSSProperties & ItemKnobStyle };
 
 export type ItemTitleProps = Omit<ComponentProps<"div">, "style"> & {
   render?: RenderProp<ComponentProps<"div">>;
@@ -49,7 +53,7 @@ export function ItemGroup({ role = "list", className, ...props }: ItemGroupProps
         data-control-ui="item"
         data-control-family="item"
         data-slot="group"
-        className={cn("group/item-group flex flex-col", className)}
+        className={cn("cui-item group/item-group flex flex-col", className)}
         {...props}
       />
     </ItemListContext.Provider>
@@ -64,7 +68,7 @@ export function ItemSeparator({ className, ...props }: ItemSeparatorProps) {
       data-control-ui="item"
       data-slot="separator"
       orientation="horizontal"
-      className={cn("my-0", className)}
+      className={stateClassName("my-0", className)}
       {...props}
     />
   );
@@ -83,7 +87,7 @@ export function Item({ variant = "default", render, className, children, ...prop
       "data-control-family": "item",
       "data-slot": "root",
       "data-variant": variant,
-      className: cn("flex flex-wrap items-center [&[href]]:cursor-pointer", className),
+      className: cn("cui-item flex flex-wrap items-center [&[href]]:cursor-pointer", className),
       children,
     },
   });
@@ -95,19 +99,19 @@ export function ItemMedia({ className, ...props }: ItemMediaProps) {
       data-control-ui="item"
       data-control-family="item"
       data-slot="media"
-      className={cn("flex shrink-0 items-center justify-center self-start [&>svg]:shrink-0", className)}
+      className={cn("cui-item flex shrink-0 items-center justify-center self-start [&>svg]:shrink-0", className)}
       {...props}
     />
   );
 }
 
-export function ItemContent({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & ItemKnobStyle }) {
+export function ItemContent({ className, ...props }: ItemContentProps) {
   return (
     <div
       data-control-ui="item"
       data-control-family="item"
       data-slot="content"
-      className={cn("flex min-w-0 flex-1 flex-col", className)}
+      className={cn("cui-item flex min-w-0 flex-1 flex-col", className)}
       {...props}
     />
   );
@@ -122,14 +126,20 @@ export function ItemTitle({ render, className, ...props }: ItemTitleProps) {
       "data-control-ui": "item",
       "data-control-family": "item",
       "data-slot": "title",
-      className: cn("flex w-fit items-center", className),
+      className: cn("cui-item flex w-fit items-center", className),
     },
   });
 }
 
 export function ItemDescription({ className, ...props }: ItemDescriptionProps) {
   return (
-    <p data-control-ui="item" data-control-family="item" data-slot="description" className={cn("line-clamp-2", className)} {...props} />
+    <p
+      data-control-ui="item"
+      data-control-family="item"
+      data-slot="description"
+      className={cn("cui-item line-clamp-2", className)}
+      {...props}
+    />
   );
 }
 
@@ -141,19 +151,19 @@ export function ItemActions({ showOnHover, className, ...props }: ItemActionsPro
       data-control-family="item"
       data-slot="actions"
       data-show-on-hover={showOnHover || undefined}
-      className={cn("flex shrink-0 items-center", className)}
+      className={cn("cui-item flex shrink-0 items-center", className)}
       {...props}
     />
   );
 }
 
-export function ItemHeader({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & ItemKnobStyle }) {
+export function ItemHeader({ className, ...props }: ItemHeaderProps) {
   return (
     <div
       data-control-ui="item"
       data-control-family="item"
       data-slot="header"
-      className={cn("flex basis-full items-center justify-between", className)}
+      className={cn("cui-item flex basis-full items-center justify-between", className)}
       {...props}
     />
   );
@@ -165,7 +175,7 @@ export function ItemFooter({ className, ...props }: ItemFooterProps) {
       data-control-ui="item"
       data-control-family="item"
       data-slot="footer"
-      className={cn("flex basis-full items-center justify-between", className)}
+      className={cn("cui-item flex basis-full items-center justify-between", className)}
       {...props}
     />
   );

@@ -1,9 +1,10 @@
 import type { NodeSpec, Node as ProseMirrorNode, Schema } from "prosemirror-model";
 import type { Command, Plugin } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
-import type { ReactNode } from "react";
+import type { AriaAttributes, ComponentProps, CSSProperties, ReactNode } from "react";
 
 import type { ChatComposerSubmitPayload } from "@/components/control-ui/hooks/use-chat-composer";
+import type { ChatComposerKnobStyle } from "@/components/control-ui/knob-contracts/chat-composer-knobs";
 
 // stable for editor's lifetime, so extension never closes over stale view
 export type ChatComposerEditorApi = {
@@ -27,11 +28,11 @@ export type ChatComposerEditorExtension = {
   Overlay?: (props: ChatComposerEditorOverlayProps) => ReactNode;
 };
 
-export type ChatComposerEditorProps = {
-  className?: string;
-  placeholder?: string;
-  extensions?: readonly ChatComposerEditorExtension[];
-  "aria-label"?: string;
-  "aria-labelledby"?: string;
-  "aria-describedby"?: string;
-};
+/** The `aria-*` props name and describe the editable textbox; every other prop reaches the element around it. */
+export type ChatComposerEditorProps = Omit<ComponentProps<"div">, "children" | "defaultValue" | "style" | keyof AriaAttributes> &
+  Pick<AriaAttributes, "aria-label" | "aria-labelledby" | "aria-describedby" | "aria-invalid"> & {
+    style?: CSSProperties & ChatComposerKnobStyle;
+    placeholder?: string;
+    /** Read once, when the editor mounts. A trigger whose items change later takes them from a function. */
+    extensions?: readonly ChatComposerEditorExtension[];
+  };

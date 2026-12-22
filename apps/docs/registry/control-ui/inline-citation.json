@@ -11,6 +11,7 @@
     "button",
     "core",
     "live-status",
+    "merge-refs",
     "popover",
     "source-badge"
   ],

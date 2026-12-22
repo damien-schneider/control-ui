@@ -1,13 +1,13 @@
-@layer components {
-  :where(
-    [data-control-family="field"][data-field-kind="input-group"][data-slot="root"]:has(
+@layer components.recipes {
+  .cui-field:where(
+    [data-control-family="field"]:is([data-field-kind="input-group"], [data-field-kind="phone-input"])[data-slot="root"]:has(
       :is(input:enabled, textarea:enabled, [contenteditable="true"])
     )
   ) {
     cursor: text;
   }
 
-  :where([data-control-family="field"][data-control="true"]) {
+  .cui-field:where([data-control-family="field"][data-control="true"]) {
     gap: calc(var(--spacing) * 1.5);
     --cui-field-radius: var(--nest-radius, var(--radius-control));
     --cui-field-background: var(--control-fill);
@@ -39,18 +39,18 @@
     backdrop-filter: var(--cui-field-backdrop-filter);
   }
 
-  :where([data-control-family="field"][data-control="true"]:focus-within) {
+  .cui-field:where([data-control-family="field"][data-control="true"]:focus-within) {
     border-color: var(--cui-field-focus-border-color);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="field"][data-control="true"]:not(:focus-visible, :has(:focus-visible))) {
+    .cui-field:where([data-control-family="field"][data-control="true"]:not(:focus-visible, :has(:focus-visible))) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
   }
 
-  :where(
+  .cui-field:where(
     [data-control-family="field"][data-control="true"]:not([data-control-family="field"][data-field-kind="autocomplete"]):not(
       [data-control-family="field"][data-field-kind="combobox"]
     )
@@ -60,53 +60,50 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="field"][data-control="true"][data-size="xs"]) {
+  .cui-field:where([data-control-family="field"][data-control="true"][data-size="xs"]) {
     gap: calc(var(--spacing) * 1);
     --cui-field-height: var(--control-h-xs);
     --cui-field-padding-inline: calc(var(--padding-x) * 0.6);
     --cui-field-font-size: var(--text-caption);
   }
-  :where([data-control-family="field"][data-control="true"][data-size="sm"]) {
+  .cui-field:where([data-control-family="field"][data-control="true"][data-size="sm"]) {
     --cui-field-height: var(--control-h-sm);
     --cui-field-padding-inline: calc(var(--padding-x) * 0.75);
     --cui-field-font-size: var(--text-label);
   }
-  :where([data-control-family="field"][data-control="true"][data-size="lg"]) {
+  .cui-field:where([data-control-family="field"][data-control="true"][data-size="lg"]) {
     gap: calc(var(--spacing) * 2);
     --cui-field-height: var(--control-h-lg);
     --cui-field-padding-inline: calc(var(--padding-x) * 1.25);
   }
 
-  :where([data-control-family="field"][data-control="true"][data-size]) {
+  .cui-field:where([data-control-family="field"][data-control="true"][data-size]) {
     block-size: var(--cui-field-height);
     padding-inline: var(--cui-field-padding-inline);
     font-size: var(--cui-field-font-size);
   }
 
-  :where(
-    input[data-control-family="field"]:is(
-      [type="number"],
-      [type="date"],
-      [type="time"],
-      [type="datetime-local"],
-      [inputmode="numeric"],
-      [inputmode="decimal"]
-    )
+  .cui-field:where([data-control-family="field"]):where(
+    input:is([type="number"], [type="date"], [type="time"], [type="datetime-local"], [inputmode="numeric"], [inputmode="decimal"])
   ) {
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="field"][data-control="true"])::placeholder {
+  .cui-field:where([data-control-family="field"]):where(input, select) {
+    text-overflow: ellipsis;
+  }
+
+  .cui-field:where([data-control-family="field"][data-control="true"])::placeholder {
     color: var(--muted-foreground);
   }
 
-  :where(input[type="search"][data-control-family="field"])::-webkit-search-cancel-button,
-  :where([data-control-family="field"] input[type="search"])::-webkit-search-cancel-button {
+  .cui-field:where([data-control-family="field"]):where(input[type="search"])::-webkit-search-cancel-button,
+  :where([data-control-family="field"]) [type="search"]:where(input)::-webkit-search-cancel-button {
     appearance: none;
   }
 
   @media (hover: hover) {
-    :where(
+    .cui-field:where(
         [data-control-family="field"][data-control="true"]:is(
           [data-field-kind="autocomplete"],
           [data-field-kind="combobox"],
@@ -118,7 +115,7 @@
       background: linear-gradient(var(--cui-field-hover-background), var(--cui-field-hover-background)), var(--cui-field-background);
     }
 
-    :where(
+    .cui-field:where(
         [data-control-family="field"][data-control="true"]:hover:has(
           [data-control-family="field"]:is(
               [data-slot="increment"],
@@ -132,20 +129,20 @@
     }
   }
 
-  :where([data-control-family="field"][data-control="true"][data-invalid]),
-  :where([data-control-family="field"][data-control="true"][aria-invalid="true"]),
-  :where([data-control-family="field"][data-control="true"]:has([data-slot="input"]:is([data-invalid], [aria-invalid="true"]))) {
+  .cui-field:where([data-control-family="field"][data-control="true"][data-invalid]),
+  .cui-field:where([data-control-family="field"][data-control="true"][aria-invalid="true"]),
+  .cui-field:where([data-control-family="field"][data-control="true"]:has([data-slot="input"]:is([data-invalid], [aria-invalid="true"]))) {
     --_field-ring: 0 0 0 2px var(--destructive);
   }
 
-  :where([data-control-family="field"][data-control="true"]:disabled),
-  :where([data-control-family="field"][data-control="true"][data-disabled]),
-  :where([data-control-family="field"][data-control="true"]:has([data-slot="input"]:disabled)) {
+  .cui-field:where([data-control-family="field"][data-control="true"]:disabled),
+  .cui-field:where([data-control-family="field"][data-control="true"][data-disabled]),
+  .cui-field:where([data-control-family="field"][data-control="true"]:has([data-slot="input"]:disabled)) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }
 
-  :where([data-control-family="field"][data-field-kind="input-otp"][data-slot="slot"]) {
+  .cui-field:where([data-control-family="field"][data-field-kind="input-otp"][data-slot="slot"]) {
     inline-size: var(--cui-field-height);
     block-size: var(--cui-field-height);
     text-align: center;
@@ -155,11 +152,11 @@
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="field"][data-field-kind="number-field"][data-slot="drag-icon"]) {
+  .cui-field:where([data-control-family="field"][data-field-kind="number-field"][data-slot="drag-icon"]) {
     color: var(--foreground);
   }
 
-  :where([data-control-family="field"][data-field-kind="number-field"][data-slot="input"]) {
+  .cui-field:where([data-control-family="field"][data-field-kind="number-field"][data-slot="input"]) {
     padding-inline: calc(var(--spacing) * 2);
     text-align: center;
     --cui-field-font-weight: var(--font-weight-medium);
@@ -167,13 +164,13 @@
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="field"][data-field-kind="number-field"][data-slot="group"]) {
+  .cui-field:where([data-control-family="field"][data-field-kind="number-field"][data-slot="group"]) {
     padding-inline: 0;
     --cui-field-font-weight: var(--font-weight-medium);
     font-weight: var(--cui-field-font-weight);
   }
 
-  :where([data-control-family="field"][data-field-kind="textarea"][data-slot="root"]) {
+  .cui-field:where([data-control-family="field"][data-field-kind="textarea"][data-slot="root"]) {
     min-block-size: calc(var(--spacing) * 16);
     max-block-size: calc(var(--spacing) * 64);
     --cui-field-padding-inline: calc(var(--spacing) * 3);
@@ -183,12 +180,13 @@
   }
 
   @supports (field-sizing: content) {
-    :where([data-control-family="field"][data-field-kind="textarea"][data-slot="root"]) {
+    .cui-field:where([data-control-family="field"][data-field-kind="textarea"][data-slot="root"]) {
       resize: none;
     }
   }
 
-  :where([data-control-family="field"][data-field-kind="field"]) {
+  /* only the outermost part sets the defaults, so a knob on FieldSet, FieldGroup, or Field reaches the parts inside it */
+  .cui-field:where([data-control-family="field"][data-field-kind="field"]:not([data-control-family="field"][data-field-kind="field"] *)) {
     --cui-field-label-font-size: var(--text-label);
     --cui-field-label-font-weight: var(--font-weight-medium);
     --cui-field-description-font-size: var(--text-caption);
@@ -204,7 +202,7 @@
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="field"]:is(input, textarea, select)) {
+    .cui-field:where([data-control-family="field"]:is(input, textarea, select)) {
       font-size: max(var(--text-input-min), var(--cui-field-font-size));
     }
   }
@@ -304,7 +302,7 @@
 }
 
 @property --cui-field-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }
@@ -374,7 +372,7 @@
 }
 
 @property --cui-field-label-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }

@@ -12,7 +12,9 @@
     "core",
     "effects",
     "file-paste",
-    "item"
+    "item",
+    "keyboard-focus-ring",
+    "merge-refs"
   ],
   "files": [
     {

@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-ui="audio-recorder"][data-slot="root"]) {
+@layer components.recipes {
+  [data-slot="root"]:where([data-control-ui="audio-recorder"]) {
     --cui-audio-recorder-recording-foreground: var(--foreground);
     --cui-audio-recorder-recorded-foreground: var(--foreground);
     --cui-audio-recorder-foreground: var(--muted-foreground);
@@ -13,30 +13,24 @@
     transition: color var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-ui="audio-recorder"][data-slot="actions"]) {
+  [data-slot="actions"]:where([data-control-ui="audio-recorder"]) {
     gap: calc(var(--spacing) * 1);
   }
 
-  :where([data-control-ui="audio-recorder"][data-slot="root"][data-state="recording"]) {
+  [data-slot="root"]:where([data-control-ui="audio-recorder"][data-state="recording"]) {
     color: var(--cui-audio-recorder-recording-foreground);
   }
 
-  :where([data-control-ui="audio-recorder"][data-slot="root"][data-state="recorded"]) {
+  [data-slot="root"]:where([data-control-ui="audio-recorder"][data-state="recorded"]) {
     color: var(--cui-audio-recorder-recorded-foreground);
   }
 
-  :where([data-control-ui="audio-recorder"][data-slot="trigger"][data-recorder-state="recording"]) {
+  [data-recorder-state="recording"]:where([data-control-ui="audio-recorder"][data-slot="trigger"]) {
     --cui-button-shadow: 0 0 0 2px var(--cui-audio-recorder-recording-ring-color);
   }
 
-  :where(
-    [data-control-ui="audio-recorder"]:is(
-      [data-slot="visualizer"],
-      [data-slot="status"],
-      [data-slot="duration"],
-      [data-slot="cancel"],
-      [data-slot="submit"]
-    )
+  [data-control-ui="audio-recorder"]:where(
+    :is([data-slot="visualizer"], [data-slot="status"], [data-slot="duration"], [data-slot="cancel"], [data-slot="submit"])
   ) {
     --_audio-recorder-content-hidden-scale: 100%;
     --_audio-recorder-content-visible-scale: 100%;
@@ -52,15 +46,15 @@
     transition-behavior: allow-discrete;
   }
 
-  :where([data-control-ui="audio-recorder"]:dir(rtl)) {
+  [data-control-ui="audio-recorder"]:where(:dir(rtl)) {
     --_audio-recorder-inline-sign: -1;
   }
 
-  :where([data-control-ui="audio-recorder"]:is([data-slot="cancel"], [data-slot="submit"])) {
+  [data-control-ui="audio-recorder"]:where(:is([data-slot="cancel"], [data-slot="submit"])) {
     --_audio-recorder-content-hidden-scale: 95%;
   }
 
-  :where([data-control-ui="audio-recorder"][data-visible="true"]) {
+  [data-visible="true"]:where([data-control-ui="audio-recorder"]) {
     opacity: 1;
     filter: blur(0px);
     translate: 0px 0;
@@ -68,20 +62,20 @@
     visibility: visible;
   }
 
-  :where([data-control-ui="audio-recorder"]:is([data-slot="cancel"], [data-slot="submit"]):disabled) {
+  [data-control-ui="audio-recorder"]:where(:is([data-slot="cancel"], [data-slot="submit"]):disabled) {
     opacity: 0;
   }
 
-  :where([data-control-ui="audio-recorder"]:is([data-slot="status"], [data-slot="duration"])) {
+  [data-control-ui="audio-recorder"]:where(:is([data-slot="status"], [data-slot="duration"])) {
     color: var(--cui-audio-recorder-meta-foreground);
     font-size: var(--text-caption);
   }
 
-  :where([data-control-ui="audio-recorder"][data-slot="status"][data-tone="error"]) {
+  [data-tone="error"]:where([data-control-ui="audio-recorder"][data-slot="status"]) {
     color: var(--cui-audio-recorder-error-foreground);
   }
 
-  :where([data-control-ui="audio-recorder"][data-slot="duration"]) {
+  [data-slot="duration"]:where([data-control-ui="audio-recorder"]) {
     inline-size: calc(var(--spacing) * 10);
     text-align: end;
     font-variant-numeric: tabular-nums;

@@ -376,15 +376,7 @@ async function openPopup(check: Check, owner: Info, key: string | null, role: st
 /** Escape closes `popup`, returns focus to `owner`, and resets its aria-expanded. */
 async function expectEscapeCloses(check: Check, owner: Info, popup: Info, context: string) {
   await check.expectFocusAfter("Escape", [owner], `${context} (Escape)`);
-  const hidden = await check.settle(
-    () =>
-      check
-        .locate(popup)
-        .evaluate((element) => !element.isConnected || !(element as HTMLElement).checkVisibility())
-        .catch(() => true),
-    Boolean,
-    1_500,
-  );
+  const hidden = await check.settle(() => check.locate(popup).isHidden(), Boolean, 1_500);
   if (!hidden) check.fail(context, "Escape doesn't close it");
   const expanded = await check.inspect(owner).then((info) => info.attrs["aria-expanded"]);
   if (expanded === "true") check.fail(owner, `keeps aria-expanded="true" after ${context} closes`);

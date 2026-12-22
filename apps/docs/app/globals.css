@@ -144,6 +144,7 @@
 @source "../components";
 @source "../src/registry";
 @source "../examples";
+@source not "../public";
 
 @utility docs-article {
   width: 100%;

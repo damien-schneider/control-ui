@@ -3,7 +3,16 @@ import { CHART_COLORS } from "@/components/control-ui/ui/chart-colors";
 import { anatomyPairs } from "./anatomy-pairs";
 
 export type ThemeAuditSeverity = "error" | "warning";
-export type ThemeAuditCategory = "Text surfaces" | "Controls" | "Component states" | "Badges" | "Focus and boundaries" | "Rendered anatomy";
+
+export const THEME_AUDIT_CATEGORIES = [
+  "Text surfaces",
+  "Controls",
+  "Component states",
+  "Badges",
+  "Focus and boundaries",
+  "Rendered anatomy",
+] as const;
+export type ThemeAuditCategory = (typeof THEME_AUDIT_CATEGORIES)[number];
 
 export type ThemeAuditNode = {
   attributes: Readonly<Record<string, string>>;
@@ -174,6 +183,9 @@ const popupItem: ThemeAuditAnatomy = [{ attributes: { "data-control-family": "po
 const highlightedPopupItem: ThemeAuditAnatomy = [
   { attributes: { "data-control-family": "popup", "data-popup-part": "item", "data-highlighted": "" } },
 ];
+const highlightedDangerItem: ThemeAuditAnatomy = [
+  { attributes: { "data-control-family": "popup", "data-popup-part": "item", "data-tone": "danger", "data-highlighted": "" } },
+];
 
 const popupPairs = ["background", "card"].flatMap((surface): ThemeAuditPair[] => [
   {
@@ -196,6 +208,20 @@ const popupPairs = ["background", "card"].flatMap((surface): ThemeAuditPair[] =>
     foreground: "--cui-popup-item-highlight-foreground",
     background: "--cui-popup-item-highlight-background",
     backgroundAnatomy: highlightedPopupItem,
+    surface: "--popover",
+    surfaceAnatomy: popupSurface,
+    underlays: [`--${surface}`],
+    dependencies: ["--popover-opacity"],
+    threshold: 4.5,
+    severity: "error",
+  },
+  {
+    id: `popup-item-highlighted-danger-on-${surface}`,
+    category: "Component states",
+    label: `Highlighted danger popup item on ${surface}`,
+    foreground: "--cui-popup-item-highlight-foreground",
+    background: "--cui-popup-item-highlight-background",
+    backgroundAnatomy: highlightedDangerItem,
     surface: "--popover",
     surfaceAnatomy: popupSurface,
     underlays: [`--${surface}`],
@@ -469,7 +495,7 @@ const archetypeFillPairs = (["background", "card"] as const).flatMap((surface): 
   })),
 );
 
-export const THEME_AUDIT_PAIRS: readonly ThemeAuditPair[] = [
+export const CONTRACT_AUDIT_PAIRS: readonly ThemeAuditPair[] = [
   textPair("body-on-background", "Body text on background", "--foreground", "--background"),
   textPair("body-on-canvas", "Body text on canvas", "--foreground", "--canvas"),
   textPair("sidebar-text", "Sidebar text", "--sidebar-foreground", "--sidebar"),
@@ -580,14 +606,6 @@ export const THEME_AUDIT_PAIRS: readonly ThemeAuditPair[] = [
   boundaryPair("control-rim-on-card", "Control rim on card", "--control-rim", "--card"),
   ...archetypeFillPairs,
   ...agentSurfacePairs,
-  ...anatomyPairs,
 ];
 
-export const THEME_AUDIT_CATEGORIES: readonly ThemeAuditCategory[] = [
-  "Text surfaces",
-  "Controls",
-  "Component states",
-  "Badges",
-  "Focus and boundaries",
-  "Rendered anatomy",
-];
+export const THEME_AUDIT_PAIRS: readonly ThemeAuditPair[] = [...CONTRACT_AUDIT_PAIRS, ...anatomyPairs];

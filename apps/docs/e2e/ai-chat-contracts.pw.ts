@@ -39,7 +39,7 @@ for (const { skin, appearance } of composerVariantsWithOwnCode) {
     await expectTextFocusEdge(shell, restingEdge);
     await input.press("Tab");
     await expect(shell).toHaveCSS("outline-style", "none");
-    await expect(model).toHaveAccessibleName("Model: Claude Sonnet 4.5, Thinking: Medium");
+    await expect(model).toHaveAccessibleName("Model: Claude Sonnet 4.5 Medium");
     const chevron = model.locator('[data-slot="chevron"]');
     await expect(chevron).not.toHaveCSS("color", "rgba(0, 0, 0, 0)");
     await model.press("Enter");
@@ -49,7 +49,7 @@ for (const { skin, appearance } of composerVariantsWithOwnCode) {
     await expect(modelOption.locator("svg").first()).toBeVisible();
     await modelOption.click();
     await expect(modelOption).toBeHidden();
-    await expect(model).toHaveAccessibleName("Model: Gemini 2.5 Pro, Thinking: Medium");
+    await expect(model).toHaveAccessibleName("Model: Gemini 2.5 Pro Medium");
     await expect(model).toBeFocused();
     const toolbarSpace = await blankPoint(composer.locator('[data-slot="toolbar"]'));
     expect(await cursorAt(page, toolbarSpace)).toBe("text");
@@ -61,7 +61,7 @@ for (const { skin, appearance } of composerVariantsWithOwnCode) {
     await thinking.focus();
     await thinking.press("ArrowRight");
     await expect(thinking).toHaveAttribute("aria-valuetext", "High");
-    await expect(model).toHaveAccessibleName("Model: Gemini 2.5 Pro, Thinking: High");
+    await expect(model).toHaveAccessibleName("Model: Gemini 2.5 Pro High");
     await page.keyboard.press("Escape");
     await expect(thinking).toBeHidden();
     await input.click();

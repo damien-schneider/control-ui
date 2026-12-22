@@ -104,6 +104,43 @@ describe("Code renders", () => {
     expect(html).not.toContain("\r");
   });
 
+  test("a file's final newline does not add an empty row", () => {
+    const rows = (code: string) =>
+      renderToString(
+        <Code>
+          <CodeContent code={code} highlight="none" showLineNumbers />
+        </Code>,
+      ).match(/data-slot="line"/g)?.length;
+
+    expect(rows("first\nsecond\n")).toBe(2);
+    expect(rows("first\r\nsecond\r\n")).toBe(2);
+    expect(rows("first\n\n")).toBe(2);
+  });
+
+  test("only a block with a name of its own becomes a landmark", () => {
+    const viewport = (props: { fileName?: string; "aria-label"?: string }) =>
+      renderToString(
+        <Code>
+          <CodeContent code="const a = 1;" lang="tsx" highlight="none" {...props} />
+        </Code>,
+      );
+
+    expect(viewport({})).not.toContain('role="region"');
+    expect(viewport({})).toMatch(/role="group"[^>]*aria-label="tsx code"/);
+    expect(viewport({ fileName: "cart.ts" })).toMatch(/role="region"[^>]*aria-label="cart.ts"/);
+    expect(viewport({ "aria-label": "Request body" })).toMatch(/role="region"[^>]*aria-label="Request body"/);
+  });
+
+  test("a style applies once, to the scroll viewport", () => {
+    const html = renderToString(
+      <Code>
+        <CodeContent code="const a = 1;" highlight="none" style={{ paddingBlockStart: 24 }} />
+      </Code>,
+    );
+
+    expect(html.match(/padding-block-start:24px/g)).toHaveLength(1);
+  });
+
   test("the floating copy button takes its name from the content", () => {
     const html = renderToString(
       <Code>

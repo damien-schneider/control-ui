@@ -26,7 +26,7 @@ export function Textarea({ ref, id, name, value, defaultValue, disabled, autoFoc
           data-slot="root"
           data-control-family="field"
           data-control="true"
-          className={cn("field-sizing-content w-full min-w-0", className)}
+          className={cn("cui-field field-sizing-content w-full min-w-0", className)}
         />
       }
     />

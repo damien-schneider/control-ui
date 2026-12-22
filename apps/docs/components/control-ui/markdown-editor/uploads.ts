@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { defaultMarkdownEditorLabels, type MarkdownEditorLabels } from "./context";
 import type { MarkdownEditorEngine } from "./engine";
 import { type MarkdownUrlPolicy, persistentUrlPolicy } from "./url-policy";
@@ -18,20 +18,17 @@ export type MarkdownImageUpload = {
 
 export const markdownImageTypes = ["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif"];
 
-function refusedImageUrl(isUrlAllowed: MarkdownUrlPolicy) {
-  return new Error(
-    isUrlAllowed === persistentUrlPolicy
-      ? "The upload must return a permanent HTTP(S) or root-relative image URL."
-      : "The upload returned an image URL this editor does not accept.",
-  );
-}
+const megabytes = (bytes: number) => Math.max(0.1, Math.round((bytes / 1024 / 1024) * 10) / 10);
 
 export function useImageUploads(
   engine: MarkdownEditorEngine | null,
   uploader: MarkdownImageUploader | undefined,
   maxImageBytes: number,
   isUrlAllowed: MarkdownUrlPolicy = persistentUrlPolicy,
-  labels: Pick<MarkdownEditorLabels, "uploadFailed" | "uploadRejected"> = defaultMarkdownEditorLabels,
+  labels: Pick<
+    MarkdownEditorLabels,
+    "uploadFailed" | "uploadRejected" | "uploadUrlRefused" | "pendingUpload"
+  > = defaultMarkdownEditorLabels,
 ) {
   const [uploads, setUploads] = useState<MarkdownImageUpload[]>([]);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -59,17 +56,14 @@ export function useImageUploads(
     };
   }, []);
 
-  useEffect(() => {
-    if (!engine) return;
-    return engine.subscribe(() => {
-      for (const [id, job] of jobs.current) {
-        if (engine.uploads.has(id)) continue;
-        job.controller.abort();
-        jobs.current.delete(id);
-        setUploads((current) => current.filter((item) => item.id !== id));
-      }
-    });
-  }, [engine]);
+  const reconcile = useEffectEvent(() => {
+    if (!engine || nextId.current === 0) return;
+    const placeholders = new Set(engine.uploads.ids());
+    for (const id of jobs.current.keys()) if (!placeholders.delete(id)) discard(id);
+    // redo or a pasted copy can bring back a placeholder whose upload already ended
+    for (const id of placeholders) engine.uploads.remove(id);
+  });
+  useEffect(() => engine?.subscribe(reconcile), [engine]);
 
   async function run(id: string, file: File) {
     if (!engine || !uploader) return;
@@ -87,7 +81,7 @@ export function useImageUploads(
         },
       });
       if (controller.signal.aborted) return;
-      if (!isUrlAllowed(image.url, "image")) throw refusedImageUrl(isUrlAllowed);
+      if (!isUrlAllowed(image.url, "image")) throw new Error(labels.uploadUrlRefused);
       engine.uploads.complete(id, { url: image.url, alt: image.alt ?? file.name, title: image.title });
       discard(id);
     } catch (error) {
@@ -106,13 +100,13 @@ export function useImageUploads(
     let at = position;
     for (const file of files) {
       if (!markdownImageTypes.includes(file.type) || file.size > maxImageBytes) {
-        setUploadError(labels.uploadRejected(Math.round(maxImageBytes / 1024 / 1024)));
+        setUploadError(labels.uploadRejected(megabytes(maxImageBytes)));
         continue;
       }
       const id = `${uploadPrefix}-${nextId.current++}`;
-      engine.uploads.insert(id, file.name, at);
-      at = undefined;
       void run(id, file);
+      engine.uploads.insert(id, labels.pendingUpload(file.name), at);
+      at = undefined;
     }
   }
 

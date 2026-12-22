@@ -10,23 +10,14 @@ import {
   registryInstallCommands,
   supportFilesFor,
 } from "@/app/(features)/model/registry";
-import type {
-  DocsExtension,
-  DocsKit,
-  DocsKitAlternative,
-  DocsKitChoice,
-  DocsKitVariant,
-  IntegrationId,
-  SourceFile,
-} from "@/app/(features)/model/types";
+import type { DocsExtension, DocsKit, DocsKitAlternative, DocsKitChoice, DocsKitVariant, SourceFile } from "@/app/(features)/model/types";
 import { AvailableExtensions } from "./available-extensions";
-import { IntegrationSelect, integrationChangesCode } from "./integration";
+import { IntegrationSelect, integrationChangesCode, useDocsIntegration } from "./integration";
 import { KitChoicePicker } from "./kit-choice-picker";
 import { RegistryItemPage } from "./registry-item-page";
 
 type KitPageProps = {
   kit: DocsKit;
-  integration: IntegrationId;
   extensions: DocsExtension[];
 };
 
@@ -84,11 +75,11 @@ function SelectedKitPage(props: KitPageProps) {
 
 function KitPageContent({
   kit,
-  integration,
   extensions,
   selectedId,
   onPick,
 }: KitPageProps & { selectedId?: string | null; onPick?: (id: string) => void }) {
+  const integration = useDocsIntegration();
   const alternatives = kit.alternatives;
   const variants = kit.variants;
   const alternative = selectedChoice(alternatives, selectedId);

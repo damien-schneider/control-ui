@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "markdown-heading",
+  "type": "registry:item",
+  "title": "Markdown heading",
+  "description": "The attributes and type rung every rendered or edited Markdown heading shares.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://control-ui.dev/r/core.json",
+    "https://control-ui.dev/r/typography.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/sources/control-ui/ui/markdown-heading.ts",
+      "target": "@components/control-ui/ui/markdown-heading.ts",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/components/control-ui/lib/cn\";\nimport { type HeadingLevel, headingClassName } from \"@/components/control-ui/ui/typography\";\n\nconst headingSizes = {\n  1: \"heading-2\",\n  2: \"heading-3\",\n  3: \"heading-4\",\n  4: \"body\",\n  5: \"body\",\n  6: \"body\",\n} as const;\n\nexport function markdownHeadingAttributes(level: HeadingLevel) {\n  return {\n    \"data-control-ui\": \"markdown\",\n    \"data-control-family\": \"markdown\",\n    \"data-slot\": `h${level}`,\n    class: cn(\n      \"cui-markdown\",\n      headingClassName({\n        level,\n        size: headingSizes[level],\n        weight: level >= 4 ? \"semibold\" : undefined,\n        className: level >= 4 ? \"leading-tight\" : undefined,\n      }),\n    ),\n  };\n}\n"
+    }
+  ],
+  "meta": {
+    "internal": true
+  }
+}

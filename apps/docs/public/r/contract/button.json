@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "button",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "button",
     "dropdown-menu",
@@ -156,7 +156,7 @@
     },
     {
       "name": "--cui-button-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
@@ -638,6 +638,7 @@
         ]
       },
       "check": {
+        "family": "button",
         "registryItems": [
           "toggle"
         ],
@@ -692,12 +693,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-button-active-hover-background",
-    "--cui-button-hover-background",
-    "--cui-button-hover-border-color",
-    "--cui-button-hover-foreground",
-    "--cui-button-press-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/button.contrast.json"
 }

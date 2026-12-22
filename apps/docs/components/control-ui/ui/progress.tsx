@@ -38,7 +38,7 @@ export function Progress({ className, ...props }: ProgressProps) {
       data-range-kind="progress"
       data-slot="root"
       data-control-family="range"
-      className={cn("flex w-full flex-col", className)}
+      className={cn("cui-range flex w-full flex-col", className)}
       {...props}
     />
   );
@@ -51,7 +51,7 @@ export function ProgressLabel({ className, ...props }: ProgressLabelProps) {
       data-control-family="range"
       data-range-kind="progress"
       data-slot="label"
-      className={className}
+      className={cn("cui-range", className)}
       {...props}
     />
   );
@@ -64,7 +64,7 @@ export function ProgressValue({ className, ...props }: ProgressValueProps) {
       data-control-family="range"
       data-range-kind="progress"
       data-slot="value"
-      className={className}
+      className={cn("cui-range", className)}
       {...props}
     />
   );
@@ -77,7 +77,7 @@ export function ProgressTrack({ className, ...props }: ProgressTrackProps) {
       data-control-family="range"
       data-range-kind="progress"
       data-slot="track"
-      className={cn("relative w-full overflow-hidden", className)}
+      className={cn("cui-range relative w-full overflow-hidden", className)}
       {...props}
     />
   );
@@ -90,7 +90,7 @@ export function ProgressIndicator({ className, ...props }: ProgressIndicatorProp
       data-control-family="range"
       data-range-kind="progress"
       data-slot="indicator"
-      className={className}
+      className={cn("cui-range", className)}
       {...props}
     />
   );

@@ -111,7 +111,7 @@ export function ChartBarHorizontalExample() {
       description={percent ? "Share of each channel" : "Closed deals"}
       legend={channelSeries}
       action={
-        <ToggleGroup value={layout} onValueChange={setLayout} aria-label="Bar layout">
+        <ToggleGroup value={layout} onValueChange={setLayout} aria-label="Bar layout" className="flex-wrap justify-end">
           <Toggle value="stacked">Count</Toggle>
           <Toggle value="percent">Share</Toggle>
         </ToggleGroup>

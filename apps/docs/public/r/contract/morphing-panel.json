@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "morphing-panel",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "morphing-panel"
   ],
@@ -34,7 +34,7 @@
       "name": "--cui-morphing-panel-border-color",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--border) l c h / 0.8)"
+      "defaultValue": "oklch(from var(--border) l c h / calc(alpha * 0.8))"
     },
     {
       "name": "--cui-morphing-panel-shadow",
@@ -168,8 +168,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-morphing-panel-trigger-hover-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/morphing-panel.contrast.json"
 }

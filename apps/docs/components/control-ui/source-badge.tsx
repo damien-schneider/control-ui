@@ -71,7 +71,7 @@ export function SourceBadge({ faviconSrc, href, children, className, rel, target
           href={href}
           target={target}
           rel={resolvedRel}
-          className={cn(className)}
+          className={cn("cui-badge", className)}
           {...props}
         />
       }

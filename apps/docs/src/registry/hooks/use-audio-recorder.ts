@@ -596,7 +596,8 @@ function createControllerForEnvironment<TStream extends AudioRecorderStreamLike>
     collectAudioLevel();
     const levels = flushLevelBucket(timestamp);
     const durationMs = Math.max(0, timestamp - startedAt);
-    setSnapshot({ durationMs, levels });
+    // Frames arrive far faster than the bars and the clock change, and every snapshot re-renders the recorder.
+    if (levels !== snapshot.levels || durationMs - snapshot.durationMs >= DEFAULT_BAR_DURATION_MS) setSnapshot({ durationMs, levels });
 
     if (options.maxDurationMs && durationMs >= options.maxDurationMs) {
       void stop();
@@ -620,6 +621,8 @@ function createControllerForEnvironment<TStream extends AudioRecorderStreamLike>
       audioSamples = new Uint8Array(analyser.fftSize);
       audioSource.connect(analyser);
     } catch {
+      // Firefox refuses a stream whose sample rate differs from the context's; browsers cap how many contexts stay open.
+      void audioContext?.close().catch(() => {});
       audioContext = null;
       audioSource = null;
       analyser = null;

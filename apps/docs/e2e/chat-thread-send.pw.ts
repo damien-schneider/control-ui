@@ -35,6 +35,36 @@ test.describe("sending in a chat thread", () => {
     expect(composer.y - (button.y + button.height)).toBeLessThan(24);
   });
 
+  for (const [layout, search] of [
+    ["the thread", ""],
+    ["a wrapper without a box", "?wrapped=1"],
+  ] as const) {
+    test(`keeps the first visible turn in place when earlier history loads into ${layout}`, async ({ page }) => {
+      const { viewport } = await open(page, search);
+      await viewport.evaluate((element) => element.scrollTo({ top: 0 }));
+      const first = page.getByTestId("seed-0");
+      await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBe(0);
+      const before = (await top(first)).y;
+      await page.getByRole("button", { name: "Load earlier" }).click();
+      await expect(page.getByText("Earlier message 1")).toBeAttached();
+      await expect.poll(async () => Math.abs((await top(first)).y - before)).toBeLessThanOrEqual(1);
+    });
+  }
+
+  test("clears a composer that arrives after the thread", async ({ page }) => {
+    const { viewport, dock, message } = await open(page, "?composer=late");
+    await expect(dock).toHaveCount(0);
+    await page.getByRole("button", { name: "Show composer" }).click();
+    await message.fill("one\ntwo\nthree");
+    const clearance = () =>
+      viewport.evaluate(
+        (node) =>
+          Number.parseFloat(getComputedStyle(node).scrollPaddingBottom) - Number.parseFloat(getComputedStyle(node).scrollPaddingTop),
+      );
+    const height = (await top(dock)).height;
+    await expect.poll(async () => Math.abs((await clearance()) - height)).toBeLessThanOrEqual(1);
+  });
+
   test("writes while the answer streams below, and turns back into an arrow once it settles", async ({ page }) => {
     const { viewport, jump } = await open(page);
     const arrow = jump.locator('[data-slot="scroll-arrow"]');

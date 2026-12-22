@@ -77,7 +77,7 @@ export function ChatMessage({
         data-layout={layout}
         data-continuation={continuation ? "" : undefined}
         aria-label={authorLabel}
-        className={cn("w-full", className)}
+        className={cn("cui-chat-message w-full", className)}
         {...props}
       >
         {children}
@@ -99,7 +99,7 @@ export function ChatMessageRow({ className, children, ...props }: ChatMessageRow
       data-layout={message.layout}
       data-density={message.density}
       data-continuation={message.continuation ? "" : undefined}
-      className={cn("relative flex", message.isEndAligned ? "justify-end" : "justify-start", className)}
+      className={cn("cui-chat-message relative flex", message.isEndAligned ? "justify-end" : "justify-start", className)}
       {...props}
     >
       {children}
@@ -119,7 +119,7 @@ export function ChatMessageAvatar({ className, ...props }: ChatMessageAvatarProp
       data-slot="avatar"
       data-layout={message.layout}
       data-continuation={message.continuation ? "" : undefined}
-      className={cn("flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-chat-message flex shrink-0 items-center justify-center", className)}
       {...props}
     />
   );
@@ -137,7 +137,7 @@ export function ChatMessageBody({ className, ...props }: ChatMessageBodyProps) {
       data-slot="body"
       data-layout={message.layout}
       data-role={message.from}
-      className={cn("flex min-w-0 flex-col", className)}
+      className={cn("cui-chat-message flex min-w-0 flex-col", className)}
       {...props}
     />
   );
@@ -156,7 +156,7 @@ export function ChatMessageHeader({ className, ...props }: ChatMessageHeaderProp
       data-layout={message.layout}
       data-role={message.from}
       data-state={message.state}
-      className={cn("flex min-w-0 flex-wrap items-baseline", className)}
+      className={cn("cui-chat-message flex min-w-0 flex-wrap items-baseline", className)}
       {...props}
     />
   );
@@ -173,7 +173,7 @@ export function ChatMessageAuthor({ className, ...props }: ChatMessageAuthorProp
       data-control-family="chat-message"
       data-slot="author"
       data-layout={message.layout}
-      className={cn("truncate", className)}
+      className={cn("cui-chat-message truncate", className)}
       {...props}
     />
   );
@@ -189,7 +189,7 @@ export function ChatMessageTime({ className, ...props }: ChatMessageTimeProps) {
       data-control-ui="chat-message"
       data-control-family="chat-message"
       data-slot="time"
-      className={cn("whitespace-nowrap tabular-nums", className)}
+      className={cn("cui-chat-message whitespace-nowrap tabular-nums", className)}
       {...props}
     />
   );
@@ -207,7 +207,7 @@ export function ChatMessageContent({ className, ...props }: ChatMessageContentPr
       data-slot="content"
       data-role={message.from}
       data-streaming={message.isStreaming ? "" : undefined}
-      className={cn(message.isBubble && "px-[var(--padding-x)] py-[var(--padding-y)]", className)}
+      className={cn("cui-chat-message", message.isBubble && "px-[var(--padding-x)] py-[var(--padding-y)]", className)}
       {...props}
     />
   );
@@ -326,19 +326,32 @@ export function ChatMessageEditable({
       data-control-family="chat-message"
       data-slot="editable"
       data-editing={editing ? "" : undefined}
-      className={cn("min-w-0", className)}
+      className={cn("cui-chat-message min-w-0", className)}
     >
       <ChatMessageContent data-editable="" data-focus-ring="within">
-        <span data-control-ui="chat-message" data-control-family="chat-message" data-slot="edit-value" aria-hidden={editing}>
+        <span
+          data-control-ui="chat-message"
+          data-control-family="chat-message"
+          className="cui-chat-message"
+          data-slot="edit-value"
+          aria-hidden={editing}
+        >
           {displayValue || "\u200b"}
         </span>
-        <span data-control-ui="chat-message" data-control-family="chat-message" data-slot="edit-sizer" aria-hidden="true">
+        <span
+          data-control-ui="chat-message"
+          data-control-family="chat-message"
+          className="cui-chat-message"
+          data-slot="edit-sizer"
+          aria-hidden="true"
+        >
           {`${draft}\u200b`}
         </span>
         <textarea
           ref={inputRef}
           data-control-ui="chat-message"
           data-control-family="chat-message"
+          className="cui-chat-message"
           data-slot="edit-input"
           aria-keyshortcuts="Control+Enter Meta+Enter Escape"
           aria-label={editorLabel}
@@ -363,7 +376,7 @@ export function ChatMessageEditable({
           }}
         />
       </ChatMessageContent>
-      <div data-control-ui="chat-message" data-control-family="chat-message" data-slot="read-actions">
+      <div data-control-ui="chat-message" data-control-family="chat-message" className="cui-chat-message" data-slot="read-actions">
         <ActionBar align={message.isEndAligned ? "end" : "start"} copyValue={value} onEdit={startEditing}>
           {children ?? (
             <>
@@ -373,17 +386,23 @@ export function ChatMessageEditable({
           )}
         </ActionBar>
       </div>
-      <div data-control-ui="chat-message" data-control-family="chat-message" data-slot="edit-actions">
+      <div data-control-ui="chat-message" data-control-family="chat-message" className="cui-chat-message" data-slot="edit-actions">
         <ActionBar
           align={message.isEndAligned ? "end" : "start"}
           label={editActionsLabel}
           aria-busy={saving}
           style={{ "--cui-action-bar-hidden-opacity": "1" }}
         >
-          <ActionBarItem type="button" variant="surface" disabled={saving} onClick={cancelEditing}>
+          <ActionBarItem type="button" variant="surface" disabled={saving} focusableWhenDisabled={saving} onClick={cancelEditing}>
             {cancelLabel}
           </ActionBarItem>
-          <ActionBarItem type="button" variant="solid" disabled={saving || !draft.trim()} onClick={() => void save()}>
+          <ActionBarItem
+            type="button"
+            variant="solid"
+            disabled={saving || !draft.trim()}
+            focusableWhenDisabled={saving}
+            onClick={() => void save()}
+          >
             {saveLabel}
           </ActionBarItem>
         </ActionBar>
@@ -394,6 +413,7 @@ export function ChatMessageEditable({
         role="alert"
         data-control-ui="chat-message"
         data-control-family="chat-message"
+        className="cui-chat-message"
         data-slot="edit-error"
         hidden={!failed}
       >
@@ -416,7 +436,7 @@ export function ChatMessagePending({ className, ...props }: ChatMessagePendingPr
       data-control-ui="chat-message"
       data-control-family="chat-message"
       data-slot="pending"
-      className={cn("inline-flex items-center", className)}
+      className={cn("cui-chat-message inline-flex items-center", className)}
       {...props}
     >
       <span />
@@ -439,7 +459,7 @@ export function ChatMessageFooter({ className, ...props }: ChatMessageFooterProp
       data-layout={message.layout}
       data-role={message.from}
       data-state={message.state}
-      className={cn("flex flex-wrap items-center", className)}
+      className={cn("cui-chat-message flex flex-wrap items-center", className)}
       {...props}
     />
   );
@@ -456,7 +476,7 @@ export function ChatMessageActions({ className, children, ...props }: ChatMessag
       data-control-family="chat-message"
       data-slot="actions"
       data-layout={layout}
-      className={cn("flex items-center", className)}
+      className={cn("cui-chat-message flex items-center", className)}
       {...props}
     >
       {layout === "flat" ? (
@@ -469,7 +489,7 @@ export function ChatMessageActions({ className, children, ...props }: ChatMessag
           data-popup-static=""
           data-surface="floating"
           data-slot="actions-surface"
-          className="pointer-events-none absolute inset-0 -z-1"
+          className="cui-popup pointer-events-none absolute inset-0 -z-1"
         />
       ) : null}
       {children}

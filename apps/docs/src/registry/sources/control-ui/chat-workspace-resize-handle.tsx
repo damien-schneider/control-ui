@@ -1,14 +1,21 @@
 "use client";
 
 import type { ComponentProps, KeyboardEvent, PointerEvent as ReactPointerEvent, WheelEvent } from "react";
-import { useEffect, useRef } from "react";
-import { useChatWorkspace, useChatWorkspaceElements } from "@/components/control-ui/chat-workspace-state";
+import { useLayoutEffect, useRef } from "react";
+import { type ChatWorkspaceSide, useChatWorkspace, useChatWorkspaceElements } from "@/components/control-ui/chat-workspace-state";
 import { cn } from "@/components/control-ui/lib/cn";
+import { holdOffscreenBranches } from "@/components/control-ui/lib/offscreen-branches";
+import { releaseCapture } from "@/components/control-ui/lib/pointer-capture";
 
 const DRAG_THRESHOLD_PX = 5;
 const KEYBOARD_STEP_PX = 16;
 const KEYBOARD_LARGE_STEP_PX = 64;
-const RESIZE_SHIELD_STAMP = { "data-control-ui": "chat-workspace", "data-control-family": "chat-workspace", "data-slot": "resize-shield" };
+const RESIZE_SHIELD_STAMP = {
+  "data-control-ui": "chat-workspace",
+  "data-control-family": "chat-workspace",
+  "data-slot": "resize-shield",
+  class: "cui-chat-workspace",
+};
 
 export type ChatWorkspaceResizeHandleProps = Omit<
   ComponentProps<"div">,
@@ -20,7 +27,18 @@ function scrollWhatLiesBeneath(event: WheelEvent<HTMLDivElement>) {
   beneath?.closest("[data-scroll-area-viewport]")?.scrollBy({ left: event.deltaX, top: event.deltaY });
 }
 
-export function ChatWorkspaceResizeHandle({
+/** +1 when moving right widens the panel. `side` follows the reading direction, as the columns do. */
+function widenSign(handle: HTMLElement, side: ChatWorkspaceSide) {
+  const rtl = getComputedStyle(handle).direction === "rtl";
+  return (side === "right") === rtl ? 1 : -1;
+}
+
+export function ChatWorkspaceResizeHandle(props: ChatWorkspaceResizeHandleProps) {
+  const { presentation } = useChatWorkspace();
+  return presentation === "docked" ? <DockedResizeHandle {...props} /> : null;
+}
+
+function DockedResizeHandle({
   className,
   onPointerDown,
   onKeyDown,
@@ -28,19 +46,15 @@ export function ChatWorkspaceResizeHandle({
   "aria-label": ariaLabel = "Resize chat panel",
   ...props
 }: ChatWorkspaceResizeHandleProps) {
-  const { presentation, side, panelId, panelWidth, minPanelWidth, maxPanelWidth, setPanelWidth, clampPanelWidth } = useChatWorkspace();
-  const { panelRef } = useChatWorkspaceElements();
+  const { side, panelId, panelWidth, minPanelWidth, maxPanelWidth, setPanelWidth, clampPanelWidth } = useChatWorkspace();
+  const { panel } = useChatWorkspaceElements();
   const cancelGestureRef = useRef<(() => void) | null>(null);
 
-  useEffect(() => () => cancelGestureRef.current?.(), []);
-
-  if (presentation !== "docked") return null;
-
-  const widenSign = side === "right" ? -1 : 1;
+  // A layout cleanup runs before React commits the panel's own style, so undocking mid-drag still clears the width restored here.
+  useLayoutEffect(() => () => cancelGestureRef.current?.(), []);
 
   function startGesture(event: ReactPointerEvent<HTMLDivElement>) {
     onPointerDown?.(event);
-    const panel = panelRef.current;
     if (event.defaultPrevented || event.button !== 0 || !panel) return;
     event.preventDefault();
     cancelGestureRef.current?.();
@@ -50,23 +64,27 @@ export function ChatWorkspaceResizeHandle({
     const pointerId = event.pointerId;
     const startX = event.clientX;
     const startWidth = panel.getBoundingClientRect().width;
+    const renderedSize = panel.style.inlineSize;
+    const sign = widenSign(handle, side);
     const shield = document.createElement("div");
     for (const [name, value] of Object.entries(RESIZE_SHIELD_STAMP)) shield.setAttribute(name, value);
     const controller = new AbortController();
     let dragged = false;
     let draftWidth = startWidth;
+    let letBranchesFollow: (() => void) | undefined;
 
     function endGesture() {
       controller.abort();
       shield.remove();
+      letBranchesFollow?.();
       handle.removeAttribute("data-resizing");
-      if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+      releaseCapture(handle, pointerId);
       cancelGestureRef.current = null;
     }
 
     function cancelGesture() {
       endGesture();
-      if (dragged && panel) panel.style.inlineSize = `${startWidth}px`;
+      if (dragged && panel) panel.style.inlineSize = renderedSize;
     }
     cancelGestureRef.current = cancelGesture;
 
@@ -74,6 +92,7 @@ export function ChatWorkspaceResizeHandle({
       if (dragged) return true;
       if (Math.abs(pointer.clientX - startX) <= DRAG_THRESHOLD_PX) return false;
       dragged = true;
+      letBranchesFollow = holdOffscreenBranches(panel?.parentElement ?? null);
       document.body.append(shield);
       handle.setAttribute("data-resizing", "");
       return true;
@@ -81,7 +100,7 @@ export function ChatWorkspaceResizeHandle({
 
     function movePointer(pointer: PointerEvent) {
       if (pointer.pointerId !== pointerId || !dragging(pointer) || !panel) return;
-      draftWidth = clampPanelWidth(startWidth + widenSign * (pointer.clientX - startX));
+      draftWidth = clampPanelWidth(startWidth + sign * (pointer.clientX - startX));
       panel.style.inlineSize = `${draftWidth}px`;
     }
 
@@ -110,9 +129,11 @@ export function ChatWorkspaceResizeHandle({
   }
 
   function keyboardWidth(event: KeyboardEvent<HTMLDivElement>) {
-    const step = event.shiftKey ? KEYBOARD_LARGE_STEP_PX : KEYBOARD_STEP_PX;
-    if (event.key === "ArrowLeft") return panelWidth - widenSign * step;
-    if (event.key === "ArrowRight") return panelWidth + widenSign * step;
+    const step = widenSign(event.currentTarget, side) * (event.shiftKey ? KEYBOARD_LARGE_STEP_PX : KEYBOARD_STEP_PX);
+    // The room beside the main content can hold the panel below its requested width; stepping from there moves it at once.
+    const shownWidth = clampPanelWidth(panelWidth);
+    if (event.key === "ArrowLeft") return shownWidth - step;
+    if (event.key === "ArrowRight") return shownWidth + step;
     if (event.key === "Home") return minPanelWidth;
     if (event.key === "End") return maxPanelWidth;
     return undefined;
@@ -120,7 +141,7 @@ export function ChatWorkspaceResizeHandle({
 
   function resizeWithKeyboard(event: KeyboardEvent<HTMLDivElement>) {
     onKeyDown?.(event);
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     const next = keyboardWidth(event);
     if (next === undefined) return;
     event.preventDefault();
@@ -142,7 +163,7 @@ export function ChatWorkspaceResizeHandle({
       data-control-ui="chat-workspace"
       data-control-family="chat-workspace"
       data-slot="resize-handle"
-      className={cn("absolute inset-y-0 touch-none select-none", className)}
+      className={cn("cui-chat-workspace absolute inset-y-0 touch-none select-none", className)}
       onPointerDown={startGesture}
       onKeyDown={resizeWithKeyboard}
       onWheel={(event) => {

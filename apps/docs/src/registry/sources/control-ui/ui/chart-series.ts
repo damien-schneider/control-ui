@@ -54,8 +54,13 @@ export function resolveChartSeries<TDatum, TColor extends ChartDatumColor<TDatum
   }));
 }
 
-function isChartXValue(value: unknown): value is ChartXValue {
-  return typeof value === "string" || (typeof value === "number" && Number.isFinite(value)) || value instanceof Date;
+export function isChartXValue(value: unknown): value is ChartXValue {
+  if (typeof value === "string") return true;
+  return Number.isFinite(value instanceof Date ? value.getTime() : value);
+}
+
+export function chartXKey(value: ChartXValue): string {
+  return value instanceof Date ? value.toISOString() : String(value);
 }
 
 export function chartSeriesRows<TDatum>(
@@ -63,13 +68,14 @@ export function chartSeriesRows<TDatum>(
   x: ChartXKey<TDatum>,
   series: readonly ResolvedChartSeries<TDatum, ChartDatumColor<TDatum>>[],
 ): ChartSeriesRow<TDatum>[] {
+  const seenIds = new Map<string, number>();
   return series.flatMap((entry) =>
     data.flatMap((datum) => {
       const xValue: unknown = datum[x];
       if (!isChartXValue(xValue)) return [];
       const value: unknown = datum[entry.key];
       return {
-        id: `${entry.key}:${xValue instanceof Date ? xValue.toISOString() : String(xValue)}`,
+        id: chartOccurrenceKey(seenIds, `${entry.key}:${chartXKey(xValue)}`),
         x: xValue,
         value: typeof value === "number" && Number.isFinite(value) ? value : null,
         series: entry.label,

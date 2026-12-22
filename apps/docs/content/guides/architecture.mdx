@@ -28,8 +28,14 @@
   The whole styling system rests on four CSS rules, each verifiable in the shipped files.
 
   <GuidePoints>
-    <GuidePoint>Recipes paint at zero specificity: every rule lives in `@layer components` behind `:where()`, so any
-    selector you write anywhere outranks the library's paint.</GuidePoint>
+    <GuidePoint>Recipes paint from `@layer components.recipes`, the lowest place in `@layer components`. Any selector you
+    write in `@layer components`, in a later layer, or outside layers outranks the library's paint, whatever its
+    specificity and wherever its stylesheet is imported.</GuidePoint>
+    <GuidePoint>Each recipe selector starts with its family's class and wraps the rest in `:where()`:
+    `.cui-button:where([data-control-family="button"][data-control="true"])`. Every rule therefore weighs the same, and
+    source order decides between them. The class is there for speed alone. Browsers file a rule by the value of a class but
+    only by the *name* of an attribute, and every part has a `data-control-family`, so without the class each part would be
+    tried against the rules of all families. The attribute still decides what a rule matches.</GuidePoint>
     <GuidePoint>Every knob is registered with `@property { inherits: true }`, and each family declares its defaults only
     at its root parts. Re-value a knob on that root — from a skin, under a `data-skin` boundary, behind a free `data-*`
     attribute, or with an inline style — and every part beneath inherits it. Setting it on an ancestor of the root, such
@@ -37,7 +43,7 @@
     <GuidePoint>The trade: a knob declared directly on a part beats every inherited re-value, whatever its specificity.
     Shipped skins therefore re-value at family roots; the moment a rule targets an inner part, callers can no longer
     override that knob from above.</GuidePoint>
-    <GuidePoint>The trap: because recipes sit in `@layer components`, any unlayered stylesheet wins against them even at
+    <GuidePoint>The trap: because recipes sit in a layer, any unlayered stylesheet wins against them even at
     zero specificity. That is the deliberate exit for overrides — and it means a broad unlayered reset in your app
     silently repaints Control UI parts too. Keep global resets in a layer.</GuidePoint>
     <GuidePoint>`theme.css` itself stays unlayered on purpose: its `@theme inline` block aliases every token to itself
@@ -45,7 +51,8 @@
     aliases into `@layer theme` on `:root`. The token declarations must outrank that layer, and unlayered beats every
     layer; inside `@layer theme` the alias would read itself and every utility would resolve to nothing.</GuidePoint>
     <GuidePoint>Containers hand a radius to nested controls through `--nest-radius`: toolbars, panels, code actions,
-    and popup bars set it, and the button and field radius knobs default to `var(--nest-radius, …)`. A skin that
+    popup bars, and the popups around a close button or an emoji picker set it, and the button and field radius knobs
+    default to `var(--nest-radius, …)`. A skin that
     re-values `--cui-button-radius` or `--cui-field-radius` keeps that wrapper, or its buttons stop following the
     container.</GuidePoint>
     <GuidePoint>Each container's corner depends only on the knobs a skin re-values, its preferred radius and its padding.
@@ -67,12 +74,16 @@
   `data-<family>-kind` to say which member a rule means, and `data-<family>-part` to name the part's role in the family.
   `data-skin` belongs on the skin boundary, including portal positioners. It is not repeated on every component.
 
+  Each part also carries the class `cui-<family>`, which only helps the browser find the recipe's rules. Select on the
+  attributes, never on this class. An element you stamp with `data-control-family` yourself needs the matching class too, or
+  the recipe leaves it unpainted.
+
 ```css
 /* One exact part in one skin. */
-[data-skin="rig"] :where([data-slot="root"][data-control-family="chat-composer"]) { ... }
+[data-skin="rig"] [data-control-family="chat-composer"]:where([data-slot="root"]) { ... }
 
 /* One member of a shared family: toasts, not every popup. */
-[data-skin="rig"] :where([data-slot="root"][data-popup-kind="toast"][data-control-family="popup"]) { ... }
+[data-skin="rig"] [data-control-family="popup"]:where([data-popup-kind="toast"][data-slot="root"]) { ... }
 
 /* Every interactive Control UI root, without touching host application controls. */
 [data-skin="rig"] [data-control="true"][data-control-family] { ... }
@@ -129,7 +140,7 @@
   needs. A look the vocabulary does not name is stamped at the call site as a free `data-*` attribute — every part forwards
   unknown props to the DOM — and painted by re-valuing knobs under it, without a new union member or a forked component
   source. Shipped skin packs key only on emitted anatomy, so the free attribute belongs in the application's own CSS, which
-  already outranks both the zero-specificity recipe and the skin.
+  already outranks both the recipe and the skin.
 
 ```css
 /* Application CSS. The call site renders <Button data-campaign="launch" />. */

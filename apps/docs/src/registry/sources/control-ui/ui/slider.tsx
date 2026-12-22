@@ -2,6 +2,7 @@
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import type { CSSProperties } from "react";
+import { knobOverrides } from "@/components/control-ui/control-props";
 import type { RangeKnobStyle } from "@/components/control-ui/knob-contracts/range-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 
@@ -36,11 +37,6 @@ function tickPositions(min: number, max: number, step: number | undefined): numb
     positions.push(((index * step) / range) * 100);
   }
   return positions;
-}
-
-function knobOverrides(style: CSSProperties | undefined): CSSProperties | undefined {
-  if (!style) return undefined;
-  return Object.fromEntries(Object.entries(style).filter(([property]) => property.startsWith("--")));
 }
 
 function thumbIndexes(value: SliderValue | undefined): number[] {
@@ -90,7 +86,7 @@ export function Slider<Value extends SliderValue = number>({
       max={max}
       step={step}
       className={cn(
-        "group relative flex select-none items-center",
+        "cui-range group relative flex select-none items-center",
         vertical ? cn("min-h-20 w-fit touch-pan-x", labeled && "flex-col") : "w-full touch-pan-y",
         className,
       )}
@@ -103,7 +99,7 @@ export function Slider<Value extends SliderValue = number>({
         data-range-kind="slider"
         data-slot="control"
         data-labeled={labeledAttribute}
-        className={cn("flex items-center", vertical ? verticalControlLayout : "w-full")}
+        className={cn("cui-range flex items-center", vertical ? verticalControlLayout : "w-full")}
       >
         <SliderPrimitive.Track
           data-control-ui="slider"
@@ -112,12 +108,13 @@ export function Slider<Value extends SliderValue = number>({
           data-slot="track"
           data-variant={variant}
           data-labeled={labeledAttribute}
-          className={cn("relative grow", vertical ? "h-auto self-stretch" : "w-full")}
+          className={cn("cui-range relative grow", vertical ? "h-auto self-stretch" : "w-full")}
           style={partStyle}
         >
           <SliderPrimitive.Indicator
             data-control-ui="slider"
             data-control-family="range"
+            className="cui-range"
             data-range-kind="slider"
             data-slot="indicator"
             data-variant={variant}
@@ -131,7 +128,7 @@ export function Slider<Value extends SliderValue = number>({
               data-control-family="range"
               data-range-kind="slider"
               data-slot="tick"
-              className="pointer-events-none absolute"
+              className="cui-range pointer-events-none absolute"
               style={vertical ? { bottom: `${pct}%` } : { insetInlineStart: `${pct}%`, bottom: 0 }}
             />
           ))}
@@ -148,7 +145,7 @@ export function Slider<Value extends SliderValue = number>({
               data-slot="thumb"
               data-variant={variant}
               data-focus-ring="within"
-              className="block"
+              className="cui-range block"
               style={partStyle}
             />
           ))}
@@ -176,7 +173,7 @@ function SliderLabelOverlay({
       data-control-family="range"
       data-range-kind="slider"
       data-slot="label-overlay"
-      className={vertical ? "contents" : "pointer-events-none absolute inset-0 z-1 flex items-center justify-between"}
+      className={cn("cui-range", vertical ? "contents" : "pointer-events-none absolute inset-0 z-1 flex items-center justify-between")}
     >
       {label ? (
         <SliderPrimitive.Label
@@ -184,7 +181,7 @@ function SliderLabelOverlay({
           data-control-family="range"
           data-range-kind="slider"
           data-slot="label"
-          className={cn("select-none", vertical && "order-first")}
+          className={cn("cui-range select-none", vertical && "order-first")}
         >
           {label}
         </SliderPrimitive.Label>
@@ -197,7 +194,7 @@ function SliderLabelOverlay({
           data-control-family="range"
           data-range-kind="slider"
           data-slot="value"
-          className="select-none"
+          className="cui-range select-none"
         >
           {(formattedValues, values) =>
             (formatValue ? values.map((thumbValue) => formatValue(thumbValue)) : formattedValues).join(VALUE_SEPARATOR)

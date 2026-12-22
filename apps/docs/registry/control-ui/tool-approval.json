@@ -13,7 +13,8 @@
     "button",
     "core",
     "kbd",
-    "live-status"
+    "live-status",
+    "merge-refs"
   ],
   "files": [
     {

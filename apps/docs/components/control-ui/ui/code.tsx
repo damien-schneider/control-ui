@@ -8,6 +8,7 @@ import { type CopyStatus, useCopyToClipboard } from "@/components/control-ui/hoo
 import type { CodeKnobStyle } from "@/components/control-ui/knob-contracts/code-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { type CodeTokenLines, highlightToTokens } from "@/components/control-ui/lib/code-tokens";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
@@ -88,7 +89,7 @@ export function Code({
         data-chrome={chrome}
         data-density={density}
         data-header={hasHeader ? "true" : undefined}
-        className={cn("min-w-0 overflow-hidden", !hasHeader && "relative", className)}
+        className={cn("cui-code flow-root min-h-0 min-w-0 overflow-clip", !hasHeader && "relative", className)}
         {...props}
       >
         {children}
@@ -112,7 +113,7 @@ export function CodeHeader({ className, ...props }: CodeHeaderProps) {
       data-control-ui="code"
       data-control-family="code"
       data-slot="header"
-      className={cn("flex items-center justify-between", className)}
+      className={cn("cui-code flex items-center justify-between", className)}
       {...props}
     />
   );
@@ -127,7 +128,7 @@ export function CodeTitle({ className, children, ...props }: CodeTitleProps) {
       data-control-family="code"
       data-slot="title"
       title={typeof children === "string" ? children : undefined}
-      className={cn("block min-w-0 truncate", className)}
+      className={cn("cui-code block min-w-0 truncate", className)}
       {...props}
     >
       {children}
@@ -143,7 +144,7 @@ export function CodeActions({ className, ...props }: CodeActionsProps) {
       data-control-ui="code"
       data-control-family="code"
       data-slot="actions"
-      className={cn("flex shrink-0 items-center", className)}
+      className={cn("cui-code flex shrink-0 items-center", className)}
       {...props}
     />
   );
@@ -190,8 +191,8 @@ export function CodeCopy({
       type="button"
       variant="quiet"
       size="xs"
+      iconOnly={isIconOnly}
       aria-label={label}
-      data-code-copy={isIconOnly ? "true" : undefined}
       className={className}
       {...props}
       onClick={handleCopy}
@@ -314,10 +315,16 @@ function CodeRow({
       data-control-family="code"
       data-slot="line"
       data-highlighted={highlighted ? "true" : undefined}
-      className="flex w-full"
+      className="cui-code flex w-full"
     >
       {showLineNumbers ? (
-        <span data-control-ui="code" data-control-family="code" data-slot="gutter" aria-hidden="true" className="shrink-0 select-none">
+        <span
+          data-control-ui="code"
+          data-control-family="code"
+          data-slot="gutter"
+          aria-hidden="true"
+          className="cui-code shrink-0 select-none"
+        >
           {number}
         </span>
       ) : null}
@@ -347,19 +354,13 @@ export type CodeContentProps = Omit<ComponentProps<"div">, "children" | "style">
   style?: CSSProperties & CodeKnobStyle;
 };
 
-function codeRegionLabel({
-  ariaLabel,
-  ariaLabelledby,
-  fileName,
-  lang,
-}: {
-  ariaLabel?: string;
-  ariaLabelledby?: string;
-  fileName?: string;
-  lang?: string;
-}) {
-  if (ariaLabelledby) return ariaLabel;
-  return ariaLabel ?? fileName ?? (lang ? `${lang} code` : "Code");
+const TRAILING_NEWLINE = /\r?\n$/;
+
+// a page holds many unnamed blocks in one language, so only a name of its own earns the landmark
+function codeRegionName({ label, labelledby, fileName, lang }: { label?: string; labelledby?: string; fileName?: string; lang?: string }) {
+  const regionLabel = label ?? (labelledby ? undefined : fileName);
+  const isNamed = regionLabel !== undefined || labelledby !== undefined;
+  return { regionLabel, groupProps: isNamed ? undefined : { role: "group", "aria-label": lang ? `${lang} code` : "Code" } };
 }
 
 export function CodeContent({
@@ -384,18 +385,14 @@ export function CodeContent({
   ...props
 }: CodeContentProps) {
   const { density, overflow, hasHeader, copy } = useCodeContext();
-  const regionLabel = codeRegionLabel({ ariaLabel, ariaLabelledby, fileName, lang });
+  const { regionLabel, groupProps } = codeRegionName({ label: ariaLabel, labelledby: ariaLabelledby, fileName, lang });
   const resolvedTokens = useCodeTokens({ code, lang, tokens, highlight });
-  const plainLines = useMemo(() => code.split(/\r?\n/), [code]);
+  const plainLines = useMemo(() => code.replace(TRAILING_NEWLINE, "").split(/\r?\n/), [code]);
   const highlightedLineNumbers = new Set(highlightLines);
   const isCompact = density === "compact";
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  function setScrollElement(node: HTMLDivElement | null) {
-    scrollRef.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) ref.current = node;
-  }
+  const viewportRef = useMergedRefs(scrollRef, ref);
   const shouldVirtualize = virtualize ?? plainLines.length > MAX_STATIC_CODE_LINES;
 
   // react-doctor-disable-next-line react-hooks-js/incompatible-library
@@ -409,13 +406,13 @@ export function CodeContent({
   const virtualItems = virtualizer.getVirtualItems();
 
   const gridClassName = overflow === "scroll" ? "w-max min-w-full" : "w-full";
-  const gridStyle: CodeGridStyle = showLineNumbers
-    ? { ...style, "--_code-gutter-digits": String(startLine + plainLines.length - 1).length }
-    : { ...style };
+  const gridStyle: CodeGridStyle | undefined = showLineNumbers
+    ? { "--_code-gutter-digits": String(startLine + plainLines.length - 1).length }
+    : undefined;
 
   const grid = shouldVirtualize ? (
     <>
-      <pre data-control-ui="code" data-control-family="code" data-slot="accessible-source" className="sr-only">
+      <pre data-control-ui="code" data-control-family="code" data-slot="accessible-source" className="cui-code sr-only">
         <code>{code}</code>
       </pre>
       <div
@@ -424,7 +421,7 @@ export function CodeContent({
         data-slot="grid"
         data-density={isCompact ? "compact" : "default"}
         aria-hidden="true"
-        className={gridClassName}
+        className={cn("cui-code", gridClassName)}
         style={{ ...gridStyle, position: "relative", height: `${virtualizer.getTotalSize()}px` }}
       >
         {/* rows share one in-flow window, so each spans the widest rendered line as in the static grid */}
@@ -451,7 +448,7 @@ export function CodeContent({
       data-control-family="code"
       data-slot="grid"
       data-density={isCompact ? "compact" : "default"}
-      className={gridClassName}
+      className={cn("cui-code", gridClassName)}
       style={gridStyle}
     >
       {plainLines.map((plain, index) => (
@@ -477,15 +474,16 @@ export function CodeContent({
       aria-label={regionLabel}
       aria-labelledby={ariaLabelledby}
       className={hasInlineCopy ? "min-w-0 flex-1" : undefined}
-      viewportClassName={className}
+      viewportClassName={cn("cui-code", className)}
       viewportProps={{
+        ...groupProps,
         ...props,
         "data-control-ui": "code",
         "data-control-family": "code",
         "data-slot": "content",
         style,
       }}
-      viewportRef={setScrollElement}
+      viewportRef={viewportRef}
     >
       {grid}
     </ScrollArea>
@@ -493,7 +491,7 @@ export function CodeContent({
 
   if (hasInlineCopy) {
     return (
-      <div data-control-ui="code" data-control-family="code" data-slot="inline-frame" className="flex items-center">
+      <div data-control-ui="code" data-control-family="code" data-slot="inline-frame" className="cui-code flex items-center">
         {content}
         <CodeCopy value={code} aria-label={copyLabel} copiedAriaLabel={copiedLabel} copyFailedLabel={copyFailedLabel} />
       </div>
@@ -503,7 +501,7 @@ export function CodeContent({
   if (hasHeader || !copy) return content;
 
   return (
-    <div data-control-ui="code" data-control-family="code" data-slot="floating-frame" className="relative">
+    <div data-control-ui="code" data-control-family="code" data-slot="floating-frame" className="cui-code relative">
       <CodeFloatingCopy value={code} aria-label={copyLabel} copiedAriaLabel={copiedLabel} copyFailedLabel={copyFailedLabel} />
       {content}
     </div>
@@ -552,7 +550,7 @@ export function CodeEditable({
       autoCorrect="off"
       autoComplete="off"
       className={cn(
-        "block w-full max-w-full resize-y overflow-auto",
+        "cui-code block w-full max-w-full resize-y overflow-auto",
         overflow === "scroll" ? "whitespace-pre" : "whitespace-pre-wrap break-words",
         className,
       )}

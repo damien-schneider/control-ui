@@ -10,6 +10,8 @@ export const tableKnobs = [
   "--cui-table-row-selected-background",
   "--cui-table-header-foreground",
   "--cui-table-footer-background",
+  "--cui-table-header-background",
+  "--cui-table-header-shadow",
   "--cui-table-header-sticky-background",
   "--cui-table-header-sticky-shadow",
 ] as const;

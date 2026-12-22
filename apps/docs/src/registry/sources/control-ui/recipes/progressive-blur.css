@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="progressive-blur"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"]) {
     --cui-progressive-blur-size: 3rem;
     --cui-progressive-blur-backdrop-blur: 16px;
     --cui-progressive-blur-fade-size: 0.5rem;
@@ -13,55 +13,57 @@
     user-select: none;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-visible]) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-visible]) {
     --_progressive-blur-visibility: visible;
     --_progressive-blur-enter: 1;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"]:is([data-side="top"], [data-side="bottom"])) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"]:is([data-side="top"], [data-side="bottom"])) {
     inset-inline: 0;
     block-size: min(50%, max(0px, var(--cui-progressive-blur-size)));
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-side="top"]) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-side="top"]) {
     inset-block-start: 0;
     --_progressive-blur-direction: to top;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-side="bottom"]) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-side="bottom"]) {
     inset-block-end: 0;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"]:is([data-side="inline-start"], [data-side="inline-end"])) {
+  .cui-progressive-blur:where(
+    [data-control-family="progressive-blur"][data-slot="root"]:is([data-side="inline-start"], [data-side="inline-end"])
+  ) {
     inset-block: 0;
     inline-size: min(50%, max(0px, var(--cui-progressive-blur-size)));
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-start"]) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-start"]) {
     inset-inline-start: 0;
     --_progressive-blur-direction: to left;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-end"]) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-end"]) {
     inset-inline-end: 0;
     --_progressive-blur-direction: to right;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-start"]:dir(rtl)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-start"]:dir(rtl)) {
     --_progressive-blur-direction: to right;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-end"]:dir(rtl)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"][data-side="inline-end"]:dir(rtl)) {
     --_progressive-blur-direction: to left;
   }
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (mask-image: linear-gradient(black, transparent)) {
-    :where([data-control-family="progressive-blur"][data-slot="root"]) {
+    .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"]) {
       display: block;
     }
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="layer"]) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]) {
     --_progressive-blur-index: 0;
     --_progressive-blur-divisor: 32;
     --_progressive-blur-duration: calc(var(--cui-progressive-blur-transition-duration) * (0.65 + var(--_progressive-blur-enter, 0) * 0.35));
@@ -96,40 +98,40 @@
     }
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(2)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(2)) {
     --_progressive-blur-index: 1;
     --_progressive-blur-divisor: 16;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(3)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(3)) {
     --_progressive-blur-index: 2;
     --_progressive-blur-divisor: 8;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(4)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(4)) {
     --_progressive-blur-index: 3;
     --_progressive-blur-divisor: 4;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(5)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(5)) {
     --_progressive-blur-index: 4;
     --_progressive-blur-divisor: 2;
   }
 
-  :where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(6)) {
+  .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]:nth-child(6)) {
     --_progressive-blur-index: 5;
     --_progressive-blur-divisor: 1;
   }
 
   @container style(--cui-progressive-blur-backdrop-blur: 0px) {
-    :where([data-control-family="progressive-blur"][data-slot="layer"]) {
+    .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="layer"]) {
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
   }
 
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-    :where([data-control-family="progressive-blur"][data-slot="root"]) {
+    .cui-progressive-blur:where([data-control-family="progressive-blur"][data-slot="root"]) {
       display: none;
     }
   }

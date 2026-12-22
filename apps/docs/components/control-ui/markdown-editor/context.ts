@@ -27,11 +27,13 @@ export type MarkdownEditorLabels = {
   headingShort: (level: number) => string;
   link: string;
   linkUrl: string;
+  linkUrlPlaceholder: string;
   linkInvalid: string;
   applyLink: string;
   removeLink: string;
   image: string;
   imageUrl: string;
+  imageUrlPlaceholder: string;
   imageInvalid: string;
   imageDescription: string;
   uploadImages: string;
@@ -39,6 +41,8 @@ export type MarkdownEditorLabels = {
   removeUpload: (fileName: string) => string;
   retryUpload: string;
   uploadFailed: string;
+  uploadUrlRefused: string;
+  pendingUpload: (fileName: string) => string;
   uploadRejected: (maxMegabytes: number) => string;
   commands: string;
   mentions: string;
@@ -97,11 +101,13 @@ export const defaultMarkdownEditorLabels: MarkdownEditorLabels = {
   headingShort: (level) => `H${level}`,
   link: "Edit link",
   linkUrl: "URL",
+  linkUrlPlaceholder: "https://example.com",
   linkInvalid: "Enter a link this editor can keep, such as https://example.com.",
   applyLink: "Apply link",
   removeLink: "Remove link",
   image: "Insert image",
   imageUrl: "Image URL",
+  imageUrlPlaceholder: "https://example.com/image.png",
   imageInvalid: "Enter an image address this editor can keep, such as https://example.com/image.png.",
   imageDescription: "Image description",
   uploadImages: "Upload images",
@@ -109,6 +115,8 @@ export const defaultMarkdownEditorLabels: MarkdownEditorLabels = {
   removeUpload: (fileName) => `Remove ${fileName}`,
   retryUpload: "Retry upload",
   uploadFailed: "Image upload failed.",
+  uploadUrlRefused: "The upload returned an image address this editor cannot keep.",
+  pendingUpload: (fileName) => `Image: ${fileName}`,
   uploadRejected: (maxMegabytes) => `Choose a PNG, JPEG, GIF, WebP or AVIF image up to ${maxMegabytes} MB.`,
   commands: "Insert block",
   mentions: "Mention people",
@@ -151,11 +159,9 @@ export type MarkdownEditorContextValue = {
   editable: boolean;
   labels: MarkdownEditorLabels;
   source: boolean;
-  markdown: string;
   sourceRequired: boolean;
   isUrlAllowed: MarkdownUrlPolicy;
   setSource: (source: boolean) => void;
-  setMarkdown: (value: string) => void;
   canUpload: boolean;
   uploads: MarkdownImageUpload[];
   upload: (files: File[], position?: number) => void;
@@ -170,6 +176,28 @@ export function useMarkdownEditor() {
   const context = useContext(MarkdownEditorContext);
   if (!context) throw new Error("Markdown editor parts require a MarkdownEditor parent.");
   return context;
+}
+
+export type MarkdownSourceContextValue = { markdown: string; setMarkdown: (value: string) => void };
+
+/** The text changes at every keystroke, so it stays out of the context that the toolbar reads. */
+export const MarkdownSourceContext = createContext<MarkdownSourceContextValue | null>(null);
+
+export function useMarkdownSource() {
+  const context = useContext(MarkdownSourceContext);
+  if (!context) throw new Error("The Markdown source requires a MarkdownEditor parent.");
+  return context;
+}
+
+export type MarkdownTaskSettings = Pick<MarkdownEditorContextValue, "disabled" | "readOnly"> & Pick<MarkdownEditorLabels, "taskItem">;
+
+/** What every task checkbox reads: it holds still while someone types, so a long list redraws only the task that changes. */
+export const MarkdownTaskSettingsContext = createContext<MarkdownTaskSettings | null>(null);
+
+export function useMarkdownTaskSettings() {
+  const settings = useContext(MarkdownTaskSettingsContext);
+  if (!settings) throw new Error("Markdown task checkboxes require a MarkdownEditor parent.");
+  return settings;
 }
 
 const unmountedSnapshot: MarkdownEditorSnapshot = {

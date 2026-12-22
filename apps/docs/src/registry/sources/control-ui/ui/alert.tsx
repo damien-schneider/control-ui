@@ -30,7 +30,7 @@ export function Alert({ tone = "neutral", className, ...props }: AlertProps) {
       data-slot="root"
       data-surface="panel"
       data-tone={tone}
-      className={cn("relative grid w-full items-start", className)}
+      className={cn("cui-alert relative grid w-full items-start", className)}
       {...props}
     />
   );
@@ -45,7 +45,7 @@ export function AlertTitle({ render, className, ...props }: AlertTitleProps) {
       "data-control-ui": "alert",
       "data-control-family": "alert",
       "data-slot": "title",
-      className: cn("col-start-2 min-w-0", className),
+      className: cn("cui-alert col-start-2 min-w-0", className),
     },
   });
 }
@@ -56,7 +56,7 @@ export function AlertDescription({ className, ...props }: AlertDescriptionProps)
       data-control-ui="alert"
       data-control-family="alert"
       data-slot="description"
-      className={cn("col-start-2 grid min-w-0 justify-items-start", className)}
+      className={cn("cui-alert col-start-2 grid min-w-0 grid-cols-1 justify-items-start", className)}
       {...props}
     />
   );
@@ -68,7 +68,7 @@ export function AlertAction({ className, ...props }: AlertActionProps) {
       data-control-ui="alert"
       data-control-family="alert"
       data-slot="action"
-      className={cn("col-start-3 row-span-2 row-start-1 flex items-center gap-1 self-start", className)}
+      className={cn("cui-alert col-start-3 row-span-2 row-start-1 flex items-center gap-1 self-start", className)}
       {...props}
     />
   );

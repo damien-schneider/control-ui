@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="channel-strip"][data-slot="mixer"]) {
+@layer components.recipes {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="mixer"]) {
     display: grid;
     grid-auto-columns: max-content;
     grid-auto-flow: column;
@@ -8,7 +8,45 @@
     overflow-x: auto;
   }
 
-  :where([data-control-family="channel-strip"][data-slot="root"]) {
+  @supports (animation-timeline: scroll()) {
+    .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="mixer"]) {
+      --_channel-strip-fade-direction: to right;
+      /* Keyboard focus scrolls a control clear of the fade, so its focus ring stays unmasked. */
+      scroll-padding-inline: var(--scroll-fade-size);
+      mask-image: linear-gradient(
+        var(--_channel-strip-fade-direction),
+        oklch(0 0 0 / 0),
+        oklch(0 0 0) var(--_channel-strip-fade-start),
+        oklch(0 0 0) calc(100% - var(--_channel-strip-fade-end)),
+        oklch(0 0 0 / 0)
+      );
+      animation:
+        cui-channel-strip-fade-start linear both,
+        cui-channel-strip-fade-end linear both;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range:
+        0 var(--scroll-fade-size),
+        calc(100% - var(--scroll-fade-size)) 100%;
+    }
+
+    .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="mixer"]:dir(rtl)) {
+      --_channel-strip-fade-direction: to left;
+    }
+  }
+
+  @keyframes cui-channel-strip-fade-start {
+    to {
+      --_channel-strip-fade-start: var(--scroll-fade-size);
+    }
+  }
+
+  @keyframes cui-channel-strip-fade-end {
+    from {
+      --_channel-strip-fade-end: var(--scroll-fade-size);
+    }
+  }
+
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="root"]) {
     --cui-channel-strip-size: calc(var(--spacing) * 24);
     --cui-channel-strip-body-height: calc(var(--spacing) * 40);
     --cui-channel-strip-separator-color: var(--border);
@@ -20,30 +58,30 @@
     row-gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="channel-strip"][data-slot="root"][data-variant="master"]) {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="root"][data-variant="master"]) {
     border-inline-start: 1px solid var(--cui-channel-strip-separator-color);
     padding-inline-start: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="channel-strip"][data-slot="header"]) {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="header"]) {
     grid-row: 1;
     gap: var(--spacing);
     min-block-size: calc(var(--spacing) * 6);
   }
 
-  :where([data-control-family="channel-strip"][data-slot="title"]) {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="title"]) {
     font-size: var(--text-caption);
     line-height: var(--text-caption--line-height);
   }
 
-  :where([data-control-family="channel-strip"][data-slot="body"]) {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="body"]) {
     grid-row: 2;
     gap: calc(var(--spacing) * 2);
     block-size: var(--cui-channel-strip-body-height);
     padding-block: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="channel-strip"][data-slot="value"]) {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="value"]) {
     grid-row: 3;
     color: var(--cui-channel-strip-value-foreground);
     font-size: var(--text-caption);
@@ -51,7 +89,7 @@
     text-align: center;
   }
 
-  :where([data-control-family="channel-strip"][data-slot="controls"]) {
+  .cui-channel-strip:where([data-control-family="channel-strip"][data-slot="controls"]) {
     grid-row: 4;
     gap: var(--spacing);
   }
@@ -79,4 +117,16 @@
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
+}
+
+@property --_channel-strip-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --_channel-strip-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }

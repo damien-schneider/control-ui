@@ -22,13 +22,13 @@ export const acmeConfigSource = `export const skin: ControlUiSkin = {
   buttonGroupJoin: "overlap",
 };`;
 
-export const acmeSkinCss = `[data-skin="acme"] :where(
-  [data-control-family="button"][data-control="true"]
+export const acmeSkinCss = `[data-skin="acme"] [data-control-family="button"]:where(
+  [data-control="true"]
 ) {
   --cui-button-radius: 999px;
 }
-[data-skin="acme"] :where(
-  [data-control-family="scroll-area"][data-slot="root"]
+[data-skin="acme"] [data-control-family="scroll-area"]:where(
+  [data-slot="root"]
 ) {
   --cui-scroll-area-scrollbar-size: 14px;
 }`;

@@ -294,7 +294,9 @@ export const agentsCompositions = {
       "The badge supplies its favicon automatically; SourceFavicon can also be used independently.",
     ),
   ],
-  "action-bar": [example("Anatomy", part("ActionBar", part("ActionBarCopy"), part("ActionBarItem"), part("ActionBarEdit")))],
+  "action-bar": [
+    example("Anatomy", part("ActionBar", part("ActionBarCopy"), part("ActionBarItem"), part("ActionBarEdit"), part("ActionBarMeta"))),
+  ],
   "inline-attachment": [
     example(
       "Attachment with actions",

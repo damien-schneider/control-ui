@@ -31,7 +31,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/ui/chart-curves`: `smoothCurve`, `stepCurve`, `chartCurve`, types `ChartCurveName`
 - `@/components/control-ui/ui/chart-marks`: `chartPart`, `chartBars`, `chartGradient`, `chartGradients`, `chartHatch`, `chartFillPaint`, `chartBarFill`, `chartBarGradients`, `chartOutline`, `quietAxis`, `quietGrid`, `dimUnfocused`, `chartReferenceMarks`, `seriesTooltip`, types `ChartPart`, `ChartGradientKind`, `ChartReference`
 - `@/components/control-ui/ui/chart-polar`: `resolveChartSlices`, `donutChart`, `radialBarChart`, types `ChartSliceOptions`, `ChartSlice`, `DonutChartOptions`, `RadialBarChartOptions`
-- `@/components/control-ui/ui/chart-series`: `resolveChartSeries`, `chartSeriesRows`, `chartOccurrenceKey`, `chartFormatters`, `chartXScale`, types `ChartFill`, `ChartXValue`, `ChartXKey`, `ChartValueKey`, `ChartDatumColor`, `ChartSeries`, `ChartBarSeries`, `ResolvedChartSeries`, `ChartSeriesRow`, `ChartFormatters`
+- `@/components/control-ui/ui/chart-series`: `resolveChartSeries`, `isChartXValue`, `chartXKey`, `chartSeriesRows`, `chartOccurrenceKey`, `chartFormatters`, `chartXScale`, types `ChartFill`, `ChartXValue`, `ChartXKey`, `ChartValueKey`, `ChartDatumColor`, `ChartSeries`, `ChartBarSeries`, `ResolvedChartSeries`, `ChartSeriesRow`, `ChartFormatters`
 - `@/components/control-ui/ui/chart`: `Chart`, `ChartPlot`, `ChartCenter`, `ChartLegend`, `ChartLegendItem`, `ChartTooltipBody`, types `ChartRootProps`, `ChartPlotProps`, `ChartCenterProps`, `ChartLegendProps`, `ChartLegendItemProps`, `ChartTooltipBodyProps`
 
 ## Composition
@@ -126,7 +126,7 @@ export function PrimitiveChartExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `chart`
   - `center`
@@ -138,7 +138,7 @@ Scopes, their parts, and the state attributes each part carries. Selector patter
   - `patterns`
   - `plot`: `data-focus-ring` (`within`)
   - `root`
-  - `swatch`
+  - `swatch`: `data-hidden`
   - `tooltip`
   - `tooltip-label`
   - `tooltip-row`: `data-active`

@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ComponentProps, useEffect, useEffectEvent, useRef, useState } from "react";
+import { cn } from "@/components/control-ui/lib/cn";
 import { Popover, PopoverContent } from "@/components/control-ui/ui/popover";
 import { Toolbar, ToolbarSeparator } from "@/components/control-ui/ui/toolbar";
 import { TooltipProvider } from "@/components/control-ui/ui/tooltip";
@@ -32,13 +33,15 @@ function usePointerSelecting(engine: MarkdownEditorEngine | null) {
   return selecting;
 }
 
-export function MarkdownEditorBubbleMenu({ children }: { children?: ReactNode }) {
+/** Follows the selection and stays out of the tab order; Alt+F10 moves focus into it and Escape returns to the text. */
+export function MarkdownEditorBubbleMenu({ className, children, ...props }: ComponentProps<"div">) {
   const { engine, editable, labels } = useMarkdownEditor();
   const { formattable, focused } = useMarkdownEditorSnapshot();
   const { marks } = useMarkdownEditorFormatActions();
   const [focusWithin, setFocusWithin] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [selectionRect, setSelectionRect] = useState<DOMRect | null>(null);
+  const firstButton = useRef<HTMLButtonElement>(null);
   const pointerSelecting = usePointerSelecting(engine);
   if (dismissed && !formattable) setDismissed(false);
   const visible = editable && formattable && (focused || focusWithin) && !dismissed && !pointerSelecting;
@@ -61,13 +64,26 @@ export function MarkdownEditorBubbleMenu({ children }: { children?: ReactNode })
     };
   }, [engine, visible]);
 
+  const enter = useEffectEvent((event: KeyboardEvent) => {
+    if (!visible || event.key !== "F10" || !event.altKey) return;
+    event.preventDefault();
+    firstButton.current?.focus();
+  });
+  useEffect(() => {
+    const element = engine?.element;
+    element?.addEventListener("keydown", enter);
+    return () => element?.removeEventListener("keydown", enter);
+  }, [engine]);
+
   if (!engine || !editable) return null;
   const rect = selectionRect;
   return (
     <Popover
       open={visible && rect !== null}
       onOpenChange={(open, details) => {
-        if (!open && details.reason === "escape-key") setDismissed(true);
+        if (open || details.reason !== "escape-key") return;
+        setDismissed(true);
+        if (focusWithin) engine.focus();
       }}
     >
       <PopoverContent
@@ -84,13 +100,19 @@ export function MarkdownEditorBubbleMenu({ children }: { children?: ReactNode })
           if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) setFocusWithin(false);
         }}
       >
-        <div data-control-ui="markdown-editor" data-control-family="markdown-editor" data-slot="bubble-menu">
+        <div
+          data-control-ui="markdown-editor"
+          data-control-family="markdown-editor"
+          data-slot="bubble-menu"
+          className={cn("cui-markdown-editor", className)}
+          {...props}
+        >
           <TooltipProvider>
-            <Toolbar aria-label={labels.selectionToolbar} chrome="embedded">
-              <MarkdownEditorHeading />
+            <Toolbar aria-label={labels.selectionToolbar} aria-keyshortcuts="Alt+F10" chrome="embedded">
+              <MarkdownEditorHeading ref={firstButton} />
               <ToolbarSeparator />
               {marks.map((action) => (
-                <MarkdownEditorFormatButton key={action.label} action={action} />
+                <MarkdownEditorFormatButton key={action.icon} action={action} />
               ))}
               <MarkdownEditorLink />
               {children}

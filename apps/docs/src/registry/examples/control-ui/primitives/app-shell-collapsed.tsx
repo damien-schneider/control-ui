@@ -2,11 +2,14 @@
 
 import { InboxIcon, SettingsIcon } from "lucide-react";
 import { AppShell, AppShellContent, AppShellHeader } from "@/components/control-ui/ui/app-shell";
+import { Avatar, AvatarFallback } from "@/components/control-ui/ui/avatar";
 import { Button } from "@/components/control-ui/ui/button";
 import { PageBody, PageHeader, PageLayout, PageTitle } from "@/components/control-ui/ui/page-layout";
 import {
   Sidebar,
   SidebarContent,
+  SidebarGroup,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -19,21 +22,35 @@ export function PrimitiveAppShellCollapsedExample() {
   return (
     <AppShell layout="contained" scroll="inset" defaultOpen={false} persistOpen={false} keyboardShortcut={null}>
       <Sidebar collapsible="icon">
-        <SidebarContent>
+        <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton isActive tooltip="Inbox">
-                <InboxIcon />
-                <span>Inbox</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Settings">
-                <SettingsIcon />
-                <span>Settings</span>
+              <SidebarMenuButton size="lg" tooltip="Acme" render={<a href="/" />}>
+                <Avatar size="xs" aria-hidden="true">
+                  <AvatarFallback>A</AvatarFallback>
+                </Avatar>
+                <span>Acme</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive tooltip="Inbox">
+                  <InboxIcon />
+                  <span>Inbox</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton tooltip="Settings">
+                  <SettingsIcon />
+                  <span>Settings</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
         </SidebarContent>
         <SidebarRail />
       </Sidebar>

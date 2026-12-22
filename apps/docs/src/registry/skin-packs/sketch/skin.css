@@ -55,7 +55,11 @@
   [data-skin="sketch"] [data-control-family="popup"][data-popup-part="surface"]:not([data-popup-kind="drawer"]),
   [data-skin="sketch"] [data-control-family="popup"][data-popup-part="list-surface"],
   [data-skin="sketch"] [data-control-family="popup"][data-popup-part="bar"] {
-    --cui-popup-border-width: 0px;
+    --cui-popup-border-width: var(--sketch-recipe-outline-width, var(--control-rim-width));
+    --sketch-outline-color: var(--cui-popup-border-color);
+    --sketch-outline-width: var(--control-rim-width);
+    border-style: solid;
+    border-width: 0;
   }
 
   [data-skin="sketch"] [data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"],
@@ -73,11 +77,15 @@
     --cui-choice-radius: 3px;
   }
 
-  [data-skin="sketch"] [data-control-family="choice"][data-choice-kind="checkbox"][data-slot="indicator"] svg:first-of-type path {
+  [data-skin="sketch"] [data-control-family="choice"][data-choice-kind="checkbox"][data-slot="indicator"] svg path {
     d: path("M 2.4 6.4 C 3.2 7.1 4.1 8.3 5 8.8 C 6.2 7.6 8.2 4.8 9.6 3.8");
   }
 
-  [data-skin="sketch"] [data-control-family="choice"][data-choice-kind="checkbox"][data-slot="indicator"] svg:last-of-type path {
+  [data-skin="sketch"]
+    [data-control-family="choice"][data-choice-kind="checkbox"][data-indeterminate]
+    [data-control-family="choice"][data-slot="indicator"]
+    svg
+    path {
     d: path("M 2.6 6.1 C 4.4 5.8 7.2 6.3 9.4 5.9");
   }
 

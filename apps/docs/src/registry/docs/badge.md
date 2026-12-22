@@ -81,7 +81,7 @@ export function PrimitiveBadgeExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `badge`
   - `root`: `data-color` (`blue` | `green` | `neutral` | `orange` | `pink` | `primary` | `purple` | `red` | `yellow`), `data-size` (`md` | `sm`), `data-variant` (`default` | `ghost` | `outline`)
@@ -95,6 +95,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-badge-icon`: `1em`
 - `--cui-badge-radius`: `var(--nest-radius, var(--radius-control))`
 - `--cui-badge-background`: `var(--_badge-color-background)`
+- `--cui-badge-hover-background`: `var(--_badge-color-background-hover)`
 - `--cui-badge-foreground`: `var(--_badge-color-foreground)`
 - `--cui-badge-border-color`: `transparent`
 - `--cui-badge-border-width`: `1px`

@@ -19,7 +19,7 @@ export function ChatMessageReactions({ className, "aria-label": ariaLabel = "Rea
       data-slot="reactions"
       data-layout={message.layout}
       data-role={message.from}
-      className={cn("flex flex-wrap items-center", className)}
+      className={cn("cui-chat-message flex flex-wrap items-center", className)}
       {...props}
     />
   );
@@ -47,14 +47,20 @@ function reactionAttributes(pressed: boolean, className: string | undefined) {
     "data-control-family": "chat-message",
     "data-slot": "reaction",
     "data-pressed": pressed ? "" : undefined,
-    className: cn("inline-flex items-center", className),
+    className: cn("cui-chat-message inline-flex items-center", className),
   };
 }
 
 function ReactionChipContent({ emoji, count, label }: Required<Omit<ChatMessageReactionChip, "pressed">>) {
   return (
     <>
-      <span aria-hidden="true" data-control-ui="chat-message" data-control-family="chat-message" data-slot="reaction-emoji">
+      <span
+        aria-hidden="true"
+        data-control-ui="chat-message"
+        data-control-family="chat-message"
+        className="cui-chat-message"
+        data-slot="reaction-emoji"
+      >
         {emoji}
       </span>
       <span aria-hidden="true" className="tabular-nums">
@@ -100,7 +106,7 @@ export function ChatMessageReplySummary({ className, type = "button", ...props }
       data-control-ui="chat-message"
       data-control-family="chat-message"
       data-slot="reply-summary"
-      className={cn("inline-flex max-w-full items-center self-start text-start", className)}
+      className={cn("cui-chat-message inline-flex max-w-full items-center self-start text-start", className)}
       {...props}
     />
   );
@@ -115,7 +121,7 @@ export function ChatMessageReplies({ className, ...props }: ChatMessageRepliesPr
       data-control-ui="chat-message"
       data-control-family="chat-message"
       data-slot="replies"
-      className={cn("flex flex-col", className)}
+      className={cn("cui-chat-message flex flex-col", className)}
       {...props}
     />
   );
@@ -134,7 +140,7 @@ export function ChatTypingIndicator({ className, children, ...props }: ChatTypin
       data-control-family="chat-message"
       data-slot="root"
       data-kind="typing"
-      className={cn("flex min-w-0 items-center", className)}
+      className={cn("cui-chat-message flex min-w-0 items-center", className)}
       {...props}
     >
       {someoneIsTyping ? (
@@ -144,7 +150,7 @@ export function ChatTypingIndicator({ className, children, ...props }: ChatTypin
             data-control-ui="chat-message"
             data-control-family="chat-message"
             data-slot="typing-dots"
-            className="inline-flex items-center"
+            className="cui-chat-message inline-flex items-center"
           >
             <span />
             <span />

@@ -50,7 +50,12 @@ const turns = Array.from({ length: turnCount }, (_turn, index) => ({
   text: `Message ${index} in a conversation that runs long enough to scroll inside the transcript.`,
 }));
 
-const recorded: { widths: number[]; docked: boolean[]; expanded: boolean[] } = { widths: [], docked: [], expanded: [] };
+const recorded: { widths: number[]; docked: boolean[]; expanded: boolean[]; refs: Record<string, string> } = {
+  widths: [],
+  docked: [],
+  expanded: [],
+  refs: {},
+};
 Object.assign(window, { recorded });
 
 const composer = (
@@ -66,6 +71,11 @@ const composer = (
   </ChatComposer>
 );
 
+const recordRef = (part: string) => (element: HTMLElement | null) => {
+  recorded.refs[part] = element?.dataset.slot ?? "none";
+};
+const refs = { root: recordRef("root"), main: recordRef("main"), panel: recordRef("panel"), inset: recordRef("inset") };
+
 function Remote() {
   const workspace = useChatWorkspace();
   Object.assign(window, { workspace });
@@ -77,6 +87,7 @@ function Fixture() {
   return (
     <div className="h-dvh p-0" style={frameWidth ? { inlineSize: `${frameWidth}px` } : undefined}>
       <ChatWorkspace
+        ref={refs.root}
         className="h-full"
         side={side}
         defaultDocked={docked}
@@ -85,7 +96,7 @@ function Fixture() {
         onPanelWidthChange={(next) => recorded.widths.push(next)}
       >
         <Remote />
-        <ChatWorkspaceMain>
+        <ChatWorkspaceMain ref={refs.main}>
           <ScrollArea aria-label="Canvas" className="h-full">
             <article className="flex flex-col gap-3 p-6">
               {blocks.map((block) => (
@@ -95,12 +106,12 @@ function Fixture() {
               <button type="button" onClick={() => setOpen(!open)}>
                 {open ? "Close chat" : "Open chat"}
               </button>
-              <ChatWorkspaceInset />
+              <ChatWorkspaceInset ref={refs.inset} />
             </article>
           </ScrollArea>
         </ChatWorkspaceMain>
         {open ? (
-          <ChatWorkspacePanel>
+          <ChatWorkspacePanel ref={refs.panel}>
             <ChatLayout chrome="embedded">
               <ChatLayoutHeader>
                 <ChatWorkspaceExpandToggle />

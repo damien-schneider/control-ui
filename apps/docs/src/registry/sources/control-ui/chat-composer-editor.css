@@ -4,9 +4,9 @@
  * Reads the shared --duration-* and --ease-* tokens.
  */
 
-@layer components {
+@layer components.recipes {
   /* resting look + blur-IN transition; :not([data-chat-composer-exit] *) excludes exit ghosts/cloned pills from entry choreography */
-  :where([data-control-ui="chat-composer"][data-slot="mention"]:not([data-chat-composer-exit], [data-chat-composer-exit] *)) {
+  [data-slot="mention"]:where([data-control-ui="chat-composer"]:not([data-chat-composer-exit], [data-chat-composer-exit] *)) {
     opacity: 1;
     filter: blur(0);
     scale: 1;
@@ -17,7 +17,7 @@
   }
 
   @starting-style {
-    :where([data-control-ui="chat-composer"][data-slot="mention"]:not([data-chat-composer-exit], [data-chat-composer-exit] *)) {
+    [data-slot="mention"]:where([data-control-ui="chat-composer"]:not([data-chat-composer-exit], [data-chat-composer-exit] *)) {
       opacity: 0;
       filter: blur(6px);
       scale: 0.82;
@@ -25,7 +25,7 @@
   }
 
   /* exit ghost: fixed-position clone, keyframe blurs it out then self-removes on animationend; finite duration lets kill-switch snap it away invisibly */
-  :where([data-chat-composer-exit][data-exiting]) {
+  [data-chat-composer-exit]:where([data-exiting]) {
     opacity: 1;
     filter: blur(0);
     scale: 1;

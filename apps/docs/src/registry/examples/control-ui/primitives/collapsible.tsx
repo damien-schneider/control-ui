@@ -12,7 +12,7 @@ export function PrimitiveCollapsibleExample() {
         Reasoning steps
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="mt-1 space-y-1.5 px-3 py-1">
+        <div className="mt-1 flex flex-col gap-1.5 px-3 py-1">
           <Text as="p" tone="muted">
             Parsed the request and grouped the constraints.
           </Text>

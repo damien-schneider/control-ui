@@ -5,11 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -30,11 +29,26 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "markdown",
+          "data-control-ui": "markdown",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown",
+          "data-control-ui": "markdown",
+          "data-slot": "table-header"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -55,25 +69,9 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
           "data-control-family": "markdown",
           "data-control-ui": "markdown",
           "data-slot": "root"
-        }
-      },
-      {
-        "attributes": {
-          "data-control-family": "markdown",
-          "data-control-ui": "markdown",
-          "data-slot": "inline-code"
         }
       },
       {
@@ -87,11 +85,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -110,15 +107,6 @@
       }
     ],
     [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
       {
         "attributes": {
           "data-control-family": "markdown",
@@ -147,13 +135,29 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "markdown",
+          "data-control-ui": "markdown",
+          "data-slot": "root"
         }
       },
+      {
+        "attributes": {
+          "data-control-family": "item",
+          "data-control-ui": "item",
+          "data-slot": "root",
+          "data-variant": "default",
+          "role": "listitem"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown",
+          "data-control-ui": "markdown",
+          "data-slot": "inline-code"
+        }
+      }
+    ],
+    [
       {
         "attributes": {
           "data-control-family": "markdown",
@@ -172,11 +176,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "wide"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -195,15 +198,6 @@
       }
     ],
     [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
       {
         "attributes": {
           "data-chrome": "panel",
@@ -240,11 +234,11 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-density": "comfortable",
+          "data-layout": "flat",
+          "data-slot": "row"
         }
       },
       {
@@ -275,11 +269,11 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-density": "comfortable",
+          "data-layout": "flat",
+          "data-slot": "row"
         }
       },
       {
@@ -301,11 +295,19 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "markdown",
+          "data-control-ui": "markdown",
+          "data-slot": "root"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -319,36 +321,18 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "wide"
-        }
-      },
-      {
-        "attributes": {
           "data-control-family": "markdown",
           "data-control-ui": "markdown",
           "data-slot": "root"
         }
-      }
-    ],
-    [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
       },
       {
         "attributes": {
-          "data-control-family": "markdown",
-          "data-control-ui": "markdown",
-          "data-slot": "root"
+          "data-control-family": "item",
+          "data-control-ui": "item",
+          "data-slot": "root",
+          "data-variant": "default",
+          "role": "listitem"
         }
       },
       {
@@ -361,15 +345,6 @@
       }
     ],
     [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "wide"
-        }
-      },
       {
         "attributes": {
           "data-control-family": "markdown",
@@ -408,7 +383,8 @@
     },
     {
       "knobs": {
-        "boundary": "--cui-markdown-table-cell-border-color"
+        "boundary": "--cui-markdown-table-cell-border-color",
+        "fill": "--cui-markdown-table-header-background"
       },
       "anatomy": 2,
       "rendersText": true,
@@ -424,8 +400,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-markdown-inline-code-background",
-        "text": "--cui-markdown-inline-code-foreground"
+        "boundary": "--cui-markdown-table-cell-border-color"
       },
       "anatomy": 4,
       "rendersText": true,
@@ -451,7 +426,8 @@
     },
     {
       "knobs": {
-        "text": "--cui-markdown-foreground"
+        "fill": "--cui-markdown-inline-code-background",
+        "text": "--cui-markdown-inline-code-foreground"
       },
       "anatomy": 7,
       "rendersText": true,
@@ -459,7 +435,8 @@
     },
     {
       "knobs": {
-        "text": "--cui-markdown-foreground"
+        "fill": "--cui-markdown-inline-code-background",
+        "text": "--cui-markdown-inline-code-foreground"
       },
       "anatomy": 8,
       "rendersText": true,
@@ -491,7 +468,7 @@
     },
     {
       "knobs": {
-        "text": "--cui-markdown-link-foreground"
+        "text": "--cui-markdown-foreground"
       },
       "anatomy": 12,
       "rendersText": true,
@@ -499,9 +476,25 @@
     },
     {
       "knobs": {
-        "text": "--cui-markdown-link-foreground"
+        "text": "--cui-markdown-foreground"
       },
       "anatomy": 13,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-markdown-link-foreground"
+      },
+      "anatomy": 14,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-markdown-link-foreground"
+      },
+      "anatomy": 15,
       "rendersText": true,
       "state": false
     }

@@ -25,10 +25,14 @@ function isTypingTarget(target: EventTarget | null) {
 
 const DocsSearchContext = createContext<(() => void) | undefined>(undefined);
 
+// Every keystroke lists the whole catalog again. The browser skips the text of the results out of view, and the two line heights hold its place.
+const resultTextClasses =
+  "min-w-0 flex-1 [content-visibility:auto] [contain-intrinsic-block-size:auto_calc(var(--text-body)*var(--text-body--line-height)+var(--text-label)*var(--text-label--line-height))]";
+
 function DocsSearchResult({ item, onSelect }: { item: SearchItem; onSelect: (item: SearchItem) => void }) {
   return (
     <CommandItem value={item.id} onSelect={() => onSelect(item)}>
-      <div className="min-w-0 flex-1">
+      <div className={resultTextClasses}>
         <Text as="div" weight="medium" className="truncate">
           {item.name}
         </Text>

@@ -40,7 +40,6 @@ import {
   ToolApprovalStatus,
   ToolApprovalTitle,
 } from "@/components/control-ui/tool-approval";
-import { Button } from "@/components/control-ui/ui/button";
 import { Code, CodeContent } from "@/components/control-ui/ui/code";
 
 function activityState(state: ToolUIPart["state"] | DynamicToolUIPart["state"]): ActivityState {
@@ -185,21 +184,17 @@ export function ChatSurface() {
     <ChatComposer
       state={isRunning ? "submitting" : "idle"}
       onSubmit={async ({ value, clear }) => {
-        await sendMessage({ text: value });
         clear();
+        await sendMessage({ text: value });
       }}
     >
       <ChatComposerShell>
         <ChatComposerTextarea placeholder="Ask the model..." />
         <ChatComposerToolbar>
           <ChatComposerTools>AI SDK</ChatComposerTools>
-          {isRunning ? (
-            <Button type="button" size="xs" variant="quiet" onClick={stop}>
-              Stop
-            </Button>
-          ) : (
-            <ChatComposerSubmit>Send</ChatComposerSubmit>
-          )}
+          <ChatComposerSubmit onStop={stop} stopLabel="Stop">
+            Send
+          </ChatComposerSubmit>
         </ChatComposerToolbar>
       </ChatComposerShell>
     </ChatComposer>

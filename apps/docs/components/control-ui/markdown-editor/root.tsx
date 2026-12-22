@@ -3,7 +3,16 @@
 import { type ComponentProps, type CSSProperties, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import type { MarkdownEditorKnobStyle } from "@/components/control-ui/knob-contracts/markdown-editor-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
-import { defaultMarkdownEditorLabels, MarkdownEditorContext, type MarkdownEditorLabels, useEngineSnapshot } from "./context";
+import { isFilePaste } from "@/components/control-ui/lib/file-paste";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
+import {
+  defaultMarkdownEditorLabels,
+  MarkdownEditorContext,
+  type MarkdownEditorLabels,
+  MarkdownSourceContext,
+  MarkdownTaskSettingsContext,
+  useEngineSnapshot,
+} from "./context";
 import type { MarkdownEditorEngine } from "./engine";
 import { type MarkdownImageUploader, useImageUploads } from "./uploads";
 import { type MarkdownUrlPolicy, persistentUrlPolicy } from "./url-policy";
@@ -20,6 +29,7 @@ export type MarkdownEditorRootProps = Omit<ComponentProps<"div">, "defaultValue"
   labels?: Partial<MarkdownEditorLabels>;
   onUploadImage?: MarkdownImageUploader;
   maxImageBytes?: number;
+  /** Hears the current status on mount, or once a handler is given later, then every change. */
   onStatusChange?: (status: MarkdownEditorStatus) => void;
   /** Which link and image URLs the editor keeps; defaults to URLs that survive a reload. Read once, when the editor mounts. */
   isUrlAllowed?: MarkdownUrlPolicy;
@@ -48,16 +58,22 @@ export function MarkdownEditorRoot({
   isUrlAllowed = persistentUrlPolicy,
   children,
   className,
+  ref,
   ...props
 }: MarkdownEditorRootProps & { engine: MarkdownEditorEngine | null }) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const markdown = value ?? internalValue;
   const [sourceMode, setSourceMode] = useState(false);
+  const [sourceEdit, setSourceEdit] = useState<string | null>(null);
   const emitted = useRef(markdown);
+  const root = useRef<HTMLDivElement>(null);
   const labels = useMemo(() => ({ ...defaultMarkdownEditorLabels, ...labelOverrides }), [labelOverrides]);
+  const { taskItem } = labels;
+  const taskSettings = useMemo(() => ({ disabled, readOnly, taskItem }), [disabled, readOnly, taskItem]);
   const snapshot = useEngineSnapshot(engine);
   const writable = !disabled && !readOnly;
-  const source = sourceMode || snapshot.sourceRequired;
+  // Deleting the last unsupported tag must not swap the textarea for the rich view under the caret
+  const source = sourceMode || snapshot.sourceRequired || sourceEdit === markdown;
   const editable = engine !== null && writable && !(source && engine.sourceView === "textarea");
   const { cancelAll, ...imageUploads } = useImageUploads(engine, onUploadImage, maxImageBytes, isUrlAllowed, labels);
 
@@ -67,11 +83,24 @@ export function MarkdownEditorRoot({
     onValueChange?.(next);
   }
 
+  function setSource(next: boolean) {
+    setSourceMode(next);
+    setSourceEdit(null);
+  }
+
+  function editSource(next: string) {
+    setSourceEdit(source ? next : null);
+    setMarkdown(next);
+  }
+
   function upload(files: File[], position?: number) {
     if (writable) imageUploads.upload(files, position);
   }
 
-  const emit = useEffectEvent(setMarkdown);
+  const emit = useEffectEvent((next: string) => {
+    setSourceEdit(null);
+    setMarkdown(next);
+  });
   const uploadFiles = useEffectEvent(upload);
   const cancelUploads = useEffectEvent(cancelAll);
 
@@ -85,6 +114,7 @@ export function MarkdownEditorRoot({
     if (!engine) return;
     if (emitted.current !== markdown) {
       emitted.current = markdown;
+      setSourceEdit(null);
       cancelUploads();
     }
     engine.setMarkdown(markdown);
@@ -96,7 +126,7 @@ export function MarkdownEditorRoot({
     const element = engine.element;
     function paste(event: ClipboardEvent) {
       const files = filesOf(event.clipboardData);
-      if (files.length === 0) return;
+      if (files.length === 0 || !isFilePaste(event.clipboardData)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       uploadFiles(files);
@@ -116,11 +146,29 @@ export function MarkdownEditorRoot({
     };
   }, [engine, canUpload]);
 
+  useEffect(() => {
+    const view = root.current?.ownerDocument.defaultView;
+    // the last stop for a file nobody took: left alone, the browser opens it in place of the page and the draft is gone
+    function keepPage(event: DragEvent) {
+      const inside = root.current !== null && event.composedPath().includes(root.current);
+      if (inside && event.dataTransfer?.types.includes("Files")) event.preventDefault();
+    }
+    // without a cancelled dragover the page never hears about the drop
+    view?.addEventListener("dragover", keepPage);
+    view?.addEventListener("drop", keepPage);
+    return () => {
+      view?.removeEventListener("dragover", keepPage);
+      view?.removeEventListener("drop", keepPage);
+    };
+  }, []);
+
   const isEmpty = engine ? snapshot.isEmpty : markdown.trim() === "";
   const hasPendingUploads = imageUploads.uploads.length > 0;
+  const hasStatusHandler = onStatusChange !== undefined;
+  const reportStatus = useEffectEvent((status: MarkdownEditorStatus) => onStatusChange?.(status));
   useEffect(() => {
-    onStatusChange?.({ isEmpty, hasPendingUploads });
-  }, [onStatusChange, isEmpty, hasPendingUploads]);
+    if (hasStatusHandler) reportStatus({ isEmpty, hasPendingUploads });
+  }, [hasStatusHandler, isEmpty, hasPendingUploads]);
 
   return (
     <MarkdownEditorContext
@@ -131,10 +179,8 @@ export function MarkdownEditorRoot({
         editable,
         labels,
         source,
-        markdown,
         sourceRequired: snapshot.sourceRequired,
-        setSource: setSourceMode,
-        setMarkdown,
+        setSource,
         canUpload,
         isUrlAllowed,
         ...imageUploads,
@@ -142,15 +188,18 @@ export function MarkdownEditorRoot({
       }}
     >
       <div
+        ref={useMergedRefs(root, ref)}
         data-control-ui="markdown-editor"
         data-control-family="markdown-editor"
         data-slot="root"
         data-disabled={disabled ? "" : undefined}
         data-readonly={readOnly ? "" : undefined}
-        className={cn("min-w-0", className)}
+        className={cn("cui-markdown-editor min-w-0", className)}
         {...props}
       >
-        {children}
+        <MarkdownSourceContext value={{ markdown, setMarkdown: editSource }}>
+          <MarkdownTaskSettingsContext value={taskSettings}>{children}</MarkdownTaskSettingsContext>
+        </MarkdownSourceContext>
       </div>
     </MarkdownEditorContext>
   );

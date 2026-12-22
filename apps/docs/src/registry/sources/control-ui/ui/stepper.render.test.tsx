@@ -147,6 +147,32 @@ describe("Stepper", () => {
     expect(html).toContain("Step 2, upcoming, disabled");
   });
 
+  test("marks the steps finished out of order without moving the current one", () => {
+    const html = renderToStaticMarkup(
+      <Stepper value={0}>
+        <StepperList>
+          <StepperItem step={0} completed />
+          <StepperItem step={1} completed={false} />
+          <StepperItem step={2} completed />
+        </StepperList>
+      </Stepper>,
+    );
+
+    expect(slotAttributeValues(html, "item", "data-state")).toEqual(["current", "upcoming", "complete"]);
+  });
+
+  test("a content label replaces the step title as its name", () => {
+    const html = renderToStaticMarkup(
+      <Stepper value={0} contentMode="all">
+        <StepperContent step={0} aria-label="Account form" />
+        <StepperContent step={1} aria-labelledby="external-title" />
+      </Stepper>,
+    );
+
+    expect(slotAttributeValues(html, "content", "aria-label")).toEqual(["Account form", undefined]);
+    expect(slotAttributeValues(html, "content", "aria-labelledby")).toEqual([undefined, "external-title"]);
+  });
+
   test("keeps consumer-provided trigger relationships", () => {
     const html = renderToStaticMarkup(
       <Stepper value={0}>

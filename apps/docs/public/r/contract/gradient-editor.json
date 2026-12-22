@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "gradient-editor",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "color-picker"
   ],
@@ -10,13 +10,13 @@
       "name": "--cui-gradient-editor-preview-radius",
       "syntax": "<length-percentage>",
       "initialValue": "0px",
-      "defaultValue": "var(--radius-field)"
+      "defaultValue": "min(var(--radius-field), var(--radius-panel))"
     },
     {
       "name": "--cui-gradient-editor-preview-ring-color",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--border) l c h / 0.6)"
+      "defaultValue": "oklch(from var(--border) l c h / calc(alpha * 0.6))"
     },
     {
       "name": "--cui-gradient-editor-track-radius",

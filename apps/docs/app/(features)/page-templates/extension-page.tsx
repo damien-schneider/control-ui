@@ -41,27 +41,30 @@ export function ExtensionPage({ extension }: { extension: DocsExtension }) {
             </Card>
           </section>
         ) : null}
-        <Card id="attach" className="min-w-0 scroll-mt-20">
-          <CardContent>
-            <Text as="p" tone="muted">
-              <Badge variant="outline" size="sm" className="mr-2">
-                {extension.attach === "anchored" ? "Anchored" : "Root-mounted"}
-              </Badge>
-              {extension.attach === "anchored" ? (
-                <>
-                  Fills the <code>{extension.anchor}</code> anchor: the component owns the positioned wrapper (aria-hidden,
-                  pointer-events-none, paint-contained) and renders zero DOM until a skin.config fills it — install the item, activate it
-                  from skin.config, pay nothing anywhere else.
-                </>
-              ) : (
-                <>
-                  Mounted once above its targets and attached through the emitted anatomy — no component imports it, and removing the item
-                  removes every byte. Not installed means no import, no listener, no cost.
-                </>
-              )}
-            </Text>
-          </CardContent>
-        </Card>
+        <section id="attach" className="min-w-0 scroll-mt-20">
+          <SectionTitle title="Attachment" />
+          <Card className="min-w-0">
+            <CardContent>
+              <Text as="p" tone="muted">
+                <Badge variant="outline" size="sm" className="mr-2">
+                  {extension.attach === "anchored" ? "Anchored" : "Root-mounted"}
+                </Badge>
+                {extension.attach === "anchored" ? (
+                  <>
+                    Fills the <code>{extension.anchor}</code> anchor: the component owns the positioned wrapper (aria-hidden,
+                    pointer-events-none, paint-contained) and renders zero DOM until a skin.config fills it — install the item, activate it
+                    from skin.config, pay nothing anywhere else.
+                  </>
+                ) : (
+                  <>
+                    Mounted once above its targets and attached through the emitted anatomy — no component imports it, and removing the item
+                    removes every byte. Not installed means no import, no listener, no cost.
+                  </>
+                )}
+              </Text>
+            </CardContent>
+          </Card>
+        </section>
         <InstallPanel commands={commands} manifestHref={`/r/${extension.registryKind}.json`}>
           Installs to <code>{extension.target}</code>. Extensions are optional items layered on the library — no component bundle carries
           them.

@@ -2,20 +2,11 @@
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useRender } from "@base-ui/react/use-render";
-import {
-  type ComponentProps,
-  type CSSProperties,
-  createContext,
-  useContext,
-  useImperativeHandle,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type ComponentProps, type CSSProperties, createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { RenderProp } from "@/components/control-ui/control-props";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin } from "@/components/control-ui/skin-provider";
 
@@ -23,21 +14,22 @@ export const popoverContentPaddings = ["default", "sm", "none"] as const;
 
 export type PopoverContentPadding = (typeof popoverContentPaddings)[number];
 
-export type PopoverContentProps = Omit<ComponentProps<typeof PopoverPrimitive.Popup>, "style"> & {
-  side?: ComponentProps<typeof PopoverPrimitive.Positioner>["side"];
-  align?: ComponentProps<typeof PopoverPrimitive.Positioner>["align"];
-  sideOffset?: number;
-  anchor?: ComponentProps<typeof PopoverPrimitive.Positioner>["anchor"];
-  collisionPadding?: ComponentProps<typeof PopoverPrimitive.Positioner>["collisionPadding"];
-  padding?: PopoverContentPadding;
-  style?: CSSProperties & PopupKnobStyle;
-};
+export type PopoverContentProps = Omit<ComponentProps<typeof PopoverPrimitive.Popup>, "style"> &
+  Pick<
+    PopoverPrimitive.Positioner.Props,
+    "side" | "sideOffset" | "align" | "alignOffset" | "anchor" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
+  > & {
+    padding?: PopoverContentPadding;
+    style?: CSSProperties & PopupKnobStyle;
+  };
 
 type PopoverAnchorContextValue = { anchor: Element | null; setAnchor: (anchor: Element | null) => void };
 
 const PopoverAnchorContext = createContext<PopoverAnchorContextValue | null>(null);
 
-export function Popover(props: ComponentProps<typeof PopoverPrimitive.Root>) {
+export type PopoverProps<Payload = unknown> = PopoverPrimitive.Root.Props<Payload>;
+
+export function Popover<Payload>(props: PopoverProps<Payload>) {
   const [anchor, setAnchor] = useState<Element | null>(null);
   const anchorContext = useMemo(() => ({ anchor, setAnchor }), [anchor]);
   return (
@@ -47,10 +39,9 @@ export function Popover(props: ComponentProps<typeof PopoverPrimitive.Root>) {
   );
 }
 
-export function PopoverTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof PopoverPrimitive.Trigger> & { style?: CSSProperties & PopupKnobStyle }) {
+export type PopoverTriggerProps = ComponentProps<typeof PopoverPrimitive.Trigger> & { style?: CSSProperties & PopupKnobStyle };
+
+export function PopoverTrigger({ className, ...props }: PopoverTriggerProps) {
   return (
     <PopoverPrimitive.Trigger data-control-ui="popover" data-popup-kind="popover" data-slot="trigger" className={className} {...props} />
   );
@@ -76,8 +67,11 @@ export function PopoverContent({
   side = "bottom",
   align = "center",
   sideOffset = 6,
+  alignOffset,
   anchor,
+  collisionBoundary,
   collisionPadding,
+  collisionAvoidance,
   padding = "default",
   ...props
 }: PopoverContentProps) {
@@ -90,8 +84,11 @@ export function PopoverContent({
         side={side}
         align={align}
         sideOffset={sideOffset}
+        alignOffset={alignOffset}
         anchor={anchor ?? anchorContext?.anchor}
+        collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
+        collisionAvoidance={collisionAvoidance}
         className="z-(--z-popup)"
       >
         <PopoverPrimitive.Popup
@@ -102,7 +99,7 @@ export function PopoverContent({
           data-control-family="popup"
           data-popup-part="surface"
           data-padding={padding}
-          className={cn("w-72", className)}
+          className={stateClassName("cui-popup w-72", className)}
           {...props}
         >
           {children}
@@ -112,13 +109,12 @@ export function PopoverContent({
   );
 }
 
-export function PopoverViewport({ children, ref, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type PopoverViewportProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function PopoverViewport({ className, children, ref, ...props }: PopoverViewportProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  useImperativeHandle(ref, () => {
-    if (!viewportRef.current) throw new Error("PopoverViewport is not mounted.");
-    return viewportRef.current;
-  }, []);
+  const mergedRef = useMergedRefs(viewportRef, ref);
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const content = contentRef.current;
@@ -131,62 +127,76 @@ export function PopoverViewport({ children, ref, ...props }: ComponentProps<"div
   }, []);
 
   return (
-    <div data-control-ui="popover" data-control-family="popup" data-popup-kind="popover" data-slot="viewport" {...props} ref={viewportRef}>
-      <div data-control-ui="popover" data-control-family="popup" data-popup-kind="popover" data-slot="viewport-content" ref={contentRef}>
+    <div
+      data-control-ui="popover"
+      data-control-family="popup"
+      data-popup-kind="popover"
+      data-slot="viewport"
+      className={cn("cui-popup", className)}
+      {...props}
+      ref={mergedRef}
+    >
+      <div
+        data-control-ui="popover"
+        data-control-family="popup"
+        className="cui-popup"
+        data-popup-kind="popover"
+        data-slot="viewport-content"
+        ref={contentRef}
+      >
         {children}
       </div>
     </div>
   );
 }
 
-export function PopoverHeader({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type PopoverHeaderProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function PopoverHeader({ className, ...props }: PopoverHeaderProps) {
   return (
     <div
       data-control-ui="popover"
       data-control-family="popup"
       data-popup-kind="popover"
       data-slot="header"
-      className={cn("grid", className)}
+      className={cn("cui-popup grid grid-cols-1", className)}
       {...props}
     />
   );
 }
 
-export function PopoverTitle({
-  className,
-  ...props
-}: ComponentProps<typeof PopoverPrimitive.Title> & { style?: CSSProperties & PopupKnobStyle }) {
+export type PopoverTitleProps = ComponentProps<typeof PopoverPrimitive.Title> & { style?: CSSProperties & PopupKnobStyle };
+
+export function PopoverTitle({ className, ...props }: PopoverTitleProps) {
   return (
     <PopoverPrimitive.Title
       data-control-ui="popover"
       data-control-family="popup"
       data-popup-kind="popover"
       data-slot="title"
-      className={className}
+      className={stateClassName("cui-popup", className)}
       {...props}
     />
   );
 }
 
-export function PopoverDescription({
-  className,
-  ...props
-}: ComponentProps<typeof PopoverPrimitive.Description> & { style?: CSSProperties & PopupKnobStyle }) {
+export type PopoverDescriptionProps = ComponentProps<typeof PopoverPrimitive.Description> & { style?: CSSProperties & PopupKnobStyle };
+
+export function PopoverDescription({ className, ...props }: PopoverDescriptionProps) {
   return (
     <PopoverPrimitive.Description
       data-control-ui="popover"
       data-control-family="popup"
       data-popup-kind="popover"
       data-slot="description"
-      className={className}
+      className={stateClassName("cui-popup", className)}
       {...props}
     />
   );
 }
 
-export function PopoverClose({
-  className,
-  ...props
-}: ComponentProps<typeof PopoverPrimitive.Close> & { style?: CSSProperties & PopupKnobStyle }) {
+export type PopoverCloseProps = ComponentProps<typeof PopoverPrimitive.Close> & { style?: CSSProperties & PopupKnobStyle };
+
+export function PopoverClose({ className, ...props }: PopoverCloseProps) {
   return <PopoverPrimitive.Close data-control-ui="popover" data-popup-kind="popover" data-slot="close" className={className} {...props} />;
 }

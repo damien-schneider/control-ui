@@ -38,7 +38,7 @@ export function Meter({ className, ...props }: MeterProps) {
       data-range-kind="meter"
       data-slot="root"
       data-control-family="range"
-      className={cn("flex w-full flex-col", className)}
+      className={cn("cui-range flex w-full flex-col", className)}
       {...props}
     />
   );
@@ -51,7 +51,7 @@ export function MeterLabel({ className, ...props }: MeterLabelProps) {
       data-control-family="range"
       data-range-kind="meter"
       data-slot="label"
-      className={className}
+      className={cn("cui-range", className)}
       {...props}
     />
   );
@@ -64,7 +64,7 @@ export function MeterValue({ className, ...props }: MeterValueProps) {
       data-control-family="range"
       data-range-kind="meter"
       data-slot="value"
-      className={className}
+      className={cn("cui-range", className)}
       {...props}
     />
   );
@@ -77,7 +77,7 @@ export function MeterTrack({ className, ...props }: MeterTrackProps) {
       data-control-family="range"
       data-range-kind="meter"
       data-slot="track"
-      className={cn("relative w-full overflow-hidden", className)}
+      className={cn("cui-range relative w-full overflow-hidden", className)}
       {...props}
     />
   );
@@ -90,7 +90,7 @@ export function MeterIndicator({ className, ...props }: MeterIndicatorProps) {
       data-control-family="range"
       data-range-kind="meter"
       data-slot="indicator"
-      className={className}
+      className={cn("cui-range", className)}
       {...props}
     />
   );

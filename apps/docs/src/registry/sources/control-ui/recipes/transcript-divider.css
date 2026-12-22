@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="transcript-divider"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"]) {
     --cui-transcript-divider-foreground: var(--muted-foreground);
     --cui-transcript-divider-line-color: var(--border);
     --cui-transcript-divider-danger-foreground: var(--destructive-text);
@@ -10,33 +10,33 @@
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="transcript-divider"][data-slot="root"])::before,
-  :where([data-control-family="transcript-divider"][data-slot="root"])::after {
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"])::before,
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"])::after {
     block-size: 1px;
     background: var(--cui-transcript-divider-line-color);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="transcript-divider"][data-slot="root"])::before,
-    :where([data-control-family="transcript-divider"][data-slot="root"])::after {
+    .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"])::before,
+    .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"])::after {
       background: CanvasText;
     }
   }
 
-  :where([data-control-family="transcript-divider"][data-slot="label"]) {
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="label"]) {
     padding-inline: calc(var(--spacing) * 2);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="transcript-divider"][data-slot="root"][data-tone="success"]) {
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"][data-tone="success"]) {
     color: var(--cui-transcript-divider-success-foreground);
   }
 
-  :where([data-control-family="transcript-divider"][data-slot="root"][data-tone="warning"]) {
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"][data-tone="warning"]) {
     color: var(--cui-transcript-divider-warning-foreground);
   }
 
-  :where([data-control-family="transcript-divider"][data-slot="root"][data-tone="danger"]) {
+  .cui-transcript-divider:where([data-control-family="transcript-divider"][data-slot="root"][data-tone="danger"]) {
     color: var(--cui-transcript-divider-danger-foreground);
   }
 }

@@ -23,8 +23,9 @@ for (const { skin, colorScheme } of skeletonVariantsWithOwnCode) {
     const sweep = page.locator('[data-control-family="skeleton"][data-variant="shimmer"]').last();
     const pulse = page.locator('[data-control-family="skeleton"][data-variant="pulse"]').last();
     const resting = page.locator('[data-control-family="skeleton"][data-variant="none"]').last();
+    await waitForReactHydration(page.getByRole("tab", { name: "Preview", exact: true }).first());
     await expect(resting).toHaveCSS("animation-name", "none");
-    expect(await resting.evaluate((node) => getComputedStyle(node, "::after").content)).toBe("none");
+    await expect.poll(() => resting.evaluate((node) => getComputedStyle(node, "::after").content)).toBe("none");
     expect(await sweep.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(1);
     expect(await pulse.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(1);
     await expect(sweep).toHaveAttribute("aria-hidden", "true");

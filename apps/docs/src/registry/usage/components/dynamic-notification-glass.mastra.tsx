@@ -29,8 +29,8 @@ export function Example({ agentId }: { agentId: string }) {
       variant="glass"
       loading={isRunning}
       onReply={async ({ value, clear }) => {
-        await sendMessage({ message: value });
         clear();
+        await sendMessage({ message: value });
       }}
     >
       <DynamicNotificationIsland>

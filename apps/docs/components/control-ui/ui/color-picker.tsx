@@ -28,6 +28,8 @@ export {
   type ColorPickerAreaThumbProps,
   ColorPickerWheel,
   type ColorPickerWheelProps,
+  ColorPickerWheelThumb,
+  type ColorPickerWheelThumbProps,
 } from "@/components/control-ui/ui/color-picker-area";
 export {
   ColorPickerAreaContrast,
@@ -109,7 +111,7 @@ export type ColorPickerContentProps = Omit<ComponentProps<"div">, "style"> & { s
 
 export type ColorPickerPanelProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & PopupKnobStyle };
 
-export type GradientEditorStopColorProps = { children?: ReactNode };
+export type GradientEditorStopColorProps = Omit<ColorPickerProps, "value" | "defaultValue" | "onValueChange">;
 
 export function ColorPicker({ open, defaultOpen, onOpenChange, children, ...state }: ColorPickerProps) {
   const ctx = useColorState(state);
@@ -124,11 +126,14 @@ export function ColorPicker({ open, defaultOpen, onOpenChange, children, ...stat
 
 export function ColorPickerTrigger({
   className,
+  children,
+  disabled: disabledProp,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...props
 }: ColorPickerTriggerProps) {
-  const { valueString, disabled } = useColorPicker();
+  const { valueString, disabled: pickerDisabled } = useColorPicker();
+  const disabled = pickerDisabled || disabledProp;
   return (
     <PopoverPrimitive.Trigger
       data-control-ui="color-picker"
@@ -138,24 +143,28 @@ export function ColorPickerTrigger({
       disabled={disabled}
       aria-label={ariaLabelledBy === undefined ? (ariaLabel ?? `Choose color (${valueString})`) : ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      className={cn("relative inline-flex shrink-0 overflow-hidden", className)}
+      className={cn("cui-color-picker relative inline-flex shrink-0 overflow-hidden", className)}
       {...props}
     >
-      <span
-        data-control-ui="color-picker"
-        data-control-family="color-picker"
-        data-slot="trigger-checker"
-        aria-hidden
-        className="absolute inset-0"
-      />
-      <span
-        data-control-ui="color-picker"
-        data-control-family="color-picker"
-        data-slot="trigger-color"
-        aria-hidden
-        className="absolute inset-0"
-        style={{ backgroundColor: valueString }}
-      />
+      {children ?? (
+        <>
+          <span
+            data-control-ui="color-picker"
+            data-control-family="color-picker"
+            data-slot="trigger-checker"
+            aria-hidden
+            className="cui-color-picker absolute inset-0"
+          />
+          <span
+            data-control-ui="color-picker"
+            data-control-family="color-picker"
+            data-slot="trigger-color"
+            aria-hidden
+            className="cui-color-picker absolute inset-0"
+            style={{ backgroundColor: valueString }}
+          />
+        </>
+      )}
     </PopoverPrimitive.Trigger>
   );
 }
@@ -180,7 +189,7 @@ export function ColorPickerContent({
         side={side}
         align={align}
         sideOffset={sideOffset}
-        className="z-(--z-popup)"
+        className="cui-popup z-(--z-popup)"
       >
         <PopoverPrimitive.Popup
           data-control-ui="color-picker"
@@ -189,7 +198,7 @@ export function ColorPickerContent({
           data-slot="content"
           data-surface="floating"
           data-popup-part="surface"
-          className={cn("grid", className)}
+          className={cn("cui-popup grid grid-cols-1", className)}
           {...props}
         >
           {children}
@@ -209,7 +218,7 @@ export function ColorPickerPanel({ className, children, ...props }: ColorPickerP
       data-surface="floating"
       data-popup-part="surface"
       data-popup-static=""
-      className={cn("grid", className)}
+      className={cn("cui-popup grid grid-cols-1", className)}
       {...props}
     >
       {children}
@@ -217,15 +226,15 @@ export function ColorPickerPanel({ className, children, ...props }: ColorPickerP
   );
 }
 
-export function GradientEditorStopColor({ children }: GradientEditorStopColorProps) {
+export function GradientEditorStopColor({ children, disabled: disabledProp, ...props }: GradientEditorStopColorProps) {
   const { selectedStop, setStopColor, disabled, readOnly } = useGradientEditor();
   if (!selectedStop) return null;
   return (
     <ColorPicker
+      {...props}
       value={selectedStop.color}
       onValueChange={(color) => setStopColor(selectedStop.id, color)}
-      defaultFormat="hex"
-      disabled={disabled || readOnly}
+      disabled={disabled || readOnly || disabledProp}
     >
       {children ?? (
         <>
@@ -234,7 +243,12 @@ export function GradientEditorStopColor({ children }: GradientEditorStopColorPro
             <ColorPickerArea />
             <ColorPickerHue />
             <ColorPickerAlpha />
-            <div data-control-ui="gradient-editor" data-control-family="gradient-editor" data-slot="value-row" className="flex">
+            <div
+              data-control-ui="gradient-editor"
+              data-control-family="gradient-editor"
+              data-slot="value-row"
+              className="cui-gradient-editor flex"
+            >
               <ColorPickerFormatSelect />
               <ColorPickerInput className="flex-1" />
             </div>

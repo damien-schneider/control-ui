@@ -5,11 +5,19 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -26,11 +34,39 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -54,11 +90,109 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -89,11 +223,123 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "preview"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "preview"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -124,11 +370,94 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "description"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "field-label"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -176,7 +505,8 @@
     },
     {
       "knobs": {
-        "fill": "--cui-tool-approval-body-background"
+        "fill": "--cui-tool-approval-background",
+        "text": "--cui-tool-approval-foreground"
       },
       "anatomy": 1,
       "rendersText": true,
@@ -184,7 +514,7 @@
     },
     {
       "knobs": {
-        "fill": "--cui-tool-approval-preview-background"
+        "fill": "--cui-tool-approval-body-background"
       },
       "anatomy": 2,
       "rendersText": true,
@@ -192,7 +522,7 @@
     },
     {
       "knobs": {
-        "text": "--cui-tool-approval-description-foreground"
+        "fill": "--cui-tool-approval-body-background"
       },
       "anatomy": 3,
       "rendersText": true,
@@ -200,9 +530,65 @@
     },
     {
       "knobs": {
-        "text": "--cui-tool-approval-label-foreground"
+        "fill": "--cui-tool-approval-body-background"
       },
       "anatomy": 4,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-tool-approval-preview-background"
+      },
+      "anatomy": 5,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-tool-approval-preview-background"
+      },
+      "anatomy": 6,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-tool-approval-preview-background"
+      },
+      "anatomy": 7,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-tool-approval-description-foreground"
+      },
+      "anatomy": 8,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-tool-approval-description-foreground"
+      },
+      "anatomy": 9,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-tool-approval-label-foreground"
+      },
+      "anatomy": 10,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-tool-approval-label-foreground"
+      },
+      "anatomy": 11,
       "rendersText": true,
       "state": false
     }

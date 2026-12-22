@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="page-layout"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="root"]) {
     --cui-page-layout-article-size: 40rem;
     --cui-page-layout-aside-size: 11.25rem;
     --cui-page-layout-padding-inline: calc(var(--spacing) * 5);
@@ -24,43 +24,40 @@
 
   /* Inside an inset sidebar's card, the page is the card: it paints the card's surface. */
   :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-collapsible]
-      ~ [data-control-family="sidebar"][data-slot="inset"]
-      [data-control-family="page-layout"][data-slot="root"]
-  ) {
+      [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-collapsible]
+        ~ [data-control-family="sidebar"][data-slot="inset"]
+    )
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="root"]) {
     --cui-page-layout-background: var(--cui-sidebar-inset-background);
   }
 
   /* The masked inset viewport is a backdrop root; painting the page surface inside it
      gives nested blur and glass an opaque backdrop instead of bare content. */
-  :where(
-    [data-control-family="page-layout"][data-slot="root"]
-      > [data-control-family="scroll-area"][data-slot="root"]
-      > [data-scroll-area-viewport]
-  ) {
+  :where([data-control-family="page-layout"][data-slot="root"] > [data-control-family="scroll-area"][data-slot="root"])
+    > [data-scroll-area-viewport] {
     background: var(--cui-page-layout-background);
   }
 
-  :where([data-control-family="page-layout"][data-slot="root"][data-width="content"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="root"][data-width="content"]) {
     --cui-page-layout-article-size: 48rem;
   }
 
-  :where([data-control-family="page-layout"][data-slot="root"][data-width="wide"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="root"][data-width="wide"]) {
     --cui-page-layout-article-size: 80rem;
   }
 
   @media (width >= 48rem) {
-    :where([data-control-family="page-layout"][data-slot="root"]) {
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="root"]) {
       --cui-page-layout-padding-inline: calc(var(--spacing) * 8);
     }
   }
 
-  :where([data-control-family="page-layout"][data-slot="root"][data-width="full"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="root"][data-width="full"]) {
     --cui-page-layout-size: none;
     --cui-page-layout-padding-inline: calc(var(--spacing) * 6);
   }
 
-  :where([data-control-family="page-layout"][data-slot="header"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="header"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "title" "description" "actions";
@@ -74,7 +71,7 @@
     padding-block: var(--cui-page-layout-header-start-gap) var(--cui-page-layout-header-gap);
   }
 
-  :where([data-control-family="page-layout"][data-slot="body"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="body"]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     inline-size: 100%;
@@ -85,16 +82,19 @@
     padding-block: var(--cui-page-layout-padding-block);
   }
 
-  /* A flow or sticky header owns the leading space, so header-gap stays the only gap above the body.
+  /* A flow or sticky header owns the leading space, so header-gap stays the only gap above the body. Its last
+     bit belongs to the body, where a sticky header does not cover the first item's border and focus ring.
      A floating header is zero-height and overlays the body, so the body keeps its own lead. */
-  :where(
-    [data-control-family="page-layout"][data-slot="header"]:not([data-variant="floating"])
-      + [data-control-family="page-layout"][data-slot="body"]
-  ) {
-    padding-block-start: 0;
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="header"]:not([data-variant="floating"]):has(+ [data-slot="body"])) {
+    padding-block-end: max(0px, var(--cui-page-layout-header-gap) - var(--spacing));
   }
 
-  :where([data-control-family="page-layout"][data-slot="title"]) {
+  :where([data-control-family="page-layout"][data-slot="header"]:not([data-variant="floating"]))
+    + .cui-page-layout:where([data-control-family="page-layout"][data-slot="body"]) {
+    padding-block-start: min(var(--cui-page-layout-header-gap), var(--spacing));
+  }
+
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="title"]) {
     grid-area: title;
     font-size: var(--cui-page-layout-title-font-size);
     line-height: var(--text-heading-1--line-height);
@@ -104,30 +104,30 @@
     text-wrap: balance;
   }
 
-  :where([data-control-family="page-layout"][data-slot="description"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="description"]) {
     grid-area: description;
     font-size: var(--text-body);
     color: var(--muted-foreground);
     text-wrap: pretty;
   }
 
-  :where([data-control-family="page-layout"][data-slot="actions"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="actions"]) {
     grid-area: actions;
     justify-self: start;
   }
 
   @media (width >= 40rem) {
-    :where([data-control-family="page-layout"][data-slot="header"]) {
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="header"]) {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: "title actions" "description actions";
     }
 
-    :where([data-control-family="page-layout"][data-slot="actions"]) {
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="actions"]) {
       justify-self: end;
     }
   }
 
-  :where([data-control-family="page-layout"][data-slot="header"][data-variant="sticky"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="header"][data-variant="sticky"]) {
     position: sticky;
     inset-block-start: var(--cui-page-layout-sticky-gap);
     z-index: var(--z-sticky);
@@ -137,7 +137,7 @@
   }
 
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-    :where([data-control-family="page-layout"][data-slot="header"][data-variant="sticky"]) {
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="header"][data-variant="sticky"]) {
       background: var(--cui-page-layout-background);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -145,7 +145,7 @@
   }
 
   /* Zero height: the band hangs over the body instead of displacing it, pinned to the container corner. */
-  :where([data-control-family="page-layout"][data-slot="header"][data-variant="floating"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="header"][data-variant="floating"]) {
     position: sticky;
     inset-block-start: var(--cui-page-layout-floating-inset);
     z-index: var(--z-sticky);
@@ -158,28 +158,27 @@
     pointer-events: none;
   }
 
-  :where([data-control-family="page-layout"][data-slot="header"][data-variant="floating"] > *) {
+  [data-control-family="page-layout"]:where([data-slot="header"][data-variant="floating"]) > * {
     pointer-events: auto;
   }
 
-  :where(
-    [data-control-family="page-layout"][data-slot="header"][data-variant="floating"]
-      [data-control-family="page-layout"][data-slot="actions"]
-  ) {
+  :where([data-control-family="page-layout"][data-slot="header"][data-variant="floating"])
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="actions"]) {
     justify-self: end;
   }
 
-  :where([data-control-family="page-layout"][data-slot="root"][data-width="full"] [data-control-family="page-layout"][data-slot="body"]) {
+  :where([data-control-family="page-layout"][data-slot="root"][data-width="full"])
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="body"]) {
     padding-block: 0;
     padding-inline: 0;
   }
 
-  :where([data-control-family="page-layout"][data-slot="aside"]) {
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="aside"]) {
     display: none;
   }
 
-  :where([data-control-family="page-layout"][data-slot="body"][data-aside-width="wide"]),
-  :where(
+  .cui-page-layout:where([data-control-family="page-layout"][data-slot="body"][data-aside-width="wide"]),
+  .cui-page-layout:where(
     [data-control-family="page-layout"][data-slot="header"]:has(
       + [data-control-family="page-layout"][data-slot="body"][data-aside-width="wide"]
     )
@@ -189,8 +188,8 @@
 
   /* 55rem = default prose article + column gap + aside + inline padding; container queries cannot read var(). */
   @container page-layout (width >= 55rem) {
-    :where([data-control-family="page-layout"][data-slot="body"][data-aside]),
-    :where(
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="body"][data-aside]),
+    .cui-page-layout:where(
         [data-control-family="page-layout"][data-slot="header"]:has(+ [data-control-family="page-layout"][data-slot="body"][data-aside])
       ) {
       --cui-page-layout-size: calc(
@@ -202,11 +201,11 @@
       );
     }
 
-    :where([data-control-family="page-layout"][data-slot="body"][data-aside]) {
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="body"][data-aside]) {
       grid-template-columns: minmax(0, var(--cui-page-layout-article-size)) var(--cui-page-layout-aside-size);
     }
 
-    :where([data-control-family="page-layout"][data-slot="aside"]) {
+    .cui-page-layout:where([data-control-family="page-layout"][data-slot="aside"]) {
       display: block;
     }
   }

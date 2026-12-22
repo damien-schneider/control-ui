@@ -10,11 +10,12 @@
   ],
   "registryDependencies": [
     "button",
-    "chat-message",
     "core",
     "live-status",
+    "merge-refs",
     "motion",
-    "scroll-area"
+    "scroll-area",
+    "use-chat-message"
   ],
   "files": [
     {

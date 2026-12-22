@@ -37,7 +37,12 @@ export function ButtonGroup({ orientation = "horizontal", indicator, className, 
         data-orientation={orientation}
         data-join={skin.buttonGroupJoin ?? "frame"}
         data-track={resolvedIndicator}
-        className={cn(buttonTrackStructureClasses, "inline-flex w-fit items-stretch data-[orientation=vertical]:flex-col", className)}
+        className={cn(
+          "cui-button-group",
+          buttonTrackStructureClasses,
+          "inline-flex w-fit items-stretch data-[orientation=vertical]:flex-col",
+          className,
+        )}
         {...props}
       >
         {children}
@@ -54,7 +59,7 @@ export function ButtonGroupText({ size = "sm", className, ...props }: ButtonGrou
       data-control-family="button-group"
       data-slot="text"
       data-size={size}
-      className={cn("inline-flex items-center whitespace-nowrap", className)}
+      className={cn("cui-button-group inline-flex items-center whitespace-nowrap", className)}
       {...props}
     />
   );

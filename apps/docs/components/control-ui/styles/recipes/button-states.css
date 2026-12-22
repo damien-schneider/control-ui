@@ -1,8 +1,6 @@
-@layer components {
+@layer components.recipes {
   @media (hover: hover) {
-    :where(
-        [data-control-family="button"][data-control="true"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"], :has(:disabled))
-      ) {
+    .cui-button:where([data-control-family="button"][data-control="true"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"])) {
       background-color: var(--cui-button-hover-background);
       background-image: var(--cui-button-hover-background-image);
       box-shadow: var(--cui-button-hover-shadow);
@@ -11,23 +9,21 @@
     }
   }
 
-  :where([data-control-family="button"][data-popup-open]) {
+  .cui-button:where([data-control-family="button"][data-popup-open]) {
     background-color: var(--cui-button-open-background);
     color: var(--cui-button-open-foreground);
     box-shadow: var(--cui-button-open-shadow);
     border-color: var(--cui-button-open-border-color);
   }
 
-  :where([data-control-family="button"][data-active="true"]) {
+  .cui-button:where([data-control-family="button"][data-active="true"]) {
     background-color: var(--cui-button-active-background);
     box-shadow: var(--cui-button-active-shadow);
     color: var(--cui-button-active-foreground);
   }
 
   @media (hover: hover) {
-    :where(
-        [data-control-family="button"][data-active="true"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"], :has(:disabled))
-      ) {
+    .cui-button:where([data-control-family="button"][data-active="true"]:hover:not(:disabled, [data-disabled], [aria-disabled="true"])) {
       background-color: var(--cui-button-active-hover-background);
       color: var(--cui-button-active-foreground);
     }
@@ -35,70 +31,79 @@
 
   @scope ([data-track="hover"]) to ([data-track]) {
     @media (hover: hover) {
-      :where(
-          [data-track="hover"] [data-control-family="button"][data-track-item]:hover:not([data-active="true"], [data-popup-open], :active)
-        ) {
+      .cui-button:where([data-control-family="button"][data-track-item]:hover:not([data-active="true"], [data-popup-open], :active)) {
         background-color: var(--cui-button-background);
         background-image: var(--cui-button-background-image);
         box-shadow: var(--cui-button-shadow);
       }
 
-      :where(
-          [data-track="hover"] [data-control-family="button"][data-track-item][data-active="true"]:hover:not([data-popup-open], :active)
-        ) {
+      .cui-button:where([data-control-family="button"][data-track-item][data-active="true"]:hover:not([data-popup-open], :active)) {
         background-color: var(--cui-button-active-background);
       }
     }
   }
 
   @scope ([data-track="slide"]) to ([data-track]) {
-    :where([data-track="slide"] [data-control-family="button"][data-track-item]:not([data-popup-open], :active)) {
+    .cui-button:where([data-control-family="button"][data-track-item]:not([data-popup-open], :active)) {
       background-color: var(--cui-button-background);
       background-image: var(--cui-button-background-image);
       box-shadow: var(--cui-button-shadow);
     }
   }
 
-  :where(
-    [data-control-family="button"][data-slot="group"][data-track="slide"]
-      > [data-control-family="button"][data-control="true"][data-active="true"]:has(~ [data-control-family="track-highlight"][data-visible])
-  ) {
+  :where([data-control-family="button"][data-slot="group"][data-track="slide"])
+    > .cui-button:where(
+      [data-control-family="button"][data-control="true"][data-active="true"]:has(~ [data-control-family="track-highlight"][data-visible])
+    ) {
     background-color: var(--cui-button-background);
     background-image: var(--cui-button-background-image);
     box-shadow: var(--cui-button-shadow);
   }
 
-  :where(
-    [data-control-family="button"][data-control="true"]:active:not(:disabled, [data-disabled], [aria-disabled="true"], :has(:disabled))
-  ) {
+  .cui-button:where([data-control-family="button"][data-control="true"]:active:not(:disabled, [data-disabled], [aria-disabled="true"])) {
     background-color: var(--cui-button-press-background);
     box-shadow: var(--cui-button-press-shadow);
     scale: var(--cui-button-press-scale);
   }
 
-  :where([data-control-family="button"][data-variant="link"]) {
+  .cui-button:where([data-control-family="button"]:is(:hover, :active)):where(label:has(:disabled)) {
+    background-color: var(--cui-button-background);
+    background-image: var(--cui-button-background-image);
+    box-shadow: var(--cui-button-shadow);
+    border-color: var(--cui-button-border-color);
+    color: var(--cui-button-foreground);
+    scale: none;
+  }
+
+  .cui-button:where([data-control-family="button"][data-active="true"]:is(:hover, :active)):where(label:has(:disabled)) {
+    background-color: var(--cui-button-active-background);
+    box-shadow: var(--cui-button-active-shadow);
+    color: var(--cui-button-active-foreground);
+  }
+
+  .cui-button:where([data-control-family="button"][data-variant="link"]) {
     background: none;
     box-shadow: none;
     scale: none;
   }
 
-  :where([data-control-family="button"]:is(:disabled, [data-disabled], [aria-disabled="true"])) {
+  .cui-button:where([data-control-family="button"]:is(:disabled, [data-disabled], [aria-disabled="true"])) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }
 
-  :where(label[data-control-family="button"]:has(:disabled)) {
+  .cui-button:where([data-control-family="button"]):where(label:has(:disabled)) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="button"][data-control="true"]:not(:focus-visible, :has(:focus-visible))) {
+    .cui-button:where([data-control-family="button"][data-control="true"]:not(:focus-visible, :has(:focus-visible))) {
       outline: 1px solid currentColor;
       outline-offset: -1px;
     }
 
-    :where([data-control-family="button"][data-control="true"][data-active="true"]:not(:focus-visible, :has(:focus-visible))) {
+    .cui-button:where([data-control-family="button"][data-control="true"][data-active="true"]:not(:focus-visible, :has(:focus-visible))) {
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: calc(var(--focus-ring-width) * -1);
     }

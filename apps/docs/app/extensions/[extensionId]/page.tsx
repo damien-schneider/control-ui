@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ServerLoadedPreviewsProvider } from "@/app/(features)/components/previews";
+import { PagePreviewsProvider } from "@/app/(features)/components/previews";
 import { extensionPagePreviews } from "@/app/(features)/components/server-previews";
 import { getDocsData } from "@/app/(features)/model/data";
 import { extensionPageIds, isExtensionPageId } from "@/app/(features)/model/page-ids";
@@ -26,9 +26,9 @@ export default async function ExtensionDocsPage({ params }: PageProps) {
   const previews = extensionPagePreviews(extension.id);
 
   return (
-    <ServerLoadedPreviewsProvider previews={previews}>
+    <PagePreviewsProvider previews={previews}>
       <DocsPageStructuredData pathname={`/extensions/${extensionId}`} />
       <ExtensionPage extension={extension} />
-    </ServerLoadedPreviewsProvider>
+    </PagePreviewsProvider>
   );
 }

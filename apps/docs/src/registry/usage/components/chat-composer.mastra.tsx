@@ -18,8 +18,8 @@ export function Example({ agentId }: { agentId: string }) {
     <ChatComposer
       state={isRunning ? "submitting" : "idle"}
       onSubmit={async ({ value, clear }) => {
-        await sendMessage({ message: value });
         clear();
+        await sendMessage({ message: value });
       }}
     >
       <ChatComposerShell>

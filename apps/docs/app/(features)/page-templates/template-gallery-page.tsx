@@ -2,7 +2,7 @@
 
 import { IntentLink } from "@/app/(features)/client/intent-link";
 import { DeferredPreview } from "@/app/(features)/components/deferred-preview";
-import { BlockPreview } from "@/app/(features)/components/previews";
+import { GalleryItemPreview } from "@/app/(features)/components/previews";
 import { StatusBadge } from "@/app/(features)/components/status";
 import type { TemplateGalleryGroup, TemplateGalleryItem } from "@/app/(features)/model/catalog-gallery";
 import type { IntegrationId } from "@/app/(features)/model/types";
@@ -61,14 +61,14 @@ function TemplatePreviewCard({ item, integration }: { item: TemplateGalleryItem;
         <CardContent className="@container/template-card relative aspect-3/2 min-w-0 overflow-hidden">
           <DeferredPreview className="absolute inset-0 p-0">
             <div className="absolute top-0 left-1/2 h-160 w-240 origin-top -translate-x-1/2 scale-32 @sm/template-card:scale-40 @md/template-card:scale-46 @lg/template-card:scale-53 @xl/template-card:scale-60 @2xl/template-card:scale-70 @3xl/template-card:scale-80">
-              <BlockPreview blockId={item.id} integration={integration} />
+              <GalleryItemPreview item={item} integration={integration} />
             </div>
           </DeferredPreview>
         </CardContent>
       ) : (
         <CardContent className="grid h-60 min-w-0 place-items-center overflow-hidden">
           <DeferredPreview>
-            <BlockPreview blockId={item.id} integration={integration} />
+            <GalleryItemPreview item={item} integration={integration} />
           </DeferredPreview>
         </CardContent>
       )}

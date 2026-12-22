@@ -8,7 +8,7 @@ test("Preview and Code retain example state and source scroll position after a v
   await page.goto("/components/sidebar");
   const tabs = page.locator('#preview > [data-control-family="tabs"][data-slot="root"]');
   await waitForReactHydration(tabs.getByRole("tab", { name: "Code", exact: true }));
-  const source = tabs.getByRole("region", { name: "tsx code", includeHidden: true });
+  const source = tabs.getByRole("group", { name: "tsx code", includeHidden: true });
   await expect(source).toHaveCount(0);
   await tabs.getByRole("button", { name: "Workflows", exact: true }).click();
   await tabs.getByRole("tab", { name: "Code", exact: true }).click();
@@ -84,7 +84,7 @@ for (const skin of ["none", "mastra"]) {
           await expect(trigger).toHaveAttribute("aria-selected", "true");
           const panel = tabs.getByRole("tabpanel", { name, exact: true });
           await expect(panel).toBeVisible();
-          if (name === "Code") await expect(panel.getByRole("region", { name: "tsx code" })).toContainText("SidebarProvider");
+          if (name === "Code") await expect(panel.getByRole("group", { name: "tsx code" })).toContainText("SidebarProvider");
           else await expect(panel.getByRole("button", { name: "Agents", exact: true })).toBeVisible();
         }
       }

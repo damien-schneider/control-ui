@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { declarations, evaluate, flattenBlocks, stripComments, tokenMaps } from "./contrast-eval.mjs";
+import { declarations, evaluate, flattenBlocks, importSpecifiers, stripComments, tokenMaps } from "./contrast-eval.mjs";
 import { REQUIRED_PAIRS } from "./required-pairs.mjs";
 
 const controlUiDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -53,8 +53,7 @@ const skinThemePath = path.join(controlUiDir, "styles/skin-theme.css");
 const skinThemeCss = existsSync(skinThemePath) ? readCss(skinThemePath) : "";
 
 if (process.argv.includes("--contrast")) {
-  const overrides = [...stripComments(readCss(entryPath)).matchAll(/@import\s+"([^"]+)"/g)]
-    .map((match) => match[1])
+  const overrides = importSpecifiers(readCss(entryPath))
     .filter((specifier) => specifier.endsWith(themeSuffix))
     .map((specifier) => readCss(path.resolve(path.dirname(entryPath), specifier)));
   const modes = tokenMaps([
@@ -116,7 +115,7 @@ while (pending.length > 0) {
   visited.add(filePath);
   const css = stripComments(readFileSync(filePath, "utf8"));
   appStylesheets.push({ filePath, css });
-  for (const [, specifier] of css.matchAll(/@import\s+"(\.[^"]+)"/g)) {
+  for (const specifier of importSpecifiers(css).filter((candidate) => candidate.startsWith("."))) {
     const resolved = path.resolve(path.dirname(filePath), specifier);
     if (!existsSync(resolved)) {
       errors.push(`${path.relative(appDir, filePath)} imports "${specifier}" which resolves to no file — run scripts/fix-css-imports.mjs`);
@@ -126,7 +125,7 @@ while (pending.length > 0) {
   }
 }
 
-const entryImports = [...stripComments(readFileSync(entryPath, "utf8")).matchAll(/@import\s+"([^"]+)"/g)].map((match) => match[1]);
+const entryImports = importSpecifiers(readFileSync(entryPath, "utf8"));
 const lastNonTheme = entryImports.reduce((last, specifier, index) => (specifier.endsWith(themeSuffix) ? last : index), -1);
 const firstTheme = entryImports.findIndex((specifier) => specifier.endsWith(themeSuffix));
 if (firstTheme !== -1 && firstTheme < lastNonTheme) {

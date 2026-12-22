@@ -5,6 +5,8 @@
   "title": "Email",
   "description": "React Email compositions with Control UI colors and typography: contained or plain surfaces, column layouts, themed markdown and code, and a footer with social icons, address, and unsubscribe parts.",
   "dependencies": [
+    "@lezer/common@1.5.6",
+    "@lezer/markdown@1.8.1",
     "react-email@^6.11.16"
   ],
   "registryDependencies": [
@@ -44,6 +46,11 @@
     {
       "path": "src/registry/sources/control-ui/email/length.ts",
       "target": "@components/control-ui/email/length.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/sources/control-ui/email/markdown-links.ts",
+      "target": "@components/control-ui/email/markdown-links.ts",
       "type": "registry:component"
     },
     {

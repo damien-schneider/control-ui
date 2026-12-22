@@ -2,7 +2,7 @@
 
 import { useRender } from "@base-ui/react/use-render";
 import type { ComponentProps, CSSProperties } from "react";
-import { createContext, use, useEffect, useRef, useState } from "react";
+import { createContext, use, useEffect, useEffectEvent, useRef, useState } from "react";
 import type { RangeKnobStyle } from "@/components/control-ui/knob-contracts/range-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import {
@@ -11,6 +11,7 @@ import {
   type LevelMeterReading,
   levelMeterFraction,
   levelMeterReadingSettled,
+  levelMeterTickRooms,
 } from "@/components/control-ui/lib/level-meter-ballistics";
 
 export type LevelMeterSource = {
@@ -28,6 +29,8 @@ export type LevelMeterProps = Omit<ComponentProps<"div">, "style"> & {
   clipDb?: number;
   muted?: boolean;
   orientation?: LevelMeterOrientation;
+  /** What assistive technology reads for a level; the default is the rounded level followed by "dB". */
+  formatValue?: (levelDb: number) => string;
   style?: CSSProperties & RangeKnobStyle;
 };
 
@@ -46,9 +49,9 @@ export type LevelMeterScaleProps = Omit<ComponentProps<"div">, "style" | "childr
 
 type LevelMeterZoneStyle = CSSProperties & Record<"--_range-level-warning-start" | "--_range-level-clip-start", string>;
 
-type LevelMeterTickStyle = CSSProperties & Record<"--_range-level-tick", string>;
+type LevelMeterTickStyle = CSSProperties & Record<"--_range-level-tick" | "--_range-level-tick-room", string>;
 
-type LevelMeterAttachment = { root: HTMLElement; scale: LevelMeterRange; announcesValue: boolean };
+type LevelMeterAttachment = { root: HTMLElement; scale: LevelMeterRange; announceLevel?: (levelDb: number) => void };
 
 const ARIA_UPDATE_INTERVAL_MS = 250;
 
@@ -62,6 +65,8 @@ function formatTickDb(db: number) {
   return "0";
 }
 
+const formatLevelDb = (levelDb: number) => `${levelDb} dB`;
+
 function createLevelMeterPainter() {
   let attachment: LevelMeterAttachment | null = null;
   let targetDb = Number.NEGATIVE_INFINITY;
@@ -74,14 +79,12 @@ function createLevelMeterPainter() {
   let lastFrameMs = 0;
   let lastAnnouncedMs = Number.NEGATIVE_INFINITY;
 
-  const paint = ({ root, scale, announcesValue }: LevelMeterAttachment, nowMs: number, settled: boolean) => {
+  const paint = ({ root, scale, announceLevel }: LevelMeterAttachment, nowMs: number, settled: boolean) => {
     root.style.setProperty("--_range-level", `${levelMeterFraction(reading.levelDb, scale)}`);
     root.style.setProperty("--_range-level-peak", `${levelMeterFraction(reading.peakDb, scale)}`);
-    if (!announcesValue || (!settled && nowMs - lastAnnouncedMs < ARIA_UPDATE_INTERVAL_MS)) return;
+    if (!announceLevel || (!settled && nowMs - lastAnnouncedMs < ARIA_UPDATE_INTERVAL_MS)) return;
     lastAnnouncedMs = nowMs;
-    const roundedDb = Math.round(reading.levelDb);
-    root.setAttribute("aria-valuenow", `${roundedDb}`);
-    root.setAttribute("aria-valuetext", `${roundedDb} dB`);
+    announceLevel(Math.round(reading.levelDb));
   };
 
   const step = (nowMs: number) => {
@@ -126,6 +129,7 @@ export function LevelMeter({
   clipDb = -6,
   muted = false,
   orientation = "horizontal",
+  formatValue = formatLevelDb,
   className,
   style,
   children,
@@ -142,10 +146,19 @@ export function LevelMeter({
     ...style,
   };
 
+  const announceLevel = useEffectEvent((levelDb: number) => {
+    rootRef.current?.setAttribute("aria-valuenow", `${levelDb}`);
+    rootRef.current?.setAttribute("aria-valuetext", formatValue(levelDb));
+  });
+
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    return painter.attach({ root, scale: { minDb, maxDb }, announcesValue: labelled });
+    return painter.attach({
+      root,
+      scale: { minDb, maxDb },
+      announceLevel: labelled ? (levelDb) => announceLevel(levelDb) : undefined,
+    });
   }, [painter, minDb, maxDb, labelled]);
 
   useEffect(() => {
@@ -169,7 +182,7 @@ export function LevelMeter({
       "data-slot": "root",
       "data-orientation": orientation,
       "data-muted": muted || undefined,
-      className: cn("grid", className),
+      className: cn("cui-range grid", className),
       style: zoneStyle,
       children: (
         <LevelMeterScaleContext value={{ minDb, maxDb }}>
@@ -191,7 +204,7 @@ export function LevelMeterTrack({ className, ...props }: LevelMeterTrackProps) {
       data-control-family="range"
       data-range-kind="level-meter"
       data-slot="track"
-      className={cn("relative overflow-hidden", className)}
+      className={cn("cui-range relative overflow-hidden", className)}
       {...props}
     />
   );
@@ -204,7 +217,7 @@ export function LevelMeterBar({ className, ...props }: LevelMeterBarProps) {
       data-control-family="range"
       data-range-kind="level-meter"
       data-slot="bar"
-      className={cn("absolute inset-0", className)}
+      className={cn("cui-range absolute inset-0", className)}
       {...props}
     />
   );
@@ -217,7 +230,7 @@ export function LevelMeterPeak({ className, ...props }: LevelMeterPeakProps) {
       data-control-family="range"
       data-range-kind="level-meter"
       data-slot="peak"
-      className={cn("absolute inset-0", className)}
+      className={cn("cui-range absolute inset-0", className)}
       {...props}
     />
   );
@@ -227,6 +240,8 @@ export function LevelMeterScale({ ticks, className, ...props }: LevelMeterScaleP
   const scale = use(LevelMeterScaleContext);
   if (!scale) throw new Error("LevelMeterScale must be rendered inside LevelMeter.");
   const visibleTicks = (ticks ?? STANDARD_TICKS_DB).filter((db) => db >= scale.minDb && db <= scale.maxDb);
+  const positions = visibleTicks.map((db) => levelMeterFraction(db, scale));
+  const rooms = levelMeterTickRooms(positions);
   return (
     <div
       aria-hidden="true"
@@ -234,16 +249,20 @@ export function LevelMeterScale({ ticks, className, ...props }: LevelMeterScaleP
       data-control-family="range"
       data-range-kind="level-meter"
       data-slot="scale"
-      className={cn("relative tabular-nums", className)}
+      className={cn("cui-range relative tabular-nums", className)}
       {...props}
     >
-      {visibleTicks.map((db) => {
-        const tickStyle: LevelMeterTickStyle = { "--_range-level-tick": `${levelMeterFraction(db, scale)}` };
+      {visibleTicks.map((db, index) => {
+        const tickStyle: LevelMeterTickStyle = {
+          "--_range-level-tick": `${positions[index]}`,
+          "--_range-level-tick-room": `${rooms[index]}`,
+        };
         return (
           <span
             key={db}
             data-control-ui="level-meter"
             data-control-family="range"
+            className="cui-range"
             data-range-kind="level-meter"
             data-slot="tick"
             style={tickStyle}

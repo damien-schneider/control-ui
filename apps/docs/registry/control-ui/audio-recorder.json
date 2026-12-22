@@ -11,7 +11,8 @@
     "audio-visualizer",
     "button",
     "core",
-    "live-status"
+    "live-status",
+    "merge-refs"
   ],
   "files": [
     {

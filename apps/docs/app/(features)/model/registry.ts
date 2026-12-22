@@ -1,6 +1,6 @@
 import { skinMetas } from "@/app/(features)/catalog/skins";
 import type { DocsKit, DocsKitAlternative, GuideSection, RegistryKindId, SkinMetaId, SourceFile } from "@/app/(features)/model/types";
-import { env } from "@/env";
+import { publicEnv } from "@/lib/public-env";
 
 export type RegistryKind = RegistryKindId;
 
@@ -33,7 +33,7 @@ function packManifestPathFor(id: SkinMetaId): string | undefined {
 
 export function packInstallCommand(id: SkinMetaId): string | undefined {
   if (!packManifestPathFor(id)) return undefined;
-  return `npx shadcn@latest add ${env.NEXT_PUBLIC_REGISTRY_URL}/r/skin-${id}.json --overwrite`;
+  return `npx shadcn@latest add ${publicEnv.NEXT_PUBLIC_REGISTRY_URL}/r/skin-${id}.json --overwrite`;
 }
 
 export function packManifestHref(id: SkinMetaId): string | undefined {
@@ -41,9 +41,9 @@ export function packManifestHref(id: SkinMetaId): string | undefined {
 }
 
 export function fullInstallCommand(id: SkinMetaId): string | undefined {
-  if (id === "none") return `npx shadcn@latest add ${env.NEXT_PUBLIC_REGISTRY_URL}/r/all.json`;
+  if (id === "none") return `npx shadcn@latest add ${publicEnv.NEXT_PUBLIC_REGISTRY_URL}/r/all.json`;
   if (!packManifestPathFor(id)) return undefined;
-  return `npx shadcn@latest add ${env.NEXT_PUBLIC_REGISTRY_URL}/r/all-${id}.json`;
+  return `npx shadcn@latest add ${publicEnv.NEXT_PUBLIC_REGISTRY_URL}/r/all-${id}.json`;
 }
 
 export function fullInstallManifestHref(id: SkinMetaId): string | undefined {
@@ -52,7 +52,7 @@ export function fullInstallManifestHref(id: SkinMetaId): string | undefined {
 }
 
 function registryManifestUrl(path: string) {
-  return `${env.NEXT_PUBLIC_REGISTRY_URL}${path}`;
+  return `${publicEnv.NEXT_PUBLIC_REGISTRY_URL}${path}`;
 }
 
 export function updateInstallCode() {
@@ -84,7 +84,7 @@ export function guideCodeForKind(code: GuideSection["code"], integration: "mastr
   if (code === "block-install") return registryInstallCommand("settings-block");
   if (code === "update-install") return updateInstallCode();
   if (code === "all-install") return fullInstallCommand("none");
-  if (code === "skill-install") return `npx skills add ${env.NEXT_PUBLIC_REGISTRY_URL}`;
+  if (code === "skill-install") return `npx skills add ${publicEnv.NEXT_PUBLIC_REGISTRY_URL}`;
 
   if (code === "component-usage") {
     return integration === "mastra"
@@ -161,7 +161,7 @@ export function AssistantMessage({ children }: { children: ReactNode }) {
 }`;
   }
 
-  const base = env.NEXT_PUBLIC_REGISTRY_URL;
+  const base = publicEnv.NEXT_PUBLIC_REGISTRY_URL;
 
   if (code === "agent-endpoints") {
     return `# List every registry item (id, kind, summary, install command)

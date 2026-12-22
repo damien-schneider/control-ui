@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { scrollAreaAround, waitForReactHydration } from "./browser-test-helpers";
 
 test("keyboard focus reveals the viewport scrollbar without pointer hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -12,7 +12,7 @@ test("keyboard focus reveals the viewport scrollbar without pointer hover", asyn
   await waitForReactHydration(viewport.getByRole("button").first());
   await viewport.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
-  const scrollbar = viewport.locator("..").locator('[data-slot="scrollbar"][data-orientation="horizontal"]');
+  const scrollbar = scrollAreaAround(viewport).locator('[data-slot="scrollbar"][data-orientation="horizontal"]');
   await expect(scrollbar).toHaveCSS("opacity", "0");
   await page.keyboard.press("Tab");
   await viewport.focus();
@@ -31,7 +31,7 @@ test("Windows XP keeps its sidebar scrollbar visible beside the viewport", async
   await page.goto("/components/scroll-area");
   const navigation = page.locator("[data-docs-sidebar-navigation]");
   const viewport = navigation.locator("[data-scroll-area-viewport]");
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   const scrollbar = scrollArea.locator('[data-slot="scrollbar"][data-orientation="vertical"]');
   await expect(scrollArea).toHaveAttribute("data-scrollbar-gutter", "stable");
   await expect(scrollbar).toHaveCSS("opacity", "1");
@@ -47,7 +47,7 @@ test("Windows XP keeps its sidebar scrollbar visible beside the viewport", async
   await page.mouse.move(1000, 100);
   await expect(scrollbar).toHaveCSS("opacity", "1");
 
-  const roadmap = page.getByLabel("Horizontal roadmap", { exact: true }).locator("..");
+  const roadmap = scrollAreaAround(page.getByLabel("Horizontal roadmap", { exact: true }));
   await expect(roadmap.locator('[data-slot="scrollbar"][data-orientation="vertical"]')).toHaveCount(0);
   const horizontal = roadmap.locator('[data-slot="scrollbar"][data-orientation="horizontal"]');
   await expect(horizontal).toHaveCSS("opacity", "1");
@@ -61,7 +61,7 @@ test("stable gutters keep their size when overflow changes in both directions", 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/components/scroll-area");
   const viewport = page.getByRole("region", { name: "Stable scrollbar gutter", exact: true });
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   const toggle = page.getByRole("button", { name: "Overflow content", exact: true });
   await waitForReactHydration(toggle);
   await toggle.scrollIntoViewIfNeeded();
@@ -102,7 +102,7 @@ test("macOS blurs and fades overflow until keyboard focus", async ({ page }) => 
   }, THEME_EDITOR_STORAGE_KEY);
   await page.goto("/components/scroll-area");
   const viewport = page.getByLabel("Horizontal roadmap", { exact: true });
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   const endBlur = scrollArea.locator('[data-control-family="progressive-blur"][data-side="inline-end"]');
   await waitForReactHydration(viewport.getByRole("button").first());
   await expect(endBlur).toHaveCSS("display", "block");
@@ -117,7 +117,7 @@ test("macOS blurs and fades overflow until keyboard focus", async ({ page }) => 
 
   await page.goto("/components/progressive-blur");
   const blurSwitch = page.getByRole("switch", { name: "Progressive blur", exact: true });
-  const places = page.getByLabel("Places to explore", { exact: true }).locator("..");
+  const places = scrollAreaAround(page.getByLabel("Places to explore", { exact: true }));
   await waitForReactHydration(blurSwitch);
   await blurSwitch.click();
   await expect(places.locator('[data-control-family="progressive-blur"]')).toHaveCount(0);

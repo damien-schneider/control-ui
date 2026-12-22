@@ -164,7 +164,7 @@ export function ThemeSegmentedSwitch({
       data-control-ui="theme-toggle"
       data-control-family="theme-toggle"
       data-slot="root"
-      className={cn("relative isolate inline-grid w-fit shrink-0 auto-cols-fr grid-flow-col", className)}
+      className={cn("cui-theme-toggle relative isolate inline-grid w-fit shrink-0 auto-cols-fr grid-flow-col", className)}
       style={style}
       {...props}
     >
@@ -173,7 +173,7 @@ export function ThemeSegmentedSwitch({
         data-control-ui="theme-toggle"
         data-control-family="theme-toggle"
         data-slot="indicator"
-        className="pointer-events-none absolute inset-y-(--_theme-toggle-padding) start-(--_theme-toggle-padding) translate-x-[calc(var(--_theme-toggle-index)*100%)] rtl:translate-x-[calc(var(--_theme-toggle-index)*-100%)]"
+        className="cui-theme-toggle pointer-events-none absolute inset-y-(--_theme-toggle-padding) start-(--_theme-toggle-padding) translate-x-[calc(var(--_theme-toggle-index)*100%)] rtl:translate-x-[calc(var(--_theme-toggle-index)*-100%)]"
         style={indicatorStyle}
       />
       {choices.map((option) => {
@@ -190,7 +190,7 @@ export function ThemeSegmentedSwitch({
             data-selected={selected ? "true" : undefined}
             data-disabled={option.disabled ? "true" : undefined}
             className={cn(
-              "relative z-1 inline-flex items-center justify-center gap-1.5 px-1.5",
+              "cui-theme-toggle relative z-1 inline-flex items-center justify-center gap-1.5 px-1.5",
               showLabels ? "min-w-20" : "w-(--cui-theme-toggle-height)",
             )}
           >

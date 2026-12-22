@@ -23,6 +23,7 @@ test("chat preview sends through Mastra and renders the mock reply", async ({ pa
   await expect(userTurns).toHaveCount(initialUserTurnCount + 1);
   await expect(userTurns.last()).toContainText(prompt);
   await expect(preview.getByRole("button", { name: "Stop" })).toBeVisible();
+  expect(await preview.getByRole("textbox", { name: "Message" }).textContent()).toBe("");
   await expect(assistantTurns).toHaveCount(initialAssistantTurnCount + 1);
 
   const streamedReply = assistantTurns.last().locator('[data-control-ui="chat-message"][data-slot="content"]');

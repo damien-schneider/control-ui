@@ -10,6 +10,13 @@ export const effectsAttribute = "data-effects";
 export const structuralAttributes = [identityAttribute, familyAttribute, slotAttribute, skinScopeAttribute] as const;
 export const paintContextAttributes = [controlAttribute, surfaceAttribute, effectsAttribute] as const;
 
+/**
+ * The class each part of a family carries for the browser to look its recipe rules up by: engines file a class by its
+ * value but an attribute by its name alone, and every part of every family has `data-control-family`. It selects
+ * nothing by itself; the attribute still decides what a rule matches.
+ */
+export const familyClass = (family: string) => `cui-${family}`;
+
 export const familyPartAttribute = (family: string) => `data-${family}-part`;
 export const familyKindAttribute = (family: string) => `data-${family}-kind`;
 
@@ -29,5 +36,5 @@ export const isPaintContextAttribute = (attribute: string) => paintContextAttrib
 export const isAnatomyMetadataAttribute = (attribute: string) => isStructuralAttribute(attribute) || isPaintContextAttribute(attribute);
 
 export function skinSelector({ skin, family, part }: { skin: string; family: string; part: string }): string {
-  return `[${skinScopeAttribute}="${skin}"] :where([${slotAttribute}="${part}"][${familyAttribute}="${family}"])`;
+  return `[${skinScopeAttribute}="${skin}"] [${familyAttribute}="${family}"]:where([${slotAttribute}="${part}"])`;
 }

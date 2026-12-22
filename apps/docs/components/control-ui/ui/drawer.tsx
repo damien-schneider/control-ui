@@ -3,7 +3,7 @@
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { type ComponentProps, type CSSProperties, createContext, useContext } from "react";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
 import { popupBackdropStyle } from "@/components/control-ui/popup-parts";
 import { skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin } from "@/components/control-ui/skin-provider";
@@ -31,6 +31,7 @@ const swipeFor: Record<DrawerSide, ComponentProps<typeof DrawerPrimitive.Root>["
   left: "left",
 };
 
+// Every side is a physical edge, like the swipe that dismisses the drawer, so a right-to-left page keeps them together.
 const placement: Record<DrawerContentVariant, Record<DrawerSide, { viewport: string; popup: string }>> = {
   edge: {
     bottom: {
@@ -42,11 +43,11 @@ const placement: Record<DrawerContentVariant, Record<DrawerSide, { viewport: str
       popup: "w-full max-h-[85dvh]",
     },
     right: {
-      viewport: "items-stretch justify-end",
+      viewport: "items-stretch [justify-content:right]",
       popup: "h-full w-3/4 max-w-sm",
     },
     left: {
-      viewport: "items-stretch justify-start",
+      viewport: "items-stretch [justify-content:left]",
       popup: "h-full w-3/4 max-w-sm",
     },
   },
@@ -62,12 +63,12 @@ const placement: Record<DrawerContentVariant, Record<DrawerSide, { viewport: str
     },
     right: {
       viewport:
-        "items-stretch justify-end pr-[var(--_drawer-float-gap)] [--_drawer-float-gap:max(--spacing(2),env(safe-area-inset-right))]",
+        "items-stretch [justify-content:right] pr-[var(--_drawer-float-gap)] [--_drawer-float-gap:max(--spacing(2),env(safe-area-inset-right))]",
       popup: "w-3/4 max-w-sm",
     },
     left: {
       viewport:
-        "items-stretch justify-start pl-[var(--_drawer-float-gap)] [--_drawer-float-gap:max(--spacing(2),env(safe-area-inset-left))]",
+        "items-stretch [justify-content:left] pl-[var(--_drawer-float-gap)] [--_drawer-float-gap:max(--spacing(2),env(safe-area-inset-left))]",
       popup: "w-3/4 max-w-sm",
     },
   },
@@ -80,7 +81,9 @@ const DrawerModalContext = createContext(true);
 // The content sits on the edge the root swipes toward unless it names its own side.
 const DrawerSideContext = createContext<DrawerSide>("bottom");
 
-export function Drawer(props: ComponentProps<typeof DrawerPrimitive.Root> & { side?: DrawerSide }) {
+export type DrawerProps<Payload = unknown> = DrawerPrimitive.Root.Props<Payload> & { side?: DrawerSide };
+
+export function Drawer<Payload>(props: DrawerProps<Payload>) {
   const { side = "bottom", swipeDirection, modal = true, ...rest } = props;
   return (
     <DrawerModalContext value={modal === true}>
@@ -91,17 +94,15 @@ export function Drawer(props: ComponentProps<typeof DrawerPrimitive.Root> & { si
   );
 }
 
-export function DrawerTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof DrawerPrimitive.Trigger> & { style?: CSSProperties & PopupKnobStyle }) {
+export type DrawerTriggerProps = ComponentProps<typeof DrawerPrimitive.Trigger> & { style?: CSSProperties & PopupKnobStyle };
+
+export function DrawerTrigger({ className, ...props }: DrawerTriggerProps) {
   return <DrawerPrimitive.Trigger data-control-ui="drawer" data-popup-kind="drawer" data-slot="trigger" className={className} {...props} />;
 }
 
-export function DrawerClose({
-  className,
-  ...props
-}: ComponentProps<typeof DrawerPrimitive.Close> & { style?: CSSProperties & PopupKnobStyle }) {
+export type DrawerCloseProps = ComponentProps<typeof DrawerPrimitive.Close> & { style?: CSSProperties & PopupKnobStyle };
+
+export function DrawerClose({ className, ...props }: DrawerCloseProps) {
   return <DrawerPrimitive.Close data-control-ui="drawer" data-popup-kind="drawer" data-slot="close" className={className} {...props} />;
 }
 
@@ -137,7 +138,7 @@ export function DrawerContent({
           data-popup-kind="drawer"
           data-popup-part="backdrop"
           data-slot="backdrop"
-          className="fixed inset-0 z-(--z-overlay)"
+          className="cui-popup fixed inset-0 z-(--z-overlay)"
           style={backdropStyle}
         />
       ) : null}
@@ -148,7 +149,7 @@ export function DrawerContent({
         data-slot="viewport"
         data-side={side}
         data-variant={variant}
-        className={cn("fixed inset-0 z-(--z-modal) flex", place.viewport, !modal && "pointer-events-none")}
+        className={cn("cui-popup fixed inset-0 z-(--z-modal) flex", place.viewport, !modal && "pointer-events-none")}
       >
         <DrawerPrimitive.Popup
           aria-modal={modal || undefined}
@@ -161,12 +162,18 @@ export function DrawerContent({
           data-surface="modal"
           data-surface-variant={surface}
           data-variant={variant}
-          className={cn("flex flex-col", place.popup, !modal && "pointer-events-auto", className)}
+          className={stateClassName(cn("cui-popup flex flex-col", place.popup, !modal && "pointer-events-auto"), className)}
           style={style}
           {...props}
         >
           {grabbable ? (
-            <div data-control-ui="drawer" data-control-family="popup" data-popup-kind="drawer" data-slot="handle" className="shrink-0" />
+            <div
+              data-control-ui="drawer"
+              data-control-family="popup"
+              data-popup-kind="drawer"
+              data-slot="handle"
+              className="cui-popup shrink-0"
+            />
           ) : null}
           {children}
         </DrawerPrimitive.Popup>
@@ -175,27 +182,27 @@ export function DrawerContent({
   );
 }
 
-export function DrawerHeader({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type DrawerHeaderProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
   return (
     <div
       data-control-ui="drawer"
       data-control-family="popup"
       data-popup-kind="drawer"
       data-slot="header"
-      className={cn("flex shrink-0 flex-col", className)}
+      className={cn("cui-popup flex shrink-0 flex-col", className)}
       {...props}
     />
   );
 }
 
-export function DrawerBody({
-  className,
-  padding = "default",
-  ...props
-}: Omit<ComponentProps<typeof DrawerPrimitive.Content>, "style"> & {
+export type DrawerBodyProps = Omit<ComponentProps<typeof DrawerPrimitive.Content>, "style"> & {
   padding?: DrawerBodyPadding;
   style?: CSSProperties & PopupKnobStyle;
-}) {
+};
+
+export function DrawerBody({ className, padding = "default", ...props }: DrawerBodyProps) {
   return (
     <DrawerPrimitive.Content
       data-control-ui="drawer"
@@ -203,56 +210,56 @@ export function DrawerBody({
       data-popup-kind="drawer"
       data-slot="body"
       data-padding={padding}
-      className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", className)}
+      className={stateClassName("cui-popup flex min-h-0 flex-1 flex-col overflow-y-auto", className)}
       {...props}
     />
   );
 }
 
-export function DrawerFooter({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type DrawerFooterProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function DrawerFooter({ className, ...props }: DrawerFooterProps) {
   return (
     <div
       data-control-ui="drawer"
       data-control-family="popup"
       data-popup-kind="drawer"
       data-slot="footer"
-      className={cn("mt-auto flex shrink-0 flex-col-reverse sm:flex-row sm:justify-end", className)}
+      className={cn("cui-popup mt-auto flex shrink-0 flex-col-reverse sm:flex-row sm:justify-end", className)}
       {...props}
     />
   );
 }
 
-export function DrawerTitle({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof DrawerPrimitive.Title>, "style"> & {
+export type DrawerTitleProps = Omit<ComponentProps<typeof DrawerPrimitive.Title>, "style"> & {
   style?: CSSProperties & PopupKnobStyle;
-}) {
+};
+
+export function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerPrimitive.Title
       data-control-ui="drawer"
       data-control-family="popup"
       data-popup-kind="drawer"
       data-slot="title"
-      className={className}
+      className={stateClassName("cui-popup", className)}
       {...props}
     />
   );
 }
 
-export function DrawerDescription({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof DrawerPrimitive.Description>, "style"> & {
+export type DrawerDescriptionProps = Omit<ComponentProps<typeof DrawerPrimitive.Description>, "style"> & {
   style?: CSSProperties & PopupKnobStyle;
-}) {
+};
+
+export function DrawerDescription({ className, ...props }: DrawerDescriptionProps) {
   return (
     <DrawerPrimitive.Description
       data-control-ui="drawer"
       data-control-family="popup"
       data-popup-kind="drawer"
       data-slot="description"
-      className={className}
+      className={stateClassName("cui-popup", className)}
       {...props}
     />
   );

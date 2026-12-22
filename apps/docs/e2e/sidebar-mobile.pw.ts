@@ -38,6 +38,21 @@ test("primary destinations and the complete menu share selection and disabled st
   await expect(workspace.getByRole("heading", { name: "Agents", exact: true })).toBeVisible();
 });
 
+test("the icons of the bottom navigation take the color of their labels", async ({ page }) => {
+  await page.goto("/components/sidebar");
+  const workspace = page.getByRole("group", { name: "Bottom navigation", exact: true });
+  const nav = workspace.getByRole("navigation", { name: "Workspace mobile navigation" });
+  await waitForReactHydration(nav.getByRole("button", { name: "Agents", exact: true }));
+  const colors = await nav.locator("[data-mobile-nav-item]").evaluateAll((items) =>
+    items.map((item) => {
+      const icon = item.querySelector("svg");
+      return { label: getComputedStyle(item).color, icon: icon && getComputedStyle(icon).color };
+    }),
+  );
+  expect(colors).toHaveLength(5);
+  for (const { label, icon } of colors) expect(icon).toBe(label);
+});
+
 test("the drawer returns focus to its actual opener and resets when switching to desktop", async ({ page }) => {
   await page.goto("/components/sidebar");
   const workspace = page.getByRole("group", { name: "Bottom navigation", exact: true });

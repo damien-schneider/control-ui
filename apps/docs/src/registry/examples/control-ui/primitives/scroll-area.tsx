@@ -25,7 +25,7 @@ const changelog = [
 export function PrimitiveScrollAreaExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
-      <ScrollArea maxHeight="200px">
+      <ScrollArea lockAxis="x" aria-label="Changelog" maxHeight="200px">
         <ol className="flex flex-col gap-2 p-4">
           {changelog.map((line, index) => (
             <Text as="li" key={line} tone="muted" className="flex gap-2">
@@ -37,8 +37,8 @@ export function PrimitiveScrollAreaExample() {
           ))}
         </ol>
       </ScrollArea>
-      <ScrollArea lockAxis="y" scrollbarGutter="stable" viewportProps={{ "aria-label": "Horizontal roadmap" }}>
-        <ol aria-label="Roadmap columns" className="flex w-max gap-4">
+      <ScrollArea aria-label="Horizontal roadmap" lockAxis="y" scrollbarGutter="stable">
+        <ol aria-label="Roadmap columns" className="flex w-max gap-4 p-2">
           {["Backlog", "Planned", "In progress", "Done"].map((status) => (
             <li key={status} className="w-48 shrink-0">
               <Card size="sm">
@@ -54,7 +54,8 @@ export function PrimitiveScrollAreaExample() {
       </ScrollArea>
       <Text as="p" size="label" tone="muted">
         scrollbarGutter="stable" reserves room for the scrollbar so it never covers content. Put flex or grid on a child container: the
-        viewport contains an internal content wrapper. lockAxis="y" prevents vertical scrolling.
+        viewport contains an internal content wrapper. Pad that container when its children draw shadows or focus rings, because the
+        viewport clips at its edge. lockAxis="y" prevents vertical scrolling.
       </Text>
     </div>
   );

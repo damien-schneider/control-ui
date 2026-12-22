@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
 import { skinMetas } from "../app/(features)/catalog/skins";
+import { pinSkin } from "./browser-test-helpers";
 
 const skinsSharingTheBaseSidebar: Record<string, true> = { "liquid-metal": true, sketch: true };
 const skinsWithOwnSidebar = skinMetas.filter(({ id }) => !skinsSharingTheBaseSidebar[id]);
@@ -60,35 +60,31 @@ async function verifySidebarAlignment({ page, example, checkUserMenu }: { page: 
   await expect(root).toHaveAttribute("data-state", "expanded");
 }
 
-test("every skin with its own sidebar code aligns open and collapsed rows in all layouts", async ({ page }) => {
-  test.setTimeout(skinsWithOwnSidebar.length * 15_000);
-  await page.addInitScript((storageKey) => localStorage.setItem(storageKey, JSON.stringify({ skin: "refined" })), THEME_EDITOR_STORAGE_KEY);
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/components/sidebar", { waitUntil: "domcontentloaded" });
-  const example = page.getByRole("group", { name: "Sidebar", exact: true });
-  await waitForExampleNavigation(example);
-  const skinPicker = page.getByRole("combobox", { name: "Skin", exact: true });
-  for (const skin of skinsWithOwnSidebar) {
-    await test.step(skin.label, async () => {
-      await skinPicker.click();
-      await page.getByRole("option", { name: skin.label, exact: true }).click();
-      await expect(page.locator("html")).toHaveAttribute("data-skin", skin.id);
-      await waitForExampleNavigation(example);
-      await example.getByLabel("Collapse", { exact: true }).selectOption("icon");
-      for (const variant of ["sidebar", "floating", "inset", "page"]) {
-        await example.getByLabel("Layout", { exact: true }).selectOption(variant);
-        for (const side of ["left", "right"]) {
-          await example.getByLabel("Side", { exact: true }).selectOption(side);
-          await verifySidebarAlignment({ page, example, checkUserMenu: side === "left" && variant === "sidebar" });
-        }
+for (const skin of skinsWithOwnSidebar) {
+  test(`${skin.label} aligns open and collapsed sidebar rows in all layouts`, async ({ page }) => {
+    await pinSkin(page, "refined");
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/components/sidebar", { waitUntil: "domcontentloaded" });
+    const example = page.getByRole("group", { name: "Sidebar", exact: true });
+    await waitForExampleNavigation(example);
+    await page.getByRole("combobox", { name: "Skin", exact: true }).click();
+    await page.getByRole("option", { name: skin.label, exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-skin", skin.id);
+    await waitForExampleNavigation(example);
+    await example.getByLabel("Collapse", { exact: true }).selectOption("icon");
+    for (const variant of ["sidebar", "floating", "inset", "page"]) {
+      await example.getByLabel("Layout", { exact: true }).selectOption(variant);
+      for (const side of ["left", "right"]) {
+        await example.getByLabel("Side", { exact: true }).selectOption(side);
+        await verifySidebarAlignment({ page, example, checkUserMenu: side === "left" && variant === "sidebar" });
       }
-      await example.getByLabel("Collapse", { exact: true }).selectOption("none");
-      await expect(example.getByRole("button", { name: "Toggle sidebar", exact: true })).toHaveCount(0);
-      await expect(example.getByRole("button", { name: "Agents", exact: true })).toBeVisible();
-    });
-  }
-});
+    }
+    await example.getByLabel("Collapse", { exact: true }).selectOption("none");
+    await expect(example.getByRole("button", { name: "Toggle sidebar", exact: true })).toHaveCount(0);
+    await expect(example.getByRole("button", { name: "Agents", exact: true })).toBeVisible();
+  });
+}
 
 test("automatic label tooltips only open for icon rails", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -131,7 +127,7 @@ test("switching from icon navigation to mobile closes hidden tooltips before Esc
 });
 
 test("icon collapse keeps the navigation column steady throughout its transition", async ({ page }) => {
-  await page.addInitScript((storageKey) => localStorage.setItem(storageKey, JSON.stringify({ skin: "refined" })), THEME_EDITOR_STORAGE_KEY);
+  await pinSkin(page, "refined");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/components/sidebar", { waitUntil: "domcontentloaded" });
   const example = page.getByRole("group", { name: "Sidebar", exact: true });
@@ -153,7 +149,7 @@ test("icon collapse keeps the navigation column steady throughout its transition
 });
 
 test("RTL icon rails keep their alignment for every selection indicator", async ({ page }) => {
-  await page.addInitScript((storageKey) => localStorage.setItem(storageKey, JSON.stringify({ skin: "refined" })), THEME_EDITOR_STORAGE_KEY);
+  await pinSkin(page, "refined");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/components/sidebar", { waitUntil: "domcontentloaded" });
@@ -176,10 +172,7 @@ test("RTL icon rails keep their alignment for every selection indicator", async 
 for (const direction of ["ltr", "rtl"]) {
   for (const side of ["left", "right"]) {
     test(`${direction} ${side}: off-canvas motion reverses smoothly and respects reduced motion`, async ({ page }) => {
-      await page.addInitScript(
-        (storageKey) => localStorage.setItem(storageKey, JSON.stringify({ skin: "refined" })),
-        THEME_EDITOR_STORAGE_KEY,
-      );
+      await pinSkin(page, "refined");
       await page.setViewportSize({ width: 1440, height: 1000 });
       await page.goto("/components/sidebar", { waitUntil: "domcontentloaded" });
       const example = page.getByRole("group", { name: "Sidebar", exact: true });

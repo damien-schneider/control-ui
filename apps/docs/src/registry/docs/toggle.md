@@ -22,6 +22,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `button`
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `track-highlight`
 
 ## Exports
@@ -81,13 +83,13 @@ export function PrimitiveToggleExample() {
 
       <Row label="Multi-select group">
         <ToggleGroup multiple value={format} onValueChange={setFormat} aria-label="Text formatting">
-          <Toggle value="bold" aria-label="Bold">
+          <Toggle value="bold" iconOnly aria-label="Bold">
             <BoldIcon />
           </Toggle>
-          <Toggle value="italic" aria-label="Italic">
+          <Toggle value="italic" iconOnly aria-label="Italic">
             <ItalicIcon />
           </Toggle>
-          <Toggle value="underline" aria-label="Underline">
+          <Toggle value="underline" iconOnly aria-label="Underline">
             <UnderlineIcon />
           </Toggle>
         </ToggleGroup>
@@ -113,7 +115,7 @@ export function PrimitiveToggleExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `toggle`
   - `check`

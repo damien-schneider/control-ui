@@ -28,7 +28,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Exports
 
 - `@/components/control-ui/knob-contracts/item-knobs`: `itemKnobs`, types `ItemKnobStyle`
-- `@/components/control-ui/ui/item`: `itemVariants`, `ItemGroup`, `ItemSeparator`, `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemHeader`, `ItemFooter`, types `ItemVariant`, `ItemProps`, `ItemDescriptionProps`, `ItemFooterProps`, `ItemMediaProps`, `ItemTitleProps`, `ItemGroupProps`, `ItemSeparatorProps`, `ItemActionsProps`
+- `@/components/control-ui/ui/item`: `itemVariants`, `ItemGroup`, `ItemSeparator`, `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemHeader`, `ItemFooter`, types `ItemVariant`, `ItemProps`, `ItemDescriptionProps`, `ItemFooterProps`, `ItemMediaProps`, `ItemContentProps`, `ItemHeaderProps`, `ItemTitleProps`, `ItemGroupProps`, `ItemSeparatorProps`, `ItemActionsProps`
 
 ## Composition
 
@@ -99,11 +99,15 @@ function LayersList() {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
 
-  const moveSelection = (event: KeyboardEvent<HTMLElement>, index: number) => {
+  const handleArrowKeys = (event: KeyboardEvent<HTMLElement>, index: number) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     const next = step === undefined ? undefined : layers[index + step];
-    if (!next) return;
+    if (step === undefined || !next) return;
     event.preventDefault();
+    if (event.altKey) {
+      setLayers(layers.with(index, next).with(index + step, layers[index]));
+      return;
+    }
     setSelectedId(next.id);
     event.currentTarget.parentElement?.querySelector<HTMLElement>(`[data-layer="${next.id}"]`)?.focus();
   };
@@ -137,8 +141,13 @@ function LayersList() {
           data-dragging={layer.id === draggingId || undefined}
           data-drop-target={(layer.id === dropTargetId && layer.id !== draggingId) || undefined}
           onClick={() => setSelectedId(layer.id)}
-          onKeyDown={(event) => moveSelection(event, index)}
-          onDragStart={() => setDraggingId(layer.id)}
+          aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+          onKeyDown={(event) => handleArrowKeys(event, index)}
+          onDragStart={(event) => {
+            // WebKit on Linux cancels a drag that carries no data.
+            event.dataTransfer.setData("text/plain", layer.label);
+            setDraggingId(layer.id);
+          }}
           onDragEnter={() => setDropTargetId(layer.id)}
           onDragOver={(event) => event.preventDefault()}
           onDrop={() => dropOn(layer.id)}
@@ -240,7 +249,7 @@ export function PrimitiveItemExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `item`
   - `actions`: `data-show-on-hover`

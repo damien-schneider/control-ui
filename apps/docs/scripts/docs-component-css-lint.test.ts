@@ -35,8 +35,9 @@ test("flags knob writes, knob reads, and declarations on component parts", () =>
     "@media (width >= 64rem) {",
     `  [data-control-ui="button"] { color: red; }`,
     "}",
+    ".cui-button { color: red; }",
   ].join("\n");
-  expect(flaggedLines(source)).toEqual([2, 5, 8, 11]);
+  expect(flaggedLines(source)).toEqual([2, 5, 8, 11, 13]);
 });
 
 test("leaves docs-owned styling and local custom properties alone", () => {

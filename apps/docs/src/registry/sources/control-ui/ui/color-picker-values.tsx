@@ -6,14 +6,14 @@ import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { ButtonKnobStyle } from "@/components/control-ui/knob-contracts/button-knobs";
 import type { ColorPickerKnobStyle } from "@/components/control-ui/knob-contracts/color-picker-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
-import { type ChannelId, type ColorFormat, getChannels } from "@/components/control-ui/lib/color";
+import { type ChannelId, COLOR_FORMATS, type ColorFormat, getChannels } from "@/components/control-ui/lib/color";
 import type { SkinIconProps } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { useColorPicker } from "@/components/control-ui/ui/color-picker-context";
 import { Input } from "@/components/control-ui/ui/input";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "@/components/control-ui/ui/number-field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/control-ui/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, type SelectTriggerProps, SelectValue } from "@/components/control-ui/ui/select";
 
 export type ColorPickerEyeDropperProps = Omit<Omit<ComponentProps<"button">, "onError">, "style"> & {
   style?: CSSProperties & ButtonKnobStyle;
@@ -26,13 +26,8 @@ export type ColorPickerInputProps = Omit<Omit<ComponentProps<"input">, "value" |
   invalidLabel?: string;
 };
 
-export type ColorPickerFormatSelectProps = {
-  formats?: ColorFormat[];
-  size?: ControlSize;
-  className?: string;
-  "aria-label"?: string;
-  "aria-labelledby"?: string;
-  style?: CSSProperties & ButtonKnobStyle;
+export type ColorPickerFormatSelectProps = Omit<SelectTriggerProps, "children"> & {
+  formats?: readonly ColorFormat[];
 };
 
 export type ColorPickerChannelsProps = ComponentProps<"div"> & { style?: CSSProperties & ColorPickerKnobStyle };
@@ -52,7 +47,7 @@ export type ColorPickerOutputProps = Omit<Omit<ComponentProps<"div">, "children"
   renderValue?: (state: { value: string }) => ReactNode;
 };
 
-const isColorFormat = (v: string): v is ColorFormat => v === "hex" || v === "rgb" || v === "hsl" || v === "oklch";
+const isColorFormat = (value: string): value is ColorFormat => COLOR_FORMATS.some((format) => format === value);
 const CHANNEL_NAMES: Record<ChannelId, string> = {
   r: "Red",
   g: "Green",
@@ -87,32 +82,33 @@ export function ColorPickerInput({
   "aria-describedby": ariaDescribedBy,
   onBlur,
   onKeyDown,
+  disabled: disabledProp,
   ...props
 }: ColorPickerInputProps) {
   const { valueString, setFromString, disabled } = useColorPicker();
   const invalidMessageId = useId();
-  const [draft, setDraft] = useState(valueString);
-  const [editing, setEditing] = useState(false);
-  const [invalid, setInvalid] = useState(false);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [rejectedOver, setRejectedOver] = useState<string | null>(null);
+  const invalid = rejectedOver !== null;
   const describedBy = [ariaDescribedBy, invalid ? invalidMessageId : undefined].filter(Boolean).join(" ") || undefined;
-  const shown = editing ? draft : valueString;
-  const commit = () => {
-    if (!editing) return;
-    const accepted = setFromString(draft);
-    setInvalid(!accepted);
-    if (accepted) setEditing(false);
+  const clearDraft = () => {
+    setDraft(null);
+    setRejectedOver(null);
   };
-  const revert = () => {
-    setInvalid(false);
-    setEditing(false);
+  // a color picked elsewhere replaces the draft that was rejected over the previous one
+  if (invalid && rejectedOver !== valueString) clearDraft();
+  const commit = () => {
+    if (draft === null) return;
+    if (setFromString(draft)) clearDraft();
+    else setRejectedOver(valueString);
   };
   return (
-    <span data-control-ui="color-picker" data-control-family="color-picker" data-slot="input" className="contents">
+    <span data-control-ui="color-picker" data-control-family="color-picker" data-slot="input" className="cui-color-picker contents">
       <Input
         {...props}
         size={size}
-        value={shown}
-        disabled={disabled}
+        value={draft ?? valueString}
+        disabled={disabled || disabledProp}
         spellCheck={false}
         autoComplete="off"
         aria-label={ariaLabelledBy === undefined ? (ariaLabel ?? "Color value") : ariaLabel}
@@ -120,10 +116,7 @@ export function ColorPickerInput({
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
         className={className}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          setEditing(true);
-        }}
+        onChange={(event) => setDraft(event.target.value)}
         onBlur={(event) => {
           onBlur?.(event);
           commit();
@@ -132,7 +125,7 @@ export function ColorPickerInput({
           onKeyDown?.(event);
           if (event.defaultPrevented) return;
           if (event.key === "Enter") commit();
-          else if (event.key === "Escape") revert();
+          else if (event.key === "Escape") clearDraft();
         }}
       />
       {invalid ? (
@@ -145,18 +138,18 @@ export function ColorPickerInput({
 }
 
 export function ColorPickerFormatSelect({
-  formats = ["hex", "rgb", "hsl", "oklch"],
+  formats = COLOR_FORMATS,
   size = "sm",
-  className,
+  disabled: disabledProp,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
-  style,
+  ...props
 }: ColorPickerFormatSelectProps) {
   const { format, setFormat, disabled } = useColorPicker();
   return (
     <Select
       value={format}
-      disabled={disabled}
+      disabled={disabled || disabledProp}
       onValueChange={(value) => {
         if (isColorFormat(value)) setFormat(value);
       }}
@@ -167,8 +160,7 @@ export function ColorPickerFormatSelect({
         data-slot="format"
         aria-label={ariaLabelledBy === undefined ? (ariaLabel ?? "Color format") : ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        className={className}
-        style={style}
+        {...props}
       >
         <SelectValue />
       </SelectTrigger>
@@ -191,7 +183,7 @@ export function ColorPickerChannels({ className, children, ...props }: ColorPick
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="channels"
-      className={cn("grid grid-flow-col auto-cols-fr", className)}
+      className={cn("cui-color-picker grid grid-flow-col auto-cols-fr", className)}
       {...props}
     >
       {children ?? specs.map((spec) => <ColorPickerChannel key={spec.id} channel={spec.id} label={spec.label} />)}
@@ -208,7 +200,7 @@ export function ColorPickerChannel({ channel, label, className, "aria-label": ar
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="channel"
-      className={cn("grid grid-cols-1", className)}
+      className={cn("cui-color-picker grid grid-cols-1", className)}
       {...props}
     >
       <NumberField
@@ -226,7 +218,7 @@ export function ColorPickerChannel({ channel, label, className, "aria-label": ar
           <NumberFieldInput aria-label={ariaLabel ?? `${CHANNEL_NAMES[channel]} channel`} className="px-1 text-center" />
         </NumberFieldGroup>
       </NumberField>
-      <span data-control-ui="color-picker" data-control-family="color-picker" data-slot="channel-label">
+      <span data-control-ui="color-picker" data-control-family="color-picker" className="cui-color-picker" data-slot="channel-label">
         {label ?? spec.label}
       </span>
     </div>
@@ -280,7 +272,7 @@ export function ColorPickerOutput({ className, children, renderValue, ...props }
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="output"
-      className={cn("flex items-center", className)}
+      className={cn("cui-color-picker flex items-center", className)}
       {...props}
     >
       {renderValue
@@ -291,25 +283,25 @@ export function ColorPickerOutput({ className, children, renderValue, ...props }
                 data-control-ui="color-picker"
                 data-control-family="color-picker"
                 data-slot="output-swatch"
-                className="relative shrink-0 overflow-hidden"
+                className="cui-color-picker relative shrink-0 overflow-hidden"
               >
                 <span
                   data-control-ui="color-picker"
                   data-control-family="color-picker"
                   data-slot="output-checker"
                   aria-hidden
-                  className="absolute inset-0"
+                  className="cui-color-picker absolute inset-0"
                 />
                 <span
                   data-control-ui="color-picker"
                   data-control-family="color-picker"
                   data-slot="output-color"
                   aria-hidden
-                  className="absolute inset-0"
+                  className="cui-color-picker absolute inset-0"
                   style={{ backgroundColor: valueString }}
                 />
               </span>
-              <span data-control-ui="color-picker" data-control-family="color-picker" data-slot="output-value">
+              <span data-control-ui="color-picker" data-control-family="color-picker" className="cui-color-picker" data-slot="output-value">
                 {valueString}
               </span>
             </>

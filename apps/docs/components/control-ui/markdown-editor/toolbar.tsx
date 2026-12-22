@@ -16,8 +16,9 @@ import {
   StrikethroughIcon,
   UndoIcon,
 } from "lucide-react";
-import { type ComponentProps, type MouseEventHandler, type ReactNode, useId, useRef, useState } from "react";
+import { type ComponentProps, type MouseEvent, useId, useRef, useState } from "react";
 import { ChatComposerAttachment, ChatComposerAttachments } from "@/components/control-ui/chat-composer-attachment";
+import { cn } from "@/components/control-ui/lib/cn";
 import type { SkinIconComponent, SkinIconName } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
@@ -32,14 +33,17 @@ import { Input } from "@/components/control-ui/ui/input";
 import { Label } from "@/components/control-ui/ui/label";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/control-ui/ui/popover";
 import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
-import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/control-ui/ui/toolbar";
+import { Toolbar, ToolbarButton, type ToolbarButtonProps, ToolbarSeparator } from "@/components/control-ui/ui/toolbar";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/control-ui/ui/tooltip";
 import { Text } from "@/components/control-ui/ui/typography";
 import { useMarkdownEditor, useMarkdownEditorSnapshot } from "./context";
 import { markdownHeadingLevels } from "./engine";
 import { markdownImageTypes } from "./uploads";
 
-type MarkdownEditorFormatAction = {
+/** Every toolbar part forwards its remaining props to the button it renders. */
+export type MarkdownEditorToolbarButtonProps = Omit<ToolbarButtonProps, "children" | "iconOnly" | "render" | "nativeButton">;
+
+export type MarkdownEditorFormatAction = {
   label: string;
   icon: SkinIconName;
   fallbackIcon: SkinIconComponent;
@@ -86,15 +90,14 @@ export function useMarkdownEditorFormatActions() {
   return { marks, blocks };
 }
 
-export function MarkdownEditorFormatButton({
-  action,
-  onMouseDown,
-}: {
-  action: MarkdownEditorFormatAction;
-  onMouseDown?: MouseEventHandler<HTMLButtonElement>;
-}) {
-  const { editable } = useMarkdownEditor();
-  const { label, icon, fallbackIcon, active, disabled, run } = action;
+type ToolbarActionProps = MarkdownEditorToolbarButtonProps & {
+  label: string;
+  icon: SkinIconName;
+  fallbackIcon: SkinIconComponent;
+  run: () => void;
+};
+
+function ToolbarAction({ label, icon, fallbackIcon, run, onClick, ...props }: ToolbarActionProps) {
   const ActionGlyph = useSkinIcon(icon, fallbackIcon);
   return (
     <Tooltip>
@@ -104,10 +107,11 @@ export function MarkdownEditorFormatButton({
             type="button"
             iconOnly
             aria-label={label}
-            aria-pressed={active}
-            disabled={!editable || disabled}
-            onMouseDown={onMouseDown}
-            onClick={run}
+            onClick={(event) => {
+              onClick?.(event);
+              if (!event.defaultPrevented) run();
+            }}
+            {...props}
           />
         }
       >
@@ -118,69 +122,91 @@ export function MarkdownEditorFormatButton({
   );
 }
 
-function MarkdownEditorHistoryButton({
-  label,
-  icon,
-  fallbackIcon,
-  disabled,
-  onClick,
-}: {
-  label: string;
-  icon: SkinIconName;
-  fallbackIcon: SkinIconComponent;
-  disabled: boolean;
-  onClick: () => void;
-}) {
-  const HistoryGlyph = useSkinIcon(icon, fallbackIcon);
+export function MarkdownEditorFormatButton({
+  action,
+  disabled = false,
+  ...props
+}: MarkdownEditorToolbarButtonProps & { action: MarkdownEditorFormatAction }) {
+  const { editable } = useMarkdownEditor();
+  const { active, disabled: unavailable, ...toolbarAction } = action;
+  return <ToolbarAction {...toolbarAction} aria-pressed={active} disabled={disabled || !editable || unavailable} {...props} />;
+}
+
+export function MarkdownEditorUndo({ disabled = false, ...props }: MarkdownEditorToolbarButtonProps) {
+  const { engine, editable, labels } = useMarkdownEditor();
+  const { canUndo } = useMarkdownEditorSnapshot();
   return (
-    <Tooltip>
-      <TooltipTrigger render={<ToolbarButton type="button" iconOnly aria-label={label} disabled={disabled} onClick={onClick} />}>
-        <HistoryGlyph aria-hidden="true" />
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <ToolbarAction
+      label={labels.undo}
+      icon="undo"
+      fallbackIcon={UndoIcon}
+      disabled={disabled || !editable || !canUndo}
+      run={() => engine?.undo()}
+      {...props}
+    />
   );
 }
 
-export function MarkdownEditorToolbar({ children }: { children?: ReactNode }) {
-  const { engine, disabled, editable, labels, source, sourceRequired, setSource, uploads } = useMarkdownEditor();
+export function MarkdownEditorRedo({ disabled = false, ...props }: MarkdownEditorToolbarButtonProps) {
+  const { engine, editable, labels } = useMarkdownEditor();
+  const { canRedo } = useMarkdownEditorSnapshot();
+  return (
+    <ToolbarAction
+      label={labels.redo}
+      icon="redo"
+      fallbackIcon={RedoIcon}
+      disabled={disabled || !editable || !canRedo}
+      run={() => engine?.redo()}
+      {...props}
+    />
+  );
+}
+
+export function MarkdownEditorSourceToggle({ disabled = false, onClick, children, ...props }: Omit<ToolbarButtonProps, "render">) {
+  const { engine, disabled: editorDisabled, labels, source, sourceRequired, setSource, uploads } = useMarkdownEditor();
+  return (
+    <ToolbarButton
+      type="button"
+      aria-pressed={source}
+      disabled={disabled || editorDisabled || !engine || sourceRequired || uploads.length > 0}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) setSource(!source);
+      }}
+      {...props}
+    >
+      {children ?? labels.source}
+    </ToolbarButton>
+  );
+}
+
+const keepSelection = (event: MouseEvent) => event.preventDefault();
+
+export function MarkdownEditorToolbar({ className, children, ...props }: ComponentProps<"div">) {
+  const { labels } = useMarkdownEditor();
   const { marks, blocks } = useMarkdownEditorFormatActions();
-  const { canUndo, canRedo } = useMarkdownEditorSnapshot();
   return (
     <TooltipProvider>
-      <div data-control-ui="markdown-editor" data-control-family="markdown-editor" data-slot="toolbar">
-        <ScrollArea lockAxis="y" mask={false} blur={false}>
+      <div
+        data-control-ui="markdown-editor"
+        data-control-family="markdown-editor"
+        data-slot="toolbar"
+        className={cn("cui-markdown-editor", className)}
+        {...props}
+      >
+        <ScrollArea lockAxis="y" blur={false} scrollbarVisibility="scroll">
           <Toolbar aria-label={labels.toolbar} chrome="embedded" className="flex w-max min-w-full">
             <MarkdownEditorHeading />
             <ToolbarSeparator />
             {[...marks, ...blocks].map((action) => (
-              <MarkdownEditorFormatButton key={action.label} action={action} onMouseDown={(event) => event.preventDefault()} />
+              <MarkdownEditorFormatButton key={action.icon} action={action} onMouseDown={keepSelection} />
             ))}
             <MarkdownEditorLink />
             <MarkdownEditorImage />
             <ToolbarSeparator />
-            <MarkdownEditorHistoryButton
-              label={labels.undo}
-              icon="undo"
-              fallbackIcon={UndoIcon}
-              disabled={!editable || !canUndo}
-              onClick={() => engine?.undo()}
-            />
-            <MarkdownEditorHistoryButton
-              label={labels.redo}
-              icon="redo"
-              fallbackIcon={RedoIcon}
-              disabled={!editable || !canRedo}
-              onClick={() => engine?.redo()}
-            />
-            <ToolbarButton
-              type="button"
-              aria-pressed={source}
-              disabled={disabled || !engine || sourceRequired || uploads.length > 0}
-              onClick={() => setSource(!source)}
-            >
-              {labels.source}
-            </ToolbarButton>
+            <MarkdownEditorUndo />
+            <MarkdownEditorRedo />
+            <MarkdownEditorSourceToggle />
             {children}
           </Toolbar>
         </ScrollArea>
@@ -189,7 +215,7 @@ export function MarkdownEditorToolbar({ children }: { children?: ReactNode }) {
   );
 }
 
-export function MarkdownEditorHeading() {
+export function MarkdownEditorHeading({ disabled = false, ...props }: MarkdownEditorToolbarButtonProps) {
   const ChevronDownGlyph = useSkinIcon("chevronDown", ChevronDownIcon);
   const { engine, editable, labels } = useMarkdownEditor();
   const { heading, inlineOnly } = useMarkdownEditorSnapshot();
@@ -199,7 +225,8 @@ export function MarkdownEditorHeading() {
       <ToolbarButton
         type="button"
         aria-label={labels.textStyle(current)}
-        disabled={!editable || inlineOnly}
+        disabled={disabled || !editable || inlineOnly}
+        {...props}
         render={<DropdownMenuTrigger />}
       >
         <span>{current}</span>
@@ -247,7 +274,7 @@ function MarkdownEditorUrlField({
   );
 }
 
-export function MarkdownEditorLink() {
+export function MarkdownEditorLink({ disabled = false, ...props }: MarkdownEditorToolbarButtonProps) {
   const LinkGlyph = useSkinIcon("link", LinkIcon);
   const { engine, editable, labels, isUrlAllowed } = useMarkdownEditor();
   const { link } = useMarkdownEditorSnapshot();
@@ -273,7 +300,16 @@ export function MarkdownEditorLink() {
     >
       <Tooltip>
         <TooltipTrigger
-          render={<ToolbarButton type="button" iconOnly aria-label={labels.link} disabled={!editable} render={<PopoverTrigger />} />}
+          render={
+            <ToolbarButton
+              type="button"
+              iconOnly
+              aria-label={labels.link}
+              disabled={disabled || !editable}
+              {...props}
+              render={<PopoverTrigger />}
+            />
+          }
         >
           <LinkGlyph aria-hidden="true" />
         </TooltipTrigger>
@@ -299,7 +335,7 @@ export function MarkdownEditorLink() {
           value={url}
           onChange={(event) => setUrl(event.target.value)}
           onBlur={() => setChecked(true)}
-          placeholder="https://example.com"
+          placeholder={labels.linkUrlPlaceholder}
         />
         <div className="flex gap-2">
           <Button type="button" disabled={!valid || !editable} onClick={apply}>
@@ -322,7 +358,7 @@ export function MarkdownEditorLink() {
   );
 }
 
-export function MarkdownEditorImage() {
+export function MarkdownEditorImage({ disabled = false, ...props }: MarkdownEditorToolbarButtonProps) {
   const ImageGlyph = useSkinIcon("image", ImageIcon);
   const { engine, editable, labels, canUpload, upload, isUrlAllowed } = useMarkdownEditor();
   const [open, setOpen] = useState(false);
@@ -345,7 +381,16 @@ export function MarkdownEditorImage() {
     <Popover open={open} onOpenChange={setOpen}>
       <Tooltip>
         <TooltipTrigger
-          render={<ToolbarButton type="button" iconOnly aria-label={labels.image} disabled={!editable} render={<PopoverTrigger />} />}
+          render={
+            <ToolbarButton
+              type="button"
+              iconOnly
+              aria-label={labels.image}
+              disabled={disabled || !editable}
+              {...props}
+              render={<PopoverTrigger />}
+            />
+          }
         >
           <ImageGlyph aria-hidden="true" />
         </TooltipTrigger>
@@ -371,7 +416,7 @@ export function MarkdownEditorImage() {
           value={url}
           onChange={(event) => setUrl(event.target.value)}
           onBlur={() => setChecked(true)}
-          placeholder="https://example.com/image.png"
+          placeholder={labels.imageUrlPlaceholder}
         />
         <Label htmlFor={altId}>{labels.imageDescription}</Label>
         <Input id={altId} value={alt} onChange={(event) => setAlt(event.target.value)} />
@@ -402,43 +447,48 @@ export function MarkdownEditorImage() {
   );
 }
 
-export function MarkdownEditorUploads() {
+export function MarkdownEditorUploads({ className, ...props }: Omit<ComponentProps<"div">, "children">) {
   const { uploads, uploadError, retryUpload, removeUpload, disabled, labels } = useMarkdownEditor();
+  if (!uploadError && uploads.length === 0) return null;
   return (
-    <>
+    <div
+      data-control-ui="markdown-editor"
+      data-control-family="markdown-editor"
+      data-slot="uploads"
+      className={cn("cui-markdown-editor", className)}
+      {...props}
+    >
       {uploadError ? (
         <Text as="p" role="alert">
           {uploadError}
         </Text>
       ) : null}
       {uploads.length > 0 ? (
-        <div data-control-ui="markdown-editor" data-control-family="markdown-editor" data-slot="uploads">
-          <ChatComposerAttachments label={labels.uploads}>
-            {uploads.map((item) => (
-              <ChatComposerAttachment
-                key={item.id}
-                file={item.file}
-                status={item.status}
-                progress={item.progress}
-                onRemove={disabled ? undefined : () => removeUpload(item.id)}
-                removeLabel={labels.removeUpload(item.file.name)}
-              />
-            ))}
-          </ChatComposerAttachments>
-          {uploads
-            .filter((item) => item.status === "error")
-            .map((item) => (
-              <div key={item.id} role="alert" className="flex items-center gap-2">
-                <span>
-                  {item.file.name}: {item.error}
-                </span>
-                <Button type="button" size="xs" disabled={disabled} onClick={() => retryUpload(item.id)}>
-                  {labels.retryUpload}
-                </Button>
-              </div>
-            ))}
-        </div>
+        <ChatComposerAttachments label={labels.uploads}>
+          {uploads.map((item) => (
+            <ChatComposerAttachment
+              key={item.id}
+              file={item.file}
+              status={item.status}
+              progress={item.progress}
+              onRemove={disabled ? undefined : () => removeUpload(item.id)}
+              removeLabel={labels.removeUpload(item.file.name)}
+            />
+          ))}
+        </ChatComposerAttachments>
       ) : null}
-    </>
+      {uploads
+        .filter((item) => item.status === "error")
+        .map((item) => (
+          <div key={item.id} role="alert" className="flex items-center gap-2">
+            <span>
+              {item.file.name}: {item.error}
+            </span>
+            <Button type="button" size="xs" disabled={disabled} onClick={() => retryUpload(item.id)}>
+              {labels.retryUpload}
+            </Button>
+          </div>
+        ))}
+    </div>
   );
 }

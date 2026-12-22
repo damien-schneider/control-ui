@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="action-bar"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-action-bar:where([data-control-family="action-bar"][data-slot="root"]) {
     --cui-action-bar-hidden-opacity: 0;
     --cui-action-bar-visible-opacity: 1;
     margin-block-start: calc(var(--spacing) * 1);
@@ -11,7 +11,7 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="action-bar"][data-slot="meta"]) {
+  .cui-action-bar:where([data-control-family="action-bar"][data-slot="meta"]) {
     gap: calc(var(--spacing) * 1.5);
     padding-inline: calc(var(--spacing) * 1);
     color: var(--muted-foreground);
@@ -20,7 +20,8 @@
     white-space: nowrap;
   }
 
-  :where([data-control-family="chat-message"][data-slot="actions"] > [data-control-family="action-bar"][data-slot="root"]) {
+  :where([data-control-family="chat-message"][data-slot="actions"])
+    > .cui-action-bar:where([data-control-family="action-bar"][data-slot="root"]) {
     margin-block-start: 0;
     min-block-size: auto;
   }
@@ -28,28 +29,30 @@
   @media (hover: hover) and (pointer: fine) {
     :where(
         :is(
-            [data-control-family="chat-layout"][data-slot="turn"]:not(
-              :nth-last-child(1 of [data-control-family="chat-layout"][data-slot="turn"])
-            ),
-            [data-control-family="chat-message"][data-slot="editable"]
-          )
-          [data-control-family="action-bar"][data-slot="root"]
-      ) {
+          [data-control-family="chat-layout"][data-slot="turn"]:not(
+            :nth-last-child(1 of [data-control-family="chat-layout"][data-slot="turn"])
+          ),
+          [data-control-family="chat-message"][data-slot="editable"]
+        )
+      )
+      .cui-action-bar:where([data-control-family="action-bar"][data-slot="root"][data-orientation]) {
       opacity: var(--cui-action-bar-hidden-opacity);
     }
 
     :where(
-        :is([data-control-family="chat-layout"][data-slot="turn"], [data-control-family="chat-message"][data-slot="editable"]):hover
-          [data-control-family="action-bar"][data-slot="root"]
-      ) {
+        [data-control-family="chat-layout"][data-slot="turn"]:where(.cui-chat-layout:hover),
+        [data-control-family="chat-message"][data-slot="editable"]:where(.cui-chat-message:hover)
+      )
+      .cui-action-bar:where([data-control-family="action-bar"][data-slot="root"][data-orientation]) {
       opacity: var(--cui-action-bar-visible-opacity);
     }
   }
 
   :where(
-    :is([data-control-family="chat-layout"][data-slot="turn"], [data-control-family="chat-message"][data-slot="editable"]):focus-within
-      [data-control-family="action-bar"][data-slot="root"]
-  ) {
+      [data-control-family="chat-layout"][data-slot="turn"]:where(.cui-chat-layout:focus-within),
+      [data-control-family="chat-message"][data-slot="editable"]:where(.cui-chat-message:focus-within)
+    )
+    .cui-action-bar:where([data-control-family="action-bar"][data-slot="root"][data-orientation]) {
     opacity: var(--cui-action-bar-visible-opacity);
   }
 }

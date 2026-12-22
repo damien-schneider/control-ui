@@ -5,11 +5,155 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "link"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "link",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "true",
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-popup-open": "",
+          "data-pressed": "",
+          "data-slot": "link",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "link",
+          "href": "#"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "link"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -30,11 +174,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -48,6 +191,65 @@
         "attributes": {
           "data-control-family": "breadcrumb",
           "data-control-ui": "breadcrumb",
+          "data-slot": "list"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "aria-current": "page",
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "page"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "aria-current": "page",
+          "data-control-family": "breadcrumb",
+          "data-control-ui": "breadcrumb",
           "data-slot": "page"
         }
       }
@@ -56,9 +258,57 @@
   "probes": [
     {
       "knobs": {
-        "text": "--cui-breadcrumb-list-foreground"
+        "text": "--cui-breadcrumb-link-hover-foreground"
       },
       "anatomy": 0,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-link-hover-foreground"
+      },
+      "anatomy": 1,
+      "rendersText": false,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-link-hover-foreground"
+      },
+      "anatomy": 2,
+      "rendersText": false,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-link-hover-foreground"
+      },
+      "anatomy": 3,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-link-hover-foreground"
+      },
+      "anatomy": 4,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-list-foreground"
+      },
+      "anatomy": 5,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-list-foreground"
+      },
+      "anatomy": 6,
       "rendersText": true,
       "state": false
     },
@@ -66,7 +316,15 @@
       "knobs": {
         "text": "--cui-breadcrumb-page-foreground"
       },
-      "anatomy": 1,
+      "anatomy": 7,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-breadcrumb-page-foreground"
+      },
+      "anatomy": 8,
       "rendersText": true,
       "state": false
     }

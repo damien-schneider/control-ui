@@ -4,7 +4,7 @@ import type { SkinContract } from "@/scripts/skin-contract/model";
 
 export const generatedSkinContract: SkinContract = {
   version: 1,
-  selectorPattern: '[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])',
+  selectorPattern: '[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])',
   registryItemMapping: {
     accordion: ["accordion"],
     "action-bar": ["action-bar"],
@@ -1915,7 +1915,14 @@ export const generatedSkinContract: SkinContract = {
         swatch: {
           family: "chart",
           registryItems: ["chart"],
-          states: [],
+          states: [
+            {
+              attribute: "data-hidden",
+              source: "control-ui",
+              valueKind: "presence",
+              values: [],
+            },
+          ],
         },
         tooltip: {
           family: "chart",
@@ -3334,6 +3341,11 @@ export const generatedSkinContract: SkinContract = {
           ],
         },
         "area-brightness": {
+          family: "color-picker",
+          registryItems: ["color-picker"],
+          states: [],
+        },
+        "area-color": {
           family: "color-picker",
           registryItems: ["color-picker"],
           states: [],
@@ -4905,6 +4917,48 @@ export const generatedSkinContract: SkinContract = {
             },
           ],
         },
+        "item-indicator": {
+          family: "popup",
+          registryItems: ["context-menu"],
+          states: [
+            {
+              attribute: "data-checked",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-disabled",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-ending-style",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-popup-kind",
+              source: "control-ui",
+              valueKind: "enum",
+              values: ["context-menu"],
+            },
+            {
+              attribute: "data-starting-style",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-unchecked",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+          ],
+        },
         label: {
           family: "popup",
           registryItems: ["context-menu"],
@@ -5795,6 +5849,42 @@ export const generatedSkinContract: SkinContract = {
               source: "control-ui",
               valueKind: "enum",
               values: ["danger", "neutral"],
+            },
+          ],
+        },
+        "item-indicator": {
+          family: "popup",
+          registryItems: ["dropdown-menu"],
+          states: [
+            {
+              attribute: "data-checked",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-disabled",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-ending-style",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-starting-style",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-unchecked",
+              source: "external",
+              valueKind: "presence",
+              values: [],
             },
           ],
         },
@@ -8519,7 +8609,14 @@ export const generatedSkinContract: SkinContract = {
         source: {
           family: "markdown-editor",
           registryItems: ["markdown-editor-parts"],
-          states: [],
+          states: [
+            {
+              attribute: "data-stand-in",
+              source: "control-ui",
+              valueKind: "presence",
+              values: [],
+            },
+          ],
         },
         "suggestion-description": {
           family: "markdown-editor",
@@ -8738,6 +8835,48 @@ export const generatedSkinContract: SkinContract = {
               source: "control-ui",
               valueKind: "enum",
               values: ["danger", "neutral"],
+            },
+          ],
+        },
+        "item-indicator": {
+          family: "popup",
+          registryItems: ["menubar"],
+          states: [
+            {
+              attribute: "data-checked",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-disabled",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-ending-style",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-popup-kind",
+              source: "control-ui",
+              valueKind: "enum",
+              values: ["menubar"],
+            },
+            {
+              attribute: "data-starting-style",
+              source: "external",
+              valueKind: "presence",
+              values: [],
+            },
+            {
+              attribute: "data-unchecked",
+              source: "external",
+              valueKind: "presence",
+              values: [],
             },
           ],
         },
@@ -10180,6 +10319,11 @@ export const generatedSkinContract: SkinContract = {
           states: [],
         },
         item: {
+          family: "pagination",
+          registryItems: ["pagination"],
+          states: [],
+        },
+        label: {
           family: "pagination",
           registryItems: ["pagination"],
           states: [],
@@ -12166,10 +12310,6 @@ export const generatedSkinContract: SkinContract = {
           registryItems: ["sidebar"],
           states: [],
         },
-        content: {
-          registryItems: ["sidebar"],
-          states: [],
-        },
         "content-stack": {
           family: "sidebar",
           registryItems: ["sidebar"],
@@ -12973,6 +13113,12 @@ export const generatedSkinContract: SkinContract = {
               source: "control-ui",
               valueKind: "presence",
               values: [],
+            },
+            {
+              attribute: "data-size",
+              source: "control-ui",
+              valueKind: "enum",
+              values: ["lg", "md", "sm", "xs"],
             },
           ],
         },
@@ -13902,7 +14048,14 @@ export const generatedSkinContract: SkinContract = {
         pill: {
           family: "thinking-level",
           registryItems: ["thinking-level"],
-          states: [],
+          states: [
+            {
+              attribute: "data-direction",
+              source: "control-ui",
+              valueKind: "enum",
+              values: ["backward", "forward"],
+            },
+          ],
         },
         stop: {
           family: "thinking-level",
@@ -14212,6 +14365,12 @@ export const generatedSkinContract: SkinContract = {
           registryItems: ["toast"],
           states: [
             {
+              attribute: "data-align",
+              source: "control-ui",
+              valueKind: "open",
+              values: [],
+            },
+            {
               attribute: "data-expanded",
               source: "external",
               valueKind: "presence",
@@ -14222,6 +14381,12 @@ export const generatedSkinContract: SkinContract = {
               source: "control-ui",
               valueKind: "enum",
               values: ["toast"],
+            },
+            {
+              attribute: "data-side",
+              source: "control-ui",
+              valueKind: "open",
+              values: [],
             },
           ],
         },
@@ -14279,6 +14444,7 @@ export const generatedSkinContract: SkinContract = {
           ],
         },
         check: {
+          family: "button",
           registryItems: ["toggle"],
           states: [],
         },
@@ -15411,7 +15577,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-alert-title-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -15615,7 +15781,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-audio-visualizer-baseline-stroke",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--border) l c h / 0.55)",
+        defaultValue: "oklch(from var(--border) l c h / calc(alpha * 0.55))",
       },
       {
         name: "--cui-audio-visualizer-animation-duration",
@@ -15638,10 +15804,16 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "9999px",
       },
       {
+        name: "--cui-avatar-group-overlap-scale",
+        syntax: "<number>",
+        initialValue: "1",
+        defaultValue: "1",
+      },
+      {
         name: "--cui-avatar-group-gap",
         syntax: "<length-percentage>",
         initialValue: "0px",
-        defaultValue: "calc(var(--cui-avatar-group-ring-size) - var(--cui-avatar-size) * 0.2)",
+        defaultValue: "calc(var(--cui-avatar-group-ring-size) - var(--cui-avatar-size) * 0.2 * var(--cui-avatar-group-overlap-scale))",
       },
       {
         name: "--cui-avatar-group-ring-size",
@@ -15754,6 +15926,12 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "var(--_badge-color-background)",
       },
       {
+        name: "--cui-badge-hover-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--_badge-color-background-hover)",
+      },
+      {
         name: "--cui-badge-foreground",
         syntax: "<color>",
         initialValue: "transparent",
@@ -15785,7 +15963,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-badge-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -15957,7 +16135,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-button-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -16041,6 +16219,18 @@ export const generatedSkinContract: SkinContract = {
         initialValue: "transparent",
         defaultValue: "var(--border)",
       },
+      {
+        name: "--cui-button-group-text-border-color",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--control-rim)",
+      },
+      {
+        name: "--cui-button-group-text-shadow",
+        syntax: "*",
+        initialValue: "",
+        defaultValue: "var(--shadow-sm)",
+      },
     ],
     calendar: [
       {
@@ -16123,7 +16313,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-calendar-caption-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -16163,7 +16353,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-card-section-border-color",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--border) l c h / 0.7)",
+        defaultValue: "oklch(from var(--border) l c h / calc(alpha * 0.7))",
       },
       {
         name: "--cui-card-hover-background",
@@ -16527,6 +16717,18 @@ export const generatedSkinContract: SkinContract = {
         initialValue: "transparent",
         defaultValue: "var(--image-outline)",
       },
+      {
+        name: "--cui-chat-composer-attachment-preview-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--muted)",
+      },
+      {
+        name: "--cui-chat-composer-attachment-preview-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--muted-foreground)",
+      },
     ],
     "chat-layout": [
       {
@@ -16688,6 +16890,12 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "calc(var(--duration-slow) * 3)",
       },
       {
+        name: "--cui-chat-message-actions-radius",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "calc(var(--radius-control) + min(var(--radius-control), var(--spacing) * 0.5))",
+      },
+      {
         name: "--cui-chat-message-row-hover-background",
         syntax: "<color>",
         initialValue: "transparent",
@@ -16778,13 +16986,13 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<length-percentage>",
         initialValue: "0px",
         defaultValue:
-          "max(\n      var(--radius-panel),\n      calc(var(--radius-composer) + var(--composer-padding) + var(--cui-chat-workspace-border-width))\n    )",
+          "max(\n      var(--radius-panel),\n      calc(\n        var(--radius-composer) +\n        clamp(0px, var(--radius-composer) * 1000, var(--composer-padding) + var(--cui-chat-workspace-border-width))\n      )\n    )",
       },
       {
         name: "--cui-chat-workspace-shadow",
         syntax: "*",
         initialValue: "",
-        defaultValue: "var(--shadow-pop)",
+        defaultValue: "var(--shadow-md)",
       },
       {
         name: "--cui-chat-workspace-handle-background",
@@ -16841,6 +17049,12 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<color>",
         initialValue: "transparent",
         defaultValue: "var(--primary)",
+      },
+      {
+        name: "--cui-choice-checked-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--primary-foreground)",
       },
       {
         name: "--cui-choice-shadow",
@@ -16968,6 +17182,18 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "var(--diff-del-line)",
       },
       {
+        name: "--cui-code-diff-add-gutter-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--diff-add-gutter)",
+      },
+      {
+        name: "--cui-code-diff-del-gutter-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--diff-del-gutter)",
+      },
+      {
         name: "--cui-code-diff-expand-button-radius",
         syntax: "<length-percentage>",
         initialValue: "0px",
@@ -17089,7 +17315,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-color-picker-area-radius",
         syntax: "<length-percentage>+",
         initialValue: "0px",
-        defaultValue: "var(--radius-field)",
+        defaultValue: "min(var(--radius-field), var(--radius-panel))",
       },
       {
         name: "--cui-color-picker-trigger-radius",
@@ -17115,6 +17341,24 @@ export const generatedSkinContract: SkinContract = {
         initialValue: "transparent",
         defaultValue: "transparent",
       },
+      {
+        name: "--cui-color-picker-ring-color",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--foreground) l c h / 0.1)",
+      },
+      {
+        name: "--cui-color-picker-slider-thumb-border-color",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(1 0 0)",
+      },
+      {
+        name: "--cui-color-picker-swatch-selected-ring-color",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
+      },
     ],
     context: [
       {
@@ -17133,13 +17377,13 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-context-segment-system-fill",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--foreground) l c h / 0.75)",
+        defaultValue: "var(--chart-blue)",
       },
       {
         name: "--cui-context-segment-cache-fill",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--muted-foreground) l c h / 0.55)",
+        defaultValue: "var(--chart-yellow)",
       },
       {
         name: "--cui-context-track-fill",
@@ -17151,25 +17395,25 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-context-segment-tool-fill",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "var(--primary)",
+        defaultValue: "var(--chart-purple)",
       },
       {
         name: "--cui-context-segment-message-fill",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--primary) l c h / 0.65)",
+        defaultValue: "var(--chart-green)",
       },
       {
         name: "--cui-context-segment-source-fill",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--accent-foreground) l c h / 0.65)",
+        defaultValue: "var(--chart-orange)",
       },
       {
         name: "--cui-context-segment-reasoning-fill",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--foreground) l c h / 0.5)",
+        defaultValue: "var(--chart-pink)",
       },
       {
         name: "--cui-context-overage-fill",
@@ -17182,6 +17426,24 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<color>",
         initialValue: "transparent",
         defaultValue: "var(--destructive-text)",
+      },
+      {
+        name: "--cui-context-segment-other-fill",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--border)",
+      },
+      {
+        name: "--cui-context-trigger-track-stroke",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--border) l c h / calc(alpha * 0.7))",
+      },
+      {
+        name: "--cui-context-trigger-value-stroke",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--primary)",
       },
     ],
     "dockable-panel": [
@@ -17208,7 +17470,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-dockable-panel-border-color",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--border) l c h / 0.8)",
+        defaultValue: "oklch(from var(--border) l c h / calc(alpha * 0.8))",
       },
       {
         name: "--cui-dockable-panel-border-width",
@@ -17253,6 +17515,12 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<length-percentage>",
         initialValue: "0px",
         defaultValue: "var(--radius-panel)",
+      },
+      {
+        name: "--cui-dropzone-surface-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--card)",
       },
       {
         name: "--cui-dropzone-surface-foreground",
@@ -17494,6 +17762,42 @@ export const generatedSkinContract: SkinContract = {
         initialValue: "0px",
         defaultValue: "var(--text-label)",
       },
+      {
+        name: "--cui-emoji-picker-search-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--control-fill)",
+      },
+      {
+        name: "--cui-emoji-picker-search-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
+      },
+      {
+        name: "--cui-emoji-picker-search-border-color",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--control-rim)",
+      },
+      {
+        name: "--cui-emoji-picker-search-radius",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "var(--nest-radius, var(--radius-control))",
+      },
+      {
+        name: "--cui-emoji-picker-skin-tone-radius",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "var(--nest-radius, var(--radius-control))",
+      },
+      {
+        name: "--cui-emoji-picker-search-shadow",
+        syntax: "*",
+        initialValue: "",
+        defaultValue: "var(--shadow-inset)",
+      },
     ],
     empty: [
       {
@@ -17612,7 +17916,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-empty-title-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -17692,7 +17996,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-field-legend-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-semibold)",
       },
@@ -17794,7 +18098,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-field-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-normal)",
       },
@@ -17866,7 +18170,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-field-label-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -18157,13 +18461,13 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-gradient-editor-preview-radius",
         syntax: "<length-percentage>",
         initialValue: "0px",
-        defaultValue: "var(--radius-field)",
+        defaultValue: "min(var(--radius-field), var(--radius-panel))",
       },
       {
         name: "--cui-gradient-editor-preview-ring-color",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--border) l c h / 0.6)",
+        defaultValue: "oklch(from var(--border) l c h / calc(alpha * 0.6))",
       },
       {
         name: "--cui-gradient-editor-track-radius",
@@ -18361,6 +18665,12 @@ export const generatedSkinContract: SkinContract = {
         initialValue: "transparent",
         defaultValue: "var(--image-outline)",
       },
+      {
+        name: "--cui-inline-attachment-document-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
+      },
     ],
     "inline-citation": [
       {
@@ -18428,6 +18738,12 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<color>",
         initialValue: "transparent",
         defaultValue: "var(--muted)",
+      },
+      {
+        name: "--cui-inline-citation-favicon-gap",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "calc(var(--spacing) * -1)",
       },
       {
         name: "--cui-inline-citation-favicon-radius",
@@ -18535,7 +18851,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-item-description-line-height",
-        syntax: "<number>",
+        syntax: "<number> | <length-percentage> | normal",
         initialValue: "1.5",
         defaultValue: "var(--leading-relaxed)",
       },
@@ -18563,25 +18879,25 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-kbd-background",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--card) l c h / 0.6)",
+        defaultValue: "var(--_kbd-background)",
       },
       {
         name: "--cui-kbd-foreground",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "var(--muted-foreground)",
+        defaultValue: "var(--_kbd-foreground)",
       },
       {
         name: "--cui-kbd-border-color",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "var(--control-rim)",
+        defaultValue: "var(--_kbd-border-color)",
       },
       {
         name: "--cui-kbd-shadow",
         syntax: "*",
         initialValue: "",
-        defaultValue: "var(--shadow-sm)",
+        defaultValue: "var(--_kbd-shadow)",
       },
       {
         name: "--cui-kbd-padding-inline",
@@ -18597,7 +18913,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-kbd-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -18679,7 +18995,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-markdown-line-height",
-        syntax: "<number>",
+        syntax: "<number> | <length-percentage> | normal",
         initialValue: "1.5",
         defaultValue: "var(--leading-relaxed)",
       },
@@ -18874,7 +19190,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-morphing-panel-border-color",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "oklch(from var(--border) l c h / 0.8)",
+        defaultValue: "oklch(from var(--border) l c h / calc(alpha * 0.8))",
       },
       {
         name: "--cui-morphing-panel-shadow",
@@ -19025,6 +19341,12 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "var(--foreground)",
       },
       {
+        name: "--cui-pagination-link-active-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--cui-pagination-link-foreground)",
+      },
+      {
         name: "--cui-pagination-link-shadow",
         syntax: "*",
         initialValue: "",
@@ -19114,19 +19436,19 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-popup-title-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-semibold)",
       },
       {
         name: "--cui-popup-title-line-height",
-        syntax: "<number>",
+        syntax: "<number> | <length-percentage> | normal",
         initialValue: "1.5",
         defaultValue: "var(--text-heading-3--line-height)",
       },
       {
         name: "--cui-popup-title-letter-spacing",
-        syntax: "<length>",
+        syntax: "<length> | normal",
         initialValue: "0px",
         defaultValue: "-0.025em",
       },
@@ -19147,6 +19469,18 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<length-percentage>",
         initialValue: "0px",
         defaultValue: "calc(var(--spacing) * 3)",
+      },
+      {
+        name: "--cui-popup-handle-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--muted-foreground) l c h / 0.3)",
+      },
+      {
+        name: "--cui-popup-handle-radius",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "9999px",
       },
       {
         name: "--cui-popup-item-inset",
@@ -19174,13 +19508,13 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-popup-label-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
       {
         name: "--cui-popup-label-letter-spacing",
-        syntax: "<length>",
+        syntax: "<length> | normal",
         initialValue: "0px",
         defaultValue: "0.08em",
       },
@@ -19204,7 +19538,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-popup-shortcut-letter-spacing",
-        syntax: "<length>",
+        syntax: "<length> | normal",
         initialValue: "0px",
         defaultValue: "0.02em",
       },
@@ -19246,7 +19580,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-popup-command-heading-letter-spacing",
-        syntax: "<length>",
+        syntax: "<length> | normal",
         initialValue: "0px",
         defaultValue: "calc(var(--cui-popup-command-heading-font-size) * 0.08)",
       },
@@ -19603,6 +19937,24 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "var(--shadow-sm)",
       },
       {
+        name: "--cui-range-label-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
+      },
+      {
+        name: "--cui-range-value-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--muted-foreground)",
+      },
+      {
+        name: "--cui-range-value-dragging-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
+      },
+      {
         name: "--cui-range-track-dragging-background",
         syntax: "<color>",
         initialValue: "transparent",
@@ -19631,6 +19983,18 @@ export const generatedSkinContract: SkinContract = {
         syntax: "*",
         initialValue: "",
         defaultValue: "var(--shadow-md)",
+      },
+      {
+        name: "--cui-range-tick-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--foreground) l c h / 0.15)",
+      },
+      {
+        name: "--cui-range-tick-dragging-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--foreground) l c h / 0.25)",
       },
     ],
     resizable: [
@@ -20291,13 +20655,13 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-sidebar-menu-button-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-normal)",
       },
       {
         name: "--cui-sidebar-menu-button-active-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -20309,13 +20673,13 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-sidebar-group-label-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
       {
         name: "--cui-sidebar-group-label-letter-spacing",
-        syntax: "<length>",
+        syntax: "<length> | normal",
         initialValue: "0px",
         defaultValue: "0em",
       },
@@ -20343,7 +20707,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-skeleton-background",
         syntax: "<color>",
         initialValue: "transparent",
-        defaultValue: "var(--muted)",
+        defaultValue: "oklch(from var(--foreground) l c h / 0.1)",
       },
       {
         name: "--cui-skeleton-background-image",
@@ -20416,6 +20780,12 @@ export const generatedSkinContract: SkinContract = {
     ],
     spinner: [
       {
+        name: "--cui-spinner-size",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "calc(var(--spacing) * 4)",
+      },
+      {
         name: "--cui-spinner-foreground",
         syntax: "<color>",
         initialValue: "transparent",
@@ -20485,7 +20855,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-stepper-title-current-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-semibold)",
       },
@@ -20736,6 +21106,18 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "oklch(from var(--foreground) l c h / 0.03)",
       },
       {
+        name: "--cui-table-header-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "transparent",
+      },
+      {
+        name: "--cui-table-header-shadow",
+        syntax: "*",
+        initialValue: "",
+        defaultValue: "none",
+      },
+      {
         name: "--cui-table-header-sticky-background",
         syntax: "<color>",
         initialValue: "transparent",
@@ -20805,7 +21187,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-table-of-contents-label-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -20841,19 +21223,19 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-table-of-contents-item-line-height",
-        syntax: "<number>",
+        syntax: "<number> | <length-percentage> | normal",
         initialValue: "1.5",
         defaultValue: "var(--leading-normal)",
       },
       {
         name: "--cui-table-of-contents-item-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-normal)",
       },
       {
         name: "--cui-table-of-contents-item-root-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -21011,6 +21393,12 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "var(--muted-foreground)",
       },
       {
+        name: "--cui-tabs-xs-font-size",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "var(--text-caption)",
+      },
+      {
         name: "--cui-tabs-font-size",
         syntax: "<length-percentage>",
         initialValue: "0px",
@@ -21018,9 +21406,27 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-tabs-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
+      },
+      {
+        name: "--cui-tabs-browser-list-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "transparent",
+      },
+      {
+        name: "--cui-tabs-browser-list-shadow",
+        syntax: "*",
+        initialValue: "",
+        defaultValue: "inset 0 calc(-1 * var(--cui-tabs-border-width)) 0 var(--cui-tabs-border-color)",
+      },
+      {
+        name: "--cui-tabs-browser-active-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
       },
       {
         name: "--cui-tabs-active-foreground",
@@ -21058,7 +21464,7 @@ export const generatedSkinContract: SkinContract = {
         name: "--cui-task-list-radius",
         syntax: "<length-percentage>",
         initialValue: "0px",
-        defaultValue: "var(--radius-field)",
+        defaultValue: "min(var(--radius-field), var(--radius-panel))",
       },
       {
         name: "--cui-task-list-ring-color",
@@ -21196,7 +21602,38 @@ export const generatedSkinContract: SkinContract = {
         defaultValue: "var(--shadow-sm)",
       },
     ],
-    "thinking-level": [],
+    "thinking-level": [
+      {
+        name: "--cui-thinking-level-radius",
+        syntax: "<length-percentage>",
+        initialValue: "0px",
+        defaultValue: "var(--nest-radius, 9999px)",
+      },
+      {
+        name: "--cui-thinking-level-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--muted-foreground)",
+      },
+      {
+        name: "--cui-thinking-level-track-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--muted)",
+      },
+      {
+        name: "--cui-thinking-level-pill-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--card)",
+      },
+      {
+        name: "--cui-thinking-level-pill-foreground",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
+      },
+    ],
     "thread-rail": [
       {
         name: "--cui-thread-rail-item-radius",
@@ -21215,6 +21652,24 @@ export const generatedSkinContract: SkinContract = {
         syntax: "<length-percentage>",
         initialValue: "0px",
         defaultValue: "9999px",
+      },
+      {
+        name: "--cui-thread-rail-line-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--foreground) l c h / 0.2)",
+      },
+      {
+        name: "--cui-thread-rail-line-in-view-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "oklch(from var(--foreground) l c h / 0.6)",
+      },
+      {
+        name: "--cui-thread-rail-line-hover-background",
+        syntax: "<color>",
+        initialValue: "transparent",
+        defaultValue: "var(--foreground)",
       },
       {
         name: "--cui-thread-rail-popover-radius",
@@ -21310,7 +21765,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-timeline-title-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-medium)",
       },
@@ -21711,7 +22166,7 @@ export const generatedSkinContract: SkinContract = {
       },
       {
         name: "--cui-tree-item-trigger-selected-font-weight",
-        syntax: "<number>",
+        syntax: "<number> | normal | bold | bolder | lighter",
         initialValue: "400",
         defaultValue: "var(--font-weight-normal)",
       },

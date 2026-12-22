@@ -25,6 +25,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `code`
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `scroll-area`
 - `tooltip`
 
@@ -101,7 +103,7 @@ export function PrimitiveCodeDiffExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `code-diff`
   - `accessible-source`
@@ -150,6 +152,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-code-diff-foreground`: `var(--code-foreground)`
 - `--cui-code-diff-add-background`: `var(--diff-add-line)`
 - `--cui-code-diff-del-background`: `var(--diff-del-line)`
+- `--cui-code-diff-add-gutter-background`: `var(--diff-add-gutter)`
+- `--cui-code-diff-del-gutter-background`: `var(--diff-del-gutter)`
 - `--cui-code-diff-expand-button-radius`: `var(--radius-control)`
 - `--cui-code-diff-expand-button-background`: `transparent`
 - `--cui-code-diff-expand-button-foreground`: `var(--muted-foreground)`

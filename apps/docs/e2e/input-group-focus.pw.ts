@@ -23,8 +23,7 @@ for (const skin of ["refined", "rig"]) {
     await expect(searchButton).toBeFocused();
     expect(await searchButton.evaluate((element) => element.matches(":focus-visible"))).toBe(false);
     await expect(searchButton).toHaveCSS("outline-style", "none");
-    await page.keyboard.press("Shift+Tab");
-    await expect(search).toBeFocused();
+    await search.focus();
     await page.keyboard.press("Tab");
     await expect(searchButton).toBeFocused();
     expect(await searchButton.evaluate((element) => Number.parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThan(0);
@@ -80,3 +79,14 @@ for (const skin of ["refined", "rig"]) {
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
   });
 }
+
+test("an item keeps the border it draws while a text field inside it has focus", async ({ page }) => {
+  await page.goto("/components/item");
+  const item = page.locator('[data-control-family="item"][data-variant="outline"]').first();
+  await waitForReactHydration(item);
+  await expect(item).toHaveCSS("outline-style", "solid");
+  await item.evaluate((element) => element.append(document.createElement("input")));
+  await item.locator("input").focus();
+  await expect(item.locator("input")).toBeFocused();
+  await expect(item).toHaveCSS("outline-style", "solid");
+});

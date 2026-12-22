@@ -1,7 +1,7 @@
 "use client";
 
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import { createContext, useContext, useEffect, useId, useState } from "react";
+import type { ComponentProps, CSSProperties, ReactNode, RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 
 import type { InlineAttachmentKnobStyle } from "@/components/control-ui/knob-contracts/inline-attachment-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
@@ -91,7 +91,7 @@ export function InlineAttachment({
         data-slot="root"
         data-surface="panel"
         data-state={state}
-        className={cn("group relative w-full max-w-72 overflow-hidden", className)}
+        className={cn("cui-inline-attachment group relative w-full max-w-72 overflow-hidden", className)}
         style={attachmentStyle}
         {...props}
       >
@@ -113,28 +113,67 @@ function GeneratingPlaceholder() {
       data-control-ui="inline-attachment"
       data-control-family="inline-attachment"
       data-slot="placeholder"
-      className="block size-full halftone"
+      className="cui-inline-attachment block size-full halftone"
     />
   );
 }
 
 function DocumentPlaceholder() {
   return (
-    <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document" className="block size-full">
-      <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document-sheet" className="block h-full">
-        <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document-heading" className="block" />
+    <span
+      data-control-ui="inline-attachment"
+      data-control-family="inline-attachment"
+      data-slot="document"
+      className="cui-inline-attachment block size-full"
+    >
+      <span
+        data-control-ui="inline-attachment"
+        data-control-family="inline-attachment"
+        data-slot="document-sheet"
+        className="cui-inline-attachment block h-full"
+      >
+        <span
+          data-control-ui="inline-attachment"
+          data-control-family="inline-attachment"
+          data-slot="document-heading"
+          className="cui-inline-attachment block"
+        />
         <span className="grid">
-          <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document-line" data-width="long" />
-          <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document-line" data-width="medium" />
           <span
             data-control-ui="inline-attachment"
             data-control-family="inline-attachment"
+            className="cui-inline-attachment"
+            data-slot="document-line"
+            data-width="long"
+          />
+          <span
+            data-control-ui="inline-attachment"
+            data-control-family="inline-attachment"
+            className="cui-inline-attachment"
+            data-slot="document-line"
+            data-width="medium"
+          />
+          <span
+            data-control-ui="inline-attachment"
+            data-control-family="inline-attachment"
+            className="cui-inline-attachment"
             data-slot="document-line"
             data-width="longest"
           />
-          <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document-line" data-width="short" />
+          <span
+            data-control-ui="inline-attachment"
+            data-control-family="inline-attachment"
+            className="cui-inline-attachment"
+            data-slot="document-line"
+            data-width="short"
+          />
         </span>
-        <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="document-stamp" className="block" />
+        <span
+          data-control-ui="inline-attachment"
+          data-control-family="inline-attachment"
+          data-slot="document-stamp"
+          className="cui-inline-attachment block"
+        />
       </span>
     </span>
   );
@@ -145,14 +184,16 @@ type MediaContentOptions = {
   src?: string;
   alt: string;
   children?: ReactNode;
+  imageRef: RefObject<HTMLImageElement | null>;
   onError: () => void;
 };
 
-function mediaContent({ state, src, alt, children, onError }: MediaContentOptions) {
+function mediaContent({ state, src, alt, children, imageRef, onError }: MediaContentOptions) {
   if (state === "pending") return <GeneratingPlaceholder />;
   if (src) {
     return (
       <img
+        ref={imageRef}
         src={src}
         alt={alt}
         loading="lazy"
@@ -161,7 +202,7 @@ function mediaContent({ state, src, alt, children, onError }: MediaContentOption
         data-control-ui="inline-attachment"
         data-control-family="inline-attachment"
         data-slot="media-image"
-        className="size-full object-cover"
+        className="cui-inline-attachment size-full object-cover"
       />
     );
   }
@@ -172,13 +213,27 @@ export function InlineAttachmentMedia({ src, alt, className, children, ...props 
   const { name, state } = useInlineAttachmentContext();
   // A broken image would leave an empty box with the browser's broken-image glyph; a new src gets a fresh attempt.
   const [failedSrc, setFailedSrc] = useState<string>();
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  // A server-rendered image can fail before hydration, when nothing listens for its error event yet.
+  useEffect(() => {
+    const image = imageRef.current;
+    if (!image?.complete) return;
+    let current = true;
+    image.decode().catch(() => {
+      if (current) setFailedSrc(src);
+    });
+    return () => {
+      current = false;
+    };
+  }, [src]);
 
   return (
     <span
       data-control-ui="inline-attachment"
       data-control-family="inline-attachment"
       data-slot="image"
-      className={cn("block size-full", className)}
+      className={cn("cui-inline-attachment block size-full", className)}
       {...props}
     >
       {mediaContent({
@@ -186,6 +241,7 @@ export function InlineAttachmentMedia({ src, alt, className, children, ...props 
         src: src === failedSrc ? undefined : src,
         alt: alt ?? name,
         children,
+        imageRef,
         onError: () => setFailedSrc(src),
       })}
     </span>
@@ -200,7 +256,7 @@ export function InlineAttachmentContent({ className, ...props }: InlineAttachmen
       data-control-ui="inline-attachment"
       data-control-family="inline-attachment"
       data-slot="content"
-      className={cn("absolute", className)}
+      className={cn("cui-inline-attachment absolute", className)}
       {...props}
     />
   );
@@ -218,7 +274,7 @@ export function InlineAttachmentTitle({ children, className, ...props }: InlineA
       data-control-family="inline-attachment"
       data-slot="title"
       title={typeof label === "string" ? label : undefined}
-      className={cn("block truncate", className)}
+      className={cn("cui-inline-attachment block truncate", className)}
       {...props}
     >
       {label}
@@ -239,7 +295,7 @@ export function InlineAttachmentDescription({ className, children, ...props }: I
       data-control-family="inline-attachment"
       data-slot="description"
       title={typeof children === "string" ? children : undefined}
-      className={cn("block truncate", className)}
+      className={cn("cui-inline-attachment block truncate", className)}
       {...props}
     >
       {children}
@@ -255,7 +311,7 @@ export function InlineAttachmentActions({ className, ...props }: InlineAttachmen
       data-control-ui="inline-attachment"
       data-control-family="inline-attachment"
       data-slot="actions"
-      className={cn("flex items-center", className)}
+      className={cn("cui-inline-attachment flex items-center", className)}
       {...props}
     />
   );
@@ -265,6 +321,12 @@ export type InlineAttachmentActionProps = InlineAttachmentStyleProps<ComponentPr
 
 export function InlineAttachmentAction({ className, ...props }: InlineAttachmentActionProps) {
   return (
-    <span data-control-ui="inline-attachment" data-control-family="inline-attachment" data-slot="action" className={className} {...props} />
+    <span
+      data-control-ui="inline-attachment"
+      data-control-family="inline-attachment"
+      data-slot="action"
+      className={cn("cui-inline-attachment", className)}
+      {...props}
+    />
   );
 }

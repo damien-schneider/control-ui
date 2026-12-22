@@ -60,4 +60,9 @@ test("selectable rows paint hover, selection, dragging and drop-target states", 
 
   await background.dragTo(title);
   await expect(layers.getByRole("option")).toHaveText(["Background", "Title card", "Camera"]);
+
+  await title.focus();
+  await page.keyboard.press("Alt+ArrowDown");
+  await expect(layers.getByRole("option")).toHaveText(["Background", "Camera", "Title card"]);
+  await expect(title).toBeFocused();
 });

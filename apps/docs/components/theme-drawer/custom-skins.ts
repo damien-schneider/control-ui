@@ -2,21 +2,14 @@
 
 import { createCollection, localStorageCollectionOptions } from "@tanstack/react-db";
 
+import { CUSTOM_SKINS_STORAGE_KEY, type CustomSkin } from "./custom-skin";
 import { DEFAULT_THEME } from "./presets";
 import type { Generation } from "./theme-generation";
 import type { ThemeState } from "./types";
 
-export type CustomSkin = {
-  id: string;
-  name: string;
-  theme: ThemeState;
-  generations: Generation[];
-  createdAt: number;
-};
-
 export const customSkinCollection = createCollection(
   localStorageCollectionOptions<CustomSkin, CustomSkin["id"]>({
-    storageKey: "control-ui:custom-skins:v1",
+    storageKey: CUSTOM_SKINS_STORAGE_KEY,
     getKey: (skin) => skin.id,
     // the theme runtime writes through on every edit, including on pages that never render the list
     startSync: true,

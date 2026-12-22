@@ -2,7 +2,7 @@
 
 import { ChevronDown, PanelLeft, PanelRight, PictureInPicture2 } from "lucide-react";
 import type { ComponentProps, CSSProperties, MouseEvent, RefObject } from "react";
-import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { foldPanel } from "@/components/control-ui/chat-workspace-fold";
 import {
@@ -17,6 +17,7 @@ import {
 } from "@/components/control-ui/chat-workspace-state";
 import { startMorphViewTransition } from "@/components/control-ui/extensions/view-transition";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button, type ButtonProps } from "@/components/control-ui/ui/button";
 
@@ -67,50 +68,57 @@ function useFits(rootRef: RefObject<HTMLDivElement | null>, required: number) {
   return fits;
 }
 
-function useInsets(rootRef: RefObject<HTMLDivElement | null>, panel: HTMLElement | null, docked: boolean) {
-  const insetsRef = useRef(new Set<HTMLDivElement>());
-  const updateRef = useRef(() => {});
+function createInsets() {
+  const insets = new Set<HTMLDivElement>();
+  let blockSize = "0px";
+  return {
+    register(inset: HTMLDivElement | null) {
+      if (!inset) return;
+      insets.add(inset);
+      inset.style.blockSize = blockSize;
+      return () => {
+        insets.delete(inset);
+      };
+    },
+    resize(size: number) {
+      blockSize = `${size}px`;
+      for (const inset of insets) inset.style.blockSize = blockSize;
+    },
+  };
+}
 
-  useLayoutEffect(() => {
-    updateRef.current = () => {
-      const root = rootRef.current;
-      let size = 0;
-      if (root && panel && !docked) {
-        const gap = Number.parseFloat(getComputedStyle(panel).marginBlockEnd) || 0;
-        size = Math.max(0, root.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + gap);
-      }
-      for (const inset of insetsRef.current) inset.style.blockSize = `${size}px`;
-    };
-    updateRef.current();
-  }, [rootRef, panel, docked]);
+function useInsets(rootRef: RefObject<HTMLDivElement | null>, panel: HTMLElement | null, docked: boolean) {
+  const [insets] = useState(createInsets);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const observer = new ResizeObserver(() => updateRef.current());
-    observer.observe(root);
-    if (panel) observer.observe(panel);
-    return () => observer.disconnect();
-  }, [rootRef, panel]);
-
-  return useCallback((inset: HTMLDivElement | null) => {
-    if (!inset) return;
-    insetsRef.current.add(inset);
-    updateRef.current();
-    return () => {
-      insetsRef.current.delete(inset);
+    if (!panel || docked) {
+      insets.resize(0);
+      return;
+    }
+    const measure = () => {
+      const gap = Number.parseFloat(getComputedStyle(panel).marginBlockEnd) || 0;
+      insets.resize(Math.max(0, root.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + gap));
     };
-  }, []);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [rootRef, panel, docked, insets]);
+
+  return insets.register;
 }
 
-function useMorph(elements: { panelRef: RefObject<HTMLElement | null>; mainRef: RefObject<HTMLDivElement | null> }) {
+function useMorph(panel: HTMLElement | null, mainRef: RefObject<HTMLDivElement | null>) {
   const token = useId().replace(/[^a-zA-Z0-9]/g, "");
   const activeRef = useRef<ViewTransition | undefined>(undefined);
 
   function name(named: boolean) {
     const parts = [
-      [elements.panelRef.current, `${MORPH_NAME}-panel-${token}`],
-      [elements.mainRef.current, `${MORPH_NAME}-main-${token}`],
+      [panel, `${MORPH_NAME}-panel-${token}`],
+      [mainRef.current, `${MORPH_NAME}-main-${token}`],
     ] as const;
     for (const [element, value] of parts) {
       if (!element) continue;
@@ -153,6 +161,7 @@ export function ChatWorkspace({
   minMainWidth = DEFAULT_MIN_MAIN_WIDTH,
   className,
   children,
+  ref,
   ...props
 }: ChatWorkspaceProps) {
   const [docked, setDockedState] = useControllableState(dockedProp, defaultDocked, onDockedChange);
@@ -160,19 +169,14 @@ export function ChatWorkspace({
   const [requestedWidth, setRequestedWidth] = useControllableState(panelWidthProp, defaultPanelWidth, onPanelWidthChange);
   const rootRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
-  const registerPanel = useCallback((element: HTMLElement | null) => {
-    panelRef.current = element;
-    setPanel(element);
-  }, []);
   const panelId = useId();
   const collapsibleId = useId();
 
   const canDock = useFits(rootRef, minMainWidth + minPanelWidth);
   const presentation = docked && canDock ? "docked" : "floating";
   const registerInset = useInsets(rootRef, panel, presentation === "docked");
-  const morph = useMorph({ panelRef, mainRef });
+  const morph = useMorph(panel, mainRef);
   const expanded = presentation === "docked" || requestedExpanded;
 
   function clampPanelWidth(width: number) {
@@ -196,24 +200,24 @@ export function ChatWorkspace({
       if (next === docked) return;
       morph(() => setDockedState(next));
     },
-    setExpanded: (next) => foldPanel(rootRef.current, panelRef.current, () => flushSync(() => setExpanded(next))),
+    setExpanded: (next) => foldPanel(rootRef.current, panel, () => flushSync(() => setExpanded(next))),
     setPanelWidth: (width) => setRequestedWidth(clamp(width, minPanelWidth, maxPanelWidth)),
     clampPanelWidth,
   };
 
   return (
     <ChatWorkspaceContext.Provider value={workspace}>
-      <ChatWorkspaceElementsContext.Provider value={{ rootRef, mainRef, panelRef, registerPanel, registerInset }}>
+      <ChatWorkspaceElementsContext.Provider value={{ mainRef, panel, registerPanel: setPanel, registerInset }}>
         <div
           {...props}
-          ref={rootRef}
+          ref={useMergedRefs(rootRef, ref)}
           data-control-ui="chat-workspace"
           data-control-family="chat-workspace"
           data-slot="root"
           data-side={side}
           data-docked={presentation === "docked" ? "" : undefined}
           data-expanded={expanded ? "" : undefined}
-          className={cn("relative grid min-h-0 min-w-0", className)}
+          className={cn("cui-chat-workspace relative grid min-h-0 min-w-0", className)}
         >
           {children}
         </div>
@@ -224,23 +228,23 @@ export function ChatWorkspace({
 
 export type ChatWorkspaceMainProps = ComponentProps<"div">;
 
-export function ChatWorkspaceMain({ className, ...props }: ChatWorkspaceMainProps) {
+export function ChatWorkspaceMain({ className, ref, ...props }: ChatWorkspaceMainProps) {
   const { mainRef } = useChatWorkspaceElements();
   return (
     <div
       {...props}
-      ref={mainRef}
+      ref={useMergedRefs(mainRef, ref)}
       data-control-ui="chat-workspace"
       data-control-family="chat-workspace"
       data-slot="main"
-      className={cn("min-h-0 min-w-0", className)}
+      className={cn("cui-chat-workspace min-h-0 min-w-0", className)}
     />
   );
 }
 
 export type ChatWorkspacePanelProps = Omit<ComponentProps<"aside">, "id">;
 
-export function ChatWorkspacePanel({ className, style, "aria-label": ariaLabel = "Chat", ...props }: ChatWorkspacePanelProps) {
+export function ChatWorkspacePanel({ className, style, "aria-label": ariaLabel = "Chat", ref, ...props }: ChatWorkspacePanelProps) {
   const { panelId, panelWidth, minMainWidth, presentation } = useChatWorkspace();
   const { registerPanel } = useChatWorkspaceElements();
   const sized: CSSProperties | undefined =
@@ -248,13 +252,13 @@ export function ChatWorkspacePanel({ className, style, "aria-label": ariaLabel =
   return (
     <aside
       {...props}
-      ref={registerPanel}
+      ref={useMergedRefs(registerPanel, ref)}
       id={panelId}
       aria-label={ariaLabel}
       data-control-ui="chat-workspace"
       data-control-family="chat-workspace"
       data-slot="panel"
-      className={cn("relative flex min-h-0 min-w-0 flex-col", className)}
+      className={cn("cui-chat-workspace relative flex min-h-0 min-w-0 flex-col", className)}
       style={sized}
     />
   );
@@ -263,17 +267,17 @@ export function ChatWorkspacePanel({ className, style, "aria-label": ariaLabel =
 export type ChatWorkspaceInsetProps = Omit<ComponentProps<"div">, "children">;
 
 /** Spacer for the end of the main content's scroller, so its last lines can scroll clear of the floating panel. */
-export function ChatWorkspaceInset({ className, ...props }: ChatWorkspaceInsetProps) {
+export function ChatWorkspaceInset({ className, ref, ...props }: ChatWorkspaceInsetProps) {
   const { registerInset } = useChatWorkspaceElements();
   return (
     <div
       {...props}
-      ref={registerInset}
+      ref={useMergedRefs(registerInset, ref)}
       aria-hidden="true"
       data-control-ui="chat-workspace"
       data-control-family="chat-workspace"
       data-slot="inset"
-      className={cn("pointer-events-none shrink-0", className)}
+      className={cn("cui-chat-workspace pointer-events-none shrink-0", className)}
     />
   );
 }
@@ -290,7 +294,7 @@ export function ChatWorkspaceCollapsible({ className, ...props }: ChatWorkspaceC
       data-control-ui="chat-workspace"
       data-control-family="chat-workspace"
       data-slot="collapsible"
-      className={cn("grid min-h-0 min-w-0", className)}
+      className={cn("cui-chat-workspace grid min-h-0 min-w-0", className)}
     />
   );
 }
@@ -322,7 +326,9 @@ export function ChatWorkspaceExpandToggle({
       aria-controls={collapsibleId}
       onClick={toggle}
     >
-      {children ?? <ChevronDownGlyph aria-hidden="true" data-control-family="chat-workspace" data-slot="expand-icon" />}
+      {children ?? (
+        <ChevronDownGlyph aria-hidden="true" data-control-family="chat-workspace" className="cui-chat-workspace" data-slot="expand-icon" />
+      )}
     </Button>
   );
 }
@@ -351,7 +357,7 @@ export function ChatWorkspaceDockToggle({
   }
   return (
     <Button variant="ghost" size="sm" iconOnly {...props} type="button" aria-label={docked ? floatLabel : pinLabel} onClick={toggle}>
-      {children ?? (docked ? <PictureInPictureGlyph aria-hidden="true" /> : <PinGlyph aria-hidden="true" />)}
+      {children ?? (docked ? <PictureInPictureGlyph aria-hidden="true" /> : <PinGlyph aria-hidden="true" data-icon-dir="inline" />)}
     </Button>
   );
 }

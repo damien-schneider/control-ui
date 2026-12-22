@@ -1,24 +1,46 @@
 "use client";
 
 import { useRender } from "@base-ui/react/use-render";
-import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, PointerEvent as ReactPointerEvent } from "react";
+import type { ComponentProps, CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { SidebarKnobStyle } from "@/components/control-ui/knob-contracts/sidebar-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { holdOffscreenBranches } from "@/components/control-ui/lib/offscreen-branches";
+import { releaseCapture } from "@/components/control-ui/lib/pointer-capture";
 import { useSidebar, useSidebarElements, useSidebarSurface } from "@/components/control-ui/ui/sidebar-provider";
 
 const DRAG_THRESHOLD_PX = 5;
-const RESIZE_SHIELD_STAMP = { "data-control-ui": "sidebar", "data-control-family": "sidebar", "data-slot": "resize-shield" };
+const RESIZE_SHIELD_STAMP = {
+  "data-control-ui": "sidebar",
+  "data-control-family": "sidebar",
+  "data-slot": "resize-shield",
+  class: "cui-sidebar",
+};
 const KEYBOARD_STEP_PX = 10;
 
+function moveInstantly(movingParts: Iterable<Element>, instant: boolean) {
+  for (const part of movingParts) part.toggleAttribute("data-instant", instant);
+}
+
 export type SidebarResizeRailProps = ComponentProps<"div"> & {
+  /** Words the size a screen reader hears while resizing; a collapsed sidebar reports a width of 0. */
+  getAriaValueText?: (width: number, collapsed: boolean) => string;
   style?: CSSProperties & SidebarKnobStyle;
 };
 
-export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKeyDown, ...props }: SidebarResizeRailProps) {
-  const { open, setOpen, setWidth, toggleSidebar, minWidth, maxWidth, sidebarId } = useSidebar();
+export function SidebarResizeRail({
+  className,
+  ref,
+  onPointerDown,
+  onClick,
+  onKeyDown,
+  onBlur,
+  getAriaValueText = (width, collapsed) => (collapsed ? "collapsed" : `${width} pixels`),
+  ...props
+}: SidebarResizeRailProps) {
+  const { open, setOpen, setWidth, toggleSidebar, minWidth, maxWidth, sidebarId, labels } = useSidebar();
   const { wrapperRef, railRef } = useSidebarElements();
-  const { side, collapsible } = useSidebarSurface();
+  const { side, collapsible, movingPartsRef } = useSidebarSurface();
   const widthMeasureRef = useRef<HTMLSpanElement>(null);
   const cancelGestureRef = useRef<(() => void) | null>(null);
   const draggedRef = useRef(false);
@@ -34,10 +56,16 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => () => cancelGestureRef.current?.(), []);
+  useEffect(() => {
+    const movingParts = movingPartsRef.current;
+    return () => {
+      cancelGestureRef.current?.();
+      moveInstantly(movingParts, false);
+    };
+  }, [movingPartsRef]);
 
   function clampWidth(nextWidth: number) {
-    return Math.min(maxWidth, Math.max(minWidth, nextWidth));
+    return Math.round(Math.min(maxWidth, Math.max(minWidth, nextWidth)));
   }
 
   function anchoredToLeftEdge(element: Element) {
@@ -70,29 +98,25 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
     let draftWidth = initialWidth;
     const initiallyCollapsed = !open && collapsible !== "none";
     let collapsedDuringDrag = initiallyCollapsed;
+    let letBranchesFollow: (() => void) | undefined;
 
     function restoreWidth() {
       sidebarRoot.style.setProperty("--sidebar-width", previousWidth);
     }
 
-    function holdTransitions(held: boolean) {
-      if (held) sidebarRoot.style.setProperty("--_sidebar-transition-duration", "0s");
-      else sidebarRoot.style.removeProperty("--_sidebar-transition-duration");
-    }
-
     function endGesture() {
       controller.abort();
       shield.remove();
-      holdTransitions(false);
+      letBranchesFollow?.();
+      moveInstantly(movingPartsRef.current, false);
       handle.removeAttribute("data-resizing");
-      if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+      releaseCapture(handle, pointerId);
       cancelGestureRef.current = null;
     }
 
     function cancelGesture() {
       endGesture();
       restoreWidth();
-      draggedRef.current = false;
       if (collapsedDuringDrag !== initiallyCollapsed) setOpen(open);
     }
     cancelGestureRef.current = cancelGesture;
@@ -110,8 +134,9 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
       if (draggedRef.current) return true;
       if (Math.abs(pointer.clientX - startX) <= DRAG_THRESHOLD_PX) return false;
       draggedRef.current = true;
+      letBranchesFollow = holdOffscreenBranches(wrapper);
       document.body.append(shield);
-      holdTransitions(true);
+      moveInstantly(movingPartsRef.current, true);
       handle.setAttribute("data-resizing", "true");
       return true;
     }
@@ -177,6 +202,7 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
+    moveInstantly(movingPartsRef.current, true);
     switch (event.key) {
       case "Enter":
       case " ":
@@ -196,8 +222,13 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
     }
   }
 
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    onBlur?.(event);
+    moveInstantly(movingPartsRef.current, false);
+  }
+
   const isCollapsed = !open && collapsible !== "none";
-  const widthDescription = measuredWidth === undefined ? undefined : `${measuredWidth} pixels`;
+  const currentWidth = isCollapsed ? 0 : measuredWidth;
   return useRender({
     defaultTagName: "div",
     ref: [ref ?? null, railRef],
@@ -206,11 +237,11 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
       role: "separator",
       "aria-orientation": "vertical",
       "aria-controls": sidebarId,
-      "aria-label": props["aria-label"] ?? "Resize sidebar",
-      "aria-valuenow": isCollapsed ? 0 : measuredWidth,
+      "aria-label": props["aria-label"] ?? labels.resize,
+      "aria-valuenow": currentWidth,
       "aria-valuemin": collapsible === "none" ? minWidth : 0,
       "aria-valuemax": maxWidth,
-      "aria-valuetext": props["aria-valuetext"] ?? (isCollapsed ? "collapsed" : widthDescription),
+      "aria-valuetext": props["aria-valuetext"] ?? (currentWidth === undefined ? undefined : getAriaValueText(currentWidth, isCollapsed)),
       tabIndex: 0,
       "data-control-ui": "sidebar",
       "data-control-family": "sidebar",
@@ -220,8 +251,9 @@ export function SidebarResizeRail({ className, ref, onPointerDown, onClick, onKe
       onPointerDown: handlePointerDown,
       onClick: handleClick,
       onKeyDown: handleKeyDown,
+      onBlur: handleBlur,
       className: cn(
-        "absolute inset-y-0 z-(--z-sticky) hidden cursor-col-resize touch-pan-y group-data-[side=left]:-end-1 group-data-[side=right]:-start-1 group-data-[side=left]:group-data-[collapsible=offcanvas]:-end-2 group-data-[side=right]:group-data-[collapsible=offcanvas]:-start-2 sidebar:block",
+        "cui-sidebar absolute inset-y-0 z-(--z-sticky) hidden cursor-col-resize touch-pan-y group-data-[side=left]:-end-1 group-data-[side=right]:-start-1 group-data-[side=left]:group-data-[collapsible=offcanvas]:-end-2 group-data-[side=right]:group-data-[collapsible=offcanvas]:-start-2 sidebar:block",
         className,
       ),
       children: (

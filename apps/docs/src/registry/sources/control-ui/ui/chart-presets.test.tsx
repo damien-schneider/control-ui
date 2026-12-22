@@ -166,6 +166,92 @@ describe("cartesian options", () => {
   });
 });
 
+describe("chart text", () => {
+  test("ticks and reference labels use the chart foreground at full strength", () => {
+    const definition = areaChart({
+      data: visits,
+      x: "month",
+      series: [{ key: "desktop" }],
+      references: [{ value: 200, label: "Target", color: "yellow" }],
+    });
+    const html = renderToString(<ChartPlot ariaLabel="Visits" definition={definition} width={320} height={160} />);
+    const labels = html.match(/<text[^>]*>/g) ?? [];
+    expect(labels.length).toBeGreaterThan(visits.length);
+    for (const label of labels) {
+      expect(label).toContain('fill="currentColor"');
+      expect(label).not.toContain("fill-opacity");
+      expect(label).not.toMatch(/ opacity="0/);
+    }
+    expect(html).toContain('stroke="var(--chart-yellow)"');
+  });
+
+  test("a reference label clears its line by more than half its font size", () => {
+    const html = renderToString(
+      <ChartPlot
+        ariaLabel="Visits"
+        definition={areaChart({
+          data: visits,
+          x: "month",
+          series: [{ key: "desktop" }],
+          references: [{ value: 200, label: "Target" }],
+        })}
+        width={320}
+        height={160}
+      />,
+    );
+    const label = html.match(/<text[^>]* y="([\d.]+)"[^>]*font-size="([\d.]+)"[^>]*>Target</);
+    const line = html.match(/<line[^>]*stroke-dasharray="4 4"[^>]* y1="([\d.]+)"/);
+    const descent = Number(label?.[1]) + Number(label?.[2]) / 2;
+    expect(Number(line?.[1]) - descent).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("data the presets do not control", () => {
+  test("a repeated x value keeps both points instead of failing the chart", () => {
+    const readings = [
+      { day: "Mon", value: 3 },
+      { day: "Mon", value: 5 },
+      { day: "Tue", value: 4 },
+    ];
+    const rows = chartSeriesRows(readings, "day", resolveChartSeries<(typeof readings)[number]>([{ key: "value" }]));
+    expect(new Set(rows.map((row) => row.id)).size).toBe(readings.length);
+    const definition = areaChart({ data: readings, x: "day", series: [{ key: "value" }] });
+    expect(() => renderToString(<ChartPlot ariaLabel="Readings" definition={definition} />)).not.toThrow();
+  });
+
+  test("an area below zero stays attached to its line", () => {
+    const balance = [
+      { month: "Jan", total: -3 },
+      { month: "Feb", total: 2 },
+      { month: "Mar", total: 5 },
+    ];
+    const definition = areaChart({ data: balance, x: "month", series: [{ key: "total" }] });
+    const html = renderToString(<ChartPlot ariaLabel="Balance" definition={definition} width={320} height={160} />);
+    const [area = "", line = ""] = [...html.matchAll(/<path[^>]* d="([^"]+)"/g)].map((match) => match[1]);
+    expect(line).not.toBe("");
+    expect(area.startsWith(line)).toBe(true);
+  });
+
+  test("a row whose date did not parse is left out", () => {
+    const readings = [
+      { at: new Date("not a date"), value: 3 },
+      { at: new Date("2026-01-02"), value: 4 },
+    ];
+    const rows = chartSeriesRows(readings, "at", resolveChartSeries<(typeof readings)[number]>([{ key: "value" }]));
+    expect(rows.map((row) => row.value)).toEqual([4]);
+  });
+
+  test("slices accept every label type the option allows", () => {
+    const byYear = [
+      { year: 2025, users: 40 },
+      { year: 2026, users: 60 },
+    ];
+    const byDay = [{ day: new Date("2026-01-02"), users: 40 }];
+    expect(resolveChartSlices({ data: byYear, label: "year", value: "users" }).map((slice) => slice.label)).toEqual(["2025", "2026"]);
+    expect(resolveChartSlices({ data: byDay, label: "day", value: "users" }).map((slice) => slice.label)).toEqual(["Jan 2"]);
+  });
+});
+
 describe("seriesTooltip", () => {
   test("formats each value with its source datum", () => {
     const uptime = [

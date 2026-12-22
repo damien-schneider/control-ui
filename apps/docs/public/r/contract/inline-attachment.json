@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "inline-attachment",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "inline-attachment"
   ],
@@ -95,6 +95,12 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--image-outline)"
+    },
+    {
+      "name": "--cui-inline-attachment-document-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
     }
   ],
   "parts": {

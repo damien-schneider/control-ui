@@ -30,12 +30,12 @@ export function UserAskExample() {
   }
 
   return (
-    <div className="flex h-[440px] flex-col justify-end">
+    <div className="flex min-h-[440px] flex-col justify-end">
       <div className="w-full">
         {asking ? (
           <UserAsk onComplete={completeAsk} onDismiss={() => setAsking(false)}>
             <UserAskHeader>
-              <UserAskTitle />
+              <UserAskTitle render={(titleProps) => <h2 {...titleProps} />} />
               <UserAskPagination />
             </UserAskHeader>
             <UserAskQuestion

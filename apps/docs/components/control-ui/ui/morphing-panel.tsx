@@ -90,7 +90,7 @@ export function MorphingPanelPositioner({ anchor = "center", className, ...props
       data-control-family="morphing-panel"
       data-slot="positioner"
       data-anchor={anchor}
-      className={cn("grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]", className)}
+      className={cn("cui-morphing-panel grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]", className)}
     />
   );
 }
@@ -120,7 +120,7 @@ function MorphingPanelTriggerElement({
       "data-control-family": "morphing-panel",
       "data-slot": "trigger",
       "data-state": open ? "open" : "closed",
-      className: cn(triggerProps.className, className),
+      className: cn("cui-morphing-panel", triggerProps.className, className),
       children,
     },
   });
@@ -193,7 +193,10 @@ export function MorphingPanel({
             data-slot="root"
             data-state={state.open ? "open" : "closed"}
             data-surface="panel"
-            className={cn("relative isolate min-h-0 min-w-0 max-h-full max-w-full overflow-hidden", renderProps.className)}
+            className={cn(
+              "cui-morphing-panel relative isolate min-h-0 min-w-0 max-h-full max-w-full overflow-hidden",
+              renderProps.className,
+            )}
           />
         )}
       />
@@ -239,7 +242,10 @@ function MorphingPanelContentElement({
       "data-control-family": "morphing-panel",
       "data-slot": "content",
       "data-state": open ? "open" : "closed",
-      className: cn("absolute inset-0 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain", renderProps.className),
+      className: cn(
+        "cui-morphing-panel absolute inset-0 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain",
+        renderProps.className,
+      ),
     },
   });
 }
@@ -274,7 +280,7 @@ export function MorphingPanelHeader({ className, ...props }: MorphingPanelPartPr
       data-control-ui="morphing-panel"
       data-control-family="morphing-panel"
       data-slot="header"
-      className={cn("flex shrink-0 items-center", className)}
+      className={cn("cui-morphing-panel flex shrink-0 items-center", className)}
     />
   );
 }
@@ -295,7 +301,7 @@ export function MorphingPanelBody({
       data-control-family="morphing-panel"
       data-slot="body"
       data-padding={padding}
-      className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain", className)}
+      className={cn("cui-morphing-panel min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain", className)}
     />
   );
 }
@@ -307,7 +313,7 @@ export function MorphingPanelFooter({ className, ...props }: MorphingPanelPartPr
       data-control-ui="morphing-panel"
       data-control-family="morphing-panel"
       data-slot="footer"
-      className={cn("flex shrink-0 flex-wrap items-center justify-end gap-2", className)}
+      className={cn("cui-morphing-panel flex shrink-0 flex-wrap items-center justify-end gap-2", className)}
     />
   );
 }

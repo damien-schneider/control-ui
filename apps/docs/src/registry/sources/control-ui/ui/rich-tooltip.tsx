@@ -2,11 +2,12 @@
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
-import type { ComponentProps, CSSProperties, ReactNode, Ref, RefObject } from "react";
+import type { ComponentProps, CSSProperties, ReactNode, RefObject } from "react";
 import { createContext, useContext, useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import type { RichTooltipKnobStyle } from "@/components/control-ui/knob-contracts/rich-tooltip-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { prefersReducedMotion } from "@/components/control-ui/lib/motion";
 import { PopupArrowShape } from "@/components/control-ui/popup-parts";
 import { skinScopeAttributes } from "@/components/control-ui/skin";
@@ -173,6 +174,7 @@ export function RichTooltip({
     if (!dismissOnOutsidePress && details.reason === "outside-press") return;
     if (!dismissOnFocusOut && details.reason === "focus-out") return;
     onOpenChange?.(nextOpen, details);
+    if (details.isCanceled) return;
     if (nextOpen) reveal();
     else dismiss();
   };
@@ -198,10 +200,9 @@ export function RichTooltip({
   );
 }
 
-export function RichTooltipTrigger({
-  className,
-  ...props
-}: ComponentProps<typeof PopoverPrimitive.Trigger> & { style?: CSSProperties & PopupKnobStyle }) {
+export type RichTooltipTriggerProps = ComponentProps<typeof PopoverPrimitive.Trigger> & { style?: CSSProperties & PopupKnobStyle };
+
+export function RichTooltipTrigger({ className, ...props }: RichTooltipTriggerProps) {
   return (
     <PopoverPrimitive.Trigger
       data-control-ui="rich-tooltip"
@@ -237,16 +238,14 @@ const richTooltipContentSelector = '[data-control-ui="rich-tooltip"][data-slot="
 
 export type RichTooltipContentProps = Omit<ComponentProps<typeof PopoverPrimitive.Popup>, "style"> & {
   style?: CSSProperties & RichTooltipContentKnobStyle;
-} & {
-  side?: ComponentProps<typeof PopoverPrimitive.Positioner>["side"];
-  align?: ComponentProps<typeof PopoverPrimitive.Positioner>["align"];
-  sideOffset?: number;
-  anchor?: AnchorProp;
-  collisionPadding?: ComponentProps<typeof PopoverPrimitive.Positioner>["collisionPadding"];
-  arrow?: boolean;
-  scrollAnchorIntoView?: boolean;
-  container?: ComponentProps<typeof PopoverPrimitive.Portal>["container"];
-};
+} & Pick<
+    PopoverPrimitive.Positioner.Props,
+    "side" | "sideOffset" | "align" | "alignOffset" | "anchor" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
+  > & {
+    arrow?: boolean;
+    scrollAnchorIntoView?: boolean;
+    container?: ComponentProps<typeof PopoverPrimitive.Portal>["container"];
+  };
 
 export function RichTooltipContent({
   className,
@@ -254,8 +253,11 @@ export function RichTooltipContent({
   side = "bottom",
   align = "center",
   sideOffset = 10,
+  alignOffset,
   anchor,
+  collisionBoundary,
   collisionPadding = 12,
+  collisionAvoidance,
   arrow = true,
   scrollAnchorIntoView = true,
   container,
@@ -286,9 +288,12 @@ export function RichTooltipContent({
         side={side}
         align={align}
         sideOffset={sideOffset}
+        alignOffset={alignOffset}
         anchor={anchor}
+        collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
-        className="z-(--z-popup)"
+        collisionAvoidance={collisionAvoidance}
+        className="cui-popup z-(--z-popup)"
       >
         <PopoverPrimitive.Popup
           data-control-ui="rich-tooltip"
@@ -298,7 +303,10 @@ export function RichTooltipContent({
           data-tone={tone}
           data-surface={isSurface ? "floating" : undefined}
           data-popup-part={isSurface ? "surface" : undefined}
-          className={cn("relative grid w-80 max-w-[calc(100vw-2rem)]", className)}
+          className={stateClassName(
+            "cui-popup relative flex w-80 max-w-[min(calc(100vw-2rem),var(--available-width,100vw))] flex-col",
+            className,
+          )}
           initialFocus={initialFocus}
           aria-describedby={describedBy}
           {...props}
@@ -311,7 +319,7 @@ export function RichTooltipContent({
               data-control-family="popup"
               data-slot="arrow"
               data-tone={tone}
-              className="flex"
+              className="cui-popup flex"
             >
               <PopupArrowShape />
             </PopoverPrimitive.Arrow>
@@ -322,56 +330,58 @@ export function RichTooltipContent({
   );
 }
 
-export function RichTooltipMedia({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type RichTooltipMediaProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function RichTooltipMedia({ className, ...props }: RichTooltipMediaProps) {
   return (
     <div
       data-control-ui="rich-tooltip"
       data-control-family="popup"
       data-popup-kind="rich-tooltip"
       data-slot="media"
-      className={cn("overflow-hidden [&_img]:w-full [&_img]:object-cover [&_video]:w-full", className)}
+      className={cn("cui-popup overflow-hidden [&_img]:w-full [&_img]:object-cover [&_video]:w-full", className)}
       {...props}
     />
   );
 }
 
-export function RichTooltipHeader({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type RichTooltipHeaderProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function RichTooltipHeader({ className, ...props }: RichTooltipHeaderProps) {
   return (
     <div
       data-control-ui="rich-tooltip"
       data-control-family="popup"
       data-popup-kind="rich-tooltip"
       data-slot="header"
-      className={cn("flex items-start justify-between", className)}
+      className={cn("cui-popup flex items-start justify-between", className)}
       {...props}
     />
   );
 }
 
-export function RichTooltipTitle({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof PopoverPrimitive.Title>, "style"> & {
+export type RichTooltipTitleProps = Omit<ComponentProps<typeof PopoverPrimitive.Title>, "style"> & {
   style?: CSSProperties & RichTooltipKnobStyle & PopupKnobStyle;
-}) {
+};
+
+export function RichTooltipTitle({ className, ...props }: RichTooltipTitleProps) {
   return (
     <PopoverPrimitive.Title
       data-control-ui="rich-tooltip"
       data-control-family="popup"
       data-popup-kind="rich-tooltip"
       data-slot="title"
-      className={className}
+      className={stateClassName("cui-popup", className)}
       {...props}
     />
   );
 }
 
-export function RichTooltipDescription({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof PopoverPrimitive.Description>, "style"> & {
+export type RichTooltipDescriptionProps = Omit<ComponentProps<typeof PopoverPrimitive.Description>, "style"> & {
   style?: CSSProperties & RichTooltipKnobStyle & PopupKnobStyle;
-}) {
+};
+
+export function RichTooltipDescription({ className, ...props }: RichTooltipDescriptionProps) {
   const { tone, setDescriptionId } = useRichTooltipContext();
   const generatedId = useId();
   const id = props.id ?? generatedId;
@@ -387,20 +397,22 @@ export function RichTooltipDescription({
       data-popup-kind="rich-tooltip"
       data-slot="description"
       data-tone={tone}
-      className={className}
+      className={stateClassName("cui-popup", className)}
       {...props}
     />
   );
 }
 
-export function RichTooltipFooter({ className, ...props }: ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle }) {
+export type RichTooltipFooterProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
+
+export function RichTooltipFooter({ className, ...props }: RichTooltipFooterProps) {
   return (
     <div
       data-control-ui="rich-tooltip"
       data-control-family="popup"
       data-popup-kind="rich-tooltip"
       data-slot="footer"
-      className={cn("flex items-center justify-between", className)}
+      className={cn("cui-popup flex items-center justify-between", className)}
       {...props}
     />
   );
@@ -431,7 +443,7 @@ export function RichTooltipProgress({ className, variant = "count", label, child
       data-slot="progress"
       data-variant={variant}
       data-tone={tone}
-      className={cn("flex items-center", className)}
+      className={cn("cui-popup flex items-center", className)}
       {...props}
     >
       <span id={statusId} className="sr-only">
@@ -445,6 +457,7 @@ export function RichTooltipProgress({ className, variant = "count", label, child
               key={dot}
               data-control-ui="rich-tooltip"
               data-control-family="popup"
+              className="cui-popup"
               data-popup-kind="rich-tooltip"
               data-slot="dot"
               data-active={dot === tour.index ? "true" : undefined}
@@ -457,23 +470,14 @@ export function RichTooltipProgress({ className, variant = "count", label, child
   );
 }
 
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
-}
-
 const actionClasses = "inline-flex shrink-0 items-center justify-center";
 
-export function RichTooltipPrevious({
-  className,
-  children,
-  label = "Previous step",
-  onClick,
-  ...props
-}: Omit<ComponentProps<"button">, "style"> & {
+export type RichTooltipPreviousProps = Omit<ComponentProps<"button">, "style"> & {
   style?: CSSProperties & RichTooltipKnobStyle & PopupKnobStyle;
   label?: string;
-}) {
+};
+
+export function RichTooltipPrevious({ className, children, label = "Previous step", onClick, ...props }: RichTooltipPreviousProps) {
   const ChevronLeftGlyph = useSkinIcon("chevronLeft", ChevronLeftIcon);
   const { tour } = useRichTooltipContext();
   if (!tour || tour.total < 2) return null;
@@ -491,7 +495,7 @@ export function RichTooltipPrevious({
         onClick?.(event);
         if (!event.defaultPrevented) tour.previous();
       }}
-      className={cn(actionClasses, className)}
+      className={cn("cui-popup", actionClasses, className)}
       {...props}
     >
       {children ?? (
@@ -504,6 +508,13 @@ export function RichTooltipPrevious({
   );
 }
 
+export type RichTooltipNextProps = Omit<ComponentProps<"button">, "style"> & {
+  style?: CSSProperties & RichTooltipKnobStyle & PopupKnobStyle;
+  nextLabel?: string;
+  finishLabel?: string;
+  gotItLabel?: string;
+};
+
 export function RichTooltipNext({
   className,
   children,
@@ -513,19 +524,11 @@ export function RichTooltipNext({
   onClick,
   ref,
   ...props
-}: Omit<ComponentProps<"button">, "style"> & {
-  style?: CSSProperties & RichTooltipKnobStyle & PopupKnobStyle;
-  nextLabel?: string;
-  finishLabel?: string;
-  gotItLabel?: string;
-}) {
+}: RichTooltipNextProps) {
   const CheckGlyph = useSkinIcon("check", CheckIcon);
   const ChevronRightGlyph = useSkinIcon("chevronRight", ChevronRightIcon);
   const { dismiss, nextRef, tour } = useRichTooltipContext();
-  const setRef = (node: HTMLButtonElement | null) => {
-    nextRef.current = node;
-    assignRef(ref, node);
-  };
+  const mergedRef = useMergedRefs(nextRef, ref);
 
   return (
     <button
@@ -535,14 +538,14 @@ export function RichTooltipNext({
       data-popup-kind="rich-tooltip"
       data-slot="next"
       data-icon-only={children === undefined && tour ? "true" : undefined}
-      ref={setRef}
+      ref={mergedRef}
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;
         if (tour) tour.next();
         else dismiss();
       }}
-      className={cn(actionClasses, className)}
+      className={cn("cui-popup", actionClasses, className)}
       {...props}
     >
       {children ??
@@ -558,15 +561,12 @@ export function RichTooltipNext({
   );
 }
 
-export function RichTooltipClose({
-  className,
-  children,
-  label,
-  ...props
-}: Omit<ComponentProps<typeof PopoverPrimitive.Close>, "style"> & {
+export type RichTooltipCloseProps = Omit<ComponentProps<typeof PopoverPrimitive.Close>, "style"> & {
   style?: CSSProperties & RichTooltipKnobStyle & PopupKnobStyle;
   label?: string;
-}) {
+};
+
+export function RichTooltipClose({ className, children, label, ...props }: RichTooltipCloseProps) {
   const CloseGlyph = useSkinIcon("close", XIcon);
   const { tour } = useRichTooltipContext();
   return (
@@ -576,7 +576,7 @@ export function RichTooltipClose({
       data-popup-kind="rich-tooltip"
       data-slot="close"
       data-icon-only={children === undefined ? "true" : undefined}
-      className={cn(actionClasses, className)}
+      className={stateClassName(cn("cui-popup", actionClasses), className)}
       {...props}
     >
       {children ?? (

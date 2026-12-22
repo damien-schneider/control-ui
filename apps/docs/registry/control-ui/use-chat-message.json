@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-chat-message",
+  "type": "registry:item",
+  "title": "useChatMessage",
+  "description": "Typed role, density, and lifecycle state for ChatMessage, and the thread contexts it shares.",
+  "dependencies": [],
+  "registryDependencies": [
+    "core"
+  ],
+  "files": [
+    {
+      "path": "src/registry/hooks/use-chat-message.ts",
+      "target": "@components/control-ui/hooks/use-chat-message.ts",
+      "type": "registry:hook"
+    },
+    {
+      "path": "src/registry/knob-contracts/chat-message-knobs.ts",
+      "target": "@components/control-ui/knob-contracts/chat-message-knobs.ts",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "internal": true,
+    "sourceManifestPath": "registry/control-ui/use-chat-message.json"
+  }
+}

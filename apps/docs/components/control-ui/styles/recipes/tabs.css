@@ -1,9 +1,10 @@
-@layer components {
-  :where([data-control-family="tabs"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="root"]) {
     position: relative;
     display: flex;
     flex-direction: column;
     --cui-tabs-trigger-radius: var(--radius-control);
+    --cui-tabs-trigger-height: var(--control-h-sm);
     --cui-tabs-trigger-padding-inline: calc(var(--spacing) * 3.5);
     --cui-tabs-list-padding: calc(var(--spacing) * 1);
     --cui-tabs-list-radius: var(
@@ -24,17 +25,20 @@
     --cui-tabs-border-color: var(--border);
     --cui-tabs-border-width: var(--control-rim-width);
     --cui-tabs-font-size: var(--text-label);
+    --cui-tabs-xs-font-size: var(--text-caption);
     --cui-tabs-font-weight: var(--font-weight-medium);
     --cui-tabs-scroll-fade-size: calc(var(--spacing) * 6);
+    --cui-tabs-browser-list-background: transparent;
+    --cui-tabs-browser-list-shadow: inset 0 calc(-1 * var(--cui-tabs-border-width)) 0 var(--cui-tabs-border-color);
+    --cui-tabs-browser-active-foreground: var(--foreground);
   }
 
-  :where([data-control-family="tabs"][data-slot="root"][data-orientation="vertical"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="root"][data-orientation="vertical"]) {
     flex-direction: row;
     gap: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="tabs"][data-slot="list"]) {
-    --cui-tabs-trigger-height: var(--control-h-sm);
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"]) {
     --cui-tabs-trigger-padding-inline-start: var(--cui-tabs-trigger-padding-inline);
     --cui-tabs-trigger-padding-inline-end: var(--cui-tabs-trigger-padding-inline);
     --_tabs-trigger-radius-fit: min(
@@ -58,20 +62,20 @@
     backdrop-filter: var(--cui-tabs-list-backdrop-filter);
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-size="xs"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-size="xs"]) {
     --cui-tabs-trigger-height: var(--control-h-xs);
-    --cui-tabs-font-size: var(--text-caption);
+    --cui-tabs-font-size: var(--cui-tabs-xs-font-size);
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-size="md"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-size="md"]) {
     --cui-tabs-trigger-height: var(--control-h-md);
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-size="lg"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-size="lg"]) {
     --cui-tabs-trigger-height: var(--control-h-lg);
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"]) {
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
     max-inline-size: 100%;
     overflow: auto hidden;
@@ -80,7 +84,7 @@
     scrollbar-width: none;
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"][data-orientation="vertical"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"][data-orientation="vertical"]) {
     max-block-size: 100%;
     overflow: hidden auto;
   }
@@ -88,7 +92,7 @@
   /* Scrollable lists fade the edge that still hides tabs. A scroll timeline drives the fade sizes, so a list that
      fits has an inactive timeline and no fade; browsers without scroll timelines keep the hard edge. */
   @supports (animation-timeline: scroll()) {
-    :where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"]) {
       --_tabs-scroll-fade-direction: to right;
       /* Keyboard focus scrolls a tab clear of the fade, so its focus ring stays unmasked. */
       scroll-padding-inline: calc(var(--cui-tabs-list-padding) + var(--cui-tabs-scroll-fade-size));
@@ -108,11 +112,11 @@
         calc(100% - var(--cui-tabs-scroll-fade-size)) 100%;
     }
 
-    :where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"]:not([data-orientation="vertical"]):dir(rtl)) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"]:not([data-orientation="vertical"]):dir(rtl)) {
       --_tabs-scroll-fade-direction: to left;
     }
 
-    :where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"][data-orientation="vertical"]) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-scrollable="true"][data-orientation="vertical"]) {
       --_tabs-scroll-fade-direction: to bottom;
       scroll-padding-inline: var(--cui-tabs-list-padding);
       scroll-padding-block: calc(var(--cui-tabs-list-padding) + var(--cui-tabs-scroll-fade-size));
@@ -138,7 +142,7 @@
     }
   }
 
-  :where([data-control-family="tabs"][data-slot="indicator"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="indicator"]) {
     position: absolute;
     top: 50%;
     left: 0;
@@ -159,18 +163,18 @@
       box-shadow var(--duration-fast) var(--ease-standard);
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-orientation="vertical"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-orientation="vertical"]) {
     flex-direction: column;
     align-items: stretch;
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-orientation="vertical"] [data-slot="indicator"]) {
+  :where([data-control-family="tabs"][data-slot="list"][data-orientation="vertical"]) [data-slot="indicator"] {
     top: 0;
     block-size: var(--active-tab-height);
     transform: translate(var(--active-tab-left), var(--active-tab-top));
   }
 
-  :where([data-control-family="tabs"][data-slot="tab"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="tab"]) {
     position: relative;
     z-index: 1;
     display: inline-flex;
@@ -188,44 +192,44 @@
     font-weight: var(--cui-tabs-font-weight);
   }
 
-  :where([data-control-family="tabs"][data-slot="tab"] > svg) {
+  [data-control-family="tabs"]:where([data-slot="tab"]) > :where(svg) {
     inline-size: calc(var(--spacing) * 4);
     block-size: calc(var(--spacing) * 4);
     flex-shrink: 0;
   }
 
-  :where([data-control-family="tabs"][data-slot="list"]:not([data-orientation="vertical"], [data-variant="browser"]) [data-slot="tab"]) {
+  :where([data-control-family="tabs"][data-slot="list"]:not([data-orientation="vertical"], [data-variant="browser"])) [data-slot="tab"] {
     flex-grow: 1;
   }
 
   @media (hover: hover) {
-    :where([data-control-family="tabs"][data-slot="tab"]:hover:not([data-disabled])) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="tab"]:hover:not([data-disabled], [data-active], [aria-selected="true"])) {
       color: var(--cui-tabs-hover-foreground);
     }
   }
 
-  :where([data-control-family="tabs"][data-slot="tab"]:is([aria-selected="true"], [data-active])) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="tab"]:is([aria-selected="true"], [data-active])) {
     color: var(--cui-tabs-active-foreground);
   }
 
-  :where([data-control-family="tabs"][data-slot="tab"][data-disabled]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="tab"][data-disabled]) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="tabs"][data-slot="list"]:not([data-variant="browser"], [data-single="true"])) {
+    .cui-tabs:where([data-control-family="tabs"][data-slot="list"]:not([data-variant="browser"], [data-single="true"])) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
 
-    :where([data-control-family="tabs"][data-slot="list"]:not([data-variant="browser"]) [data-slot="indicator"]) {
+    :where([data-control-family="tabs"][data-slot="list"]:not([data-variant="browser"])) [data-slot="indicator"] {
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: calc(var(--focus-ring-width) * -1);
     }
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-single="true"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="list"][data-single="true"]) {
     min-block-size: auto;
     gap: 0;
     border-radius: 0;
@@ -233,7 +237,7 @@
     padding: 0;
   }
 
-  :where([data-control-family="tabs"][data-slot="list"][data-single="true"] [data-slot="tab"]) {
+  :where([data-control-family="tabs"][data-slot="list"][data-single="true"]) [data-slot="tab"] {
     block-size: auto;
     cursor: default;
     border-radius: 0;
@@ -241,45 +245,43 @@
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="tabs"][data-slot="panel"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="panel"]) {
     min-block-size: 0;
     outline-style: none;
   }
 
-  :where([data-control-family="tabs"][data-slot="root"][data-orientation="vertical"] > [data-slot="panel"]) {
+  :where([data-control-family="tabs"][data-slot="root"][data-orientation="vertical"]) > [data-slot="panel"] {
     min-inline-size: 0;
     flex: 1;
   }
 
-  :where(
-    [data-control-family="tabs"][data-slot="list"][data-orientation="horizontal"]:not([data-variant="browser"]) ~ [data-slot="panel"]
-  ) {
+  :where([data-control-family="tabs"][data-slot="list"][data-orientation="horizontal"]:not([data-variant="browser"]))
+    ~ [data-slot="panel"] {
     margin-block-start: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="tabs"][data-slot="surface"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="surface"]) {
     min-inline-size: 0;
     border: var(--cui-tabs-border-width) solid var(--cui-tabs-border-color);
     border-radius: var(--cui-tabs-surface-radius);
     background: var(--cui-tabs-surface-background);
   }
 
-  :where([data-control-family="tabs"][data-slot="tab"][data-closable="true"]) {
+  .cui-tabs:where([data-control-family="tabs"][data-slot="tab"][data-closable="true"]) {
     padding-inline-end: calc(var(--cui-tabs-trigger-padding-inline-end) + var(--control-h-xs));
   }
 
-  :where([data-control-family="tabs"][data-slot="tab-frame"] > [data-tabs-close="true"]) {
+  :where([data-control-family="tabs"][data-slot="tab-frame"]) > [data-tabs-close="true"] {
     inset-inline-end: var(--spacing);
   }
 
-  :where(
-    [data-control-family="tabs"][data-slot="list"]:not([data-orientation="vertical"], [data-variant="browser"]) [data-slot="tab-frame"]
-  ) {
+  :where([data-control-family="tabs"][data-slot="list"]:not([data-orientation="vertical"], [data-variant="browser"]))
+    [data-slot="tab-frame"] {
     flex-grow: 1;
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="tabs"][data-slot="list"]:not([data-single="true"]) [data-slot="tab"])::after {
+    :where([data-control-family="tabs"][data-slot="list"]:not([data-single="true"])) [data-slot="tab"]::after {
       content: "";
       position: absolute;
       inset-inline: 0;
@@ -288,7 +290,7 @@
       block-size: max(100%, var(--touch-target));
     }
 
-    :where([data-control-family="tabs"][data-slot="list"][data-orientation="vertical"]:not([data-single="true"]) [data-slot="tab"])::after {
+    :where([data-control-family="tabs"][data-slot="list"][data-orientation="vertical"]:not([data-single="true"])) [data-slot="tab"]::after {
       inset-block: 0;
       inset-inline: min(0px, calc((100% - var(--touch-target)) / 2));
       translate: none;
@@ -369,6 +371,12 @@
   initial-value: transparent;
 }
 
+@property --cui-tabs-xs-font-size {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @property --cui-tabs-font-size {
   syntax: "<length-percentage>";
   inherits: true;
@@ -376,9 +384,26 @@
 }
 
 @property --cui-tabs-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
+}
+
+@property --cui-tabs-browser-list-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-tabs-browser-list-shadow {
+  syntax: "*";
+  inherits: true;
+}
+
+@property --cui-tabs-browser-active-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 @property --cui-tabs-active-foreground {

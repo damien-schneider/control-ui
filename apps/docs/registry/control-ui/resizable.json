@@ -8,7 +8,9 @@
     "react-resizable-panels@^4.24.1"
   ],
   "registryDependencies": [
-    "core"
+    "core",
+    "merge-refs",
+    "offscreen-branches"
   ],
   "files": [
     {

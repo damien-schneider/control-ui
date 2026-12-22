@@ -32,7 +32,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `checkbox`
 - `core`
 - `markdown-editor-parts`
-- `typography`
+- `markdown-heading`
 
 ## Exports
 
@@ -40,9 +40,9 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/markdown-editor/live/drag/block-drag`: `blockDragging`, `createLiveBlocks`
 - `@/components/control-ui/markdown-editor/live/drag/block-model`: `blockAt`, `blockStartingAt`, `siblingBlocks`, `moveBlock`, `dropBlock`, types `MarkdownBlockUnit`, `BlockMove`
 - `@/components/control-ui/markdown-editor/live/format/blocks`: `activeBlocks`, `headingLevel`, `toggleBlock`, `setHeading`, `replaceWithBlock`
-- `@/components/control-ui/markdown-editor/live/format/inline`: `blockPrefix`, `enclosingNode`, `codeBlockAt`, `insideCode`, `isMarkActive`, `mapInward`, `toggleMark`, types `TextChange`
+- `@/components/control-ui/markdown-editor/live/format/inline`: `blockPrefix`, `sides`, `enclosingNode`, `codeBlockAt`, `insideCode`, `isMarkActive`, `mapInward`, `toggleMark`, types `TextChange`
 - `@/components/control-ui/markdown-editor/live/format/keymap`: `editingKeymap`, `markdownMarkKeymap`, `markdownFormatKeymap`
-- `@/components/control-ui/markdown-editor/live/format/links`: `linkAt`, `setLink`, `imageMarkdown`, `insertImage`, `replaceWithMention`
+- `@/components/control-ui/markdown-editor/live/format/links`: `unescapeText`, `unescapeUrl`, `linkAt`, `setLink`, `imageMarkdown`, `insertImage`, `replaceWithMention`
 - `@/components/control-ui/markdown-editor/live/format/list-indent`: `indentListItem`
 - `@/components/control-ui/markdown-editor/live/live-engine`: `createLiveEditor`, types `LiveEditor`
 - `@/components/control-ui/markdown-editor/live/live-setup`: `liveSetup`, `reconfigureLive`, types `LiveSettings`, `LiveServices`
@@ -50,11 +50,11 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `@/components/control-ui/markdown-editor/live/preview/recipe-theme`: `recipeTheme`
 - `@/components/control-ui/markdown-editor/live/preview/task-checkboxes`: `LiveTaskCheckboxes`
 - `@/components/control-ui/markdown-editor/live/preview/widgets`: `TaskCheckboxes`, `taskCheckboxes`, `TaskWidget`, `BulletWidget`, `ImageWidget`, types `TaskCheckbox`, `TaskCheckboxEntry`
-- `@/components/control-ui/markdown-editor/live/table/cell-editor`: `cellExtensions`, `CellEditor`, types `CellMove`, `CellEdit`, `CellHost`
+- `@/components/control-ui/markdown-editor/live/table/cell-editor`: `cellExtensions`, `cellInput`, `CellEditor`, types `CellMove`, `CellEdit`, `CellHost`
 - `@/components/control-ui/markdown-editor/live/table/live-tables`: `activeTableCell`, `liveTables`, `createLiveTables`
 - `@/components/control-ui/markdown-editor/live/table/table-model`: `parseTable`, `cellAt`, `moveRow`, `moveColumn`, `insertRow`, `insertColumn`, `deleteRow`, `deleteColumn`, `alignColumn`, `appendRow`, `appendColumn`, `createTableMarkdown`, `escapeCellText`, types `TableAlign`, `TableCell`, `TableRow`, `MarkdownTableModel`, `TableEdit`
 - `@/components/control-ui/markdown-editor/live/table/table-widget`: `fromCell`, `renderedTables`, `tableViewOf`, `TableView`, `TableWidget`, types `TableLine`, `TableCellAddress`
-- `@/components/control-ui/markdown-editor/live/upload-placeholders`: `clearPlaceholders`, `uploadPlaceholders`, `createLiveUploads`
+- `@/components/control-ui/markdown-editor/live/upload-placeholders`: `uploadPlaceholders`, `createLiveUploads`
 
 ## Usage
 
@@ -111,7 +111,7 @@ export function MarkdownEditorLiveExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `markdown-editor`
   - `content`

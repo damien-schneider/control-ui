@@ -76,7 +76,7 @@ export function PrimitiveAvatarExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `avatar`
   - `badge`: `data-status` (`away` | `busy` | `offline` | `online`)
@@ -93,7 +93,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 
 - `--cui-avatar-size`: `calc(var(--spacing) * 9)`
 - `--cui-avatar-radius`: `9999px`
-- `--cui-avatar-group-gap`: `calc(var(--cui-avatar-group-ring-size) - var(--cui-avatar-size) * 0.2)`
+- `--cui-avatar-group-overlap-scale`: `1`
+- `--cui-avatar-group-gap`: `calc(var(--cui-avatar-group-ring-size) - var(--cui-avatar-size) * 0.2 * var(--cui-avatar-group-overlap-scale))`
 - `--cui-avatar-group-ring-size`: `2px`
 - `--cui-avatar-group-ring-color`: `var(--background)`
 - `--cui-avatar-fallback-background`: `var(--muted)`

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import type { ReactNode } from "react";
 import { renderToString } from "react-dom/server";
 import {
   DockablePanel,
@@ -55,8 +56,35 @@ describe("DockablePanel", () => {
 
     const titleId = html.match(/<h2[^>]*id="([^"]+)"[^>]*>Inspector<\/h2>/)?.[1];
     expect(titleId).toBeDefined();
-    expect(html).toMatch(new RegExp(`<button(?=[^>]*data-slot="drag-button")(?=[^>]*aria-labelledby="${titleId}")[^>]*></button>`));
+    const dragButton = html.match(/<button[^>]*data-slot="drag-button"[^>]*><\/button>/)?.[0] ?? "";
+    const dragButtonId = dragButton.match(/ id="([^"]+)"/)?.[1];
+    expect(dragButton).toContain('aria-label="Drag panel"');
+    expect(dragButton).toContain(`aria-labelledby="${dragButtonId} ${titleId}"`);
     expect(html).not.toMatch(/<button[^>]*>(?:(?!<\/button>).)*<h2/);
     expect(html).not.toContain("aria-pressed");
+  });
+
+  test("the panel takes its title as name until it gets a label of its own", () => {
+    const panel = (label?: string) =>
+      renderToString(
+        <DockablePanel aria-label={label}>
+          <DockablePanelTitle>Inspector</DockablePanelTitle>
+        </DockablePanel>,
+      );
+
+    const titled = panel();
+    expect(titled).toContain(`aria-labelledby="${titled.match(/<h2[^>]*id="([^"]+)"/)?.[1]}"`);
+    const labelled = panel("Selection inspector");
+    expect(labelled).toContain('aria-label="Selection inspector"');
+    expect(labelled).not.toContain("aria-labelledby");
+  });
+
+  test("the move action and the dock actions keep different icons", () => {
+    const icon = (html: string) => html.match(/<svg.*<\/svg>/)?.[0];
+    const render = (action: ReactNode) => icon(renderToString(<DockablePanel>{action}</DockablePanel>));
+
+    const move = render(<DockablePanelToggle />);
+    expect(move).toBeDefined();
+    expect(move).not.toBe(render(<DockablePanelDock placement="left" />));
   });
 });

@@ -23,6 +23,8 @@ import {
 import type { DropzoneKnobStyle } from "@/components/control-ui/knob-contracts/dropzone-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { type DropzoneFileRejection, type DropzonePolicy, formatDropzoneFileSize } from "@/components/control-ui/lib/dropzone-validation";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/control-ui/ui/item";
@@ -76,8 +78,10 @@ export type DropzoneRemoveProps = ComponentProps<typeof Button> & { file: File }
 export type DropzoneRejectionRemoveProps = ComponentProps<typeof Button> & { file: File };
 export type DropzoneClearProps = ComponentProps<typeof Button>;
 
+type DropzoneFocusTargetKind = "trigger" | "remove";
+
 type DropzoneFocusTargets = {
-  register: (kind: "trigger" | "remove", node: HTMLElement) => () => void;
+  refs: Record<DropzoneFocusTargetKind, RefCallback<HTMLElement>>;
   focusAfterRemoval: (control: HTMLElement, all: boolean) => void;
 };
 
@@ -104,18 +108,18 @@ export function useDropzoneContext() {
 function createFocusTargets(): DropzoneFocusTargets {
   const triggers = new Set<HTMLElement>();
   const removes = new Set<HTMLElement>();
+  const registerIn = (nodes: Set<HTMLElement>) => (node: HTMLElement) => {
+    nodes.add(node);
+    return () => {
+      nodes.delete(node);
+    };
+  };
   const inDocumentOrder = (nodes: Set<HTMLElement>) =>
     [...nodes]
       .filter((node) => !node.matches(":disabled"))
       .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
   return {
-    register(kind, node) {
-      const nodes = kind === "trigger" ? triggers : removes;
-      nodes.add(node);
-      return () => {
-        nodes.delete(node);
-      };
-    },
+    refs: { trigger: registerIn(triggers), remove: registerIn(removes) },
     focusAfterRemoval(control, all) {
       const siblings = all ? [] : inDocumentOrder(removes);
       const index = siblings.indexOf(control);
@@ -125,25 +129,8 @@ function createFocusTargets(): DropzoneFocusTargets {
   };
 }
 
-function useFocusTargetRef<T extends HTMLElement>(kind: "trigger" | "remove", ref: Ref<T> | undefined): RefCallback<T> {
-  const focusTargets = useContext(DropzoneFocusContext);
-  return (node: T) => {
-    const unregister = focusTargets?.register(kind, node);
-    let release: (() => void) | undefined;
-    if (typeof ref === "function") {
-      const cleanup = ref(node);
-      release = typeof cleanup === "function" ? cleanup : () => ref(null);
-    } else if (ref) {
-      ref.current = node;
-      release = () => {
-        ref.current = null;
-      };
-    }
-    return () => {
-      unregister?.();
-      release?.();
-    };
-  };
+function useFocusTargetRef<T extends HTMLElement>(kind: DropzoneFocusTargetKind, ref: Ref<T> | undefined) {
+  return useMergedRefs<T>(useContext(DropzoneFocusContext)?.refs[kind], ref);
 }
 
 export function Dropzone({
@@ -160,8 +147,10 @@ export function Dropzone({
   size = "default",
   className,
   children,
+  ref,
   ...props
 }: DropzoneProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const [globalOverlayCount, setGlobalOverlayCount] = useState(0);
   const [focusTargets] = useState(createFocusTargets);
   const [registerGlobalOverlay] = useState<() => () => void>(() => () => {
@@ -194,13 +183,14 @@ export function Dropzone({
       <DropzoneFocusContext.Provider value={focusTargets}>
         <div
           {...props}
+          ref={groupRef}
           data-control-ui="dropzone"
           data-control-family="dropzone"
           data-slot="root"
           data-size={size}
           data-disabled={dropzone.disabled ? "true" : undefined}
           data-empty={empty ? "true" : undefined}
-          className={cn("min-w-0", className)}
+          className={cn("cui-dropzone min-w-0", className)}
         >
           {children}
         </div>
@@ -221,7 +211,7 @@ export function DropzoneArea({ className, ...props }: DropzoneAreaProps) {
       data-slot="area"
       data-state={context.visualState}
       data-disabled={context.disabled ? "true" : undefined}
-      className={cn("relative isolate min-w-0", className)}
+      className={cn("cui-dropzone relative isolate min-w-0", className)}
     />
   );
 }
@@ -240,7 +230,7 @@ export function DropzoneInput({ className, "aria-label": ariaLabel, "aria-labell
       data-control-ui="dropzone"
       data-control-family="dropzone"
       data-slot="input"
-      className={cn("sr-only", className)}
+      className={cn("cui-dropzone sr-only", className)}
     />
   );
 }
@@ -263,7 +253,11 @@ export function DropzoneTrigger({ className, children, messages, onClick, disabl
       data-slot="trigger"
       data-state={context.visualState}
       data-disabled={triggerDisabled || busy ? "true" : undefined}
-      className={cn("flex w-full items-center", context.size === "sm" ? "flex-row justify-start" : "flex-col justify-center", className)}
+      className={cn(
+        "cui-dropzone flex w-full items-center",
+        context.size === "sm" ? "flex-row justify-start" : "flex-col justify-center",
+        className,
+      )}
       onClick={(event) => {
         if (busy) return;
         onClick?.(event);
@@ -294,7 +288,10 @@ export function DropzoneOverlay({ scope = "local", className, children, messages
       data-state={context.visualState}
       data-active={active ? "true" : undefined}
       data-scope={scope}
-      className={cn("pointer-events-none absolute inset-0 z-1 hidden items-center justify-center data-[active=true]:flex", className)}
+      className={cn(
+        "cui-dropzone pointer-events-none absolute inset-0 z-1 hidden items-center justify-center data-[active=true]:flex",
+        className,
+      )}
     >
       {children ?? <DropzoneFeedback state={context.visualState} size={context.size} messages={messages} />}
     </div>
@@ -321,10 +318,16 @@ export function DropzoneFileList({
       data-control-family="dropzone"
       data-slot="file-list"
       data-empty={empty ? "true" : undefined}
-      className={cn("flex flex-col", className)}
+      className={cn("cui-dropzone flex flex-col", className)}
     >
       {context.value.map((file, index) => (
-        <li key={getFileRenderKey(file)} data-control-ui="dropzone" data-control-family="dropzone" data-slot="file" className={undefined}>
+        <li
+          key={getFileRenderKey(file)}
+          data-control-ui="dropzone"
+          data-control-family="dropzone"
+          data-slot="file"
+          className={cn("cui-dropzone", undefined)}
+        >
           {children ? children(file, index) : <DefaultFile file={file} />}
         </li>
       ))}
@@ -352,7 +355,7 @@ export function DropzoneRejectionList({
       data-control-family="dropzone"
       data-slot="rejection-list"
       data-empty={empty ? "true" : undefined}
-      className={cn("flex flex-col", className)}
+      className={cn("cui-dropzone flex flex-col", className)}
     >
       {context.fileRejections.map((rejection, index) => (
         <li
@@ -360,7 +363,7 @@ export function DropzoneRejectionList({
           data-control-ui="dropzone"
           data-control-family="dropzone"
           data-slot="rejection"
-          className={undefined}
+          className={cn("cui-dropzone", undefined)}
         >
           {children ? children(rejection, index) : <DefaultRejection rejection={rejection} />}
         </li>
@@ -380,7 +383,7 @@ export function DropzoneStatus({ className, children, role = "status", "aria-liv
       data-control-family="dropzone"
       data-slot="status"
       data-state={context.visualState}
-      className={className}
+      className={cn("cui-dropzone", className)}
     >
       {children ? children(context) : getDropzoneStatusMessage(context)}
     </div>
@@ -482,6 +485,7 @@ function DropzoneFeedback({
       <SpinnerGlyph
         data-control-ui="dropzone"
         data-control-family="dropzone"
+        className="cui-dropzone"
         data-slot="feedback-spinner"
         data-motion-essential=""
         aria-hidden="true"
@@ -498,17 +502,17 @@ function DropzoneFeedback({
       data-control-ui="dropzone"
       data-control-family="dropzone"
       data-slot="feedback"
-      className={cn("flex items-center", size === "sm" ? "flex-row" : "flex-col")}
+      className={cn("cui-dropzone flex items-center", size === "sm" ? "flex-row" : "flex-col")}
     >
       <span
         data-control-ui="dropzone"
         data-control-family="dropzone"
         data-slot="feedback-icon"
-        className={size === "sm" ? "flex" : undefined}
+        className={cn("cui-dropzone", size === "sm" ? "flex" : undefined)}
       >
         {icon}
       </span>
-      <span data-control-ui="dropzone" data-control-family="dropzone" data-slot="feedback-message">
+      <span data-control-ui="dropzone" data-control-family="dropzone" className="cui-dropzone" data-slot="feedback-message">
         {messages?.[state] ?? feedbackMessages[state]}
       </span>
     </span>

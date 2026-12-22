@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { hideUnaskedFocusRings, settleAnimations, waitForReactHydration } from "./browser-test-helpers";
 
 const faces = [
   "😀",
@@ -98,17 +98,12 @@ test.beforeEach(async ({ page }) => {
 
 test("switches panels with intermediate heights, selects a tinted icon, and restores trigger focus", async ({ page }) => {
   await page.goto("/components/emoji-picker");
-  const trigger = page.getByRole("button", { name: "Choose item emoji or icon" });
+  const trigger = page.getByRole("button", { name: "Project notes: choose emoji or icon" });
   await waitForReactHydration(trigger);
   await trigger.click();
   await expect(page.getByRole("toolbar", { name: "Emoji categories" })).toBeVisible();
   const viewport = page.locator('[data-control-ui="popover"][data-slot="viewport"]');
-  const popup = page.locator('[data-control-ui="popover"][data-slot="content"]');
-  await expect
-    .poll(() =>
-      popup.evaluate((element) => element.getAnimations({ subtree: true }).some((animation) => animation.playState === "running")),
-    )
-    .toBe(false);
+  await settleAnimations(page);
   const previousHeight = await viewport.evaluate((element) => element.getBoundingClientRect().height);
   const heights = await page.getByRole("tab", { name: "Icons", exact: true }).evaluate(async (tab) => {
     if (!(tab instanceof HTMLButtonElement)) throw new Error("Icon tab must be a button.");
@@ -157,7 +152,7 @@ test("icon search recovers from empty results and supports both grid axes", asyn
 
 test("category navigation reaches virtualized emoji and recent selection closes the popup", async ({ page }) => {
   await page.goto("/components/emoji-picker");
-  const trigger = page.getByRole("button", { name: "Choose item emoji or icon" });
+  const trigger = page.getByRole("button", { name: "Project notes: choose emoji or icon" });
   await waitForReactHydration(trigger);
   await trigger.click();
   const categories = page.getByRole("toolbar", { name: "Emoji categories" });
@@ -175,6 +170,20 @@ test("category navigation reaches virtualized emoji and recent selection closes 
   await page.getByRole("toolbar", { name: "Recently used" }).getByRole("button", { name: "Dog face" }).click();
   await expect(trigger).toContainText("🐶");
   await expect(trigger).toBeFocused();
+});
+
+test("keys show the focus ring in the categories after a click", async ({ page }) => {
+  await hideUnaskedFocusRings(page);
+  await page.goto("/components/emoji-picker");
+  const trigger = page.getByRole("button", { name: "Project notes: choose emoji or icon" });
+  await waitForReactHydration(trigger);
+  await trigger.click();
+  const category = page.getByRole("toolbar", { name: "Emoji categories" }).getByRole("button").first();
+  await category.click();
+  await category.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(category).not.toBeFocused();
+  expect(await page.locator(":focus").evaluate((element) => element.matches(":focus-visible"))).toBe(true);
 });
 
 test("failed emoji loading provides a working retry", async ({ page }) => {
@@ -219,7 +228,7 @@ test("the mobile picker fits the viewport and reduced motion resizes immediately
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/components/emoji-picker");
-  const trigger = page.getByRole("button", { name: "Choose item emoji or icon" });
+  const trigger = page.getByRole("button", { name: "Project notes: choose emoji or icon" });
   await waitForReactHydration(trigger);
   await trigger.click();
   await page.getByRole("tab", { name: "Icons", exact: true }).click();

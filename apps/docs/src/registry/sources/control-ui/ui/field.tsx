@@ -8,15 +8,16 @@ import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/fiel
 import { cn } from "@/components/control-ui/lib/cn";
 import { Separator } from "@/components/control-ui/ui/separator";
 
-export type FieldProps = ComponentProps<"div"> & {
-  orientation?: "vertical" | "horizontal" | "responsive";
-  name?: string;
-  disabled?: boolean;
-  invalid?: boolean;
-  validationMode?: "onSubmit" | "onBlur" | "onChange";
-  validate?: FieldPrimitive.Root.Props["validate"];
-  validationDebounceTime?: number;
-} & { style?: CSSProperties & FieldKnobStyle };
+export type FieldProps = Omit<ComponentProps<"div">, "style"> &
+  Pick<FieldPrimitive.Root.Props, "actionsRef" | "dirty" | "touched" | "validate"> & {
+    orientation?: "vertical" | "horizontal" | "responsive";
+    name?: string;
+    disabled?: boolean;
+    invalid?: boolean;
+    validationMode?: "onSubmit" | "onBlur" | "onChange";
+    validationDebounceTime?: number;
+    style?: CSSProperties & FieldKnobStyle;
+  };
 
 export type FieldLabelVariant = "default" | "card";
 
@@ -85,7 +86,7 @@ export function Field({ className, orientation = "vertical", ...props }: FieldPr
       data-field-kind="field"
       data-slot="root"
       data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
+      className={cn("cui-field", fieldVariants({ orientation }), className)}
       {...props}
     />
   );
@@ -98,7 +99,7 @@ export function FieldContent({ className, ...props }: FieldContentProps) {
       data-control-family="field"
       data-field-kind="field"
       data-slot="content"
-      className={cn("flex min-w-0 flex-1 flex-col", className)}
+      className={cn("cui-field flex min-w-0 flex-1 flex-col", className)}
       {...props}
     />
   );
@@ -106,7 +107,14 @@ export function FieldContent({ className, ...props }: FieldContentProps) {
 
 export function FieldTitle({ className, ...props }: FieldTitleProps) {
   return (
-    <div data-control-ui="field" data-control-family="field" data-field-kind="field" data-slot="title" className={className} {...props} />
+    <div
+      data-control-ui="field"
+      data-control-family="field"
+      data-field-kind="field"
+      data-slot="title"
+      className={cn("cui-field", className)}
+      {...props}
+    />
   );
 }
 
@@ -119,11 +127,7 @@ export function FieldLabel({ className, variant = "default", ...props }: FieldLa
       data-slot="label"
       data-variant={variant}
       data-focus-ring={variant === "card" ? "within" : undefined}
-      className={cn(
-        variant === "card" &&
-          "flex w-full items-start gap-3 self-stretch [&>[data-control-family=choice]]:mt-[calc((1lh_-_var(--cui-choice-size))/2)]",
-        className,
-      )}
+      className={cn("cui-field", variant === "card" && "flex w-full items-start gap-3 self-stretch", className)}
       {...props}
     />
   );
@@ -139,7 +143,7 @@ export function FieldControl({ className, render, ...props }: FieldControlProps)
         data-control-family="field"
         data-field-kind="field"
         data-slot="control"
-        className={classes}
+        className={cn("cui-field", classes)}
         render={render}
         {...props}
       />
@@ -154,7 +158,7 @@ export function FieldControl({ className, render, ...props }: FieldControlProps)
       data-slot="control"
       data-control="true"
       data-size="md"
-      className={classes}
+      className={cn("cui-field", classes)}
       {...props}
     />
   );
@@ -167,7 +171,7 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
       data-control-family="field"
       data-field-kind="field"
       data-slot="description"
-      className={className}
+      className={cn("cui-field", className)}
       {...props}
     />
   );
@@ -175,13 +179,19 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
 
 export function FieldError({ className, ...props }: FieldErrorProps) {
   return (
-    <div data-control-ui="field" data-control-family="field" data-field-kind="field" data-slot="error-reserve" className="min-h-[1lh]">
+    <div
+      data-control-ui="field"
+      data-control-family="field"
+      data-field-kind="field"
+      data-slot="error-reserve"
+      className="cui-field min-h-[1lh]"
+    >
       <FieldPrimitive.Error
         data-control-ui="field"
         data-control-family="field"
         data-field-kind="field"
         data-slot="error"
-        className={className}
+        className={cn("cui-field", className)}
         {...props}
       />
     </div>
@@ -196,7 +206,7 @@ export function FieldGroup({ className, variant = "default", ...props }: FieldGr
       data-field-kind="field"
       data-slot="group"
       data-variant={variant}
-      className={cn("group/field-group @container/field-group flex flex-col", className)}
+      className={cn("cui-field group/field-group @container/field-group flex flex-col", className)}
       {...props}
     />
   );
@@ -210,20 +220,23 @@ export function FieldSeparator({ children, className, ...props }: FieldSeparator
       data-field-kind="field"
       data-slot="separator"
       data-content={children ? "true" : undefined}
-      className={cn("relative", className)}
+      className={cn("cui-field flex items-center", className)}
       {...props}
     >
-      <Separator className={children ? "absolute top-1/2" : undefined} />
+      <Separator className="min-w-0 flex-1" />
       {children ? (
-        <span
-          data-control-ui="field"
-          data-control-family="field"
-          data-field-kind="field"
-          data-slot="separator-content"
-          className="relative block w-fit"
-        >
-          {children}
-        </span>
+        <>
+          <span
+            data-control-ui="field"
+            data-control-family="field"
+            className="cui-field"
+            data-field-kind="field"
+            data-slot="separator-content"
+          >
+            {children}
+          </span>
+          <Separator aria-hidden="true" className="min-w-0 flex-1" />
+        </>
       ) : null}
     </div>
   );
@@ -236,7 +249,7 @@ export function FieldItem({ className, ...props }: FieldItemProps) {
       data-control-family="field"
       data-field-kind="field"
       data-slot="item"
-      className={cn("flex items-center", className)}
+      className={cn("cui-field flex items-center", className)}
       {...props}
     />
   );
@@ -249,7 +262,7 @@ export function FieldSet({ className, ...props }: FieldSetProps) {
       data-control-family="field"
       data-field-kind="field"
       data-slot="set"
-      className={cn("flex flex-col", className)}
+      className={cn("cui-field flex flex-col", className)}
       {...props}
     />
   );
@@ -263,7 +276,7 @@ export function FieldLegend({ className, variant = "default", ...props }: FieldL
       data-field-kind="field"
       data-slot="legend"
       data-variant={variant}
-      className={className}
+      className={cn("cui-field", className)}
       {...props}
     />
   );

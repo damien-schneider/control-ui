@@ -72,7 +72,8 @@ let hoverCircleControl: HTMLElement | null = null;
 let hoverCircleRect: DOMRect | null = null;
 
 function onDocumentPointerMove(event: PointerEvent) {
-  if (!(event.target instanceof Element)) return;
+  // the disc paints for hovering pointers only, so tracking a finger would measure and restyle for nothing
+  if (event.pointerType === "touch" || !(event.target instanceof Element)) return;
   const control = event.target.closest<HTMLElement>(controlSelector);
   if (control !== hoverCircleControl) {
     hoverCircleControl = control?.closest('[data-effects~="hover-circle"]') ? control : null;

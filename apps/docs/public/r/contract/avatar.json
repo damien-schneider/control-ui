@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "avatar",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "avatar"
   ],
@@ -19,10 +19,16 @@
       "defaultValue": "9999px"
     },
     {
+      "name": "--cui-avatar-group-overlap-scale",
+      "syntax": "<number>",
+      "initialValue": "1",
+      "defaultValue": "1"
+    },
+    {
       "name": "--cui-avatar-group-gap",
       "syntax": "<length-percentage>",
       "initialValue": "0px",
-      "defaultValue": "calc(var(--cui-avatar-group-ring-size) - var(--cui-avatar-size) * 0.2)"
+      "defaultValue": "calc(var(--cui-avatar-group-ring-size) - var(--cui-avatar-size) * 0.2 * var(--cui-avatar-group-overlap-scale))"
     },
     {
       "name": "--cui-avatar-group-ring-size",
@@ -204,6 +210,10 @@
     }
   },
   "adornments": {},
-  "uncovered": [],
+  "uncovered": [
+    "--cui-avatar-badge-background",
+    "--cui-avatar-badge-foreground",
+    "--cui-avatar-badge-offline-background"
+  ],
   "contrast": "/r/contract/avatar.contrast.json"
 }

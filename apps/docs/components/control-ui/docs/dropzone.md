@@ -27,6 +27,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `effects`
 - `file-paste`
 - `item`
+- `keyboard-focus-ring`
+- `merge-refs`
 
 ## Exports
 
@@ -134,7 +136,7 @@ export function PrimitiveDropzoneExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `dropzone`
   - `area`: `data-disabled`, `data-state` (`accept` | `idle` | `processing` | `reject` | `unknown`)
@@ -159,6 +161,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 ### dropzone
 
 - `--cui-dropzone-surface-radius`: `var(--radius-panel)`
+- `--cui-dropzone-surface-background`: `var(--card)`
 - `--cui-dropzone-surface-foreground`: `var(--foreground)`
 - `--cui-dropzone-surface-border-color`: `var(--border)`
 - `--cui-dropzone-surface-border-width`: `var(--control-rim-width)`

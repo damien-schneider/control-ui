@@ -80,6 +80,22 @@ describe("Markdown renders", () => {
     expect(external[0]).toContain("noopener");
   });
 
+  test("footnotes of two messages on one page link to their own notes", () => {
+    const message = "Claim[^1].\n\n[^1]: Source.";
+    const thread = renderToString(
+      <>
+        <Markdown content={message} />
+        <Markdown content={message} />
+      </>,
+    );
+    const noteIds = [...thread.matchAll(/ id="([^"]*fn-1)"/g)].map((match) => match[1]);
+    const noteLinks = [...thread.matchAll(/ href="#([^"]*fn-1)"/g)].map((match) => match[1]);
+
+    expect(noteIds).toHaveLength(2);
+    expect(new Set(noteIds).size).toBe(2);
+    expect(noteLinks).toEqual(noteIds);
+  });
+
   test("an image on its own line is not nested inside a paragraph", () => {
     const content = "Before\n\n![Chart](https://example.com/chart.png)\n\nAfter";
     const image = renderToString(<Markdown content={content} />);

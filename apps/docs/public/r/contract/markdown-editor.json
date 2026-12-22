@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "markdown-editor",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "markdown-editor",
     "markdown-editor-live",
@@ -147,7 +147,14 @@
         "registryItems": [
           "markdown-editor-parts"
         ],
-        "states": []
+        "states": [
+          {
+            "attribute": "data-stand-in",
+            "source": "control-ui",
+            "valueKind": "presence",
+            "values": []
+          }
+        ]
       },
       "suggestion-description": {
         "family": "markdown-editor",
@@ -220,7 +227,6 @@
   "adornments": {},
   "uncovered": [
     "--cui-markdown-editor-code-background",
-    "--cui-markdown-editor-focus-border-color",
     "--cui-markdown-editor-table-selection-background"
   ],
   "contrast": "/r/contract/markdown-editor.contrast.json"

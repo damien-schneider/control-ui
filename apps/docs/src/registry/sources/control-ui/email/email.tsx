@@ -64,6 +64,20 @@ function tailwindTheme(theme: EmailTheme, variant: EmailVariant): TailwindConfig
   };
 }
 
+export type EmailLayoutProps = {
+  theme: EmailTheme;
+  preview: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  footerPlacement?: EmailFooterPlacement;
+  head?: ReactNode;
+  lang?: string;
+  dir?: EmailDirection;
+  variant?: EmailVariant;
+  /** Utilities for the message container, for example another `max-w-*`. */
+  className?: string;
+};
+
 export function EmailLayout({
   theme,
   preview,
@@ -74,17 +88,8 @@ export function EmailLayout({
   lang = "en",
   dir = "ltr",
   variant = "contained",
-}: {
-  theme: EmailTheme;
-  preview: string;
-  children: ReactNode;
-  footer?: ReactNode;
-  footerPlacement?: EmailFooterPlacement;
-  head?: ReactNode;
-  lang?: string;
-  dir?: EmailDirection;
-  variant?: EmailVariant;
-}) {
+  className = "",
+}: EmailLayoutProps) {
   const contained = variant === "contained";
   const outside = contained && footerPlacement === "outside";
   const backdrop = theme.colorScheme === "light" ? "bg-muted" : "bg-background";
@@ -96,10 +101,14 @@ export function EmailLayout({
           <meta name="supported-color-schemes" content={theme.colorScheme} />
           {head}
         </Head>
-        <Body className={`m-0 font-body text-body text-foreground ${contained ? `${backdrop} px-4 py-8` : "bg-background p-0"}`}>
+        <Body
+          lang={lang}
+          dir={dir}
+          className={`m-0 font-body text-body text-foreground ${contained ? `${backdrop} px-4 py-8` : "bg-background p-0"}`}
+        >
           <Preview>{preview}</Preview>
           <Container
-            className={`mx-auto w-full max-w-[600px] bg-card text-card-foreground ${contained ? "rounded-panel border border-border border-solid p-6" : "px-6 py-8"}`}
+            className={`mx-auto w-full max-w-[600px] bg-card text-card-foreground ${contained ? "rounded-panel border border-border border-solid p-6" : "px-6 py-8"} ${className}`}
           >
             {children}
             {outside ? null : footer}
@@ -285,16 +294,18 @@ export function EmailDetailRow({
   value,
   emphasis = false,
   dir,
+  className = "",
 }: {
   label: ReactNode;
   value: ReactNode;
   emphasis?: boolean;
   dir?: EmailDirection;
+  className?: string;
 }) {
   const sides = emailSides(dir);
   const valueWeight = emphasis ? "font-semibold" : "";
   return (
-    <Row className="table-fixed">
+    <Row className={`table-fixed ${className}`}>
       <Column className="align-top">
         <EmailText className="mb-2">{label}</EmailText>
       </Column>

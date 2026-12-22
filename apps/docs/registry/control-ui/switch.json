@@ -8,7 +8,8 @@
     "@base-ui/react@^1.9.0"
   ],
   "registryDependencies": [
-    "core"
+    "core",
+    "pointer-capture"
   ],
   "files": [
     {

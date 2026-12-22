@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Sidebar, SidebarContent, SidebarInset, SidebarProvider, SidebarTrigger } from "./sidebar";
+import { Sidebar, SidebarContent, SidebarInset, SidebarMobileNav, SidebarProvider, SidebarTrigger } from "./sidebar";
 
 function triggerTag(html: string) {
   return html.match(/<button[^>]+data-slot="trigger"[^>]*>/)?.[0] ?? "";
@@ -48,6 +48,45 @@ describe("SidebarTrigger", () => {
 
     expect(controlledId).toBeDefined();
     expect(html).toContain(`id="${controlledId}"`);
+  });
+
+  test("shows the consumer's content in place of the panel icon and keeps the label", () => {
+    const html = renderToStaticMarkup(
+      <SidebarProvider persistOpen={false}>
+        <SidebarTrigger label="Basculer le menu">
+          <b>Menu</b>
+        </SidebarTrigger>
+      </SidebarProvider>,
+    );
+
+    expect(html).toContain("<b>Menu</b>");
+    expect(html).toContain(">Basculer le menu</span>");
+    expect(html).not.toContain("<svg");
+  });
+});
+
+describe("SidebarProvider labels", () => {
+  test("name every part inside, and a part's own label still wins", () => {
+    const html = renderToStaticMarkup(
+      <SidebarProvider
+        persistOpen={false}
+        labels={{ navigation: "Menu principal", toggle: "Basculer le menu", mobileNavigation: "Navigation mobile" }}
+      >
+        <Sidebar>
+          <SidebarContent />
+        </Sidebar>
+        <SidebarInset>
+          <SidebarTrigger />
+          <SidebarTrigger label="Replier" />
+          <SidebarMobileNav />
+        </SidebarInset>
+      </SidebarProvider>,
+    );
+
+    expect(sidebarTag(html)).toContain('aria-label="Menu principal"');
+    expect(html).toContain(">Basculer le menu</span>");
+    expect(html).toContain(">Replier</span>");
+    expect(html).toContain('aria-label="Navigation mobile"');
   });
 });
 

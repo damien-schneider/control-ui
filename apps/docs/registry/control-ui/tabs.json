@@ -10,7 +10,9 @@
   ],
   "registryDependencies": [
     "button",
-    "core"
+    "core",
+    "keyboard-focus-ring",
+    "merge-refs"
   ],
   "files": [
     {

@@ -151,8 +151,11 @@ function compactText(value: string) {
   return normalizeText(value).replace(/\s/g, "");
 }
 
+// Every term is scored against every item, so an unbounded public query would hold the server for seconds.
+const MAX_QUERY_LENGTH = 200;
+
 function createSearchQuery(query: string): SearchQuery {
-  const normalized = normalizeText(query);
+  const normalized = normalizeText(query.slice(0, MAX_QUERY_LENGTH));
   return {
     normalized,
     terms: normalized ? normalized.split(" ") : [],

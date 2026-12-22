@@ -23,7 +23,9 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `button`
 - `core`
+- `keyboard-focus-ring`
 - `live-status`
+- `merge-refs`
 - `swap`
 - `use-copy-to-clipboard`
 
@@ -41,6 +43,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
   <ActionBarCopy />
   <ActionBarItem />
   <ActionBarEdit />
+  <ActionBarMeta />
 </ActionBar>
 ```
 
@@ -95,7 +98,7 @@ export function ActionBarExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `action-bar`
   - `meta`

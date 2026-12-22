@@ -20,7 +20,16 @@ type ChartStyle = CSSProperties & ChartKnobStyle;
 export type ChartRootProps = Omit<ComponentProps<"div">, "style"> & { style?: ChartStyle };
 
 export function Chart({ className, style, ...props }: ChartRootProps) {
-  return <div data-control-ui="chart" data-control-family="chart" data-slot="root" className={cn(className)} style={style} {...props} />;
+  return (
+    <div
+      data-control-ui="chart"
+      data-control-family="chart"
+      data-slot="root"
+      className={cn("cui-chart", className)}
+      style={style}
+      {...props}
+    />
+  );
 }
 
 export type ChartPlotProps<TDatum, TXValue extends ChartValue = ChartValue, TYValue extends ChartValue = ChartValue> = Omit<
@@ -60,7 +69,7 @@ function ChartPatterns({ id }: { id: string }) {
       data-slot="patterns"
       width="0"
       height="0"
-      className="absolute size-0 overflow-hidden"
+      className="cui-chart absolute size-0 overflow-hidden"
     >
       <defs>
         {CHART_COLORS.map((color) => (
@@ -68,6 +77,7 @@ function ChartPatterns({ id }: { id: string }) {
             <rect
               data-control-ui="chart"
               data-control-family="chart"
+              className="cui-chart"
               data-slot="hatch-tint"
               width="6"
               height="6"
@@ -76,6 +86,7 @@ function ChartPatterns({ id }: { id: string }) {
             <rect
               data-control-ui="chart"
               data-control-family="chart"
+              className="cui-chart"
               data-slot="hatch-stripe"
               width="2"
               height="6"
@@ -167,7 +178,7 @@ export function ChartPlot<TDatum, TXValue extends ChartValue = ChartValue, TYVal
       data-control-family="chart"
       data-slot="plot"
       data-focus-ring="within"
-      className={cn(className)}
+      className={cn("cui-chart", className)}
       style={{ ...chartPatternStyle(patternId), ...style }}
     >
       <ChartPatterns id={patternId} />
@@ -185,7 +196,7 @@ export function ChartCenter({ className, ...props }: ChartCenterProps) {
       data-control-ui="chart"
       data-control-family="chart"
       data-slot="center"
-      className={cn("pointer-events-none absolute inset-0 grid place-content-center text-center", className)}
+      className={cn("cui-chart pointer-events-none absolute inset-0 grid place-content-center text-center", className)}
       {...props}
     />
   );
@@ -194,7 +205,7 @@ export function ChartCenter({ className, ...props }: ChartCenterProps) {
 export type ChartLegendProps = ComponentProps<"ul">;
 
 export function ChartLegend({ className, ...props }: ChartLegendProps) {
-  return <ul data-control-ui="chart" data-control-family="chart" data-slot="legend" className={cn(className)} {...props} />;
+  return <ul data-control-ui="chart" data-control-family="chart" data-slot="legend" className={cn("cui-chart", className)} {...props} />;
 }
 
 export type ChartLegendItemProps = Omit<ComponentProps<"li">, "color"> & {
@@ -206,7 +217,9 @@ export type ChartLegendItemProps = Omit<ComponentProps<"li">, "color"> & {
 
 function ChartSwatch({ color }: { color: string }) {
   const style: ChartSwatchStyle = { "--_cui-chart-swatch": color };
-  return <span aria-hidden="true" data-control-ui="chart" data-control-family="chart" data-slot="swatch" style={style} />;
+  return (
+    <span aria-hidden="true" data-control-ui="chart" data-control-family="chart" className="cui-chart" data-slot="swatch" style={style} />
+  );
 }
 
 export function ChartLegendItem({
@@ -222,7 +235,14 @@ export function ChartLegendItem({
   const legendStyle: ChartSwatchStyle = { "--_cui-chart-swatch": chartColor(color), ...style };
   const content = (
     <>
-      <span aria-hidden="true" data-control-ui="chart" data-control-family="chart" data-slot="swatch" />
+      <span
+        aria-hidden="true"
+        data-control-ui="chart"
+        data-control-family="chart"
+        className="cui-chart"
+        data-slot="swatch"
+        data-hidden={hidden ? "true" : undefined}
+      />
       {children}
     </>
   );
@@ -233,7 +253,7 @@ export function ChartLegendItem({
       data-slot="legend-item"
       data-fill={fill}
       data-hidden={hidden ? "true" : undefined}
-      className={cn(className)}
+      className={cn("cui-chart", className)}
       style={legendStyle}
       {...props}
     >
@@ -242,6 +262,7 @@ export function ChartLegendItem({
           type="button"
           data-control-ui="chart"
           data-control-family="chart"
+          className="cui-chart"
           data-slot="legend-toggle"
           aria-pressed={!hidden}
           onClick={() => onHiddenChange(!hidden)}
@@ -265,7 +286,7 @@ export function ChartTooltipBody({ content, className, ...props }: ChartTooltipB
       data-control-ui="chart"
       data-control-family="chart"
       data-slot="tooltip"
-      className={cn("grid min-w-32 gap-1.5", className)}
+      className={cn("cui-chart grid min-w-32 gap-1.5", className)}
       {...props}
     >
       {typeof content === "string" ? (
@@ -273,7 +294,7 @@ export function ChartTooltipBody({ content, className, ...props }: ChartTooltipB
       ) : (
         <>
           {content.title ? (
-            <p data-control-ui="chart" data-control-family="chart" data-slot="tooltip-title">
+            <p data-control-ui="chart" data-control-family="chart" className="cui-chart" data-slot="tooltip-title">
               {content.title}
             </p>
           ) : null}
@@ -284,13 +305,18 @@ export function ChartTooltipBody({ content, className, ...props }: ChartTooltipB
               data-control-family="chart"
               data-slot="tooltip-row"
               data-active={row.active ? "true" : undefined}
-              className="flex items-center gap-2"
+              className="cui-chart flex items-center gap-2"
             >
               <ChartSwatch color={row.color ?? "currentColor"} />
-              <span data-control-ui="chart" data-control-family="chart" data-slot="tooltip-label">
+              <span data-control-ui="chart" data-control-family="chart" className="cui-chart" data-slot="tooltip-label">
                 {row.label}
               </span>
-              <span data-control-ui="chart" data-control-family="chart" data-slot="tooltip-value" className="ms-auto tabular-nums">
+              <span
+                data-control-ui="chart"
+                data-control-family="chart"
+                data-slot="tooltip-value"
+                className="cui-chart ms-auto tabular-nums"
+              >
                 {row.value}
               </span>
             </div>

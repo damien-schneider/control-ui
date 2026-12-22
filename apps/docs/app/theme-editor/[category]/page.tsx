@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { ServerLoadedPreviewsProvider } from "@/app/(features)/components/previews";
+import { PagePreviewsProvider } from "@/app/(features)/components/previews";
 import { themeEditorPreviews } from "@/app/(features)/components/server-previews";
 import { getDocsData } from "@/app/(features)/model/data";
-import { RoutedGuidePage } from "@/app/(features)/page-templates/routed-page";
+import { GuidePage } from "@/app/(features)/page-templates/guide-page";
 import { metadataForDocsPath } from "@/app/(features)/seo/seo";
 import { THEME_CATEGORY_SLUGS, THEME_EDITOR_PATH, themeCategoryForSlug } from "@/components/theme-drawer/theme-categories";
 
@@ -31,8 +31,8 @@ export default async function ThemeEditorCategoryPage({ params }: PageProps) {
   const previews = themeEditorPreviews(themeCategory.id);
 
   return (
-    <ServerLoadedPreviewsProvider previews={previews}>
-      <RoutedGuidePage page={page} themeCategory={themeCategory.id} />
-    </ServerLoadedPreviewsProvider>
+    <PagePreviewsProvider previews={previews}>
+      <GuidePage page={page} themeCategory={themeCategory.id} />
+    </PagePreviewsProvider>
   );
 }

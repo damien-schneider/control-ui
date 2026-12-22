@@ -57,3 +57,12 @@ test("flow paints nodes and edges from its knobs and drives the viewport from it
 
   expect(reactFlowWarnings.filter((warning) => warning.includes("013"))).toEqual([]);
 });
+
+test("the canvas shows the flow background knob when the system is dark", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/components/flow");
+  await expect(page.locator('main [data-control-family="flow"][data-slot="root"] .react-flow__background')).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+});

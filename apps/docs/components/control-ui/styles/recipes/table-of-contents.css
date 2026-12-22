@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="table-of-contents"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="root"]) {
     --cui-table-of-contents-background: var(--card);
     --cui-table-of-contents-border-color: var(--border);
     --cui-table-of-contents-border-width: var(--control-rim-width);
@@ -43,21 +43,21 @@
     scroll-margin-block-start: var(--cui-table-of-contents-scroll-inset);
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="label"]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="label"]) {
     margin-block-end: var(--cui-table-of-contents-label-gap);
     color: var(--cui-table-of-contents-label-foreground);
     font-size: var(--cui-table-of-contents-label-font-size);
     font-weight: var(--cui-table-of-contents-label-font-weight);
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="rail"]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="rail"]) {
     fill: none;
     stroke: var(--cui-table-of-contents-rail-stroke);
     stroke-width: var(--cui-table-of-contents-rail-size);
     stroke-linejoin: round;
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="trail"]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="trail"]) {
     fill: none;
     stroke: var(--cui-table-of-contents-trail-stroke);
     stroke-width: var(--cui-table-of-contents-trail-size);
@@ -71,7 +71,7 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="indicator"]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="indicator"]) {
     display: grid;
     place-items: center;
     color: var(--cui-table-of-contents-indicator-foreground);
@@ -83,12 +83,12 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="trail"][data-visible]),
-  :where([data-control-family="table-of-contents"][data-slot="indicator"][data-visible]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="trail"][data-visible]),
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="indicator"][data-visible]) {
     opacity: 1;
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="item"]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="item"]) {
     padding-block: var(--cui-table-of-contents-item-padding-block);
     padding-inline: var(--cui-table-of-contents-item-padding-inline);
     padding-inline-start: calc(
@@ -103,21 +103,21 @@
     overflow-wrap: anywhere;
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="item"][data-depth="0"]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="item"][data-depth="0"]) {
     font-weight: var(--cui-table-of-contents-item-root-font-weight);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="table-of-contents"][data-slot="item"]:hover) {
+    .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="item"]:hover) {
       color: var(--cui-table-of-contents-item-hover-foreground);
     }
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="item"]:focus-visible) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="item"]:focus-visible) {
     color: var(--cui-table-of-contents-item-hover-foreground);
   }
 
-  :where([data-control-family="table-of-contents"][data-slot="item"][data-active]) {
+  .cui-table-of-contents:where([data-control-family="table-of-contents"][data-slot="item"][data-active]) {
     color: var(--cui-table-of-contents-item-active-foreground);
   }
 }
@@ -175,7 +175,7 @@
 }
 
 @property --cui-table-of-contents-label-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }
@@ -211,19 +211,19 @@
 }
 
 @property --cui-table-of-contents-item-line-height {
-  syntax: "<number>";
+  syntax: "<number> | <length-percentage> | normal";
   inherits: true;
   initial-value: 1.5;
 }
 
 @property --cui-table-of-contents-item-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }
 
 @property --cui-table-of-contents-item-root-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }

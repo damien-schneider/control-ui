@@ -22,13 +22,14 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `core`
 - `liquid-glass-optics`
 - `live-status`
+- `merge-refs`
 - `motion`
 
 ## Exports
 
 - `@/components/control-ui/hooks/use-dynamic-notification`: `useDynamicNotification`, types `DynamicNotificationVariant`, `DynamicNotificationReplyPayload`, `DynamicNotificationProps`, `DynamicNotificationController`
 - `@/components/control-ui/knob-contracts/dynamic-notification-knobs`: `dynamicNotificationKnobs`, types `DynamicNotificationKnobStyle`
-- `@/components/control-ui/dynamic-notification-canvas-loop`: `createNotificationMotion`, `createNotificationCanvasLoop`, types `NotificationCanvasFrame`, `NotificationCanvasLoop`, `NotificationMotionValues`
+- `@/components/control-ui/dynamic-notification-canvas-loop`: `createNotificationMotion`, `createNotificationCanvasLoop`, `compileShader`, types `NotificationCanvasFrame`, `NotificationCanvasLoop`, `NotificationMotionValues`
 - `@/components/control-ui/dynamic-notification-glass`: `createDynamicNotificationGlass`, types `DynamicNotificationGlassOptions`
 - `@/components/control-ui/dynamic-notification-liquid`: `createDynamicNotificationLiquid`, types `DynamicNotificationLiquidOptions`
 - `@/components/control-ui/dynamic-notification-siri-wave`: `DYNAMIC_NOTIFICATION_SIRI_WAVE_GLSL`
@@ -170,7 +171,7 @@ export function DynamicNotificationSurfaceExample() {
             Send a notification
           </DynamicNotificationDemoButton>
           <div className="min-w-0 text-white/75">
-            <Text as="p" size="caption" className="truncate">
+            <Text as="p" size="caption" className="text-end wrap-break-word">
               {statusMessage}
             </Text>
           </div>
@@ -183,7 +184,7 @@ export function DynamicNotificationSurfaceExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `dynamic-notification`
   - `close`: `data-dynamic-notification-close`

@@ -1,9 +1,6 @@
 @layer components {
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-part="surface"]:not([data-popup-kind="tooltip"]),
-      [data-control-family="popup"][data-popup-part="list-surface"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="surface"]:not([data-popup-kind="tooltip"])),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="list-surface"]) {
     --cui-popup-radius: var(--radius-popover);
     --cui-popup-background: var(--popover);
     --cui-popup-foreground: var(--popover-foreground);
@@ -13,12 +10,9 @@
     --cui-popup-backdrop-filter: none;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-part="list-surface"],
-      [data-control-family="popup"][data-popup-part="bar"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="surface"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="list-surface"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="bar"]) {
     --cui-popup-item-radius: var(--radius-popup-item);
     --cui-popup-item-foreground: var(--popover-foreground);
     --cui-popup-item-font-size: var(--text-body);
@@ -31,6 +25,8 @@
     --cui-popup-item-highlight-foreground: var(--foreground);
     --cui-popup-item-highlight-muted-foreground: var(--muted-foreground);
     --cui-popup-item-highlight-shadow: 0 0 transparent;
+    --cui-popup-shortcut-highlight-foreground: var(--cui-popup-item-highlight-muted-foreground);
+    --cui-popup-submenu-indicator-highlight-foreground: var(--cui-popup-item-highlight-muted-foreground);
     --cui-popup-item-disabled-opacity: 0.5;
     --cui-popup-label-font-size: var(--text-label);
     --cui-popup-label-font-weight: var(--font-weight-medium);
@@ -45,67 +41,44 @@
     --cui-popup-shortcut-letter-spacing: 0px;
   }
 
-  :where(.dark) [data-skin="linear"] :where([data-control-family="popup"][data-popup-part="list-surface"]),
-  .dark[data-skin="linear"] :where([data-control-family="popup"][data-popup-part="list-surface"]) {
+  :where(.dark) [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="list-surface"]),
+  :where(.dark)[data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="list-surface"]) {
     --cui-popup-shadow: var(--linear-shadow-modal);
   }
 
-  :where(.dark)
-    [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-part="list-surface"],
-      [data-control-family="popup"][data-popup-part="bar"]
-    ),
-  .dark[data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-part="list-surface"],
-      [data-control-family="popup"][data-popup-part="bar"]
-    ) {
+  :where(.dark) [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="surface"]),
+  :where(.dark) [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="list-surface"]),
+  :where(.dark) [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="bar"]),
+  .dark[data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="surface"]),
+  .dark[data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="list-surface"]),
+  .dark[data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="bar"]) {
     --cui-popup-separator-color: oklch(0.313 0.0051 270.64);
-    --cui-popup-submenu-indicator-foreground: oklch(0.4983 0.0038 270.92);
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-kind="select"][data-popup-part="list-surface"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="select"][data-popup-part="list-surface"]) {
     --popover-padding: 0.25rem;
+    --cui-popup-radius: calc(var(--cui-popup-item-radius) + var(--popover-padding));
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-part="separator"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="separator"]) {
     block-size: var(--control-rim-width);
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-part="shortcut"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="shortcut"]) {
     font-weight: var(--font-weight-medium);
-  }
-
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-part="item"]:is(
-        [data-highlighted],
-        [data-popup-kind="command"][data-selected="true"],
-        [data-popup-open]
-      )
-    ) {
-    --cui-popup-shortcut-highlight-foreground: var(--cui-popup-item-highlight-muted-foreground);
-    --cui-popup-submenu-indicator-highlight-foreground: var(--cui-popup-item-highlight-muted-foreground);
   }
 
   /* The highlight fill replaces the ring, except where forced colors drop the fill and the recipe outlines the item instead. */
   @media (forced-colors: none) {
     [data-skin="linear"]
-      :where(
-        [data-control-family="popup"][data-popup-part="item"]:is(
-          [data-highlighted],
-          [data-popup-kind="command"][data-selected="true"],
-          [data-popup-open]
-        )
+      [data-control-family="popup"]:where(
+        [data-popup-part="item"]:is([data-highlighted], [data-popup-kind="command"][data-selected="true"], [data-popup-open])
       ) {
       --focus-ring-width: 0px;
     }
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-kind="tooltip"][data-popup-part="surface"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="tooltip"][data-popup-part="surface"]) {
     --cui-popup-radius: var(--radius-control);
     --cui-popup-background: var(--linear-tooltip-bg);
     --cui-popup-foreground: var(--linear-tooltip-foreground);
@@ -116,36 +89,33 @@
     --cui-popup-tooltip-arrow-radius: var(--radius-control);
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-kind="tooltip"][data-slot="content"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="tooltip"][data-slot="content"]) {
     padding: 0.3125rem 0.5rem;
     font-size: var(--text-caption);
     font-weight: 450;
     line-height: 1.5;
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-kind="tooltip"][data-slot="arrow"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="tooltip"][data-slot="arrow"]) {
     visibility: hidden;
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-part="backdrop"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-part="backdrop"]) {
     --cui-popup-backdrop-background: oklch(0 0 0 / calc(var(--overlay-opacity) * 0.95));
     --cui-popup-backdrop-blur: 0px;
   }
 
   [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-popup-part="backdrop"]:has(
+    [data-control-family="popup"]:where(
+      [data-popup-kind="dialog"][data-popup-part="backdrop"]:has(
         ~ [data-popup-part="surface"] [data-control-ui="command"][data-slot="dialog-root"][data-control-family="popup"]
       )
     ) {
     --cui-popup-backdrop-background: transparent;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-kind="alert-dialog"][data-popup-part="surface"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="dialog"][data-popup-part="surface"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="alert-dialog"][data-popup-part="surface"]) {
     --cui-popup-radius: 1.3125rem;
     --cui-popup-background: var(--linear-dialog-bg);
     --cui-popup-foreground: var(--popover-foreground);
@@ -161,61 +131,47 @@
     --cui-popup-close-inset: 0.75rem;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-slot="description"],
-      [data-control-family="popup"][data-popup-kind="alert-dialog"][data-slot="description"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="dialog"][data-slot="description"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="alert-dialog"][data-slot="description"]) {
     line-height: 1.5;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-slot="header"],
-      [data-control-family="popup"][data-popup-kind="alert-dialog"][data-slot="header"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="dialog"][data-slot="header"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="alert-dialog"][data-slot="header"]) {
     gap: 0.25rem;
     padding: 1rem 1.125rem 0;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-slot="body"],
-      [data-control-family="popup"][data-popup-kind="alert-dialog"][data-slot="body"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="dialog"][data-slot="body"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="alert-dialog"][data-slot="body"]) {
     padding-inline: 1.125rem;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-slot="footer"],
-      [data-control-family="popup"][data-popup-kind="alert-dialog"][data-slot="footer"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="dialog"][data-slot="footer"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="alert-dialog"][data-slot="footer"]) {
     padding: 0 0.75rem 0.75rem;
   }
 
-  [data-skin="linear"] :where([data-control-family="button"][data-slot="root"][data-popup-part="close"][data-icon-only="true"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-popup-part="close"][data-icon-only="true"]) {
     --cui-button-height: 1.75rem;
     --cui-button-icon: 0.875rem;
+    --nest-radius: 9999px;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="sheet"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-kind="drawer"][data-popup-part="surface"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="sheet"][data-popup-part="surface"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="drawer"][data-popup-part="surface"]) {
     --cui-popup-background: var(--linear-dialog-bg);
     --cui-popup-border-color: var(--linear-dialog-border);
     --cui-popup-shadow: var(--linear-shadow-modal);
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-kind="sheet"][data-popup-part="surface"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="sheet"][data-popup-part="surface"]) {
     --cui-popup-radius: 0px;
   }
 
   [data-skin="linear"]
-    :where(
-      [data-control-family="popup"][data-popup-kind="dialog"][data-popup-part="surface"]:has(
+    [data-control-family="popup"]:where(
+      [data-popup-kind="dialog"][data-popup-part="surface"]:has(
         > [data-control-ui="command"][data-slot="dialog-root"][data-control-family="popup"]
       )
     ) {
@@ -225,10 +181,10 @@
     --cui-popup-dialog-max-inline-size: 45rem;
   }
 
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-slot="root"][data-popup-part="surface"]),
   [data-skin="linear"]
-    :where(
-      [data-control-ui="command"][data-slot="root"][data-control-family="popup"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-kind="dialog"][data-popup-part="surface"]:has(
+    [data-control-family="popup"]:where(
+      [data-popup-kind="dialog"][data-popup-part="surface"]:has(
         > [data-control-ui="command"][data-slot="dialog-root"][data-control-family="popup"]
       )
     ) {
@@ -242,50 +198,47 @@
     --cui-popup-command-heading-text-transform: none;
   }
 
-  [data-skin="linear"] :where([data-control-ui="command"][data-control-family="popup"][data-slot="input-wrapper"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-slot="input-wrapper"]) {
     block-size: 2.875rem;
     padding: 0.375rem 1.125rem 0;
     border-block-end-width: 0px;
   }
 
-  [data-skin="linear"] :where([data-control-ui="command"][data-control-family="popup"][data-slot="input"])::placeholder {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-slot="input"])::placeholder {
     color: var(--linear-placeholder);
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-ui="command"][data-control-family="popup"][data-slot="input-icon"],
-      [data-control-ui="command"][data-control-family="popup"][data-popup-part="separator"]
-    ) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-slot="input-icon"]),
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-popup-part="separator"]) {
     display: none;
   }
 
-  [data-skin="linear"] :where([data-control-ui="command"][data-control-family="popup"][data-popup-part="item"][data-popup-kind="command"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-popup-part="item"][data-popup-kind="command"]) {
     margin-block: 0.125rem;
     font-weight: 450;
   }
 
-  [data-skin="linear"] :where([data-control-ui="command"][data-control-family="popup"][data-popup-kind="command"][data-slot="shortcut"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-popup-kind="command"][data-slot="root"]) {
     --cui-popup-shortcut-font-size: var(--text-caption);
+  }
+
+  [data-skin="linear"] [data-control-family="popup"]:where([data-control-ui="command"][data-popup-kind="command"][data-slot="shortcut"]) {
     font-weight: 450;
   }
 
-  [data-skin="linear"]
-    :where(
-      [data-control-ui="dropdown-menu"][data-slot="trigger"][data-control-family="button"],
-      [data-control-ui="menubar"][data-slot="trigger"][data-control-family="button"]
-    ) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control-ui="dropdown-menu"][data-slot="trigger"]),
+  [data-skin="linear"] [data-control-family="button"]:where([data-control-ui="menubar"][data-slot="trigger"]) {
     --cui-button-press-scale: 1;
   }
 
-  [data-skin="linear"] :where([data-control-ui="menubar"][data-slot="trigger"][data-control-family="button"]) {
+  [data-skin="linear"] [data-control-family="button"]:where([data-control-ui="menubar"][data-slot="trigger"]) {
     --cui-button-radius: var(--nest-radius, var(--radius-control));
     --cui-button-background: transparent;
     --cui-button-shadow: 0 0 transparent;
     --cui-button-hover-shadow: 0 0 transparent;
   }
 
-  [data-skin="linear"] :where([data-slot="root"][data-control-family="thread-rail"]) {
+  [data-skin="linear"] [data-control-family="thread-rail"]:where([data-slot="root"]) {
     --cui-thread-rail-popover-background: var(--popover);
     --cui-thread-rail-popover-border-color: var(--linear-popup-border);
     --cui-thread-rail-popover-border-width: var(--control-rim-width);
@@ -294,12 +247,12 @@
     --cui-thread-rail-item-background: var(--linear-menu-highlight);
   }
 
-  [data-skin="linear"] :where([data-control-family="popup"][data-popup-kind="toast"][data-slot="root"]) {
+  [data-skin="linear"] [data-control-family="popup"]:where([data-popup-kind="toast"][data-slot="root"]) {
     --cui-popup-title-foreground: var(--muted-foreground);
     --cui-popup-title-font-weight: 500;
   }
 
-  [data-skin="linear"] :where([data-slot="root"][data-control-family="emoji-picker"]) {
+  [data-skin="linear"] [data-control-family="emoji-picker"]:where([data-slot="root"]) {
     --cui-emoji-picker-cell-size: 1.75rem;
     --cui-emoji-picker-cell-radius: var(--radius-control);
     --cui-emoji-picker-active-background: var(--linear-menu-highlight);

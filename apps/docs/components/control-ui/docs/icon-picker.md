@@ -24,6 +24,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `core`
 - `input`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `scroll-area`
 
 ## Exports
@@ -72,7 +74,7 @@ export function PrimitiveIconPickerExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `icon-picker`
   - `color`: `data-checked`, `data-dirty`, `data-disabled`, `data-filled`, `data-focused`, `data-invalid`, `data-readonly`, `data-required`, `data-touched`, `data-unchecked`, `data-valid`

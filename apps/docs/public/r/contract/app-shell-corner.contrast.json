@@ -5,9 +5,409 @@
     [
       {
         "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-size": "sm",
+          "data-slot": "list",
+          "data-variant": "browser",
+          "role": "tablist"
+        }
+      },
+      {
+        "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-slot": "indicator",
+          "role": "presentation"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "app-shell-corner",
           "data-control-ui": "app-shell",
           "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "embedded",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "panel",
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-layout",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "panel",
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-layout",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "panel",
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-layout",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "panel",
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-layout",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-role": "assistant",
+          "data-slot": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown-block",
+          "data-control-ui": "markdown-block",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "panel",
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-layout",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-role": "assistant",
+          "data-slot": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown-block",
+          "data-control-ui": "markdown-block",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "panel",
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-layout",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-orientation": "vertical",
+          "data-slot": "thumb"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "code",
+          "data-control-ui": "code",
+          "data-density": "default",
+          "data-header": "true",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "code",
+          "data-control-ui": "code",
+          "data-density": "default",
+          "data-header": "true",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "code",
+          "data-control-ui": "code",
+          "data-density": "default",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "code",
+          "data-control-ui": "code",
+          "data-density": "default",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "code",
+          "data-control-ui": "code",
+          "data-density": "default",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-orientation": "vertical",
+          "data-slot": "thumb"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
           "data-slot": "corner"
         }
       }
@@ -25,11 +425,12 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "default",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -44,11 +445,12 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "default",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -63,11 +465,112 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "default",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control-family": "collapsible",
+          "data-control-ui": "collapsible",
+          "data-slot": "trigger",
+          "data-state": "closed",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -82,11 +585,12 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "data-variant": "default"
         }
       },
       {
@@ -101,11 +605,749 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "sectioned",
+          "role": "figure"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "sm",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "sectioned",
+          "role": "figure"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "item",
+          "data-control-ui": "item",
+          "data-slot": "root",
+          "data-variant": "default",
+          "role": "listitem"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "item",
+          "data-control-ui": "item",
+          "data-slot": "root",
+          "data-variant": "default",
+          "role": "listitem"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "item",
+          "data-control-ui": "item",
+          "data-slot": "root",
+          "data-variant": "outline",
+          "href": "#"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "item",
+          "data-control-ui": "item",
+          "data-slot": "root",
+          "data-variant": "outline",
+          "href": "#"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "range",
+          "data-control-ui": "slider",
+          "data-labeled": "true",
+          "data-orientation": "horizontal",
+          "data-range-kind": "slider",
+          "data-slot": "track",
+          "data-variant": "plain"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "range",
+          "data-control-ui": "slider",
+          "data-labeled": "true",
+          "data-orientation": "horizontal",
+          "data-range-kind": "slider",
+          "data-slot": "track",
+          "data-variant": "plain"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "range",
+          "data-control-ui": "slider",
+          "data-orientation": "horizontal",
+          "data-range-kind": "slider",
+          "data-slot": "indicator",
+          "data-variant": "plain"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control-family": "activity",
+          "data-control-ui": "activity",
+          "data-slot": "trigger",
+          "data-state": "closed",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "true",
+          "data-control-family": "activity",
+          "data-control-ui": "activity",
+          "data-open": "",
+          "data-panel-open": "",
+          "data-slot": "trigger",
+          "data-state": "open",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-density": "comfortable",
+          "data-layout": "flat",
+          "data-slot": "row"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-role": "participant",
+          "data-slot": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "field",
+          "data-control-ui": "field",
+          "data-field-kind": "field",
+          "data-slot": "group",
+          "data-variant": "card"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "field",
+          "data-control-ui": "field",
+          "data-field-kind": "field",
+          "data-slot": "group",
+          "data-variant": "card"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-orientation": "vertical",
+          "data-slot": "thumb"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-orientation": "vertical",
+          "data-slot": "thumb"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "background"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-risk": "medium",
+          "data-slot": "root",
+          "data-state": "pending",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "body"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "tool-approval",
+          "data-control-ui": "tool-approval",
+          "data-slot": "preview"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -114,14 +1356,13 @@
           "data-control-ui": "page-layout",
           "data-scroll": "inset",
           "data-slot": "root",
-          "data-width": "content"
+          "data-width": "prose"
         }
       },
       {
         "attributes": {
           "data-control-family": "scroll-area",
           "data-control-ui": "scroll-area",
-          "data-id": "base-ui-_R_4mql99bn5ritlmlilb_-viewport",
           "data-scroll-area-viewport": "",
           "data-slot": "viewport",
           "tabindex": "-1"
@@ -139,65 +1380,35 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
           "data-scroll": "inset",
-          "data-slot": "root",
-          "data-width": "content"
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
         }
       },
       {
         "attributes": {
-          "data-control-family": "scroll-area",
-          "data-control-ui": "scroll-area",
-          "data-id": "base-ui-_R_4mql99bn5ritlmlilb_-viewport",
-          "data-scroll-area-viewport": "",
-          "data-slot": "viewport",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
           "tabindex": "-1"
         }
       },
       {
         "attributes": {
-          "data-control-family": "app-shell-corner",
-          "data-control-ui": "app-shell",
-          "data-placement": "bottom-start",
-          "data-slot": "corner"
-        }
-      }
-    ],
-    [
-      {
-        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
-          "data-scroll": "page",
+          "data-scroll": "inset",
           "data-slot": "root",
           "data-width": "prose"
         }
       },
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "inset",
-          "data-slot": "root",
-          "data-width": "content"
-        }
-      },
-      {
-        "attributes": {
           "data-control-family": "scroll-area",
           "data-control-ui": "scroll-area",
-          "data-id": "base-ui-_R_4mql99bn5ritlmlilb_-viewport",
           "data-scroll-area-viewport": "",
           "data-slot": "viewport",
           "tabindex": "-1"
@@ -215,11 +1426,814 @@
     [
       {
         "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
           "data-control-family": "page-layout",
           "data-control-ui": "page-layout",
           "data-scroll": "page",
           "data-slot": "root",
-          "data-width": "prose"
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "page",
+          "data-slot": "root",
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "page",
+          "data-slot": "root",
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
+          "data-scroll": "page",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "page",
+          "data-slot": "root",
+          "data-width": "wide"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control": "true",
+          "data-control-family": "field",
+          "data-control-ui": "audio-device-select",
+          "data-field-kind": "select",
+          "data-permission": "granted",
+          "data-placeholder": "",
+          "data-size": "md",
+          "data-slot": "trigger",
+          "role": "combobox",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "true",
+          "data-control": "true",
+          "data-control-family": "field",
+          "data-control-ui": "audio-device-select",
+          "data-field-kind": "select",
+          "data-permission": "granted",
+          "data-placeholder": "",
+          "data-popup-open": "",
+          "data-popup-side": "top",
+          "data-pressed": "",
+          "data-size": "md",
+          "data-slot": "trigger",
+          "role": "combobox",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-size": "sm",
+          "data-slot": "list",
+          "data-variant": "browser",
+          "role": "tablist"
+        }
+      },
+      {
+        "attributes": {
+          "data-activation-direction": "none",
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-orientation": "horizontal",
+          "data-slot": "indicator",
+          "role": "presentation"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "code",
+          "data-control-ui": "code",
+          "data-density": "default",
+          "data-slot": "root",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-chrome": "standalone",
+          "data-control-family": "infinite-canvas",
+          "data-control-ui": "infinite-canvas",
+          "data-grid": "none",
+          "data-slot": "root",
+          "role": "application",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "card",
+          "data-control-ui": "card",
+          "data-size": "default",
+          "data-slot": "root",
+          "data-surface": "panel",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-message",
+          "data-control-ui": "chat-message",
+          "data-density": "comfortable",
+          "data-layout": "flat",
+          "data-slot": "row"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-workspace",
+          "data-control-ui": "chat-workspace",
+          "data-slot": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-layout",
+          "data-control-ui": "chat-thread",
+          "data-scroll-area-pinned": "",
+          "data-slot": "dock"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-density": "compact",
+          "data-layout": "auto",
+          "data-slot": "root",
+          "data-state": "idle"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "chat-composer",
+          "data-control-ui": "chat-composer",
+          "data-slot": "shell",
+          "data-state": "idle",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-slot": "chip"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control": "true",
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "segment",
+          "data-tone": "neutral",
+          "data-variant": "ghost",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control": "true",
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "segment",
+          "data-tone": "neutral",
+          "data-variant": "ghost",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "flow",
+          "data-control-ui": "flow",
+          "data-slot": "root",
+          "role": "application"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "popup",
+          "data-control-ui": "color-picker",
+          "data-popup-kind": "color-picker",
+          "data-popup-part": "surface",
+          "data-popup-static": "",
+          "data-slot": "panel",
+          "data-surface": "floating"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-edge": "start",
+          "data-orientation": "vertical",
+          "data-slot": "scrollbar-button"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-orientation": "vertical",
+          "data-slot": "thumb"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -235,10 +2249,516 @@
         "attributes": {
           "data-control-family": "scroll-area",
           "data-control-ui": "scroll-area",
-          "data-id": "base-ui-_R_4mql99bn5ritlmlilb_-viewport",
           "data-scroll-area-viewport": "",
           "data-slot": "viewport",
           "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "inset",
+          "data-slot": "root",
+          "data-width": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-scroll-area-viewport": "",
+          "data-slot": "viewport",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "inset",
+          "data-slot": "root",
+          "data-width": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-scroll-area-viewport": "",
+          "data-slot": "viewport",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-scroll": "inset",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "page-layout",
+          "data-control-ui": "page-layout",
+          "data-scroll": "inset",
+          "data-slot": "root",
+          "data-width": "content"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "scroll-area",
+          "data-control-ui": "scroll-area",
+          "data-scroll-area-viewport": "",
+          "data-slot": "viewport",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "mobile-nav",
+          "data-variant": "bar"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-icon-tone": "default",
+          "data-indicator": "none",
+          "data-mobile-nav-item": "",
+          "data-size": "default",
+          "data-slot": "menu-button",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "mobile-nav",
+          "data-variant": "bar"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-icon-tone": "default",
+          "data-indicator": "none",
+          "data-mobile-nav-item": "",
+          "data-size": "default",
+          "data-slot": "menu-button",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "mobile-nav",
+          "data-variant": "bar"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-icon-tone": "default",
+          "data-indicator": "none",
+          "data-mobile-nav-item": "",
+          "data-size": "default",
+          "data-slot": "menu-button",
+          "data-variant": "default"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-end",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table-of-contents",
+          "data-control-ui": "table-of-contents",
+          "data-slot": "root",
+          "data-variant": "progress"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root",
+          "data-sticky-header": "true"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "bottom-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "app-shell-corner",
+          "data-control-ui": "app-shell",
+          "data-placement": "top-start",
+          "data-slot": "corner"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control": "true",
+          "data-control-family": "button",
+          "data-control-ui": "button",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "md",
+          "data-slot": "root",
+          "data-tone": "neutral",
+          "data-variant": "surface",
+          "tabindex": "0"
         }
       },
       {
@@ -330,7 +2850,7 @@
         "text": "--cui-app-shell-corner-foreground"
       },
       "anatomy": 8,
-      "rendersText": false,
+      "rendersText": true,
       "state": false
     },
     {
@@ -339,6 +2859,780 @@
         "text": "--cui-app-shell-corner-foreground"
       },
       "anatomy": 9,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 10,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 11,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 12,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 13,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 14,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 15,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 16,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 17,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 18,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 19,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 20,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 21,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 22,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 23,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 24,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 25,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 26,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 27,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 28,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 29,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 30,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 31,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 32,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 33,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 34,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 35,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 36,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 37,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 38,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 39,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 40,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 41,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 42,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 43,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 44,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 45,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 46,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 47,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 48,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 49,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 50,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 51,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 52,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 53,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 54,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 55,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 56,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 57,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 58,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 59,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 60,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 61,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 62,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 63,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 64,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 65,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 66,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 67,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 68,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 69,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 70,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 71,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 72,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 73,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 74,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 75,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 76,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 77,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 78,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 79,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 80,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 81,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 82,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 83,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 84,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 85,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 86,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 87,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 88,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 89,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 90,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 91,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 92,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 93,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 94,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-app-shell-corner-background",
+        "text": "--cui-app-shell-corner-foreground"
+      },
+      "anatomy": 95,
       "rendersText": true,
       "state": false
     }

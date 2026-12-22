@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="chat-layout"][data-slot="root"][data-chrome]) {
+@layer components.recipes {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="root"][data-chrome]) {
     --cui-chat-layout-radius: var(--radius-scene);
     --cui-chat-layout-background: var(--background);
     --cui-chat-layout-border-color: var(--border);
@@ -14,101 +14,99 @@
     container: chat-layout / inline-size;
   }
 
-  :where(
+  .cui-chat-layout:where(
     [data-control-family="chat-layout"][data-slot="root"][data-chrome="panel"]:has([data-control-family="chat-layout"][data-slot="dock"])
   ) {
     --cui-chat-layout-radius: max(
       var(--radius-scene),
-      calc(var(--radius-composer) + var(--composer-padding) + var(--cui-chat-layout-border-width))
+      calc(
+        var(--radius-composer) +
+        clamp(0px, var(--radius-composer) * 1000, var(--composer-padding) + var(--cui-chat-layout-border-width))
+      )
     );
   }
 
-  :where([data-control-family="chat-layout"][data-slot="root"][data-chrome="panel"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="root"][data-chrome="panel"]) {
     background: var(--cui-chat-layout-background);
     border: var(--cui-chat-layout-border-width) solid var(--cui-chat-layout-border-color);
     border-radius: var(--cui-chat-layout-radius);
     box-shadow: var(--cui-chat-layout-shadow);
   }
 
-  :where([data-popup-part="surface"] [data-control-family="chat-layout"][data-slot="root"][data-chrome="embedded"]) {
+  :where([data-control-family="chat-layout"][data-slot="root"][data-chrome="panel"] [data-control-family="chat-layout"][data-slot="root"])
+    > .cui-scroll-area:where([data-control-family="scroll-area"][data-slot="root"]) {
+    --_scroll-area-curve: max(0px, calc(var(--cui-chat-layout-radius) - var(--cui-chat-layout-border-width)));
+  }
+
+  :where([data-popup-part="surface"])
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="root"][data-chrome="embedded"]) {
     --cui-chat-layout-background: var(--cui-popup-background);
     --cui-chat-layout-radius: var(--cui-popup-radius);
     border-radius: var(--cui-chat-layout-radius);
   }
 
-  :where(
-    [data-control-family="chat-workspace"][data-slot="panel"] [data-control-family="chat-layout"][data-slot="root"][data-chrome="embedded"]
-  ) {
+  :where([data-control-family="chat-workspace"][data-slot="panel"])
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="root"][data-chrome="embedded"]) {
     --cui-chat-layout-background: var(--cui-chat-workspace-background);
     --cui-chat-layout-gutter-size: calc(var(--composer-padding) * 2 + var(--control-rim-width));
   }
 
-  :where([data-control-family="chat-layout"][data-slot="header"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="header"]) {
     padding-block: calc(var(--spacing) * 3);
     padding-inline: var(--cui-chat-layout-gutter-size);
     border-block-end: var(--cui-chat-layout-border-width) solid var(--cui-chat-layout-border-color);
   }
 
-  :where([data-control-family="chat-workspace"][data-slot="panel"] [data-control-family="chat-layout"][data-slot="header"]) {
+  :where([data-control-family="chat-workspace"][data-slot="panel"])
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="header"]) {
     padding-block: calc(var(--spacing) * 2);
   }
 
-  :where(
-    [data-control-family="chat-workspace"][data-slot="root"]:not([data-docked])
-      > [data-slot="panel"]
-      [data-control-family="chat-layout"][data-slot="header"]
-  ) {
+  :where([data-control-family="chat-workspace"][data-slot="root"]:not([data-docked]) > [data-slot="panel"])
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="header"]) {
     border-block-end-width: 0;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="header"] > :not([data-control-family="chat-layout"])) {
+  [data-control-family="chat-layout"]:where([data-slot="header"]) > :where(:not([data-control-family="chat-layout"])) {
     grid-column: 1;
     grid-row: 1 / span 2;
     margin-inline-end: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="title"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="title"]) {
     font-size: var(--text-body);
     font-weight: var(--font-weight-semibold);
     line-height: var(--leading-tight);
     color: var(--foreground);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="title"]:not(:has(+ [data-control-family="chat-layout"][data-slot="description"]))) {
+  .cui-chat-layout:where(
+    [data-control-family="chat-layout"][data-slot="title"]:not(:has(+ [data-control-family="chat-layout"][data-slot="description"]))
+  ) {
     grid-row: 1 / span 2;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="description"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="description"]) {
     margin-block-start: calc(var(--spacing) * 0.5);
     font-size: var(--text-caption);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="actions"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="actions"]) {
     gap: calc(var(--spacing) * 1);
     margin-inline-start: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="chat-layout"][data-chat-layout-kind="thread"][data-slot="root"] > [data-control-family="scroll-area"]) {
-    display: flex;
-    flex-direction: column;
-  }
-
-  :where(
-    [data-control-family="chat-layout"][data-chat-layout-kind="thread"][data-slot="root"]
-      > [data-control-family="scroll-area"]
-      > [data-scroll-area-viewport]
-  ) {
-    flex: 1 1 auto;
-    min-block-size: 0;
+  :where([data-control-family="chat-layout"][data-chat-layout-kind="thread"][data-slot="root"] > [data-control-family="scroll-area"])
+    > [data-scroll-area-viewport] {
     scroll-padding-block: var(--scroll-fade-size) calc(var(--scroll-area-inset-end) + var(--scroll-fade-size));
   }
 
-  :where([data-control-family="chat-layout"][data-slot="track"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="track"]) {
     --_chat-layout-column-inset: max(var(--cui-chat-layout-gutter-size), calc((100% - var(--cui-chat-layout-column-max-inline-size)) / 2));
   }
 
-  :where(
+  .cui-chat-layout:where(
     [data-control-family="chat-layout"][data-slot="track"]:has(
       > [data-slot="thread-content"] > [data-control-family="chat-message"][data-layout="flat"]
     )
@@ -116,7 +114,7 @@
     --_chat-layout-column-inset: var(--cui-chat-layout-gutter-size);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="thread-content"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="thread-content"]) {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -126,22 +124,24 @@
     padding-inline: var(--_chat-layout-column-inset);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="thread-content"]:has(> [data-control-family="chat-message"][data-layout="flat"])) {
+  .cui-chat-layout:where(
+    [data-control-family="chat-layout"][data-slot="thread-content"]:has(> [data-control-family="chat-message"][data-layout="flat"])
+  ) {
     gap: 0;
   }
 
-  :where(
-    [data-control-family="chat-workspace"][data-slot="root"]:not([data-expanded], [data-folding])
+  :where([data-control-family="chat-workspace"][data-slot="root"]:not([data-expanded], [data-folding]))
+    .cui-chat-layout:where(
       [data-control-family="chat-layout"][data-slot="thread-content"]:has(> [data-control-family="chat-workspace"][data-slot="collapsible"])
-  ) {
+    ) {
     display: none;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="turn"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="turn"]) {
     gap: var(--cui-chat-layout-turn-gap);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="dock"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="dock"]) {
     padding-inline: var(--_chat-layout-column-inset);
     padding-block-end: env(safe-area-inset-bottom, 0px);
     background: var(--cui-chat-layout-veil-background);
@@ -151,12 +151,13 @@
       backdrop-filter var(--duration-fast) var(--ease-standard);
   }
 
-  :where([data-scroll-area-viewport]:not([data-overflow-y-end]) [data-control-family="chat-layout"][data-slot="dock"]) {
+  :where([data-scroll-area-viewport]:not([data-overflow-y-end]))
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="dock"][data-scroll-area-pinned]) {
     background-color: transparent;
     backdrop-filter: none;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="anchor-layer"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="anchor-layer"]) {
     position: absolute;
     inset-inline: 0;
     inset-block-end: var(--scroll-area-inset-end);
@@ -164,33 +165,32 @@
     pointer-events: none;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="dock"]:has([data-control-family="chat-composer"][data-slot="root"])) {
+  .cui-chat-layout:where(
+    [data-control-family="chat-layout"][data-slot="dock"]:has([data-control-family="chat-composer"][data-slot="root"])
+  ) {
     padding-inline: max(0px, calc(var(--_chat-layout-column-inset) - var(--composer-padding)));
   }
 
-  :where(
-    [data-control-family="chat-workspace"][data-slot="panel"]
+  :where([data-control-family="chat-workspace"][data-slot="panel"])
+    .cui-chat-layout:where(
       [data-control-family="chat-layout"][data-slot="dock"]:has([data-control-family="chat-composer"][data-slot="root"])
-  ) {
+    ) {
     padding-inline: max(0px, calc(var(--_chat-layout-column-inset) - var(--cui-chat-layout-gutter-size)));
   }
 
   :where(
-    [data-control-family="chat-workspace"][data-slot="root"]:not([data-docked])
-      [data-control-family="chat-workspace"][data-slot="panel"]
-      [data-control-family="chat-layout"][data-slot="dock"]
-  ) {
+      [data-control-family="chat-workspace"][data-slot="root"]:not([data-docked]) [data-control-family="chat-workspace"][data-slot="panel"]
+    )
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="dock"]) {
     --nest-radius: max(0px, calc(var(--cui-chat-workspace-radius) - var(--cui-chat-workspace-border-width) - var(--composer-padding)));
   }
 
-  :where(
-    :is([data-popup-part="surface"], [data-control-family="chat-layout"][data-slot="root"][data-chrome="panel"])
-      [data-control-family="chat-layout"][data-slot="dock"]
-  ) {
+  :where(:is([data-popup-part="surface"], [data-control-family="chat-layout"][data-slot="root"][data-chrome="panel"]))
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="dock"]) {
     padding-block-end: 0;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="scroll-anchor"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-anchor"]) {
     position: absolute;
     inset-block-end: var(--cui-chat-layout-scroll-button-gap);
     pointer-events: auto;
@@ -202,7 +202,7 @@
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="scroll-anchor"][data-hidden]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-anchor"][data-hidden]) {
     opacity: 0;
     scale: 0.92;
     translate: 0 calc(var(--spacing) * 2);
@@ -211,19 +211,19 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="scroll-glyph"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-glyph"]) {
     display: grid;
     place-items: center;
   }
 
-  :where([data-control-family="chat-layout"][data-slot="scroll-glyph"] > [data-control-family="chat-layout"]) {
+  :where([data-control-family="chat-layout"][data-slot="scroll-glyph"]) > .cui-chat-layout:where([data-control-family="chat-layout"]) {
     grid-area: 1 / 1;
     transition-property: opacity, scale;
     transition-duration: var(--duration-base);
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
+  .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
     inline-size: 1.25em;
     block-size: 1em;
     opacity: 0;
@@ -236,41 +236,37 @@
     stroke-dashoffset: 1.05;
   }
 
-  :where(
-    [data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy] [data-control-family="chat-layout"][data-slot="scroll-arrow"]
-  ) {
+  :where([data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy])
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-arrow"]) {
     opacity: 0;
     scale: 0.6;
   }
 
-  :where(
-    [data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy]
-      [data-control-family="chat-layout"][data-slot="scroll-writing"]
-  ) {
+  :where([data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy])
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
     opacity: 1;
     scale: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :where(
-        [data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy]:not([data-hidden])
-          [data-control-family="chat-layout"][data-slot="scroll-writing"]
-      ) {
-      animation: cui-chat-thread-write calc(var(--duration-loop) * 2) var(--ease-standard) infinite;
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy]:not([data-hidden])) {
+      --_chat-layout-writing-animation: cui-chat-thread-write;
+    }
+
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
+      animation: var(--_chat-layout-writing-animation, none) calc(var(--duration-loop) * 2) var(--ease-standard) infinite;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where(
-        [data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy]
-          [data-control-family="chat-layout"][data-slot="scroll-writing"]
-      ) {
+    :where([data-control-family="chat-layout"][data-slot="scroll-anchor"][data-busy])
+      .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
       stroke-dashoffset: 0;
     }
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
+    .cui-chat-layout:where([data-control-family="chat-layout"][data-slot="scroll-writing"]) {
       stroke: CanvasText;
     }
   }

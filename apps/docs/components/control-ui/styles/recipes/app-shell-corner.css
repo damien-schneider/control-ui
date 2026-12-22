@@ -1,10 +1,10 @@
-@layer components {
-  :where([data-control-family="sidebar"][data-slot="wrapper"]) {
+@layer components.recipes {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="wrapper"]) {
     --cui-app-shell-corner-size: calc(var(--control-h-md) + var(--spacing) * 3);
     --cui-app-shell-corner-inset: 0px;
   }
 
-  :where([data-control-family="app-shell-corner"][data-slot="corner"]) {
+  .cui-app-shell-corner:where([data-control-family="app-shell-corner"][data-slot="corner"]) {
     --cui-app-shell-corner-padding-inline: calc(var(--spacing) * 2);
     --cui-app-shell-corner-gap: calc(var(--spacing) * 2);
     --cui-app-shell-corner-background: var(--sidebar);
@@ -44,7 +44,7 @@
     transition: min-inline-size var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="top-start"]) {
+  .cui-app-shell-corner:where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="top-start"]) {
     inset-block-start: var(--cui-app-shell-corner-inset);
     inset-inline-start: var(--cui-app-shell-corner-inset);
     border-block-end-width: var(--cui-app-shell-corner-border-width);
@@ -52,7 +52,7 @@
     border-end-end-radius: var(--cui-app-shell-corner-radius);
   }
 
-  :where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="top-end"]) {
+  .cui-app-shell-corner:where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="top-end"]) {
     inset-block-start: var(--cui-app-shell-corner-inset);
     inset-inline-end: var(--cui-app-shell-corner-inset);
     border-block-end-width: var(--cui-app-shell-corner-border-width);
@@ -60,7 +60,7 @@
     border-end-start-radius: var(--cui-app-shell-corner-radius);
   }
 
-  :where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="bottom-start"]) {
+  .cui-app-shell-corner:where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="bottom-start"]) {
     inset-block-end: var(--cui-app-shell-corner-inset);
     inset-inline-start: var(--cui-app-shell-corner-inset);
     border-block-start-width: var(--cui-app-shell-corner-border-width);
@@ -68,7 +68,7 @@
     border-start-end-radius: var(--cui-app-shell-corner-radius);
   }
 
-  :where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="bottom-end"]) {
+  .cui-app-shell-corner:where([data-control-family="app-shell-corner"][data-slot="corner"][data-placement="bottom-end"]) {
     inset-block-end: var(--cui-app-shell-corner-inset);
     inset-inline-end: var(--cui-app-shell-corner-inset);
     border-block-start-width: var(--cui-app-shell-corner-border-width);
@@ -77,7 +77,7 @@
   }
 
   @variant sidebar {
-    :where([data-control-family="sidebar"][data-slot="wrapper"]) {
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="wrapper"]) {
       --_app-shell-corner-clearance: calc(var(--cui-app-shell-corner-size) + var(--cui-app-shell-corner-inset));
       --_app-shell-corner-left-block-start: 0px;
       --_app-shell-corner-left-block-end: 0px;
@@ -87,29 +87,31 @@
       --_app-shell-corner-end-expanded: 0;
     }
 
-    :where(
+    .cui-sidebar:where(
         [data-control-family="sidebar"][data-slot="wrapper"]:has(> [data-control-family="app-shell-corner"][data-placement="top-start"])
       ) {
       --_app-shell-corner-left-block-start: var(--_app-shell-corner-clearance);
     }
 
-    :where(
+    .cui-sidebar:where(
         [data-control-family="sidebar"][data-slot="wrapper"]:has(> [data-control-family="app-shell-corner"][data-placement="bottom-start"])
       ) {
       --_app-shell-corner-left-block-end: var(--_app-shell-corner-clearance);
     }
 
-    :where([data-control-family="sidebar"][data-slot="wrapper"]:has(> [data-control-family="app-shell-corner"][data-placement="top-end"])) {
+    .cui-sidebar:where(
+        [data-control-family="sidebar"][data-slot="wrapper"]:has(> [data-control-family="app-shell-corner"][data-placement="top-end"])
+      ) {
       --_app-shell-corner-right-block-start: var(--_app-shell-corner-clearance);
     }
 
-    :where(
+    .cui-sidebar:where(
         [data-control-family="sidebar"][data-slot="wrapper"]:has(> [data-control-family="app-shell-corner"][data-placement="bottom-end"])
       ) {
       --_app-shell-corner-right-block-end: var(--_app-shell-corner-clearance);
     }
 
-    :where(
+    .cui-sidebar:where(
         [data-control-family="sidebar"][data-slot="wrapper"]:has(
           > [data-control-family="sidebar"][data-slot="root"][data-side="left"][data-state="expanded"]
         )
@@ -117,7 +119,7 @@
       --_app-shell-corner-start-expanded: 1;
     }
 
-    :where(
+    .cui-sidebar:where(
         [data-control-family="sidebar"][data-slot="wrapper"]:has(
           > [data-control-family="sidebar"][data-slot="root"][data-side="right"][data-state="expanded"]
         )
@@ -125,19 +127,23 @@
       --_app-shell-corner-end-expanded: 1;
     }
 
-    :where([data-control-family="sidebar"][data-slot="root"][data-side="left"] > [data-slot="container"] > [data-slot="inner"]) {
+    :where([data-control-family="sidebar"][data-slot="root"][data-side="left"] > [data-slot="container"]) > [data-slot="inner"] {
       margin-block: var(--_app-shell-corner-left-block-start, 0px) var(--_app-shell-corner-left-block-end, 0px);
     }
 
-    :where([data-control-family="sidebar"][data-slot="root"][data-side="right"] > [data-slot="container"] > [data-slot="inner"]) {
+    :where([data-control-family="sidebar"][data-slot="root"][data-side="right"] > [data-slot="container"]) > [data-slot="inner"] {
       margin-block: var(--_app-shell-corner-right-block-start, 0px) var(--_app-shell-corner-right-block-end, 0px);
     }
 
-    :where([data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-start"], [data-placement="bottom-start"])) {
+    .cui-app-shell-corner:where(
+        [data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-start"], [data-placement="bottom-start"])
+      ) {
       min-inline-size: calc((var(--sidebar-width) - var(--cui-app-shell-corner-inset)) * var(--_app-shell-corner-start-expanded, 0));
     }
 
-    :where([data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-end"], [data-placement="bottom-end"])) {
+    .cui-app-shell-corner:where(
+        [data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-end"], [data-placement="bottom-end"])
+      ) {
       min-inline-size: calc((var(--sidebar-width) - var(--cui-app-shell-corner-inset)) * var(--_app-shell-corner-end-expanded, 0));
     }
   }

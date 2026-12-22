@@ -9,6 +9,8 @@
   ],
   "registryDependencies": [
     "core",
+    "keyboard-focus-ring",
+    "merge-refs",
     "track-highlight"
   ],
   "files": [

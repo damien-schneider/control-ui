@@ -98,4 +98,8 @@ describe("matchSearchItems", () => {
     expect(ids.indexOf("chat-message")).toBeLessThan(ids.indexOf("cuicui"));
     expect(ids.indexOf("chat-message")).toBeLessThan(ids.indexOf("chat"));
   });
+
+  test("ignores the tail of an oversized query instead of scoring every term in it", () => {
+    expect(resultIds(`${"command".padEnd(200)} zzzz`)[0]).toBe("command");
+  });
 });

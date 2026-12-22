@@ -62,11 +62,11 @@ export function PrimitiveSpinnerExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `spinner`
   - `indicator`: `data-size` (`lg` | `md` | `sm` | `xs`)
-  - `root`: `data-motion-essential`
+  - `root`: `data-motion-essential`, `data-size` (`lg` | `md` | `sm` | `xs`)
 
 ## Knobs
 
@@ -74,6 +74,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 
 ### spinner
 
+- `--cui-spinner-size`: `calc(var(--spacing) * 4)`
 - `--cui-spinner-foreground`: `var(--muted-foreground)`
 - `--cui-spinner-animation-duration`: `var(--duration-loop)`
 

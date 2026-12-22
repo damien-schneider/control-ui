@@ -25,6 +25,8 @@ export type CollapsibleTriggerProps = Omit<ComponentProps<"button">, "style"> & 
 export type CollapsibleContentProps = ComponentProps<"div"> & {
   "data-slot"?: string;
   keepMounted?: boolean;
+  /** Keeps the closed content searchable: finding its text with the browser opens it. */
+  hiddenUntilFound?: boolean;
 } & { style?: CSSProperties & CollapsibleKnobStyle };
 
 function CollapsibleTriggerElement({
@@ -69,7 +71,7 @@ export function Collapsible({ className, ...props }: CollapsibleProps) {
           data-slot="root"
           {...renderProps}
           data-state={state.open ? "open" : "closed"}
-          className={renderProps.className}
+          className={cn("cui-collapsible", renderProps.className)}
         />
       )}
       {...props}
@@ -83,7 +85,7 @@ export function CollapsibleTrigger({ render, className, children, ...props }: Co
       data-control-ui="collapsible"
       data-control-family="collapsible"
       data-slot="trigger"
-      className="cursor-pointer data-[disabled]:cursor-not-allowed"
+      className="cui-collapsible cursor-pointer data-[disabled]:cursor-not-allowed"
       {...props}
       render={(triggerProps, state) => (
         <CollapsibleTriggerElement triggerProps={triggerProps} open={state.open} render={render} className={className}>
@@ -105,7 +107,7 @@ export function CollapsibleContent({ className, children, ...props }: Collapsibl
           data-slot="content"
           {...renderProps}
           data-state={state.open ? "open" : "closed"}
-          className={renderProps.className}
+          className={cn("cui-collapsible", renderProps.className)}
         />
       )}
     >

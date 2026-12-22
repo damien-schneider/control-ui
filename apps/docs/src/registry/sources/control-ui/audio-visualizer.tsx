@@ -34,8 +34,9 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
   const firstBarRef = useRef<HTMLSpanElement | null>(null);
   const previousSample = useRef<HistorySample | null>(null);
 
+  // Keyed on the levels themselves: a parent re-render between two samples must not cut the scroll short.
   useLayoutEffect(() => {
-    const next = { levels: visible.map(({ level }) => level), time: performance.now(), active };
+    const next = { levels: audioVisualizerHistory(levels, points, active).map(({ level }) => level), time: performance.now(), active };
     const previous = previousSample.current;
     previousSample.current = next;
     const track = trackRef.current;
@@ -44,13 +45,13 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
     const duration = next.time - (previous?.time ?? next.time);
     if (duration < 16 || duration > 250 || prefersReducedMotion(track)) return;
     const direction = getComputedStyle(track).direction === "rtl" ? -1 : 1;
-    const pitch = (track.clientWidth - firstBar.clientWidth) / (visible.length - 1);
+    const pitch = (track.clientWidth - firstBar.clientWidth) / (next.levels.length - 1);
     const animation = track.animate([{ transform: `translateX(${pitch * direction}px)` }, { transform: "translateX(0)" }], {
       duration,
       easing: "linear",
     });
     return () => animation.cancel();
-  }, [visible, active]);
+  }, [levels, points, active]);
 
   return (
     <div
@@ -61,7 +62,7 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
       data-active={active ? "true" : undefined}
       role={labelled ? "img" : undefined}
       aria-hidden={labelled ? undefined : true}
-      className={cn("shrink-0 overflow-hidden mask-x-from-90%", className)}
+      className={cn("cui-audio-visualizer shrink-0 overflow-hidden mask-x-from-90%", className)}
       style={style}
       {...props}
     >
@@ -71,7 +72,7 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
         data-control-family="audio-visualizer"
         data-slot="track"
         data-active={active ? "true" : undefined}
-        className="flex size-full items-stretch justify-between"
+        className="cui-audio-visualizer flex size-full items-stretch justify-between"
       >
         {visible.map(({ key, level }) => {
           const perceptualLevel = Math.sqrt(level);
@@ -88,13 +89,13 @@ export function AudioVisualizer({ levels, points, active = true, className, styl
               data-control-ui="audio-visualizer"
               data-control-family="audio-visualizer"
               data-slot="bar-track"
-              className="flex items-center"
+              className="cui-audio-visualizer flex items-center"
             >
               <span
                 data-control-ui="audio-visualizer"
                 data-control-family="audio-visualizer"
                 data-slot="bar"
-                className="block h-full w-full"
+                className="cui-audio-visualizer block h-full w-full"
                 style={levelStyle}
               />
             </span>

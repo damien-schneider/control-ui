@@ -1,4 +1,4 @@
-import type selectorParser from "postcss-selector-parser";
+import selectorParser from "postcss-selector-parser";
 
 type Selector = selectorParser.Selector;
 type Node = selectorParser.Node;
@@ -26,4 +26,29 @@ export function flattenCompound(compound: Node[]): Node[][] {
     flattened = flattened.flatMap((nodes) => tails.map((tail) => [...nodes, ...tail]));
   }
   return flattened;
+}
+
+export function isWrappedWhole(selector: Selector): boolean {
+  const subject = subjectCompound(selector).filter((node) => node.type !== "comment");
+  return subject.length > 0 && subject.every((node) => node.type === "pseudo" && (node.value === ":where" || node.value.startsWith("::")));
+}
+
+/** `[family]:where([slot])` describes one element; this writes it as `:where([family][slot])`, the way text checks read it. */
+export function joinSubject(selectorText: string): string {
+  return selectorParser((selectors) => {
+    selectors.walkPseudos((where) => {
+      if (where.value !== ":where" || where.nodes.length !== 1) return;
+      const outside: Node[] = [];
+      for (let node = where.prev(); node && node.type !== "combinator"; node = node.prev()) outside.unshift(node);
+      const inside = where.nodes[0];
+      const anchor = subjectCompound(inside)[0];
+      if (!anchor || !outside.some((node) => node.type === "attribute" || node.type === "class")) return;
+      for (const node of outside) {
+        node.remove();
+        node.spaces.before = "";
+        inside.insertBefore(anchor, node);
+      }
+      anchor.rawSpaceBefore = "";
+    });
+  }).processSync(selectorText);
 }

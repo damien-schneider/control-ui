@@ -114,6 +114,7 @@ describe("oklch", () => {
   test("near-neutral grays trim chroma and hue", () => {
     const gray = present(parseColor("#808080"));
     expect(formatColor(gray, "oklch")).toMatch(/^oklch\([\d.]+ 0 0\)$/);
+    expect(getChannels(gray, "oklch").find((channel) => channel.id === "okh")?.value).toBe(0);
   });
 });
 

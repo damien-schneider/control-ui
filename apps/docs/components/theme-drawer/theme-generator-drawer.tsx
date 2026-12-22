@@ -88,7 +88,7 @@ export function ThemeGeneratorDrawer() {
             ) : null}
             <DrawerClose
               render={
-                <Button variant="quiet" size="sm" aria-label="Close">
+                <Button variant="quiet" size="sm" iconOnly aria-label="Close">
                   <XIcon aria-hidden />
                 </Button>
               }

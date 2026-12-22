@@ -13,6 +13,7 @@
     "button",
     "core",
     "live-status",
+    "merge-refs",
     "scroll-area",
     "swap",
     "tooltip",

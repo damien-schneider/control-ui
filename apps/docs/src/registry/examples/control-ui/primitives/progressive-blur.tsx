@@ -47,6 +47,7 @@ export function PrimitiveProgressiveBlurExample() {
             if (nextSide) setSide(nextSide);
           }}
           aria-label="Blur edge"
+          className="flex-wrap"
         >
           {blurSides.map((option) => (
             <Toggle key={option.side} value={option.side}>
@@ -61,7 +62,9 @@ export function PrimitiveProgressiveBlurExample() {
       </div>
       <div className="relative isolate overflow-hidden rounded-(--radius-panel) border border-border bg-background">
         <div className="flex flex-col gap-4 p-6">
-          <Heading level={3}>A little further away.</Heading>
+          <Heading level={2} size="heading-3">
+            A little further away.
+          </Heading>
           <Text as="p" tone="muted">
             Details soften as they approach the edge. The surface stays transparent.
           </Text>
@@ -105,7 +108,7 @@ export function ProgressiveBlurScrollExample() {
                 <Text tone="muted" numeric>
                   {String(index + 1).padStart(2, "0")}
                 </Text>
-                {destination}
+                <span className="truncate">{destination}</span>
               </Button>
             </li>
           ))}

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DEFAULT_FILTER_OPERATORS, FilterBar, type FilterBarItem } from "./filter-bar";
 
@@ -56,5 +57,33 @@ describe("FilterBar root", () => {
     expect(html).toContain('aria-label="Modifier value : bug"');
     expect(html).toContain('aria-label="Retirer : Tag is bug"');
     expect(html).not.toContain("Edit value");
+  });
+});
+
+describe("FilterBar.Clear", () => {
+  function clearButton(label?: ReactNode) {
+    const html = renderToStaticMarkup(
+      <FilterBar.Root
+        fields={fields}
+        operators={DEFAULT_FILTER_OPERATORS}
+        defaultValue={[{ id: "a", fieldId: "tag", operatorId: "is", value: "bug" }]}
+      >
+        <FilterBar.Clear>{label}</FilterBar.Clear>
+      </FilterBar.Root>,
+    );
+    return /<button.*<\/button>/.exec(html)?.[0];
+  }
+
+  test("a translated label is also its accessible name", () => {
+    expect(clearButton("Effacer")).not.toContain("aria-label");
+    expect(clearButton("Effacer")).toContain("Effacer");
+  });
+
+  test("an icon keeps the default name", () => {
+    expect(clearButton(<svg aria-hidden="true" />)).toContain('aria-label="Clear filters"');
+  });
+
+  test("the default label spells out what it clears", () => {
+    expect(clearButton()).toContain('aria-label="Clear filters"');
   });
 });

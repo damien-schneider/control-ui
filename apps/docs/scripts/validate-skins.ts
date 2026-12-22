@@ -25,10 +25,11 @@ import {
   createSubjectAnatomyResolver,
   knobsPainting,
 } from "./knob-ownership";
-import { flattenCompound } from "./selector-bucketing";
+import { createKnobReach } from "./knob-reach";
+import { flattenCompound, joinSubject } from "./selector-bucketing";
 import { collectSkinContract } from "./skin-contract/collect";
 import type { ContractPart } from "./skin-contract/model";
-import { type AnatomyPair, pairSetKey, stampedAnatomyKeys } from "./stamped-anatomy";
+import { type AnatomyPair, pairSetKey, stampedAnatomyKeys, stampedElements } from "./stamped-anatomy";
 
 const controlKnobContracts = knobsByFamily();
 
@@ -46,9 +47,11 @@ const knobsByPrefix: Record<string, readonly string[]> = Object.fromEntries(
 );
 const skinRoot = path.join(process.cwd(), "src/registry/skin-packs");
 const componentRoots = ["src/registry/sources/control-ui", "src/registry/blocks/control-ui"].map((root) => path.join(process.cwd(), root));
-const stampedAnatomies = stampedAnatomyKeys(
+const elements = stampedElements(
   componentRoots.flatMap((root) => filesUnder(root, [".ts", ".tsx"])).map((file) => ({ source: readFileSync(file, "utf8") })),
 );
+const stampedAnatomies = stampedAnatomyKeys(elements);
+const interceptingParts = createKnobReach(elements);
 const shadowLayerKnobs = collectShadowLayerKnobs();
 const failures: string[] = [];
 
@@ -340,7 +343,9 @@ function validateLayer(file: string, rule: postcss.Rule, targetsAnatomy: boolean
     return;
   }
   if (targetsAnatomy && layer !== "components") {
-    failures.push(`${at} paints Control UI anatomy from @layer ${layer}, which loses to the recipe in @layer components: ${rule.selector}`);
+    failures.push(
+      `${at} paints Control UI anatomy from @layer ${layer}, not from @layer components, which sits above the recipes and below utilities: ${rule.selector}`,
+    );
   }
 }
 
@@ -362,6 +367,66 @@ function validateKnobBypass(file: string, rule: postcss.Rule, anatomies: readonl
     }
     const knobs = anatomies.flatMap((anatomy) => knobsPainting(knobOwnership, anatomy, node.prop));
     if (knobs.length > 0) failures.push(`${at} paints ${node.prop} directly — re-value ${[...new Set(knobs)].join(" or ")} instead`);
+  }
+}
+
+type InterceptedKnobs = { skin: string; part: RegExp; knob: RegExp; reason: string };
+
+/** Re-values that have to sit below the family root. Each one costs the caller's root-level override on that part. */
+const interceptedKnobs: readonly InterceptedKnobs[] = [
+  {
+    skin: "liquid-metal",
+    part: /^(pagination\/link|toolbar\/(button|input|link)|code-diff\/expand-button)$/,
+    knob: /^--cui-(pagination-link|toolbar-item|code-diff-expand-button)-/,
+    reason: "the runtime marks one control at a time, and its shader canvas replaces that control's fill",
+  },
+  {
+    skin: "windows-98",
+    part: /^number-field\/(increment|decrement)$/,
+    knob: /^--cui-field-affordance-shadow$/,
+    reason: "the pressed bevel belongs to the one button under the pointer",
+  },
+  {
+    skin: "xp",
+    part: /^number-field\/(increment|decrement)$/,
+    knob: /^--cui-field-affordance-shadow$/,
+    reason: "the pressed rim belongs to the one button under the pointer",
+  },
+  {
+    skin: "xp",
+    part: /^scroll-area\/scrollbar$/,
+    knob: /^--cui-scroll-area-(button|thumb)-background-image$/,
+    reason: "the gloss runs across the bar, so the two axes need different gradients",
+  },
+  {
+    skin: "linear",
+    part: /^field\/legend$/,
+    knob: /^--cui-field-legend-font-weight$/,
+    reason: "only a section legend is lighter, and the recipe sizes that variant on the legend too",
+  },
+  {
+    skin: "cuicui",
+    part: /^activity\/status$/,
+    knob: /^--cui-activity-row-foreground$/,
+    reason: "the gradient text replaces the colour of the tool status alone",
+  },
+];
+
+/**
+ * A caller overrides a knob on the family root and every part below inherits it. A skin that re-values the
+ * knob on one of those parts sits between the two, so the caller's value never reaches the paint.
+ */
+function validateKnobReach(file: string, rule: postcss.Rule): void {
+  const skin = path.basename(path.dirname(file));
+  for (const node of rule.nodes) {
+    if (node.type !== "decl" || !node.prop.startsWith(knobPrefix)) continue;
+    const intercepting = interceptingParts(rule.selector, node.prop).filter(
+      (part) => !interceptedKnobs.some((entry) => entry.skin === skin && entry.part.test(part) && entry.knob.test(node.prop)),
+    );
+    if (intercepting.length === 0) continue;
+    failures.push(
+      `${file}:${node.source?.start?.line ?? "?"} ${node.prop} is re-valued on ${intercepting.join(", ")}, below the element its recipe declares it on, so an override there never lands — move it to that element, or copy the recipe's :not(… *) when only the outermost part declares it: ${rule.selector}`,
+    );
   }
 }
 
@@ -513,9 +578,10 @@ function validateCss(file: string, source: string): void {
         validateLightGate(file, rule, [...selectorRoot.nodes]);
         validateTokenScopeWeight(file, rule, [...selectorRoot.nodes]);
         if (failures.length === reported) validateStampedAnatomy(file, rule, [...selectorRoot.nodes]);
-      }).processSync(rule.selector);
+      }).processSync(joinSubject(rule.selector));
       validateLayer(file, rule, resolveAnatomy(rule.selector).length > 0);
       validateKnobBypass(file, rule, resolveSubjectAnatomy(rule.selector));
+      validateKnobReach(file, rule);
     });
     validateKnobs(file, root);
   } catch (error) {

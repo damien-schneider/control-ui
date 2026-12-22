@@ -1,137 +1,33 @@
 "use client";
 
-import type { MDXComponents } from "mdx/types";
-import { type ComponentType, createContext, use } from "react";
-import { AgentSetup } from "@/app/(features)/create/agent-setup";
-import { CreateCommand } from "@/app/(features)/create/create-command";
-import { ColorFoundations } from "@/app/(features)/foundations/color-foundations";
-import { ElevationFoundations } from "@/app/(features)/foundations/elevation-foundations";
-import { FocusFoundations } from "@/app/(features)/foundations/focus-foundations";
-import { MotionFoundations } from "@/app/(features)/foundations/motion-foundations";
-import { RadiusFoundations } from "@/app/(features)/foundations/radius-foundations";
-import { SizingFoundations } from "@/app/(features)/foundations/sizing-foundations";
-import { SurfaceFoundations } from "@/app/(features)/foundations/surface-foundations";
-import { TypographyFoundations } from "@/app/(features)/foundations/typography-foundations";
-import type { GuideId, GuidePage as GuidePageData, IntegrationId } from "@/app/(features)/model/types";
-import { ThemeAccessibility } from "@/app/(features)/theme-accessibility/theme-accessibility";
+import dynamic from "next/dynamic";
+import type { ReactNode } from "react";
+import type { GuidePage as GuidePageData } from "@/app/(features)/model/types";
 import { Card, CardContent } from "@/components/control-ui/ui/card";
-import { MarkdownRoot } from "@/components/control-ui/ui/markdown-elements";
 import { Heading, Text } from "@/components/control-ui/ui/typography";
 import { SKIN_CATEGORY, type ThemeCategoryId } from "@/components/theme-drawer/theme-categories";
-import { ThemeEditor } from "@/components/theme-drawer/theme-editor";
-import AgentSkillContent from "@/content/guides/agent-skill.mdx";
-import AgentSurfaceContent from "@/content/guides/agent-surface.mdx";
-import ArchitectureContent from "@/content/guides/architecture.mdx";
-import BestReactComponentLibrariesContent from "@/content/guides/best-react-component-libraries-for-ai-interfaces.mdx";
-import BuildAScreenContent from "@/content/guides/build-a-screen.mdx";
-import ComponentsMissingFromShadcnUiContent from "@/content/guides/components-missing-from-shadcn-ui.mdx";
-import ControlUiVsShadcnUiContent from "@/content/guides/control-ui-vs-shadcn-ui.mdx";
-import CreateContent from "@/content/guides/create.mdx";
-import CreateASkinContent from "@/content/guides/create-a-skin.mdx";
-import FoundationsContent from "@/content/guides/foundations.mdx";
-import GetStartedContent from "@/content/guides/get-started.mdx";
-import LockInContent from "@/content/guides/lock-in.mdx";
-import OverviewContent from "@/content/guides/overview.mdx";
-import SetupPromptContent from "@/content/guides/setup-prompt.mdx";
-import ShadcnCompatibilityContent from "@/content/guides/shadcn-compatibility.mdx";
-import ThemingContent from "@/content/guides/theming.mdx";
-import UpdateContent from "@/content/guides/update.mdx";
 import { AgentActions } from "./agent-actions";
-import { ArchitectureLayers, CustomizationLadder, RegistryPipeline, SkinFileStack, SkinResolutionMap } from "./architecture-visuals";
-import { GuideCheck, GuideCode, type GuideCodeMdxProps, GuidePoint, GuidePoints, GuideSection, InstallPaths } from "./guide-code";
-import { AgentSurfaceMap, CompatibilityBridge, CssFirstDecisionMap } from "./guide-maps";
 import { PageHeader } from "./shared";
 
-type GuideContent = ComponentType<{ components?: MDXComponents }>;
+const ThemeEditor = dynamic(() => import("@/components/theme-drawer/theme-editor").then((module) => module.ThemeEditor));
+const ThemeAccessibility = dynamic(() =>
+  import("@/app/(features)/theme-accessibility/theme-accessibility").then((module) => module.ThemeAccessibility),
+);
 
-type ContentGuideId = Exclude<GuideId, "theme-editor" | "theme-accessibility">;
-
-const guideContent: Record<ContentGuideId, GuideContent> = {
-  create: CreateContent,
-  overview: OverviewContent,
-  "get-started": GetStartedContent,
-  "build-a-screen": BuildAScreenContent,
-  theming: ThemingContent,
-  update: UpdateContent,
-  "setup-prompt": SetupPromptContent,
-  "agent-skill": AgentSkillContent,
-  "create-a-skin": CreateASkinContent,
-  foundations: FoundationsContent,
-  "shadcn-compatibility": ShadcnCompatibilityContent,
-  architecture: ArchitectureContent,
-  "lock-in": LockInContent,
-  "agent-surface": AgentSurfaceContent,
-  "control-ui-vs-shadcn-ui": ControlUiVsShadcnUiContent,
-  "best-react-component-libraries-for-ai-interfaces": BestReactComponentLibrariesContent,
-  "components-missing-from-shadcn-ui": ComponentsMissingFromShadcnUiContent,
+type GuidePageProps = {
+  page: GuidePageData;
+  themeCategory?: ThemeCategoryId;
+  /** The guide's text; the theme tools bring their own content. */
+  children?: ReactNode;
 };
 
-const GuideIntegrationContext = createContext<IntegrationId | undefined>(undefined);
-
-function GuideMdxCode(props: GuideCodeMdxProps) {
-  const integration = use(GuideIntegrationContext);
-  if (!integration) throw new Error("Guide MDX must render inside GuidePage.");
-  return <GuideCode {...props} integration={integration} />;
-}
-
-const guideComponents = {
-  AgentSetup,
-  CreateCommand,
-  InstallPaths,
-  GuideCheck,
-  GuideCode: GuideMdxCode,
-  GuidePoint,
-  GuidePoints,
-  GuideSection,
-  ArchitectureLayers,
-  SkinFileStack,
-  CustomizationLadder,
-  SkinResolutionMap,
-  RegistryPipeline,
-  CssFirstDecisionMap,
-  CompatibilityBridge,
-  AgentSurfaceMap,
-  ColorFoundations,
-  TypographyFoundations,
-  SurfaceFoundations,
-  ElevationFoundations,
-  RadiusFoundations,
-  SizingFoundations,
-  MotionFoundations,
-  FocusFoundations,
-} satisfies MDXComponents;
-
-function GuidePageContent({
-  page,
-  integration,
-  themeCategory,
-}: {
-  page: GuidePageData;
-  integration: IntegrationId;
-  themeCategory: ThemeCategoryId;
-}) {
+function GuideBody({ page, themeCategory = SKIN_CATEGORY, children }: GuidePageProps) {
   if (page.id === "theme-editor") return <ThemeEditor category={themeCategory} />;
   if (page.id === "theme-accessibility") return <ThemeAccessibility />;
-  const Content = guideContent[page.id];
-
-  return (
-    <GuideIntegrationContext value={integration}>
-      <MarkdownRoot className="grid min-w-0 gap-12">
-        <Content components={guideComponents} />
-      </MarkdownRoot>
-    </GuideIntegrationContext>
-  );
+  return children;
 }
 
-export function GuidePage({
-  page,
-  integration,
-  themeCategory = SKIN_CATEGORY,
-}: {
-  page: GuidePageData;
-  integration: IntegrationId;
-  themeCategory?: ThemeCategoryId;
-}) {
+export function GuidePage({ page, themeCategory, children }: GuidePageProps) {
   const isThemeEditor = page.id === "theme-editor";
   return (
     <section className="docs-article">
@@ -144,24 +40,26 @@ export function GuidePage({
       />
 
       <div className="grid min-w-0 grid-cols-1 gap-12">
-        <GuidePageContent page={page} integration={integration} themeCategory={themeCategory} />
+        <GuideBody page={page} themeCategory={themeCategory}>
+          {children}
+        </GuideBody>
         {page.faqs && page.faqs.length > 0 ? (
           <section id="faq" className="min-w-0 scroll-mt-20">
             <Heading level={2}>Frequently asked questions</Heading>
-            <dl className="mt-4 grid gap-3">
+            <div className="mt-4 grid gap-3">
               {page.faqs.map((faq) => (
                 <Card key={faq.question} size="sm">
                   <CardContent className="grid gap-1.5">
-                    <Text as="dt" size="label" weight="medium">
+                    <Heading level={3} size="label" weight="medium">
                       {faq.question}
-                    </Text>
-                    <Text as="dd" tone="muted">
+                    </Heading>
+                    <Text as="p" tone="muted">
                       {faq.answer}
                     </Text>
                   </CardContent>
                 </Card>
               ))}
-            </dl>
+            </div>
           </section>
         ) : null}
       </div>

@@ -1,3 +1,4 @@
+import { cn } from "@/components/control-ui/lib/cn";
 import { type HeadingLevel, headingClassName } from "@/components/control-ui/ui/typography";
 
 const headingSizes = {
@@ -14,11 +15,14 @@ export function markdownHeadingAttributes(level: HeadingLevel) {
     "data-control-ui": "markdown",
     "data-control-family": "markdown",
     "data-slot": `h${level}`,
-    class: headingClassName({
-      level,
-      size: headingSizes[level],
-      weight: level >= 4 ? "semibold" : undefined,
-      className: level >= 4 ? "leading-tight" : undefined,
-    }),
+    class: cn(
+      "cui-markdown",
+      headingClassName({
+        level,
+        size: headingSizes[level],
+        weight: level >= 4 ? "semibold" : undefined,
+        className: level >= 4 ? "leading-tight" : undefined,
+      }),
+    ),
   };
 }

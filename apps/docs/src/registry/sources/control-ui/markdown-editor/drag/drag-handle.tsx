@@ -1,7 +1,7 @@
 "use client";
 
 import { GripVerticalIcon } from "lucide-react";
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
@@ -27,7 +27,7 @@ export function MarkdownEditorDragHandle({ container }: { container: RefObject<H
   const GripVerticalGlyph = useSkinIcon("gripVertical", GripVerticalIcon);
   const { engine, editable, labels } = useMarkdownEditor();
   const [block, setBlock] = useState<BlockHandle | null>(null);
-  const [announcement, setAnnouncement] = useState("");
+  const [announcement, setAnnouncement] = useState({ message: "", moves: 0 });
   const [pointerSelection, setPointerSelection] = useState(false);
   const [lifted, setLifted] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -96,9 +96,16 @@ export function MarkdownEditorDragHandle({ container }: { container: RefObject<H
     };
   }, [engine, container, editable]);
 
+  const active = engine !== null && editable;
+  useLayoutEffect(() => {
+    container.current?.toggleAttribute("data-pointer-selection", active && pointerSelection);
+    container.current?.toggleAttribute("data-lifted", active && lifted);
+  }, [container, active, pointerSelection, lifted]);
+
   if (!engine || !editable) return null;
   const { blocks } = engine;
-  const position = block ? block.position : blocks.atSelection();
+
+  const grabbed = () => (block ? block.position : blocks.atSelection());
 
   function endDrag() {
     blocks.endDrag();
@@ -119,8 +126,6 @@ export function MarkdownEditorDragHandle({ container }: { container: RefObject<H
         data-markdown-drag-handle=""
         data-visible={block?.visible ? "" : undefined}
         data-glide={block?.glide ? "" : undefined}
-        data-pointer-selection={pointerSelection ? "" : undefined}
-        data-lifted={lifted ? "" : undefined}
         aria-label={labels.dragHandle}
         aria-description={labels.dragHandleDescription}
         title={labels.dragHandleHint}
@@ -134,22 +139,29 @@ export function MarkdownEditorDragHandle({ container }: { container: RefObject<H
           "--cui-button-hover-shadow": "0 0 transparent",
         }}
         onClick={() => {
+          const position = grabbed();
           if (position !== null) blocks.select(position);
         }}
         onPointerDown={() => {
           setPointerSelection(true);
+          const position = grabbed();
           if (position !== null) blocks.prepareDrag(position);
         }}
         onPointerUp={() => {
           if (!dragging.current) blocks.endDrag();
         }}
         onKeyDown={(event) => {
-          if (!event.altKey || !["ArrowUp", "ArrowDown"].includes(event.key) || position === null) return;
+          if (!event.altKey || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+          const position = grabbed();
+          if (position === null) return;
           event.preventDefault();
           const direction = event.key === "ArrowUp" ? -1 : 1;
-          if (blocks.move(position, direction) !== null) setAnnouncement(labels.blockMoved(direction === -1 ? "up" : "down"));
+          if (blocks.move(position, direction) === null) return;
+          const message = labels.blockMoved(direction === -1 ? "up" : "down");
+          setAnnouncement(({ moves }) => ({ message, moves: moves + 1 }));
         }}
         onDragStart={(event) => {
+          const position = grabbed();
           const drag = position === null ? null : blocks.startDrag(position, event.dataTransfer);
           if (!drag) {
             event.preventDefault();
@@ -178,7 +190,7 @@ export function MarkdownEditorDragHandle({ container }: { container: RefObject<H
       >
         <GripVerticalGlyph aria-hidden="true" />
       </Button>
-      <LiveStatus message={announcement} />
+      <LiveStatus message={announcement.message} announcementKey={announcement.moves} />
     </>
   );
 }

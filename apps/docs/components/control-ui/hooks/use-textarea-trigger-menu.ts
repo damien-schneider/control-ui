@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentProps, RefObject } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { caretRectInTextarea, detectTrigger } from "../lib/trigger-detect";
 import type { TriggerConfig, TriggerMenuItemData } from "./use-trigger-menu";
 import { isComposingKey, useTriggerMenu } from "./use-trigger-menu";
@@ -59,6 +59,23 @@ export function useTextareaTriggerMenu<Item extends TriggerMenuItemData>(
     controller.report(match, match === null ? null : caretRectInTextarea(textarea, match.start));
   }
 
+  const followCaret = useEffectEvent((event: Event) => {
+    const textarea = ref.current;
+    if (!textarea) return;
+    const movesTextarea = event.type === "resize" || (event.target instanceof Node && event.target.contains(textarea));
+    if (movesTextarea) reportTriggerAtCaret(textarea);
+  });
+  const { open } = controller;
+  useEffect(() => {
+    if (!open) return;
+    window.addEventListener("scroll", followCaret, { capture: true, passive: true });
+    window.addEventListener("resize", followCaret);
+    return () => {
+      window.removeEventListener("scroll", followCaret, true);
+      window.removeEventListener("resize", followCaret);
+    };
+  }, [open]);
+
   function getTextareaProps(props: ComponentProps<"textarea"> = {}): ComponentProps<"textarea"> {
     const { onChange, onKeyDown, onKeyUp, onClick, onFocus, onBlur, ...textareaProps } = props;
 
@@ -70,7 +87,7 @@ export function useTextareaTriggerMenu<Item extends TriggerMenuItemData>(
         reportTriggerAtCaret(event.currentTarget);
       },
       onKeyDown: (event) => {
-        const menuConsumedKey = !isComposingKey(event.nativeEvent) && controller.open && controller.handleKeyDown(event.key);
+        const menuConsumedKey = !isComposingKey(event.nativeEvent) && controller.open && controller.handleKeyDown(event);
         if (menuConsumedKey) event.preventDefault();
         onKeyDown?.(event);
       },

@@ -1,14 +1,21 @@
-import type { ComponentType } from "react";
 import { blockEntries } from "@/app/(features)/catalog/blocks";
 import { componentEntries } from "@/app/(features)/catalog/components";
 import { utilEntries } from "@/app/(features)/catalog/hooks-utils";
 import { kitEntries } from "@/app/(features)/catalog/kits";
-import type { CatalogPreview, IntegrationPreviewProps } from "@/app/(features)/catalog/shared";
+import type { CatalogPreview } from "@/app/(features)/catalog/shared";
 import type { BlockId, ComponentId, KitId, UtilId } from "@/app/(features)/model/types";
+import {
+  blockPreviewKey,
+  componentExamplePreviewKey,
+  componentPreviewKey,
+  type KitChoiceKind,
+  kitChoicePreviewKey,
+  kitExamplePreviewKey,
+  kitPreviewKey,
+  utilPreviewKey,
+} from "./preview-keys";
 
 export type PreviewTarget = { key: string; preview: CatalogPreview };
-export type KitChoiceKind = "alternative" | "variant";
-export type LoadedPreviews = Readonly<Record<string, ComponentType<IntegrationPreviewProps>>>;
 
 function previewTarget(key: string, preview: CatalogPreview | undefined): PreviewTarget | undefined {
   return preview ? { key, preview } : undefined;
@@ -40,17 +47,17 @@ export function kitChoices(kitId: KitId): { kind: KitChoiceKind; id: string }[] 
 }
 
 export function componentPreviewTarget(componentId: ComponentId) {
-  return previewTarget(`component/${componentId}`, componentEntry(componentId)?.preview);
+  return previewTarget(componentPreviewKey(componentId), componentEntry(componentId)?.preview);
 }
 
 export function componentExamplePreviewTarget(componentId: ComponentId, exampleId: string) {
   const entry = componentEntry(componentId);
   const example = entry && "additionalPreviews" in entry ? entry.additionalPreviews.find((item) => item.id === exampleId) : undefined;
-  return previewTarget(`component/${componentId}/${exampleId}`, example?.preview);
+  return previewTarget(componentExamplePreviewKey(componentId, exampleId), example?.preview);
 }
 
 export function kitPreviewTarget(kitId: KitId) {
-  return previewTarget(`kit/${kitId}`, kitEntry(kitId)?.preview);
+  return previewTarget(kitPreviewKey(kitId), kitEntry(kitId)?.preview);
 }
 
 export function kitChoicePreviewTarget(kitId: KitId, kind: KitChoiceKind, choiceId: string) {
@@ -58,22 +65,22 @@ export function kitChoicePreviewTarget(kitId: KitId, kind: KitChoiceKind, choice
   const alternatives = kind === "alternative" && entry && "alternatives" in entry ? entry.alternatives : undefined;
   const variants = kind === "variant" && entry && "variants" in entry ? entry.variants : undefined;
   const choice = (alternatives ?? variants)?.find((item) => item.id === choiceId);
-  return previewTarget(`kit/${kitId}/${kind}/${choiceId}`, choice?.preview);
+  return previewTarget(kitChoicePreviewKey(kitId, kind, choiceId), choice?.preview);
 }
 
 export function kitExamplePreviewTarget(kitId: KitId, exampleId: string) {
   const entry = kitEntry(kitId);
   const example = entry && "additionalPreviews" in entry ? entry.additionalPreviews.find((item) => item.id === exampleId) : undefined;
-  return previewTarget(`kit/${kitId}/${exampleId}`, example?.preview);
+  return previewTarget(kitExamplePreviewKey(kitId, exampleId), example?.preview);
 }
 
 export function blockPreviewTarget(blockId: BlockId) {
-  return previewTarget(`block/${blockId}`, blockEntries.find((item) => item.id === blockId)?.preview);
+  return previewTarget(blockPreviewKey(blockId), blockEntries.find((item) => item.id === blockId)?.preview);
 }
 
 export function utilPreviewTarget(utilId: UtilId) {
   const entry = utilEntries.find((item) => item.id === utilId);
-  return previewTarget(`util/${utilId}`, entry && "preview" in entry ? entry.preview : undefined);
+  return previewTarget(utilPreviewKey(utilId), entry && "preview" in entry ? entry.preview : undefined);
 }
 
 export function allPreviewTargets() {

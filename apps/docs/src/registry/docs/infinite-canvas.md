@@ -26,6 +26,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `canvas-grid`
 - `core`
+- `pointer-capture`
 - `toolbar`
 
 ## Exports
@@ -96,7 +97,7 @@ function CardPreview({ kind }: { kind: PreviewKind }) {
   }
   if (kind === "release-notes") {
     return (
-      <ScrollArea className="h-32">
+      <ScrollArea lockAxis="x" className="h-32">
         <ul className="flex flex-col gap-1 pe-3">
           {releaseNotes.map((note) => (
             <Text as="li" key={note} size="caption">
@@ -141,7 +142,7 @@ export function PrimitiveInfiniteCanvasExample() {
             </InfiniteCanvasItem>
           ))}
         </InfiniteCanvasContent>
-        <div className="pointer-events-none absolute top-(--cui-infinite-canvas-padding) left-(--cui-infinite-canvas-padding) rounded-(--nest-radius) bg-card/90 px-2.5 py-1.5 shadow-sm ring-1 ring-border backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-x-(--cui-infinite-canvas-padding) top-(--cui-infinite-canvas-padding) w-fit rounded-(--nest-radius) bg-card/90 px-2.5 py-1.5 shadow-sm ring-1 ring-border backdrop-blur-sm">
           <Text as="p" size="caption" tone="muted">
             Drag the background or hold Space to pan · ⌘-scroll or pinch to zoom · 1 to fit
           </Text>
@@ -155,7 +156,7 @@ export function PrimitiveInfiniteCanvasExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `infinite-canvas`
   - `content`: `data-scale` (any value)

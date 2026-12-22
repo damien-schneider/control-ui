@@ -1,7 +1,7 @@
-@layer components {
-  :where([data-control-family="skeleton"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"]) {
     --cui-skeleton-radius: var(--radius-control);
-    --cui-skeleton-background: var(--muted);
+    --cui-skeleton-background: oklch(from var(--foreground) l c h / 0.1);
     --cui-skeleton-background-image: none;
     --cui-skeleton-highlight-background: oklch(from var(--foreground) l c h / 0.06);
     --cui-skeleton-animation-duration: calc(var(--duration-slow) * 5);
@@ -15,19 +15,19 @@
     background-image: var(--cui-skeleton-background-image);
   }
 
-  :where([data-control-family="skeleton"][data-slot="root"][data-shape="circle"]) {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"][data-shape="circle"]) {
     --cui-skeleton-radius: 9999px;
   }
 
-  :where([data-control-family="skeleton"][data-slot="root"][data-shape="panel"]) {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"][data-shape="panel"]) {
     --cui-skeleton-radius: var(--radius-panel);
   }
 
-  :where([data-control-family="skeleton"][data-slot="root"][data-variant="shimmer"]) {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"][data-variant="shimmer"]) {
     --cui-skeleton-easing: linear;
   }
 
-  :where([data-control-family="skeleton"][data-slot="root"][data-variant="shimmer"])::after {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"][data-variant="shimmer"])::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -37,28 +37,28 @@
     animation: cui-skeleton-shimmer var(--cui-skeleton-animation-duration) var(--cui-skeleton-easing) infinite;
   }
 
-  :where([data-control-family="skeleton"][data-slot="root"][data-variant="pulse"]) {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"][data-variant="pulse"]) {
     animation: cui-skeleton-pulse var(--cui-skeleton-animation-duration) var(--cui-skeleton-easing) infinite;
   }
 
-  :where([data-control-family="skeleton"][data-slot="root"][data-variant="none"]) {
+  .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"][data-variant="none"]) {
     animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :where([data-control-family="skeleton"][data-slot="root"]),
-    :where([data-control-family="skeleton"][data-slot="root"])::after {
+    .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"]),
+    .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"])::after {
       animation: none;
     }
   }
 
-  :where([data-motion="reduced"] [data-control-family="skeleton"][data-slot="root"]),
-  :where([data-motion="reduced"] [data-control-family="skeleton"][data-slot="root"])::after {
+  :where([data-motion="reduced"]) .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"]),
+  :where([data-motion="reduced"]) .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"])::after {
     animation: none;
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="skeleton"][data-slot="root"]) {
+    .cui-skeleton:where([data-control-family="skeleton"][data-slot="root"]) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }

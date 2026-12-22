@@ -124,6 +124,17 @@ function selectorLineOffenders(css: string, pattern: RegExp, requiredPattern: Re
     .map(({ line, number }) => `${number}: ${line}`);
 }
 
+function unscopedAnatomySelectors(root: Root): string[] {
+  const offenders: string[] = [];
+  root.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      if (!ANATOMY_SELECTOR_PATTERN.test(selector) || CONTROL_UI_SCOPE_PATTERN.test(selector)) continue;
+      offenders.push(`${rule.source?.start?.line ?? "?"}: ${selector}`);
+    }
+  });
+  return offenders;
+}
+
 function isSkinRootSelector(selector: string): boolean {
   if (!ANY_SKIN_SELECTOR_PATTERN.test(selector)) return false;
   ANY_SKIN_SELECTOR_PATTERN.lastIndex = 0;
@@ -219,7 +230,7 @@ describe("skin pack theme.css stays within the token contract", () => {
     });
 
     test(`${id}/skin.css component selectors are Control UI scoped`, () => {
-      expect(selectorLineOffenders(skinCss, ANATOMY_SELECTOR_PATTERN, CONTROL_UI_SCOPE_PATTERN)).toEqual([]);
+      expect(unscopedAnatomySelectors(skinRoot)).toEqual([]);
     });
 
     test(`${id}/skin.css avoids host text element selectors`, () => {
@@ -228,6 +239,17 @@ describe("skin pack theme.css stays within the token contract", () => {
 
     test(`${id}/skin.css reads roles or ramp steps, never Tailwind palette stops`, () => {
       expect(skinCss.match(/var\(--color-[a-z]+-\d+\)/g) ?? []).toEqual([]);
+    });
+
+    test(`${id} sets a skin variable in a layer only when no unlayered rule already decides it`, () => {
+      const rootVariables = [themeRoot, skinRoot].flatMap(customDeclarations).filter((declaration) => {
+        const rule = declarationRule(declaration);
+        return rule && selectorOnlyScopesSkin(rule.selector, id);
+      });
+      const isLayered = (declaration: Declaration) => atRuleAncestors(declaration).some((atRule) => atRule.name === "layer");
+      const decidedOutsideLayers = new Set(rootVariables.filter((declaration) => !isLayered(declaration)).map(({ prop }) => prop));
+      const ignored = rootVariables.filter((declaration) => isLayered(declaration) && decidedOutsideLayers.has(declaration.prop));
+      expect(ignored.map(sourceLabel)).toEqual([]);
     });
 
     test(`${id}/skin.css root skin blocks declare variables only`, () => {

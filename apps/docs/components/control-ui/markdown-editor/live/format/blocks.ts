@@ -2,21 +2,15 @@ import { syntaxTree } from "@codemirror/language";
 import { type ChangeSet, EditorSelection, type EditorState, type Line, type StateCommand, type Transaction } from "@codemirror/state";
 import type { SyntaxNode } from "@lezer/common";
 import type { MarkdownBlockCommand, MarkdownBlockType, MarkdownHeadingLevel, MarkdownTextRange } from "../../engine";
-import { codeBlockAt, type TextChange } from "./inline";
+import { createTableMarkdown } from "../table/table-model";
+import { codeBlockAt, sides, type TextChange } from "./inline";
 
 type LineParts = { lead: string; list: string; task: string; heading: string; rest: string };
 type ListKind = "bulletList" | "orderedList" | "taskList";
 
 const linePattern = /^(\s*(?:>[ \t]?)*[ \t]*)(?:((?:[-*+]|\d+[.)])(?:[ \t]+|$))(\[[ xX]\](?:[ \t]+|$))?)?(#{1,6}(?:[ \t]+|$))?/;
-const sides: readonly (-1 | 1)[] = [1, -1];
 const fence = "```";
 const tableTemplate = createTableMarkdown(3, 2);
-
-function createTableMarkdown(columns: number, bodyRows: number): string {
-  const row = `|${"  |".repeat(columns)}`;
-  const delimiter = `|${" --- |".repeat(columns)}`;
-  return [row, delimiter, ...Array.from({ length: bodyRows }, () => row)].join("\n");
-}
 
 function parseLine(text: string): LineParts {
   const match = linePattern.exec(text);

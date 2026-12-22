@@ -1,7 +1,12 @@
 import type { MarkdownTableAxis, MarkdownTableTarget } from "../engine";
 
 export type SurfaceBox = { top: number; left: number; width: number; height: number };
-export type TableLayout = { table: SurfaceBox; clip: SurfaceBox; row: SurfaceBox; column: SurfaceBox };
+export type TableLayout = { table: SurfaceBox; clip: SurfaceBox; row: SurfaceBox; column: SurfaceBox; rtl: boolean };
+
+/** The part of the table's width that its scroll container shows. */
+export function visibleSpan({ table, clip }: TableLayout) {
+  return { left: Math.max(table.left, clip.left), right: Math.min(table.left + table.width, clip.left + clip.width) };
+}
 
 /** The header row stays first: rows below it move, the header itself never does. */
 export const firstMovable = (axis: MarkdownTableAxis) => (axis === "row" ? 1 : 0);
@@ -39,8 +44,11 @@ export function measureTable(surface: HTMLElement, target: MarkdownTableTarget):
     clip: box((table.parentElement ?? table).getBoundingClientRect()),
     row: box(row.getBoundingClientRect()),
     column: box(head.getBoundingClientRect()),
+    rtl: isRtl(table),
   };
 }
+
+const isRtl = (table: HTMLTableElement) => getComputedStyle(table).direction === "rtl";
 
 function edges(table: HTMLTableElement, axis: MarkdownTableAxis) {
   if (axis === "row") {
@@ -48,6 +56,7 @@ function edges(table: HTMLTableElement, axis: MarkdownTableAxis) {
     return [...rows.map((rect) => rect.top), rows.at(-1)?.bottom ?? 0];
   }
   const cells = Array.from(table.rows[0]?.cells ?? [], (cell) => cell.getBoundingClientRect());
+  if (isRtl(table)) return [...cells.map((rect) => rect.right), cells.at(-1)?.left ?? 0];
   return [...cells.map((rect) => rect.left), cells.at(-1)?.right ?? 0];
 }
 

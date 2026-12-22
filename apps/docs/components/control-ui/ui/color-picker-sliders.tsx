@@ -102,7 +102,7 @@ function ColorPickerSlider({
       disabled={disabled}
       thumbAlignment="edge"
       onValueChange={(next) => setHsva({ [axis]: next })}
-      className={cn("relative flex w-full touch-pan-y select-none items-center", className)}
+      className={cn("cui-color-picker relative flex w-full touch-pan-y select-none items-center", className)}
       {...props}
     >
       <SliderPrimitive.Control className="flex h-full w-full items-center">
@@ -110,7 +110,7 @@ function ColorPickerSlider({
           data-control-ui="color-picker"
           data-control-family="color-picker"
           data-slot="slider-track"
-          className="relative w-full"
+          className="cui-color-picker relative w-full"
           style={edgeAlignedTrackStyle(trackStops(hsva))}
         >
           <SliderPrimitive.Thumb
@@ -119,7 +119,7 @@ function ColorPickerSlider({
             data-control-family="color-picker"
             data-slot="slider-thumb"
             data-focus-ring="within"
-            className="block"
+            className="cui-color-picker block"
           />
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keyboard-focus-ring",
+  "type": "registry:item",
+  "title": "Keyboard focus ring",
+  "description": "Keeps the focus ring on items that keys move focus to inside a group, in engines that hide it after a click.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://control-ui.dev/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/keyboard-focus-ring.ts",
+      "target": "@components/control-ui/lib/keyboard-focus-ring.ts",
+      "type": "registry:lib",
+      "content": "const keyWasLastInput = new WeakMap<Document, boolean>();\n\nfunction followLastInput(document: Document) {\n  if (keyWasLastInput.has(document)) return;\n  keyWasLastInput.set(document, false);\n  document.addEventListener(\"keydown\", () => keyWasLastInput.set(document, true), true);\n  document.addEventListener(\"pointerdown\", () => keyWasLastInput.set(document, false), true);\n}\n\n/**\n * A ref for a group whose keys move focus between its items. After a click, WebKit hides the ring on whatever a key handler\n * focuses next, unless that `focus()` call asks for one, and Base UI's roving focus does not. The item is focused again with\n * the request, and nothing below the group hears of the first time.\n */\nexport function keepRingOnKeyboardFocus(group: HTMLElement | null) {\n  if (!group) return;\n  followLastInput(group.ownerDocument);\n  let isLettingGo = false;\n  let refocused: HTMLElement | null = null;\n  const listeners = new AbortController();\n\n  const handleFocusOut = (event: FocusEvent) => {\n    if (isLettingGo) event.stopPropagation();\n  };\n  const handleFocusIn = (event: FocusEvent) => {\n    const item = event.target;\n    if (!(item instanceof HTMLElement) || item === refocused || !keyWasLastInput.get(group.ownerDocument)) return;\n    if (item.matches(\":focus-visible\")) return;\n    event.stopPropagation();\n    isLettingGo = true;\n    item.blur();\n    isLettingGo = false;\n    // an engine that ignores the request must not send the item round again\n    refocused = item;\n    item.focus({ preventScroll: true, focusVisible: true });\n    refocused = null;\n  };\n\n  group.addEventListener(\"focusout\", handleFocusOut, { capture: true, signal: listeners.signal });\n  group.addEventListener(\"focusin\", handleFocusIn, { capture: true, signal: listeners.signal });\n  return () => listeners.abort();\n}\n"
+    }
+  ],
+  "meta": {
+    "internal": true
+  }
+}

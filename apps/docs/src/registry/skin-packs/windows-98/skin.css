@@ -24,13 +24,16 @@
   --win98-close-inline-size: 18px;
 }
 
+@media (pointer: coarse) {
+  [data-skin="windows-98"] {
+    --win98-close-inline-size: var(--touch-target);
+  }
+}
+
 @layer components {
-  [data-skin="windows-98"]
-    :where(
-      [data-control-family="popup"][data-popup-part="surface"],
-      [data-control-family="popup"][data-popup-part="list-surface"],
-      [data-control-family="popup"][data-popup-part="bar"]
-    ) {
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="surface"]),
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="list-surface"]),
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="bar"]) {
     --cui-popup-radius: 0px;
     --cui-popup-background: var(--win98-face);
     --cui-popup-foreground: var(--foreground);
@@ -49,14 +52,27 @@
     --cui-popup-separator-color: var(--win98-shadow);
     --cui-popup-close-inset: 5px;
   }
-  [data-skin="windows-98"] :where([data-control-family="popup"][data-popup-part="list-surface"]) {
+  /* A badge's colours are made for the popup, not for the accent that fills a highlighted option. A neutral ghost already follows the option's muted text. */
+  [data-skin="windows-98"]
+    [data-control-family="badge"]:where(
+      [data-control-family="popup"][data-popup-part="item"]:is(
+          [data-highlighted],
+          [data-popup-kind="command"][data-selected="true"],
+          [data-popup-open]
+        )
+        [data-slot="root"]:not([data-variant="ghost"][data-color="neutral"])
+    ) {
+    --cui-badge-background: var(--popover);
+  }
+
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="list-surface"]) {
     padding: 3px;
   }
-  [data-skin="windows-98"] :where([data-control-family="popup"][data-popup-part="separator"]) {
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="separator"]) {
     box-shadow: 0 1px var(--win98-white);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="popup"][data-popup-part="surface"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
+    [data-control-family="popup"]:where([data-popup-part="surface"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
     --cui-popup-title-font-size: 11px;
     --cui-popup-title-font-weight: 700;
     --cui-popup-title-line-height: calc(12 / 11);
@@ -67,12 +83,12 @@
     gap: 12px;
   }
   [data-skin="windows-98"]
-    :where([data-control-family="popup"][data-slot="header"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
+    [data-control-family="popup"]:where([data-slot="header"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
     padding: 0;
     gap: 12px;
   }
   [data-skin="windows-98"]
-    :where([data-control-family="popup"][data-slot="title"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
+    [data-control-family="popup"]:where([data-slot="title"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
     min-block-size: 20px;
     padding-block: 4px;
     padding-inline: 3px calc(var(--cui-popup-close-inset) + var(--win98-close-inline-size) + 4px);
@@ -80,10 +96,10 @@
     font-family: var(--font-sans);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="popup"][data-slot="description"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
+    [data-control-family="popup"]:where([data-slot="description"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
     padding-inline: 9px;
   }
-  [data-skin="windows-98"] :where([data-control-family="button"][data-popup-part="close"][data-icon-only="true"]) {
+  [data-skin="windows-98"] [data-control-family="button"]:where([data-popup-part="close"][data-icon-only="true"]) {
     opacity: 1;
     --cui-button-background: var(--win98-face);
     --cui-button-shadow: var(--win98-raised);
@@ -93,13 +109,13 @@
     inline-size: var(--win98-close-inline-size);
     aspect-ratio: auto;
   }
-  [data-skin="windows-98"] :where([data-control-family="popup"][data-popup-kind="tooltip"][data-popup-part="surface"]) {
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-kind="tooltip"][data-popup-part="surface"]) {
     --cui-popup-background: var(--win98-tooltip);
     --cui-popup-border-width: 1px;
     --cui-popup-border-color: var(--foreground);
     --cui-popup-shadow: 1px 1px var(--win98-shadow);
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-slot="root"]) {
     --cui-sidebar-inner-background: var(--win98-face);
     --cui-sidebar-inner-shadow: var(--win98-raised);
     --cui-sidebar-inner-floating-border-width: 0px;
@@ -122,40 +138,40 @@
   }
   [data-skin="windows-98"]
     :where([data-control-family="sidebar"][data-slot="menu-track"])
-    > :where([data-control-family="track-highlight"][data-slot="root"]) {
+    > [data-control-family="track-highlight"]:where([data-slot="root"]) {
     --cui-track-highlight-background: var(--cui-sidebar-menu-button-active-background);
     --cui-track-highlight-radius: 0px;
     --cui-track-highlight-ring-color: transparent;
     --cui-track-highlight-shadow: 0 0 transparent;
   }
   [data-skin="windows-98"]
-    :where([data-control-family="sidebar"][data-slot="inner"] [data-control-family="scroll-area"][data-slot="root"]) {
+    [data-control-family="scroll-area"]:where([data-control-family="sidebar"][data-slot="inner"] [data-slot="root"]) {
     margin: 0 4px;
     padding: 3px;
     background: var(--background);
     box-shadow: var(--win98-sunken);
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="content-stack"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-slot="content-stack"]) {
     gap: 0;
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="group"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-slot="group"]) {
     padding: 0 3px;
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="group-label"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-slot="group-label"]) {
     min-block-size: 22px;
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="menu"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-slot="menu"]) {
     margin-inline-start: 9px;
     border-inline-start: 1px dotted var(--win98-shadow);
     padding-inline-start: 6px;
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="menu"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-slot="menu"]) {
     gap: 0;
   }
-  [data-skin="windows-98"] :where([data-control-family="sidebar"][data-slot="menu"] [data-control-family="sidebar"][data-slot="menu"]) {
+  [data-skin="windows-98"] [data-control-family="sidebar"]:where([data-control-family="sidebar"][data-slot="menu"] [data-slot="menu"]) {
     border-inline-start: 1px dotted var(--win98-shadow);
   }
-  [data-skin="windows-98"] :where([data-control-family="tree"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="tree"]:where([data-slot="root"]) {
     --cui-tree-item-trigger-radius: 0px;
     /* the field is solid --background, so the hover wash is mixed onto it as a solid fill */
     --cui-tree-item-trigger-hover-background: color-mix(in srgb, var(--foreground) 6%, var(--background));
@@ -165,29 +181,30 @@
     box-shadow: var(--win98-sunken);
     padding: 3px;
   }
-  [data-skin="windows-98"] :where([data-control-family="tree"][data-slot="item-trigger"]) {
+  [data-skin="windows-98"] [data-control-family="tree"]:where([data-slot="item-trigger"]) {
     padding-block: 2px;
   }
-  [data-skin="windows-98"] :where([data-control-family="card"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="card"]:where([data-slot="root"]) {
     --cui-card-radius: 0px;
     --cui-card-background: var(--win98-face);
     --cui-card-border-color: transparent;
     --cui-card-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="table"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="table"]:where([data-slot="root"]) {
     --cui-table-background: var(--background);
+    --cui-table-header-background: var(--win98-face);
+    --cui-table-header-shadow: var(--win98-raised);
+    --cui-table-header-sticky-background: var(--cui-table-header-background);
+    --cui-table-header-sticky-shadow: var(--cui-table-header-shadow);
     box-shadow: var(--win98-sunken);
   }
-  [data-skin="windows-98"] :where([data-control-family="table"][data-slot="head"]) {
-    background: var(--win98-face);
-    box-shadow: var(--win98-raised);
-  }
-  [data-skin="windows-98"] :where([data-control-family="kbd"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="kbd"]:where([data-slot="root"]) {
     --cui-kbd-radius: 0px;
     --cui-kbd-background: var(--win98-face);
+    --cui-kbd-foreground: var(--foreground);
     --cui-kbd-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="app-shell-corner"][data-slot="corner"]) {
+  [data-skin="windows-98"] [data-control-family="app-shell-corner"]:where([data-slot="corner"]) {
     --cui-app-shell-corner-background: var(--win98-face);
     --cui-app-shell-corner-foreground: var(--foreground);
     --cui-app-shell-corner-border-width: 0px;
@@ -195,41 +212,41 @@
     --cui-app-shell-corner-shadow: var(--win98-raised);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-start"], [data-placement="top-end"])) {
+    [data-control-family="app-shell-corner"]:where([data-slot="corner"]:is([data-placement="top-start"], [data-placement="top-end"])) {
     --cui-app-shell-corner-background: var(--win98-title-navy);
     --cui-app-shell-corner-background-image: var(--win98-titlebar);
     --cui-app-shell-corner-foreground: var(--win98-white);
   }
   [data-skin="windows-98"]
-    :where(
+    [data-control-family="button"]:where(
       [data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-start"], [data-placement="top-end"])
-        [data-control-family="button"][data-control="true"]:not([data-variant="surface"], [data-variant="solid"], [data-variant="scrim"])
+        [data-control="true"]:not([data-variant="surface"], [data-variant="solid"], [data-variant="scrim"])
     ) {
     --cui-button-foreground: var(--win98-white);
   }
   [data-skin="windows-98"]
-    :where(
+    [data-control-family="kbd"]:where(
       [data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-start"], [data-placement="top-end"])
-        [data-control-family="kbd"][data-slot="root"]
+        [data-slot="root"][data-variant="ghost"]
     ) {
     --cui-kbd-foreground: oklch(from var(--win98-white) l c h / 0.85);
   }
   [data-skin="windows-98"]
-    :where(
+    [data-control-family="badge"]:where(
       [data-control-family="app-shell-corner"][data-slot="corner"]:is([data-placement="top-start"], [data-placement="top-end"])
-        [data-control-family="badge"][data-slot="root"]
+        [data-slot="root"]
     ) {
     --cui-badge-background: var(--win98-face);
     --cui-badge-foreground: var(--win98-dark);
   }
-  [data-skin="windows-98"] :where([data-control-family="chat-layout"][data-control-ui="chat-layout"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="chat-layout"]:where([data-control-ui="chat-layout"][data-slot="root"]) {
     --cui-chat-layout-radius: 0px;
     --cui-chat-layout-border-color: transparent;
     --cui-chat-layout-shadow: var(--win98-raised);
     border-width: 0;
     padding: 3px;
   }
-  [data-skin="windows-98"] :where([data-control-family="chat-message"][data-slot="root"][data-role="user"][data-layout="bubble"]) {
+  [data-skin="windows-98"] [data-control-family="chat-message"]:where([data-slot="root"][data-role="user"][data-layout="bubble"]) {
     --cui-chat-message-foreground: var(--foreground);
     --cui-chat-message-radius: 0px;
     --cui-chat-message-corner-radius: 0px;
@@ -237,53 +254,51 @@
     --cui-chat-message-border-width: 0px;
     --cui-chat-message-shadow: var(--win98-sunken);
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"], [data-control-family="sidebar"]) {
+  [data-skin="windows-98"] [data-control-family="scroll-area"],
+  [data-skin="windows-98"] [data-control-family="sidebar"] {
     scrollbar-color: auto;
     scrollbar-width: auto;
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="scroll-area"]:where([data-slot="root"]) {
     --cui-scroll-area-thumb-radius: 0;
     --cui-scroll-area-thumb-background: var(--win98-face);
     --cui-scroll-area-corner-background: var(--secondary);
     --cui-scroll-area-scrollbar-size: 16px;
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"][data-slot="scrollbar"]) {
+  [data-skin="windows-98"] [data-control-family="scroll-area"]:where([data-slot="scrollbar"]) {
     background: var(--secondary);
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"][data-slot="thumb"]) {
+  [data-skin="windows-98"] [data-control-family="scroll-area"]:where([data-slot="thumb"]) {
     border: 0;
     box-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"], [data-control-family="sidebar"])::-webkit-scrollbar {
+  [data-skin="windows-98"] [data-control-family="scroll-area"]::-webkit-scrollbar,
+  [data-skin="windows-98"] [data-control-family="sidebar"]::-webkit-scrollbar {
     width: 16px;
     height: 16px;
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"], [data-control-family="sidebar"])::-webkit-scrollbar-track {
+  [data-skin="windows-98"] [data-control-family="scroll-area"]::-webkit-scrollbar-track,
+  [data-skin="windows-98"] [data-control-family="sidebar"]::-webkit-scrollbar-track {
     background: repeating-conic-gradient(var(--win98-light) 0% 25%, var(--win98-white) 0% 50%) 0 0 / 2px 2px;
   }
-  [data-skin="windows-98"] :where([data-control-family="scroll-area"], [data-control-family="sidebar"])::-webkit-scrollbar-thumb {
+  [data-skin="windows-98"] [data-control-family="scroll-area"]::-webkit-scrollbar-thumb,
+  [data-skin="windows-98"] [data-control-family="sidebar"]::-webkit-scrollbar-thumb {
     background: var(--win98-face);
     box-shadow: var(--win98-raised);
   }
   @media (pointer: coarse) {
-    [data-skin="windows-98"]
-      :where([data-control-family="button"][data-control="true"], [data-control-family="field"][data-control="true"]) {
+    [data-skin="windows-98"] [data-control-family="button"]:where([data-control="true"]),
+    [data-skin="windows-98"] [data-control-family="field"]:where([data-control="true"]) {
       min-block-size: var(--touch-target);
     }
-    [data-skin="windows-98"] {
-      --win98-close-inline-size: var(--touch-target);
-    }
-    [data-skin="windows-98"]
-      :where(
-        [data-control-family="popup"][data-popup-part="surface"],
-        [data-control-family="popup"][data-popup-part="list-surface"],
-        [data-control-family="popup"][data-popup-part="bar"]
-      ) {
+    [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="surface"]),
+    [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="list-surface"]),
+    [data-skin="windows-98"] [data-control-family="popup"]:where([data-popup-part="bar"]) {
       --cui-popup-item-min-height: var(--touch-target);
       --cui-popup-close-inset: 3px;
     }
     [data-skin="windows-98"]
-      :where([data-control-family="popup"][data-slot="title"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
+      [data-control-family="popup"]:where([data-slot="title"]:is([data-popup-kind="dialog"], [data-popup-kind="alert-dialog"])) {
       min-block-size: 50px;
       padding-block: 17px;
     }
@@ -292,7 +307,7 @@
 
 @layer components {
   [data-skin="windows-98"]
-    :where([data-control-family="toolbar"][data-slot="root"][data-variant="inverse"] [data-control-family="button"][data-control="true"]) {
+    [data-control-family="button"]:where([data-control-family="toolbar"][data-slot="root"][data-variant="inverse"] [data-control="true"]) {
     --cui-button-background: var(--cui-toolbar-item-background);
     --cui-button-background-image: none;
     --cui-button-foreground: var(--cui-toolbar-item-foreground);

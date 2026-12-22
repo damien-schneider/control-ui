@@ -1,9 +1,9 @@
 import { type ChainedCommands, type Editor, posToDOMRect } from "@tiptap/core";
-import type { MarkdownManager } from "@tiptap/markdown";
 import { Slice } from "@tiptap/pm/model";
 import { EditorState, NodeSelection } from "@tiptap/pm/state";
 import type { EditorView } from "@tiptap/pm/view";
 import {
+  keepSnapshot,
   type MarkdownBlockCommand,
   type MarkdownBlockType,
   type MarkdownEditorEngine,
@@ -13,7 +13,8 @@ import {
 } from "../engine";
 import type { MarkdownUrlPolicy } from "../url-policy";
 import { createRichBlocks } from "./blocks";
-import { hasMarkdownContent, requiresMarkdownSource } from "./extensions";
+import { hasMarkdownContent, hasUnsupportedSyntax, type MarkdownCodec, richDocument } from "./extensions";
+import { placeholderStart } from "./placeholder";
 import { createRichTables } from "./tables";
 import { createRichUploads } from "./uploads";
 
@@ -54,13 +55,17 @@ function rectAt(view: EditorView, position: number) {
   return new DOMRect(coords.left, coords.top, 1, coords.bottom - coords.top);
 }
 
+const linkedText = (text: string, href: string) => ({ type: "text", text, marks: [{ type: "link", attrs: { href } }] });
+
 /** Plain-text Markdown pastes as formatted content, unless it holds Markdown this editor would lose. */
-export function pasteMarkdown(codec: MarkdownManager, isUrlAllowed: MarkdownUrlPolicy) {
+export function pasteMarkdown(codec: MarkdownCodec, isUrlAllowed: MarkdownUrlPolicy) {
   return (view: EditorView, event: ClipboardEvent) => {
     const text = event.clipboardData?.getData("text/plain");
-    if (!view.editable || !text || event.clipboardData?.getData("text/html") || requiresMarkdownSource(text, codec, isUrlAllowed))
+    if (!view.editable || !text || view.state.selection.$from.parent.type.spec.code || event.clipboardData?.getData("text/html"))
       return false;
-    const document = view.state.schema.nodeFromJSON(codec.parse(text));
+    const content = richDocument(text, codec, isUrlAllowed);
+    if (!content) return false;
+    const document = view.state.schema.nodeFromJSON(content);
     event.preventDefault();
     view.dispatch(view.state.tr.replaceSelection(Slice.maxOpen(document.content)).scrollIntoView());
     return true;
@@ -69,13 +74,13 @@ export function pasteMarkdown(codec: MarkdownManager, isUrlAllowed: MarkdownUrlP
 
 export function createRichEngine(
   editor: Editor,
-  codec: MarkdownManager,
+  codec: MarkdownCodec,
   isUrlAllowed: MarkdownUrlPolicy,
   initialMarkdown: string,
 ): MarkdownEditorEngine {
   const listeners = new Set<() => void>();
   let markdown = initialMarkdown;
-  let sourceRequired = requiresMarkdownSource(markdown, codec, isUrlAllowed);
+  let sourceRequired = richDocument(markdown, codec, isUrlAllowed) === null;
   let emptiness = { document: editor.state.doc, isEmpty: !hasMarkdownContent(editor.state.doc) };
   let cache: { state: EditorState; editable: boolean; sourceRequired: boolean; snapshot: MarkdownEditorSnapshot } | null = null;
   const notify = () => {
@@ -85,12 +90,9 @@ export function createRichEngine(
     command(editor.chain().focus()).run();
   };
 
-  /** The empty paragraph kept after a closing block is a place to type, not content, so it never reaches the Markdown. */
   function serializeContent() {
-    const content = editor.getJSON().content ?? [];
-    const last = content.at(-1);
-    const placeholder = content.length > 1 && last?.type === "paragraph" && !last.content?.length;
-    return codec.serialize({ type: "doc", content: placeholder ? content.slice(0, -1) : content });
+    const { doc } = editor.state;
+    return codec.serialize(doc.cut(0, placeholderStart(doc) ?? doc.content.size).toJSON());
   }
 
   function isEmpty() {
@@ -148,7 +150,7 @@ export function createRichEngine(
     getSnapshot() {
       const { state, isEditable: editable } = editor;
       if (cache?.state === state && cache.editable === editable && cache.sourceRequired === sourceRequired) return cache.snapshot;
-      cache = { state, editable, sourceRequired, snapshot: readSnapshot() };
+      cache = { state, editable, sourceRequired, snapshot: keepSnapshot(cache?.snapshot, readSnapshot()) };
       return cache.snapshot;
     },
     onChange(listener) {
@@ -156,7 +158,8 @@ export function createRichEngine(
         const next = serializeContent();
         if (next === markdown) return;
         markdown = next;
-        sourceRequired = requiresMarkdownSource(markdown, codec, isUrlAllowed);
+        // the caret stays in the rich view while someone types; whether this Markdown reopens there is checked when it does
+        sourceRequired = hasUnsupportedSyntax(markdown, codec, isUrlAllowed);
         listener(markdown);
       };
       editor.on("update", handleUpdate);
@@ -168,9 +171,10 @@ export function createRichEngine(
     setMarkdown(next) {
       if (next === markdown || editor.isDestroyed) return;
       markdown = next;
-      sourceRequired = requiresMarkdownSource(next, codec, isUrlAllowed);
-      if (sourceRequired) return notify();
-      editor.commands.setContent(next, { contentType: "markdown", emitUpdate: false });
+      const content = richDocument(next, codec, isUrlAllowed);
+      sourceRequired = content === null;
+      // left on its old content, the next transaction would write that content over the value
+      editor.commands.setContent(content, { emitUpdate: false });
       editor.view.updateState(EditorState.create({ schema: editor.schema, doc: editor.state.doc, plugins: editor.state.plugins }));
       editor.view.dispatch(editor.state.tr);
     },
@@ -187,8 +191,15 @@ export function createRichEngine(
     toggleMark: (mark) => run(markCommands[mark]),
     toggleBlock: (block) => run(blockCommands[block]),
     setHeading: (level) => run((chain) => (level ? chain.setHeading({ level }) : chain.setParagraph())),
-    setLink: (target) =>
-      run((chain) => (target ? chain.extendMarkRange("link").setLink({ href: target }) : chain.extendMarkRange("link").unsetLink())),
+    setLink(target) {
+      const { selection } = editor.state;
+      const linksNothing = selection.empty && !editor.isActive("link") && !selection.$from.parent.type.spec.code;
+      run((chain) => {
+        if (target && linksNothing) return chain.insertContent(linkedText(target, target));
+        const wholeLink = chain.extendMarkRange("link");
+        return target ? wholeLink.setLink({ href: target }) : wholeLink.unsetLink();
+      });
+    },
     insertImage: (image) => run((chain) => chain.setImage(image)),
     selectionRect() {
       const { from, to } = editor.state.selection;
@@ -211,12 +222,7 @@ export function createRichEngine(
     caretRect: () => (editor.isDestroyed ? null : rectAt(editor.view, editor.state.selection.from)),
     replaceWithBlock: (range, block) => run((chain) => replacementCommand(block)(chain.deleteRange(range))),
     replaceWithMention: (range, mention) =>
-      run((chain) =>
-        chain.insertContentAt(range, [
-          { type: "text", text: `@${mention.label}`, marks: [{ type: "link", attrs: { href: mention.href } }] },
-          { type: "text", text: " " },
-        ]),
-      ),
+      run((chain) => chain.insertContentAt(range, [linkedText(`@${mention.label}`, mention.href), { type: "text", text: " " }])),
     positionAt: (point) => editor.view.posAtCoords({ left: point.x, top: point.y })?.pos ?? null,
     uploads: createRichUploads(editor),
     blocks: createRichBlocks(editor),

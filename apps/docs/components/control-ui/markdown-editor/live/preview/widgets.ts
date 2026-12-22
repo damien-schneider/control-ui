@@ -60,6 +60,7 @@ export class TaskWidget extends WidgetType {
     const host = document.createElement("span");
     host.dataset.controlUi = "markdown-editor";
     host.dataset.controlFamily = "markdown-editor";
+    host.className = "cui-markdown-editor";
     host.dataset.slot = "task-checkbox";
     this.register(view, host);
     return host;

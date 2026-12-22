@@ -44,6 +44,8 @@ export type TriggerMenuInputAria = {
   "aria-activedescendant"?: string;
 };
 
+export type TriggerMenuKeyEvent = Pick<KeyboardEvent, "key" | "shiftKey" | "ctrlKey" | "altKey" | "metaKey">;
+
 export type TriggerMenuController<Item extends TriggerMenuItemData> = {
   open: boolean;
   items: readonly Item[];
@@ -58,8 +60,11 @@ export type TriggerMenuController<Item extends TriggerMenuItemData> = {
   inputAria: TriggerMenuInputAria;
   /** Binding → engine: publish current trigger match (or null) and caret rect to anchor to. */
   report: (match: TriggerMatch | null, anchorRect: DOMRect | null) => void;
-  /** Binding → engine: route keydown while open. Returns true when engine consumed key. */
-  handleKeyDown: (key: string) => boolean;
+  /**
+   * Binding → engine: route keydown while open. Returns true when engine consumed key. Pass the event rather than its key,
+   * so that Shift+Tab, Shift+Enter, and shortcuts keep their own meaning.
+   */
+  handleKeyDown: (key: string | TriggerMenuKeyEvent) => boolean;
   /** View → engine. */
   setActiveIndex: (index: number) => void;
   select: (item: Item) => void;
@@ -93,21 +98,32 @@ export const CLOSED_TRIGGER_MENU: TriggerMenuState = {
   dismissed: null,
 };
 
-/** A dismissed token stays closed until its query changes, so keyup/click re-detection after Escape can't reopen it. */
+function isDismissed(dismissed: DismissedMatch | null, match: TriggerMatch): boolean {
+  return dismissed !== null && dismissed.char === match.char && dismissed.start === match.start && dismissed.query === match.query;
+}
+
+function isSameRect(first: DOMRect | null, second: DOMRect | null): boolean {
+  if (first === null || second === null) return first === second;
+  return first.x === second.x && first.y === second.y && first.width === second.width && first.height === second.height;
+}
+
+/**
+ * A dismissed token stays closed until its query changes, so keyup/click re-detection after Escape can't reopen it.
+ * Editors report on every transaction, so a report that changes nothing returns the same state and React skips the update.
+ */
 export function triggerMenuReducer(state: TriggerMenuState, action: TriggerMenuAction): TriggerMenuState {
   switch (action.type) {
     case "report": {
       const { match, anchorRect } = action;
-      if (match === null) return { ...CLOSED_TRIGGER_MENU };
-      const { dismissed } = state;
-      if (dismissed !== null && dismissed.char === match.char && dismissed.start === match.start && dismissed.query === match.query) {
-        return { ...CLOSED_TRIGGER_MENU, dismissed };
-      }
-      const activeIndex = state.open && state.char === match.char && state.query === match.query ? state.activeIndex : 0;
+      if (match === null) return CLOSED_TRIGGER_MENU;
+      if (isDismissed(state.dismissed, match)) return state;
+      const isSameQuery = state.open && state.char === match.char && state.query === match.query;
+      if (isSameQuery && isSameRect(state.anchorRect, anchorRect)) return state;
+      const activeIndex = isSameQuery ? state.activeIndex : 0;
       return { open: true, char: match.char, query: match.query, anchorRect, activeIndex, dismissed: null };
     }
     case "close":
-      return { ...CLOSED_TRIGGER_MENU, dismissed: action.dismissed };
+      return action.dismissed === null ? CLOSED_TRIGGER_MENU : { ...CLOSED_TRIGGER_MENU, dismissed: action.dismissed };
     case "move": {
       if (action.count === 0) return { ...state, activeIndex: 0 };
       const current = Math.min(state.activeIndex, action.count - 1);
@@ -148,6 +164,11 @@ export function triggerMenuKeyIntent(key: string, open: boolean, itemCount: numb
   return "pass";
 }
 
+function unmodifiedKey(input: string | TriggerMenuKeyEvent): string {
+  if (typeof input === "string") return input;
+  return input.shiftKey || input.ctrlKey || input.altKey || input.metaKey ? "" : input.key;
+}
+
 export function useTriggerMenu<Item extends TriggerMenuItemData>({
   triggers,
   onCommit,
@@ -177,7 +198,8 @@ export function useTriggerMenu<Item extends TriggerMenuItemData>({
   function select(item: Item) {
     const match = lastMatch.current;
     if (activeTrigger !== null && match !== null) onCommit(item, activeTrigger, match);
-    close();
+    // The inserted text can itself still match the trigger ("/Summarize"), and must not reopen the menu.
+    dismiss();
   }
 
   function report(match: TriggerMatch | null, anchorRect: DOMRect | null) {
@@ -186,8 +208,8 @@ export function useTriggerMenu<Item extends TriggerMenuItemData>({
     dispatch({ type: "report", match: known ? match : null, anchorRect });
   }
 
-  function handleKeyDown(key: string): boolean {
-    const intent = triggerMenuKeyIntent(key, state.open, items.length);
+  function handleKeyDown(input: string | TriggerMenuKeyEvent): boolean {
+    const intent = triggerMenuKeyIntent(unmodifiedKey(input), state.open, items.length);
     if (intent === "next" || intent === "previous") {
       dispatch({ type: "move", delta: intent === "next" ? 1 : -1, count: items.length });
     } else if (intent === "commit") {

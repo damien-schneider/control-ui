@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="chat-message"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="root"]) {
     --cui-chat-message-avatar-radius: 9999px;
     --cui-chat-message-avatar-background: var(--card);
     --cui-chat-message-avatar-border-color: var(--border);
@@ -16,6 +16,7 @@
     --cui-chat-message-pending-dot-size: calc(var(--spacing) * 1.5);
     --cui-chat-message-pending-animation-duration: calc(var(--duration-slow) * 3);
     --cui-chat-message-row-hover-background: var(--hover-fill);
+    --cui-chat-message-actions-radius: calc(var(--radius-control) + min(var(--radius-control), var(--spacing) * 0.5));
     --cui-chat-message-reaction-radius: 9999px;
     --cui-chat-message-reaction-background: oklch(from var(--muted) l c h / 0.7);
     --cui-chat-message-reaction-border-color: transparent;
@@ -31,23 +32,24 @@
   }
 
   @starting-style {
-    :where([data-control-family="chat-layout"][data-settled] [data-control-family="chat-message"][data-slot="root"]) {
+    :where([data-control-family="chat-layout"][data-settled])
+      .cui-chat-message:where([data-control-family="chat-message"][data-slot="root"]) {
       opacity: 0;
       translate: 0 0.5rem;
     }
   }
 
-  :where([data-control-family="chat-message"][data-slot="pending"]),
-  :where([data-control-family="chat-message"][data-slot="typing-dots"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="pending"]),
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="typing-dots"]) {
     gap: var(--cui-chat-message-pending-dot-size);
   }
 
-  :where([data-control-family="chat-message"][data-slot="pending"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="pending"]) {
     padding-block: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="chat-message"][data-slot="pending"] > span),
-  :where([data-control-family="chat-message"][data-slot="typing-dots"] > span) {
+  [data-control-family="chat-message"]:where([data-slot="pending"]) > :where(span),
+  [data-control-family="chat-message"]:where([data-slot="typing-dots"]) > :where(span) {
     inline-size: var(--cui-chat-message-pending-dot-size);
     block-size: var(--cui-chat-message-pending-dot-size);
     border-radius: 9999px;
@@ -55,13 +57,13 @@
     animation: cui-chat-message-pending var(--cui-chat-message-pending-animation-duration) var(--ease-standard) infinite;
   }
 
-  :where([data-control-family="chat-message"][data-slot="pending"] > span:nth-child(2)),
-  :where([data-control-family="chat-message"][data-slot="typing-dots"] > span:nth-child(2)) {
+  [data-control-family="chat-message"]:where([data-slot="pending"]) > :where(span:nth-child(2)),
+  [data-control-family="chat-message"]:where([data-slot="typing-dots"]) > :where(span:nth-child(2)) {
     animation-delay: calc(var(--cui-chat-message-pending-animation-duration) / 6);
   }
 
-  :where([data-control-family="chat-message"][data-slot="pending"] > span:nth-child(3)),
-  :where([data-control-family="chat-message"][data-slot="typing-dots"] > span:nth-child(3)) {
+  [data-control-family="chat-message"]:where([data-slot="pending"]) > :where(span:nth-child(3)),
+  [data-control-family="chat-message"]:where([data-slot="typing-dots"]) > :where(span:nth-child(3)) {
     animation-delay: calc(var(--cui-chat-message-pending-animation-duration) / 3);
   }
 
@@ -78,16 +80,16 @@
     }
   }
 
-  :where([data-control-family="chat-message"][data-slot="row"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"]) {
     gap: calc(var(--spacing) * 2);
     padding-block: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="chat-message"][data-slot="row"][data-density="compact"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"][data-density="compact"]) {
     padding-block: calc(var(--spacing) * 1);
   }
 
-  :where([data-control-family="chat-message"][data-slot="row"][data-layout="flat"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"][data-layout="flat"]) {
     gap: var(--_chat-message-flat-gap);
     padding-inline: var(--_chat-message-row-inset);
     border-radius: var(--radius-md);
@@ -96,31 +98,38 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where(
-    [data-control-family="chat-layout"][data-slot="thread-content"]
-      > [data-control-family="chat-message"][data-slot="root"]
-      > [data-control-family="chat-message"][data-slot="row"][data-layout="flat"]
-  ) {
+  :where([data-control-family="chat-layout"][data-slot="thread-content"] > [data-control-family="chat-message"][data-slot="root"])
+    > .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"][data-layout="flat"]) {
     margin-inline: calc(var(--_chat-message-row-inset) * -1);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :where([data-control-family="chat-message"][data-slot="row"][data-layout="flat"]:hover:not(:has([data-slot="row"]:hover))) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"][data-layout="flat"]:hover) {
       background-color: var(--cui-chat-message-row-hover-background);
+    }
+
+    .cui-chat-message:where(
+        [data-control-family="chat-message"][data-slot="row"][data-layout="flat"]:has(
+          [data-control-family="chat-message"][data-slot="row"]:hover
+        )
+      ) {
+      background-color: transparent;
     }
   }
 
-  :where([data-control-family="chat-message"][data-slot="body"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="body"]) {
     flex: 1;
     max-inline-size: 100%;
   }
 
-  :where([data-control-family="chat-message"][data-slot="body"][data-layout="bubble"]:is([data-role="user"], [data-role="participant"])) {
+  .cui-chat-message:where(
+    [data-control-family="chat-message"][data-slot="body"][data-layout="bubble"]:is([data-role="user"], [data-role="participant"])
+  ) {
     flex: 0 1 auto;
     max-inline-size: 76%;
   }
 
-  :where([data-control-family="chat-message"][data-slot="avatar"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="avatar"]) {
     margin-block-start: calc(var(--spacing) * 0.5);
     inline-size: calc(var(--spacing) * 6);
     block-size: calc(var(--spacing) * 6);
@@ -131,17 +140,17 @@
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="chat-message"][data-slot="avatar"][data-layout="flat"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="avatar"][data-layout="flat"]) {
     inline-size: var(--_chat-message-flat-avatar-size);
     block-size: var(--_chat-message-flat-avatar-size);
   }
 
-  :where([data-control-family="chat-message"][data-slot="avatar"]:has(> [data-control-family="avatar"])) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="avatar"]:has(> [data-control-family="avatar"])) {
     border-width: 0;
     background: transparent;
   }
 
-  :where([data-control-family="chat-message"][data-slot="content"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="content"]) {
     border: var(--cui-chat-message-border-width) solid var(--cui-chat-message-border-color);
     border-radius: var(--cui-chat-message-radius);
     border-start-end-radius: var(--cui-chat-message-corner-radius);
@@ -154,7 +163,7 @@
     line-height: var(--leading-normal);
   }
 
-  :where([data-control-family="chat-message"][data-slot="root"][data-layout="bubble"][data-role="user"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="root"][data-layout="bubble"][data-role="user"]) {
     --cui-chat-message-radius: var(--radius-field);
     --cui-chat-message-corner-radius: var(--radius-lg);
     --cui-chat-message-background: var(--primary);
@@ -162,17 +171,18 @@
     --cui-chat-message-shadow: var(--shadow-sm);
   }
 
-  :where([data-control-family="chat-message"][data-slot="root"][data-layout="bubble"][data-role="participant"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="root"][data-layout="bubble"][data-role="participant"]) {
     --cui-chat-message-radius: var(--radius-field);
     --cui-chat-message-corner-radius: var(--radius-field);
     --cui-chat-message-background: var(--muted);
   }
 
-  :where([data-control-family="chat-message"][data-slot="header"][data-role="assistant"][data-state="streaming"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="header"][data-role="assistant"][data-state="streaming"]) {
     @apply shimmer-text;
   }
 
-  :where([data-control-family="chat-message"][data-slot="header"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="header"]) {
+    overflow-wrap: anywhere;
     margin-block-end: calc(var(--spacing) * 1);
     gap: calc(var(--spacing) * 2);
     padding-inline: calc(var(--spacing) * 1);
@@ -181,30 +191,25 @@
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="chat-message"][data-slot="header"][data-layout="flat"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="header"][data-layout="flat"]) {
     margin-block-end: calc(var(--spacing) * 0.5);
     padding-inline: 0;
   }
 
-  :where([data-control-family="chat-message"][data-slot="header"][data-layout="bubble"][data-role="assistant"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="header"][data-layout="bubble"][data-role="assistant"]) {
     padding-inline: 0;
   }
 
-  :where([data-control-family="chat-message"][data-slot="author"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="author"]) {
     font-weight: var(--font-weight-medium);
     color: var(--foreground);
   }
 
-  :where([data-control-family="chat-message"][data-slot="author"][data-layout="flat"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="author"][data-layout="flat"]) {
     font-size: var(--text-body);
   }
 
-  :where([data-control-family="chat-message"][data-slot="row"]:focus-within:not(:has([data-slot="row"]:focus-within))) {
-    --_chat-message-actions-opacity: 1;
-    --_chat-message-actions-pointer-events: auto;
-  }
-
-  :where([data-control-family="chat-message"][data-slot="actions"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="actions"]) {
     margin-block-start: calc(var(--spacing) * 1);
     gap: calc(var(--spacing) * 1);
     opacity: 1;
@@ -213,54 +218,90 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="chat-message"][data-slot="actions"][data-layout="flat"]) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="actions"][data-layout="flat"]) {
     position: relative;
     isolation: isolate;
     align-self: flex-start;
     margin-block-start: 0;
     padding: calc(var(--spacing) * 0.5);
+    border-radius: var(--cui-chat-message-actions-radius);
+  }
+
+  /* touch shows the actions at all times: beside the text while it keeps a readable width, on their own line below it otherwise */
+  @media not ((hover: hover) and (pointer: fine)) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"][data-layout="flat"]) {
+      flex-wrap: wrap;
+      row-gap: var(--spacing);
+    }
+
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="body"][data-layout="flat"]) {
+      flex-basis: min(100% - var(--_chat-message-flat-avatar-size) - var(--_chat-message-flat-gap), 18rem);
+    }
+
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="actions"][data-layout="flat"]) {
+      margin-inline-start: auto;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :where([data-control-family="chat-message"][data-slot="actions"]) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="actions"]) {
       opacity: 0;
       pointer-events: none;
     }
 
-    :where([data-control-family="chat-message"][data-slot="actions"][data-layout="flat"]) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="actions"][data-layout="flat"]) {
       position: absolute;
       z-index: 1;
       inset-block-start: calc(var(--spacing) * 1);
       inset-inline-end: calc(var(--spacing) * 1);
     }
 
-    :where([data-control-family="chat-message"][data-slot="row"][data-continuation] > [data-slot="actions"][data-layout="flat"]) {
+    :where([data-control-family="chat-message"][data-slot="row"][data-continuation]) > [data-layout="flat"]:where([data-slot="actions"]) {
       inset-block-start: calc(var(--spacing) * 0.5);
     }
 
-    :where([data-control-family="chat-message"][data-slot="row"]) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"]) {
       --_chat-message-actions-opacity: 0;
       --_chat-message-actions-pointer-events: none;
     }
 
-    :where([data-control-family="chat-message"][data-slot="content"]) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="content"]) {
       --_chat-message-actions-opacity: initial;
       --_chat-message-actions-pointer-events: initial;
     }
 
-    :where([data-control-family="chat-message"][data-slot="row"]:hover:not(:has([data-slot="row"]:hover))) {
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"]:focus-within) {
       --_chat-message-actions-opacity: 1;
       --_chat-message-actions-pointer-events: auto;
     }
 
-    :where([data-control-family="chat-message"][data-slot="row"] > [data-slot="actions"]),
-    :where([data-control-family="chat-message"][data-slot="row"] > [data-slot="body"] > [data-slot="actions"]) {
+    .cui-chat-message:where(
+        [data-control-family="chat-message"][data-slot="row"]:has([data-control-family="chat-message"][data-slot="row"]:focus-within)
+      ) {
+      --_chat-message-actions-opacity: 0;
+      --_chat-message-actions-pointer-events: none;
+    }
+
+    .cui-chat-message:where([data-control-family="chat-message"][data-slot="row"]:hover) {
+      --_chat-message-actions-opacity: 1;
+      --_chat-message-actions-pointer-events: auto;
+    }
+
+    .cui-chat-message:where(
+        [data-control-family="chat-message"][data-slot="row"]:has([data-control-family="chat-message"][data-slot="row"]:hover)
+      ) {
+      --_chat-message-actions-opacity: 0;
+      --_chat-message-actions-pointer-events: none;
+    }
+
+    :where([data-control-family="chat-message"][data-slot="row"]) > [data-slot="actions"],
+    :where([data-control-family="chat-message"][data-slot="row"] > [data-slot="body"]) > [data-slot="actions"] {
       opacity: var(--_chat-message-actions-opacity);
       pointer-events: var(--_chat-message-actions-pointer-events);
     }
   }
 
-  :where([data-control-family="chat-message"][data-slot="actions"]:has([data-popup-open])) {
+  .cui-chat-message:where([data-control-family="chat-message"][data-slot="actions"]:is(:focus-within, :has([data-popup-open]))) {
     opacity: 1;
     pointer-events: auto;
   }
@@ -352,6 +393,12 @@
   syntax: "<time>";
   inherits: true;
   initial-value: 0s;
+}
+
+@property --cui-chat-message-actions-radius {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 @property --cui-chat-message-row-hover-background {

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "range",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "level-meter",
     "meter",
@@ -118,6 +118,24 @@
       "defaultValue": "var(--shadow-sm)"
     },
     {
+      "name": "--cui-range-label-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
+    },
+    {
+      "name": "--cui-range-value-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--muted-foreground)"
+    },
+    {
+      "name": "--cui-range-value-dragging-foreground",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
+    },
+    {
       "name": "--cui-range-track-dragging-background",
       "syntax": "<color>",
       "initialValue": "transparent",
@@ -146,6 +164,18 @@
       "syntax": "*",
       "initialValue": "",
       "defaultValue": "var(--shadow-md)"
+    },
+    {
+      "name": "--cui-range-tick-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--foreground) l c h / 0.15)"
+    },
+    {
+      "name": "--cui-range-tick-dragging-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--foreground) l c h / 0.25)"
     }
   ],
   "parts": {
@@ -1045,7 +1075,12 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-range-level-muted-background"
+    "--cui-range-indicator-dragging-background",
+    "--cui-range-level-muted-background",
+    "--cui-range-thumb-dragging-background",
+    "--cui-range-tick-dragging-background",
+    "--cui-range-track-dragging-background",
+    "--cui-range-value-dragging-foreground"
   ],
   "contrast": "/r/contract/range.contrast.json"
 }

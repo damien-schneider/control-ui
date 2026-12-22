@@ -273,7 +273,7 @@ export function SkinsOverviewPage({ skins }: { skins: DocsSkinPage[] }) {
           />
           <CodeBlock lang="css" code={knobCascadeExample} />
           <Text as="p" tone="muted" className="mt-3 text-pretty">
-            The recipe declares each knob’s default on the family root at zero specificity, so a value set on that element always wins:{" "}
+            The recipe declares each knob’s default on the family root in the lowest layer, so a value set on that element always wins:{" "}
             <code>style</code> beats a skin, a skin beats the recipe, a utility class beats both. Setting a knob on <code>:root</code> does
             nothing — the family root re-declares it; re-value the token it derives from instead. Portaled surfaces are their own root: set{" "}
             <code>--popup-*</code> on the popup content, not on the trigger. Each component page lists its knobs with type and default.

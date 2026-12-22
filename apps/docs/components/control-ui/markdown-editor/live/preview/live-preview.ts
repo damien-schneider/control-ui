@@ -16,6 +16,7 @@ import type { SyntaxNode } from "@lezer/common";
 import { markdownHeadingAttributes } from "@/components/control-ui/ui/markdown-heading";
 import { markdownHeadingLevels } from "../../engine";
 import { type MarkdownUrlPolicy, persistentUrlPolicy } from "../../url-policy";
+import { unescapeText, unescapeUrl } from "../format/links";
 import { BulletWidget, ImageWidget, TaskWidget } from "./widgets";
 
 class BlockGap extends RangeValue {}
@@ -188,12 +189,12 @@ function imageDecoration(state: EditorState, image: SyntaxNode) {
   const [open, close] = image.getChildren("LinkMark");
   const url = image.getChild("URL");
   if (!(open && close && url)) return null;
-  const raw = state.sliceDoc(url.from, url.to);
-  const src = raw.startsWith("<") && raw.endsWith(">") ? raw.slice(1, -1) : raw;
+  const src = unescapeUrl(state.sliceDoc(url.from, url.to));
   if (!state.facet(markdownUrlPolicy)(src, "image")) return null;
   const title = image.getChild("LinkTitle");
-  const alt = state.sliceDoc(open.to, close.from);
-  return Decoration.replace({ widget: new ImageWidget(src, alt, title ? state.sliceDoc(title.from + 1, title.to - 1) : "") });
+  const alt = unescapeText(state.sliceDoc(open.to, close.from));
+  const tooltip = title ? unescapeText(state.sliceDoc(title.from + 1, title.to - 1)) : "";
+  return Decoration.replace({ widget: new ImageWidget(src, alt, tooltip) });
 }
 
 const decorateImage: Decorate = (preview, node) => {

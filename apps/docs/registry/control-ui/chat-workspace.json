@@ -10,7 +10,10 @@
   "registryDependencies": [
     "button",
     "core",
+    "merge-refs",
     "motion",
+    "offscreen-branches",
+    "pointer-capture",
     "view-transition"
   ],
   "files": [

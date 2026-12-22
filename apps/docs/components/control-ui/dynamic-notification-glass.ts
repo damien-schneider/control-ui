@@ -1,4 +1,5 @@
 import {
+  compileShader,
   createNotificationCanvasLoop,
   createNotificationMotion,
   type NotificationCanvasFrame,
@@ -117,18 +118,6 @@ type GlassProgram = {
   lift: WebGLUniformLocation | null;
   ribbonHorizon: WebGLUniformLocation | null;
 };
-
-function compileShader(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
 
 function buildProgram(gl: WebGLRenderingContext): GlassProgram | null {
   const vertex = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);

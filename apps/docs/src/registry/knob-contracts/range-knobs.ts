@@ -18,10 +18,15 @@ export const rangeKnobs = [
   "--cui-range-thumb-background",
   "--cui-range-thumb-border-color",
   "--cui-range-thumb-shadow",
+  "--cui-range-label-foreground",
+  "--cui-range-value-foreground",
+  "--cui-range-value-dragging-foreground",
   "--cui-range-track-dragging-background",
   "--cui-range-indicator-dragging-background",
   "--cui-range-thumb-hover-background",
   "--cui-range-thumb-dragging-background",
   "--cui-range-thumb-dragging-shadow",
+  "--cui-range-tick-background",
+  "--cui-range-tick-dragging-background",
 ] as const;
 export type RangeKnobStyle = Partial<Record<(typeof rangeKnobs)[number], string>>;

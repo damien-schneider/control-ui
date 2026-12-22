@@ -1,15 +1,15 @@
 "use client";
 
-import { getTemplateKind } from "@/app/(features)/catalog/blocks";
+import { getTemplateKind } from "@/app/(features)/catalog/template-kinds";
 import { BlockPreview } from "@/app/(features)/components/previews";
 import { PreviewTabs, SourceTabs } from "@/app/(features)/components/source";
 import { publicRegistryHref, registryInstallCommands } from "@/app/(features)/model/registry";
-import type { DocsBlock, IntegrationId, SourceFile } from "@/app/(features)/model/types";
+import type { DocsBlock, SourceFile } from "@/app/(features)/model/types";
 import { Card, CardContent } from "@/components/control-ui/ui/card";
 import { Text } from "@/components/control-ui/ui/typography";
 import { AgentActions } from "./agent-actions";
 import { blockPreviewCode } from "./block-preview-code";
-import { IntegrationSelect, integrationChangesCode } from "./integration";
+import { IntegrationSelect, integrationChangesCode, useDocsIntegration } from "./integration";
 import {
   CompositionSection,
   InstallPanel,
@@ -20,7 +20,8 @@ import {
   SectionTitle,
 } from "./shared";
 
-export function TemplatePage({ block, integration }: { block: DocsBlock; integration: IntegrationId }) {
+export function TemplatePage({ block }: { block: DocsBlock }) {
+  const integration = useDocsIntegration();
   const kind = getTemplateKind(block.templateKind);
   const commands = registryInstallCommands(block.registryKind);
   const manifestHref = publicRegistryHref(block.registryKind);

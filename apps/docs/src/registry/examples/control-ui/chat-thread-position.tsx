@@ -51,7 +51,7 @@ function JumpToLatest() {
 export function ChatThreadPositionExample() {
   return (
     <ChatLayout className="h-80 min-h-0">
-      <ChatThread composer={<JumpToLatest />}>
+      <ChatThread aria-label="Import failure conversation" composer={<JumpToLatest />}>
         {exchanges.map(({ ask, answer }) => (
           <Fragment key={ask}>
             <ChatTurn from="user">

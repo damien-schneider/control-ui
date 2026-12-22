@@ -1,8 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 
-export type SendAuroraProps = {
+import { cn } from "@/components/control-ui/lib/cn";
+
+export type SendAuroraProps = Omit<ComponentProps<"div">, "children"> & {
   sendCount: number;
   colors?: readonly [string, string, string, string, string];
 };
@@ -16,7 +18,7 @@ type AuroraPaletteStyle = CSSProperties &
     string
   >;
 
-export function SendAurora({ sendCount, colors }: SendAuroraProps) {
+export function SendAurora({ sendCount, colors, className, style, ...props }: SendAuroraProps) {
   if (sendCount === 0) return null;
 
   const paletteOverride: AuroraPaletteStyle | undefined = colors
@@ -30,11 +32,18 @@ export function SendAurora({ sendCount, colors }: SendAuroraProps) {
     : undefined;
 
   return (
-    <div key={sendCount} data-send-aurora="" className="flex size-full items-stretch" style={paletteOverride}>
+    <div
+      key={sendCount}
+      aria-hidden="true"
+      data-send-aurora=""
+      className={cn("pointer-events-none flex size-full items-stretch", className)}
+      style={{ ...paletteOverride, ...style }}
+      {...props}
+    >
       {AURORA_COLUMNS.map((column) => (
-        <div key={column} data-column={column} className="flex h-full w-full flex-col items-stretch -space-y-3">
+        <div key={column} data-column={column} className="flex h-full w-full flex-col items-stretch">
           {AURORA_BANDS.map((band) => (
-            <div key={band} data-band={band} className="w-full flex-1" />
+            <div key={band} data-band={band} className="w-full flex-1 not-last:-mb-3" />
           ))}
         </div>
       ))}

@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="flow"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-flow:where([data-control-family="flow"][data-slot="root"]) {
     --cui-flow-background: var(--canvas);
     --cui-flow-grid-dot-color: var(--canvas-grid-dot);
     --cui-flow-edge-stroke: oklch(from var(--muted-foreground) l c h / 0.6);
@@ -36,6 +36,7 @@
     --cui-flow-controls-background: var(--card);
     --cui-flow-controls-border-color: var(--border);
     --cui-flow-controls-shadow: var(--shadow-sm);
+    --xy-background-color: transparent;
     --xy-edge-stroke: var(--cui-flow-edge-stroke);
     --xy-edge-stroke-selected: var(--cui-flow-selected-edge-stroke);
     --xy-connectionline-stroke: var(--cui-flow-edge-stroke);
@@ -54,30 +55,35 @@
     color: var(--foreground);
   }
 
-  :where([data-control-family="flow"][data-slot="root"] .react-flow__background-pattern) {
+  :where([data-control-family="flow"][data-slot="root"]) .react-flow__background-pattern {
     fill: var(--cui-flow-grid-dot-color);
   }
 
-  :where([data-control-family="flow"][data-slot="root"] .react-flow__attribution a) {
+  [data-control-family="flow"]:where([data-slot="root"]) :where(.react-flow__attribution) {
+    background: transparent;
+    margin: calc(var(--spacing) * 1);
+  }
+
+  [data-control-family="flow"]:where([data-slot="root"]) :where(.react-flow__attribution) :where(a) {
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="flow"][data-slot="panel"]),
-  :where([data-control-family="flow"][data-slot="controls"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="panel"]),
+  .cui-flow:where([data-control-family="flow"][data-slot="controls"]) {
     margin: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="flow"][data-slot="panel"].center:is(.top, .bottom)),
-  :where([data-control-family="flow"][data-slot="controls"].center:is(.top, .bottom)) {
+  .cui-flow:where([data-control-family="flow"][data-slot="panel"].center:is(.top, .bottom)),
+  .cui-flow:where([data-control-family="flow"][data-slot="controls"].center:is(.top, .bottom)) {
     transform: translateX(calc(var(--spacing) * -3)) translateX(-50%);
   }
 
-  :where([data-control-family="flow"][data-slot="panel"].center:is(.left, .right)),
-  :where([data-control-family="flow"][data-slot="controls"].center:is(.left, .right)) {
+  .cui-flow:where([data-control-family="flow"][data-slot="panel"].center:is(.left, .right)),
+  .cui-flow:where([data-control-family="flow"][data-slot="controls"].center:is(.left, .right)) {
     transform: translateY(calc(var(--spacing) * -3)) translateY(-50%);
   }
 
-  :where([data-control-family="flow"][data-slot="controls"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="controls"]) {
     --nest-radius: var(--cui-flow-controls-item-radius);
     gap: calc(var(--spacing) * 0.5);
     padding: var(--cui-flow-controls-padding);
@@ -88,7 +94,7 @@
       0 0 0 var(--control-rim-width) var(--cui-flow-controls-border-color);
   }
 
-  :where([data-control-family="flow"][data-slot="node"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="node"]) {
     overflow: hidden;
     border: var(--cui-flow-node-border-width) solid var(--cui-flow-node-border-color);
     border-radius: var(--cui-flow-node-radius);
@@ -101,12 +107,12 @@
   }
 
   @media (hover: hover) {
-    :where([data-control-family="flow"][data-slot="node"]:hover) {
+    .cui-flow:where([data-control-family="flow"][data-slot="node"]:hover) {
       border-color: var(--cui-flow-node-hover-border-color);
     }
   }
 
-  :where([data-control-family="flow"][data-slot="node"][data-selected]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="node"][data-selected]) {
     border-color: var(--cui-flow-node-selected-border-color);
     box-shadow:
       var(--cui-flow-node-shadow),
@@ -114,28 +120,27 @@
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="flow"][data-slot="controls"]) {
+    .cui-flow:where([data-control-family="flow"][data-slot="controls"]) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
 
-    :where([data-control-family="flow"][data-slot="node"][data-selected]) {
+    .cui-flow:where([data-control-family="flow"][data-slot="node"][data-selected]) {
       border-color: Highlight;
     }
   }
 
-  :where(
-    [data-control-family="flow"][data-slot="root"] .react-flow__node:focus-visible:has(> [data-control-family="flow"][data-slot="node"])
-  ) {
+  :where([data-control-family="flow"][data-slot="root"])
+    .react-flow__node:where(:focus-visible:has(> [data-control-family="flow"][data-slot="node"])) {
     outline: none;
   }
 
-  :where(.react-flow__node:focus-visible > [data-control-family="flow"][data-slot="node"]) {
+  :where(.react-flow__node:focus-visible) > .cui-flow:where([data-control-family="flow"][data-slot="node"]) {
     outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
   }
 
-  :where([data-control-family="flow"][data-slot="node-header"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="node-header"]) {
     --nest-radius: max(0px, calc(var(--cui-flow-node-radius) - var(--cui-flow-node-border-width) - var(--spacing) * 1.5));
     gap: calc(var(--spacing) * 2);
     min-block-size: var(--control-h-lg);
@@ -145,7 +150,7 @@
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="flow"][data-slot="node-body"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="node-body"]) {
     gap: calc(var(--spacing) * 1.5);
     margin-block-end: calc(var(--spacing) * 3);
     border-radius: var(--cui-flow-node-body-radius);
@@ -155,7 +160,7 @@
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="flow"][data-slot="handle"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="handle"]) {
     inline-size: var(--cui-flow-handle-size);
     block-size: var(--cui-flow-handle-size);
     border: var(--cui-flow-handle-border-width) solid var(--cui-flow-handle-border-color);
@@ -163,7 +168,7 @@
     background-color: var(--cui-flow-handle-background);
   }
 
-  :where([data-control-family="flow"][data-slot="handle"])::after {
+  .cui-flow:where([data-control-family="flow"][data-slot="handle"])::after {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
@@ -172,26 +177,26 @@
     block-size: max(100%, var(--target-min));
   }
 
-  :where([data-control-family="flow"][data-slot="edge"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="edge"]) {
     stroke: var(--cui-flow-edge-stroke);
     stroke-width: var(--cui-flow-edge-size);
     transition: stroke var(--duration-fast) var(--ease-standard);
   }
 
-  :where([data-control-family="flow"][data-slot="edge"][data-dashed]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="edge"][data-dashed]) {
     stroke-dasharray: 5 5;
   }
 
-  :where(.react-flow__edge.selected [data-control-family="flow"][data-slot="edge"]),
-  :where(.react-flow__edge.selectable:focus-visible [data-control-family="flow"][data-slot="edge"]) {
+  :where(.react-flow__edge.selected) .cui-flow:where([data-control-family="flow"][data-slot="edge"]),
+  :where(.react-flow__edge.selectable:focus-visible) .cui-flow:where([data-control-family="flow"][data-slot="edge"]) {
     stroke: var(--cui-flow-selected-edge-stroke);
   }
 
-  :where([data-control-family="flow"][data-slot="edge-label"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="edge-label"]) {
     gap: calc(var(--spacing) * 1);
   }
 
-  :where([data-control-family="flow"][data-slot="edge-label-chip"]) {
+  .cui-flow:where([data-control-family="flow"][data-slot="edge-label-chip"]) {
     padding-block: calc(var(--spacing) * 0.5);
     padding-inline: calc(var(--spacing) * 2);
     border: var(--cui-flow-edge-label-border-width) solid var(--cui-flow-edge-label-border-color);

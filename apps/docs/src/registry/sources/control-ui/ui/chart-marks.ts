@@ -14,7 +14,7 @@ import type { ChartFill, ChartSeriesRow, ChartXValue } from "@/components/contro
 
 type AnyChartMark = Parameters<typeof decorative>[0];
 
-export type ChartPart = "area" | "area-hatched" | "line" | "dot" | "reference";
+export type ChartPart = "area" | "area-hatched" | "line" | "dot" | "reference" | "reference-label";
 
 type SceneNodesTransform = (nodes: readonly SceneNode[], renderContext: MarkRenderContext) => SceneNode[];
 
@@ -175,12 +175,16 @@ export function chartOutline(color: ChartColor, fill: ChartFill): string {
 }
 
 export function quietAxis<TValue>(format: (value: TValue) => string) {
-  return { line: false, ticks: { line: false, padding: 8, format } } as const;
+  // the library fades tick labels to 68%, which takes the muted foreground below 4.5:1 in every skin
+  return { line: false, ticks: { line: false, padding: 8, format }, tickLabels: { opacity: 1 } } as const;
 }
 
 export const quietGrid = { strokeDasharray: "3 3" } as const;
 
 export const dimUnfocused = [{ when: { focus: "unmatched" }, style: { opacity: 0.4 } }] as const;
+
+const REFERENCE_LABEL_SIZE = 11;
+const REFERENCE_LABEL_GAP = 4;
 
 export type ChartReference = { value: number; label?: string; color?: ChartColor };
 
@@ -194,17 +198,17 @@ export function chartReferenceMarks(references: readonly ChartReference[], axis:
   const labelled = references.filter((reference) => reference.label);
   const labelPaint = {
     text: "label",
-    fill: (reference: ChartReference) => chartColor(reference.color ?? "neutral"),
-    fontSize: 11,
+    fill: "currentColor",
+    fontSize: REFERENCE_LABEL_SIZE,
   } as const;
   const rules = axis === "y" ? ruleY(references, { y: "value", ...paint }) : ruleX(references, { x: "value", ...paint });
   const marks = [decorative(chartPart(rules, "reference"))];
   if (labelled.length === 0 || anchor === undefined) return marks;
   const labels =
     axis === "y"
-      ? text(labelled, { ...labelPaint, x: () => anchor, y: "value", anchor: "end", dy: -6 })
+      ? text(labelled, { ...labelPaint, x: () => anchor, y: "value", anchor: "end", dy: -(REFERENCE_LABEL_SIZE / 2 + REFERENCE_LABEL_GAP) })
       : text(labelled, { ...labelPaint, x: "value", y: () => anchor, anchor: "start", dx: 6 });
-  return [...marks, decorative(labels)];
+  return [...marks, decorative(chartPart(labels, "reference-label"))];
 }
 
 type SeriesPoint<TDatum> = { key: string; datum: ChartSeriesRow<TDatum> };

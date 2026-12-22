@@ -16,6 +16,7 @@
       "outputs": []
     },
     "lint": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/lint/*.grit", "$TURBO_ROOT$/packages/components/lint/*.grit"],
       "outputs": []
     },
     "sync": {

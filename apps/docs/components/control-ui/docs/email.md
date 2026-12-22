@@ -18,6 +18,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ## npm dependencies
 
+- `@lezer/common@1.5.6`
+- `@lezer/markdown@1.8.1`
 - `react-email@^6.11.16`
 
 ## Registry dependencies
@@ -26,12 +28,13 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ## Exports
 
-- `@/components/control-ui/email/email-brand`: `EmailLogo`, `EmailBrowserLink`, `EmailHeader`, `EmailBrandHeader`, `EmailBrandFooter`, types `EmailBrand`, `EmailFooterContent`, `EmailHeaderAlign`
+- `@/components/control-ui/email/email-brand`: `EmailLogo`, `EmailBrowserLink`, `EmailHeader`, `EmailBrandHeader`, `EmailBrandFooter`, types `EmailBrand`, `EmailFooterContent`, `EmailHeaderAlign`, `EmailBrandHeaderProps`
 - `@/components/control-ui/email/email-code`: `EmailInlineCode`, `EmailCodeBlock`, `EmailMarkdown`
-- `@/components/control-ui/email/email-footer`: `emailSocialPlatformNames`, `EmailFooter`, `EmailFooterLegal`, `EmailSocialLinks`, `EmailFooterLinks`, `EmailAddress`, `EmailUnsubscribe`, types `EmailNavLink`, `EmailSocialPlatform`, `EmailSocialLink`, `EmailFooterAlign`
-- `@/components/control-ui/email/email`: `emailSides`, `surfaceColors`, `EmailLayout`, `emailAlignClass`, `EmailHeading`, `EmailSection`, `EmailText`, `EmailButton`, `EmailLink`, `EmailCaption`, `EmailMutedLink`, `EmailDivider`, `EmailPanel`, `EmailOneTimeCode`, `EmailBulletList`, `EmailColumns`, `EmailDetailRow`, types `EmailVariant`, `EmailFooterPlacement`, `EmailDirection`, `EmailSides`, `EmailAlign`
+- `@/components/control-ui/email/email-footer`: `emailSocialPlatformNames`, `EmailFooter`, `EmailFooterLegal`, `EmailSocialLinks`, `EmailFooterLinks`, `EmailAddress`, `EmailUnsubscribe`, types `EmailNavLink`, `EmailSocialPlatform`, `EmailSocialLink`, `EmailFooterAlign`, `EmailUnsubscribeProps`
+- `@/components/control-ui/email/email`: `emailSides`, `surfaceColors`, `EmailLayout`, `emailAlignClass`, `EmailHeading`, `EmailSection`, `EmailText`, `EmailButton`, `EmailLink`, `EmailCaption`, `EmailMutedLink`, `EmailDivider`, `EmailPanel`, `EmailOneTimeCode`, `EmailBulletList`, `EmailColumns`, `EmailDetailRow`, types `EmailVariant`, `EmailFooterPlacement`, `EmailDirection`, `EmailSides`, `EmailLayoutProps`, `EmailAlign`
 - `@/components/control-ui/email/length`: `emailLengthPixels`
-- `@/components/control-ui/email/templates`: `InvitationEmail`, `ProductEmail`, `EditorialEmail`, `NewsletterEmail`, `SummaryEmail`, `VerificationEmail`, `ReceiptEmail`, `ReleaseNotesEmail`, types `EmailHighlight`, `EmailArticle`, `EmailReceiptLine`, `EmailReleaseSection`
+- `@/components/control-ui/email/markdown-links`: `unescapedMarkdown`, `parseMarkdown`, types `LinkDestination`
+- `@/components/control-ui/email/templates`: `InvitationEmail`, `ProductEmail`, `EditorialEmail`, `NewsletterEmail`, `SummaryEmail`, `VerificationEmail`, `ReceiptEmail`, `ReleaseNotesEmail`, types `EmailHighlight`, `InvitationEmailCopy`, `ProductEmailCopy`, `EditorialEmailCopy`, `EmailArticle`, `NewsletterEmailCopy`, `SummaryEmailCopy`, `VerificationEmailCopy`, `EmailReceiptLine`, `ReceiptEmailCopy`, `EmailReleaseSection`, `ReleaseNotesEmailCopy`
 - `@/components/control-ui/email/theme`: `createEmailTheme`, `emailThemeFromCss`, types `EmailColorScheme`, `EmailTheme`
 
 ## Composition

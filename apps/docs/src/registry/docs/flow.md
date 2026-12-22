@@ -37,6 +37,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 ### Node graph
 
+React Flow needs its structural stylesheet: add @import "@xyflow/react/dist/base.css" to your global CSS. It ships in an xyflow layer, so start that file with @layer theme, base, xyflow, components, utilities; otherwise its defaults win over the recipe.
+
 ```tsx
 <Flow>
   <FlowBackground />
@@ -141,6 +143,7 @@ const edges: StepEdge[] = [
 ];
 
 const FIT_VIEW_OPTIONS = { padding: "8%" } as const;
+const MIN_ZOOM = 0.25;
 
 export function PrimitiveFlowExample() {
   return (
@@ -151,6 +154,7 @@ export function PrimitiveFlowExample() {
         defaultEdges={edges}
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
+        minZoom={MIN_ZOOM}
         fitView
         fitViewOptions={FIT_VIEW_OPTIONS}
       >
@@ -164,7 +168,7 @@ export function PrimitiveFlowExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `flow`
   - `controls`

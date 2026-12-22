@@ -140,7 +140,7 @@ export function PrimitiveTableExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `table`
   - `body`
@@ -170,6 +170,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-table-row-selected-background`: `oklch(from var(--foreground) l c h / 0.05)`
 - `--cui-table-header-foreground`: `var(--muted-foreground)`
 - `--cui-table-footer-background`: `oklch(from var(--foreground) l c h / 0.03)`
+- `--cui-table-header-background`: `transparent`
+- `--cui-table-header-shadow`: `none`
 - `--cui-table-header-sticky-background`: `var(--background)`
 - `--cui-table-header-sticky-shadow`: `inset 0 calc(var(--cui-table-border-width) * -1) 0 var(--cui-table-border-color)`
 

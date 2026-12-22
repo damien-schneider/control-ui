@@ -11,6 +11,8 @@
     "button",
     "core",
     "input",
+    "keyboard-focus-ring",
+    "merge-refs",
     "number-field",
     "select",
     "surface-variants"

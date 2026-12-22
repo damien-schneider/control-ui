@@ -131,7 +131,7 @@ export function ContextComposedExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `context`
   - `content`
@@ -167,15 +167,18 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 
 - `--cui-context-graph-radius`: `9999px`
 - `--cui-context-legend-indicator-radius`: `9999px`
-- `--cui-context-segment-system-fill`: `oklch(from var(--foreground) l c h / 0.75)`
-- `--cui-context-segment-cache-fill`: `oklch(from var(--muted-foreground) l c h / 0.55)`
+- `--cui-context-segment-system-fill`: `var(--chart-blue)`
+- `--cui-context-segment-cache-fill`: `var(--chart-yellow)`
 - `--cui-context-track-fill`: `var(--muted)`
-- `--cui-context-segment-tool-fill`: `var(--primary)`
-- `--cui-context-segment-message-fill`: `oklch(from var(--primary) l c h / 0.65)`
-- `--cui-context-segment-source-fill`: `oklch(from var(--accent-foreground) l c h / 0.65)`
-- `--cui-context-segment-reasoning-fill`: `oklch(from var(--foreground) l c h / 0.5)`
+- `--cui-context-segment-tool-fill`: `var(--chart-purple)`
+- `--cui-context-segment-message-fill`: `var(--chart-green)`
+- `--cui-context-segment-source-fill`: `var(--chart-orange)`
+- `--cui-context-segment-reasoning-fill`: `var(--chart-pink)`
 - `--cui-context-overage-fill`: `oklch(from var(--destructive-text) l c h / 0.22)`
 - `--cui-context-limit-marker-color`: `var(--destructive-text)`
+- `--cui-context-segment-other-fill`: `var(--border)`
+- `--cui-context-trigger-track-stroke`: `oklch(from var(--border) l c h / calc(alpha * 0.7))`
+- `--cui-context-trigger-value-stroke`: `var(--primary)`
 
 ## Links
 

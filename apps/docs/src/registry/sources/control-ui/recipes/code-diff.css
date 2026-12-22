@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="code-diff"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="root"]) {
     --cui-code-diff-background: var(--background);
     --cui-code-diff-border-color: var(--control-rim);
     --cui-code-diff-border-width: var(--control-rim-width);
@@ -8,13 +8,16 @@
       var(--radius-panel),
       calc(var(--control-h-xs) / 2 + var(--cui-code-diff-border-width) + var(--_code-corner-inset))
     );
-    --_code-nest-radius: max(0px, calc(var(--cui-code-diff-radius) - var(--cui-code-diff-border-width) - var(--_code-corner-inset)));
+    --_scroll-area-curve: max(0px, calc(var(--cui-code-diff-radius) - var(--cui-code-diff-border-width)));
+    --_code-nest-radius: max(0px, calc(var(--_scroll-area-curve) - var(--_code-corner-inset)));
     --cui-code-diff-shadow: var(--shadow-sm);
     --cui-code-diff-header-background: var(--diff-gutter-bg);
     --cui-code-diff-header-border-color: var(--border);
     --cui-code-diff-foreground: var(--code-foreground);
     --cui-code-diff-add-background: var(--diff-add-line);
     --cui-code-diff-del-background: var(--diff-del-line);
+    --cui-code-diff-add-gutter-background: var(--diff-add-gutter);
+    --cui-code-diff-del-gutter-background: var(--diff-del-gutter);
     --cui-code-diff-expand-button-radius: var(--radius-control);
     --cui-code-diff-expand-button-background: transparent;
     --cui-code-diff-expand-button-foreground: var(--muted-foreground);
@@ -31,12 +34,12 @@
     box-shadow: var(--cui-code-diff-shadow);
   }
 
-  :where([data-control-family="code-diff"]:is([data-slot="header"], [data-slot="file-header"])) {
+  .cui-code-diff:where([data-control-family="code-diff"]:is([data-slot="header"], [data-slot="file-header"])) {
     border-block-end-color: var(--cui-code-diff-header-border-color);
     background: var(--cui-code-diff-header-background);
   }
 
-  :where([data-control-family="code-diff"][data-slot="file-header"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="file-header"]) {
     min-block-size: var(--control-h-lg);
     gap: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 1.5);
@@ -45,158 +48,161 @@
     border-block-end-style: solid;
   }
 
-  :where([data-control-family="code-diff"][data-slot="actions"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="actions"]) {
     gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="code-diff"][data-slot="title"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="title"]) {
     color: var(--muted-foreground);
     font-family: var(--font-mono);
     font-size: var(--text-label);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="code-diff"][data-slot="body"] > div) {
+  [data-control-family="code-diff"]:where([data-slot="body"]) > :where(div) {
     color: var(--cui-code-diff-foreground);
     font-size: var(--text-label);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"][data-line-type="add"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-line-type="add"]) {
     background: var(--cui-code-diff-add-background);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"][data-line-type="del"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-line-type="del"]) {
     background: var(--cui-code-diff-del-background);
   }
 
-  :where([data-control-family="code-diff"][data-slot="emphasis"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="emphasis"]) {
     border-radius: min(var(--radius-sm), 2px);
   }
 
-  :where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="add"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="add"]) {
     background: var(--diff-add-emphasis);
   }
 
-  :where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="del"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="del"]) {
     background: var(--diff-del-emphasis);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"][data-indicators="bars"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-indicators="bars"]) {
     border-inline-start: 2px solid transparent;
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"][data-indicators="bars"][data-line-type="add"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-indicators="bars"][data-line-type="add"]) {
     border-inline-start-color: var(--diff-add-fg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"][data-indicators="bars"][data-line-type="del"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-indicators="bars"][data-line-type="del"]) {
     border-inline-start-color: var(--diff-del-fg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"][data-side="left"]),
-  :where([data-control-family="code-diff"][data-slot="empty-half"][data-side="left"]) {
-    border-inline-end: 1px solid oklch(from var(--border) l c h / 0.6);
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-side="left"]),
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="empty-half"][data-side="left"]) {
+    border-inline-end: 1px solid oklch(from var(--border) l c h / calc(alpha * 0.6));
   }
 
-  :where([data-control-family="code-diff"][data-slot="empty-half"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="empty-half"]) {
     background: var(--diff-gutter-bg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="root"]:not([data-header])) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="root"]:not([data-header])) {
     position: relative;
     padding-block-start: calc(var(--spacing) * 9);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line"] code) {
+  [data-control-family="code-diff"]:where([data-slot="line"]) :where(code) {
     padding-inline-end: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="code-diff"][data-slot="expander"] > span[aria-hidden="true"]) {
+  :where([data-control-family="code-diff"][data-slot="expander"]) > [aria-hidden="true"]:where(span) {
     padding-inline: calc(var(--spacing) * 1.5);
   }
 
-  :where([data-control-family="code-diff"][data-slot="revealed-row"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="revealed-row"]) {
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
   }
 
-  :where([data-control-family="code-diff"][data-slot="gutter"][data-line-type="add"]) {
-    background: var(--diff-add-gutter);
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="gutter"][data-line-type="add"]) {
+    background: var(--cui-code-diff-add-gutter-background);
+    color: var(--diff-add-fg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="gutter"][data-line-type="del"]) {
-    background: var(--diff-del-gutter);
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="gutter"][data-line-type="del"]) {
+    background: var(--cui-code-diff-del-gutter-background);
+    color: var(--diff-del-fg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="no-newline"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="no-newline"]) {
     margin-inline-start: calc(var(--spacing) * 1.5);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="code-diff"][data-slot="gutter"][data-selectable="true"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="gutter"][data-selectable="true"]) {
     cursor: pointer;
   }
 
   @media (hover: hover) {
-    :where([data-control-family="code-diff"][data-slot="line-button"]:hover > [data-slot="gutter"]) {
+    :where([data-control-family="code-diff"][data-slot="line-button"]:hover) > [data-slot="gutter"] {
       background-image: linear-gradient(var(--cui-code-diff-gutter-hover-background), var(--cui-code-diff-gutter-hover-background));
     }
   }
 
   /* layered over the add/del fill so a selected change keeps its colour */
-  :where([data-control-family="code-diff"][data-slot="line"][data-selected="true"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-selected="true"]) {
     background-image: linear-gradient(var(--cui-code-diff-selected-background), var(--cui-code-diff-selected-background));
   }
 
-  :where([data-control-family="code-diff"][data-slot="gutter"][data-selected="true"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="gutter"][data-selected="true"]) {
     background-image: linear-gradient(var(--cui-code-diff-selected-gutter-background), var(--cui-code-diff-selected-gutter-background));
     color: var(--foreground);
   }
 
-  :where([data-control-family="code-diff"][data-slot="line-button"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="line-button"]) {
     --focus-ring-offset: calc(var(--focus-ring-width) * -1);
   }
 
   /* an annotation stays in view while the code scrolls sideways */
-  :where([data-control-family="code-diff"][data-slot="body"]:has([data-slot="annotation"])) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="body"]:has([data-slot="annotation"])) {
     container-type: inline-size;
   }
 
-  :where([data-control-family="code-diff"][data-slot="annotation"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="annotation"]) {
     position: sticky;
     inset-inline-start: 0;
     max-inline-size: 100cqi;
     padding-block: calc(var(--spacing) * 2);
     padding-inline: calc(var(--spacing) * 3);
-    border-block: 1px solid oklch(from var(--border) l c h / 0.6);
+    border-block: 1px solid oklch(from var(--border) l c h / calc(alpha * 0.6));
     background: var(--cui-code-diff-annotation-background);
     color: var(--foreground);
     font-family: var(--font-sans);
     white-space: normal;
   }
 
-  :where([data-control-family="code-diff"][data-slot="marker"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="marker"]) {
     padding-inline: calc(var(--spacing) * 1);
+    white-space: pre;
     color: transparent;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
   }
 
-  :where([data-control-family="code-diff"][data-slot="marker"][data-line-type="add"]),
-  :where([data-control-family="code-diff"][data-slot="stat-additions"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="marker"][data-line-type="add"]),
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="stat-additions"]) {
     color: var(--diff-add-fg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="marker"][data-line-type="del"]),
-  :where([data-control-family="code-diff"][data-slot="stat-deletions"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="marker"][data-line-type="del"]),
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="stat-deletions"]) {
     color: var(--diff-del-fg);
   }
 
-  :where([data-control-family="code-diff"][data-slot="stat"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="stat"]) {
     gap: calc(var(--spacing) * 1.5);
     font-size: var(--text-micro);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="code-diff"][data-slot="expander"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="expander"]) {
     gap: calc(var(--spacing) * 2);
     padding-inline: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 1);
@@ -205,13 +211,13 @@
     font-size: var(--text-micro);
   }
 
-  :where([data-control-family="code-diff"][data-slot="empty"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="empty"]) {
     padding-inline: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 3);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="code-diff"][data-slot="expand-button"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="expand-button"]) {
     position: relative;
     min-block-size: var(--target-min);
     padding-inline: calc(var(--spacing) * 1.5);
@@ -223,14 +229,14 @@
   }
 
   @media (hover: hover) {
-    :where([data-control-family="code-diff"][data-slot="expand-button"]:hover) {
+    .cui-code-diff:where([data-control-family="code-diff"][data-slot="expand-button"]:hover) {
       background: var(--cui-code-diff-expand-button-hover-background);
       color: var(--cui-code-diff-expand-button-hover-foreground);
     }
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="code-diff"][data-slot="expand-button"])::after {
+    .cui-code-diff:where([data-control-family="code-diff"][data-slot="expand-button"])::after {
       content: "";
       position: absolute;
       inset: 50% auto auto 50%;
@@ -240,31 +246,31 @@
     }
   }
 
-  :where([data-control-family="code-diff"][data-slot="file-title"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="file-title"]) {
     font-family: var(--font-mono);
     font-size: var(--text-label);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="code-diff"][data-slot="expander-label"]) {
+  .cui-code-diff:where([data-control-family="code-diff"][data-slot="expander-label"]) {
     font-family: var(--font-mono);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="add"]) {
+    .cui-code-diff:where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="add"]) {
       text-decoration: underline;
     }
 
-    :where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="del"]) {
+    .cui-code-diff:where([data-control-family="code-diff"][data-slot="emphasis"][data-line-type="del"]) {
       text-decoration: line-through;
     }
 
-    :where([data-control-family="code-diff"][data-slot="line"][data-selected="true"]) {
+    .cui-code-diff:where([data-control-family="code-diff"][data-slot="line"][data-selected="true"]) {
       outline: 1px solid Highlight;
       outline-offset: -1px;
     }
 
-    :where([data-control-family="code-diff"][data-slot="gutter"][data-selected="true"]) {
+    .cui-code-diff:where([data-control-family="code-diff"][data-slot="gutter"][data-selected="true"]) {
       forced-color-adjust: none;
       background: Highlight;
       color: HighlightText;
@@ -326,6 +332,18 @@
 }
 
 @property --cui-code-diff-del-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-code-diff-add-gutter-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-code-diff-del-gutter-background {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;

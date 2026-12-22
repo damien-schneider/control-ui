@@ -1,14 +1,12 @@
 "use client";
 
-import { useLiveQuery } from "@tanstack/react-db";
-
-import { customSkinCollection, deleteCustomSkin } from "./custom-skins";
 import { resetConversation, useGenerationState } from "./generation-store";
+import { deleteCustomSkin, useCustomSkins } from "./saved-custom-skins";
 import { useThemeRuntime } from "./theme-runtime-context";
 
 export function useThemeConversation() {
   const { t, selectSkin } = useThemeRuntime();
-  const { data: customSkins } = useLiveQuery(customSkinCollection);
+  const customSkins = useCustomSkins();
   const conversation = useGenerationState();
   const activeCustomSkin = customSkins.find((skin) => skin.id === t.customSkinId) ?? null;
   const generations = conversation.skinId === t.customSkinId ? conversation.generations : (activeCustomSkin?.generations ?? []);
@@ -22,7 +20,7 @@ export function useThemeConversation() {
 
   function deleteActiveCustomSkin() {
     if (!t.customSkinId) return;
-    deleteCustomSkin(t.customSkinId);
+    void deleteCustomSkin(t.customSkinId);
     selectSkin(t.skin);
     resetConversation();
   }

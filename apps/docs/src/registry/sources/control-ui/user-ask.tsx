@@ -2,13 +2,15 @@
 
 import { useRender } from "@base-ui/react/use-render";
 import { Check, ChevronLeft, ChevronRight, PencilLine } from "lucide-react";
-import type { ChangeEvent, ComponentProps, CSSProperties, KeyboardEvent, MouseEvent } from "react";
-import { createContext, useContext, useEffect, useId, useRef } from "react";
+import type { ChangeEvent, ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef } from "react";
 import type { RenderProp } from "@/components/control-ui/control-props";
 import type { UserAskProps } from "@/components/control-ui/hooks/use-user-ask";
 import { useUserAsk } from "@/components/control-ui/hooks/use-user-ask";
 import type { UserAskKnobStyle } from "@/components/control-ui/knob-contracts/user-ask-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { Kbd } from "@/components/control-ui/ui/kbd";
@@ -54,6 +56,7 @@ export function UserAsk({
   className,
   children,
   onKeyDown,
+  ref,
   ...props
 }: UserAskProps) {
   const ask = useUserAsk({ onComplete, onDismiss });
@@ -67,14 +70,15 @@ export function UserAsk({
     if (autoFocus) panelRef.current?.focus();
   }, [autoFocus]);
 
-  // Hiding question blurs its focused descendants to <body> and kills Enter/Escape flow.
-  // browser may not have processed that blur yet at effect time, so test visibility, not containment.
+  // Hiding a question, or disabling the button that led to it, blurs to <body> and kills the Enter/Escape flow.
+  // The browser may not have processed that blur yet at effect time, so test whether the element can still hold focus.
   // biome-ignore lint/correctness/useExhaustiveDependencies: each change of active question is the trigger.
   useEffect(() => {
     if (!ask.hasNavigated) return;
     const panel = panelRef.current;
     const active = document.activeElement;
-    const activeIsUsable = active instanceof HTMLElement && panel?.contains(active) && active.checkVisibility();
+    const activeIsUsable =
+      active instanceof HTMLElement && panel?.contains(active) && active.checkVisibility() && !active.matches(":disabled");
     if (panel && !activeIsUsable) panel.focus();
   }, [ask.activeIndex, ask.hasNavigated]);
 
@@ -87,14 +91,14 @@ export function UserAsk({
     <UserAskContext.Provider value={{ ...ask, titleId }}>
       {/* fx anchor candidate: "user-ask:panel-layer" */}
       <section
-        ref={panelRef}
+        ref={useMergedRefs(panelRef, keepRingOnKeyboardFocus, ref)}
         data-control-ui="user-ask"
         data-control-family="user-ask"
         data-slot="root"
         data-surface="panel"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={cn("relative w-full", className)}
+        className={cn("cui-user-ask relative w-full min-w-0", className)}
         {...props}
         onKeyDown={handleKeyDown}
       >
@@ -113,13 +117,14 @@ export function UserAskHeader({ className, ...props }: UserAskHeaderProps) {
       data-control-ui="user-ask"
       data-control-family="user-ask"
       data-slot="header"
-      className={cn("flex items-start justify-between", className)}
+      className={cn("cui-user-ask flex items-start justify-between", className)}
       {...props}
     />
   );
 }
 
 export type UserAskTitleProps = UserAskStyleProps<ComponentProps<"h3">, UserAskKnobStyle> & {
+  /** Renders an `h3`; pass the level that follows the page's own headings. */
   render?: RenderProp<ComponentProps<"h3">>;
 };
 
@@ -134,7 +139,7 @@ export function UserAskTitle({ render, className, children, ...props }: UserAskT
       "data-control-ui": "user-ask",
       "data-control-family": "user-ask",
       "data-slot": "title",
-      className,
+      className: cn("cui-user-ask min-w-0", className),
       children: children ?? ask.activeQuestion?.title,
     },
   });
@@ -167,26 +172,28 @@ export function UserAskPagination({
       data-control-ui="user-ask"
       data-control-family="user-ask"
       data-slot="pagination"
-      className={cn("flex shrink-0 items-center", className)}
+      className={cn("cui-user-ask flex shrink-0 items-center", className)}
       {...props}
     >
       <Button
         type="button"
         variant="quiet"
         size="xs"
+        iconOnly
         aria-label={previousLabel}
         disabled={ask.activeIndex === 0}
         onClick={() => ask.goTo(ask.activeIndex - 1)}
       >
         <ChevronLeftGlyph aria-hidden="true" data-icon-dir="inline" />
       </Button>
-      <span data-control-ui="user-ask" data-control-family="user-ask" data-slot="pagination-count">
+      <span data-control-ui="user-ask" data-control-family="user-ask" className="cui-user-ask" data-slot="pagination-count">
         {countLabel(ask.activeIndex + 1, ask.questions.length)}
       </span>
       <Button
         type="button"
         variant="quiet"
         size="xs"
+        iconOnly
         aria-label={nextLabel}
         disabled={ask.isLastQuestion}
         onClick={() => ask.goTo(ask.activeIndex + 1)}
@@ -206,23 +213,27 @@ export type UserAskQuestionProps = Omit<ComponentProps<"div">, "title"> & {
   defaultValue?: string | string[];
 } & { style?: CSSProperties & UserAskKnobStyle };
 
-export function UserAskQuestion({ id, title, multiple = false, defaultValue, className, children, ...props }: UserAskQuestionProps) {
+export function UserAskQuestion({ id, title, multiple = false, defaultValue, className, children, ref, ...props }: UserAskQuestionProps) {
   const ask = useUserAskContext();
   const key = useId();
+  const questionRef = useRef<HTMLDivElement>(null);
   const active = ask.activeQuestion?.key === key;
 
   const defaultKey = Array.isArray(defaultValue) ? defaultValue.join("\u0000") : defaultValue;
-  useEffect(() => {
+  // Registered before paint: the card has no title and shows no question until its parts are known.
+  // Every render registers again, because a reordered part keeps its props and only its place in the document changes.
+  useLayoutEffect(() => {
     const defaultValues = defaultKey === undefined ? undefined : defaultKey.split("\u0000");
-    return ask.registerQuestion({ key, id, title, multiple, defaultValues });
-  }, [ask.registerQuestion, key, id, title, multiple, defaultKey]);
-  useEffect(() => () => ask.unregisterQuestion(key), [ask.unregisterQuestion, key]);
+    ask.registerQuestion({ key, id, title, multiple, defaultValues }, questionRef.current);
+  });
+  useLayoutEffect(() => () => ask.unregisterQuestion(key), [ask.unregisterQuestion, key]);
 
   return (
     <UserAskQuestionContext.Provider value={{ id, active, multiple }}>
       {/* inactive questions stay mounted so their registrations keep pagination and answers alive */}
       {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: role resolves to radiogroup or group at runtime; both support aria-labelledby. */}
       <div
+        ref={useMergedRefs(questionRef, ref)}
         role={multiple ? "group" : "radiogroup"}
         aria-labelledby={active ? ask.titleId : undefined}
         hidden={!active}
@@ -230,7 +241,7 @@ export function UserAskQuestion({ id, title, multiple = false, defaultValue, cla
         data-control-family="user-ask"
         data-slot="question"
         data-active={active ? "" : undefined}
-        className={cn("flex flex-col", className)}
+        className={cn("cui-user-ask flex flex-col", className)}
         {...props}
       >
         {children}
@@ -252,6 +263,12 @@ function useUserAskOptionContext() {
   return context;
 }
 
+/** Empty in server HTML, where no option has registered yet. */
+function optionPosition(options: { key: string }[], key: string) {
+  const index = options.findIndex((option) => option.key === key);
+  return index === -1 ? null : index + 1;
+}
+
 const optionRowClasses = "grid w-full grid-cols-[auto_minmax(0,1fr)] items-start";
 
 export type UserAskOptionProps = UserAskStyleProps<Omit<ComponentProps<"button">, "value">, UserAskKnobStyle> & {
@@ -266,17 +283,19 @@ export function UserAskOption({
   className,
   children,
   onClick,
+  ref,
   ...props
 }: UserAskOptionProps) {
   const CheckGlyph = useSkinIcon("check", Check);
   const ask = useUserAskContext();
   const question = useUserAskQuestionContext();
   const key = useId();
+  const optionRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => ask.registerOption(question.id, { key, value, disabled }), [ask.registerOption, question.id, key, value, disabled]);
-  useEffect(() => () => ask.unregisterOption(question.id, key), [ask.unregisterOption, question.id, key]);
+  useLayoutEffect(() => ask.registerOption(question.id, { key, value, disabled }, optionRef.current));
+  useLayoutEffect(() => () => ask.unregisterOption(question.id, key), [ask.unregisterOption, question.id, key]);
 
-  const index = ask.optionsFor(question.id).findIndex((entry) => entry.key === key);
+  const position = optionPosition(ask.optionsFor(question.id), key);
   const selected = ask.isSelected(question.id, key);
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
@@ -288,6 +307,7 @@ export function UserAskOption({
     <UserAskOptionContext.Provider value={{ selected, recommended }}>
       {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: role resolves to radio or checkbox at runtime; both support aria-checked. */}
       <button
+        ref={useMergedRefs(optionRef, ref)}
         type="button"
         role={question.multiple ? "checkbox" : "radio"}
         aria-checked={selected}
@@ -300,7 +320,7 @@ export function UserAskOption({
         data-selected={selected ? "" : undefined}
         data-recommended={recommended ? "" : undefined}
         onClick={handleClick}
-        className={cn(optionRowClasses, className)}
+        className={cn("cui-user-ask", optionRowClasses, className)}
         {...props}
       >
         <span
@@ -310,9 +330,9 @@ export function UserAskOption({
           data-slot="option-indicator"
           data-multiple={question.multiple ? "" : undefined}
           data-selected={selected ? "" : undefined}
-          className="inline-flex shrink-0 items-center justify-center"
+          className="cui-user-ask inline-flex shrink-0 items-center justify-center"
         >
-          {selected ? <CheckGlyph /> : index + 1}
+          {selected ? <CheckGlyph /> : position}
         </span>
         <span className="min-w-0">{children}</span>
       </button>
@@ -328,10 +348,16 @@ export function UserAskOptionLabel({ recommendedLabel = "(Recommended)", classNa
   const option = useUserAskOptionContext();
 
   return (
-    <span data-control-ui="user-ask" data-control-family="user-ask" data-slot="option-label" className={cn("block", className)} {...props}>
+    <span
+      data-control-ui="user-ask"
+      data-control-family="user-ask"
+      data-slot="option-label"
+      className={cn("cui-user-ask block", className)}
+      {...props}
+    >
       {children}
       {option.recommended ? (
-        <span data-control-ui="user-ask" data-control-family="user-ask" data-slot="recommended">
+        <span data-control-ui="user-ask" data-control-family="user-ask" className="cui-user-ask" data-slot="recommended">
           {" "}
           {recommendedLabel}
         </span>
@@ -348,7 +374,7 @@ export function UserAskOptionDescription({ className, ...props }: UserAskOptionD
       data-control-ui="user-ask"
       data-control-family="user-ask"
       data-slot="option-description"
-      className={cn("block", className)}
+      className={cn("cui-user-ask block", className)}
       {...props}
     />
   );
@@ -376,19 +402,16 @@ export function UserAskOptionInput({
   const key = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  function setInputRef(node: HTMLInputElement | null) {
-    inputRef.current = node;
-    if (typeof ref === "function") return ref(node);
-    if (ref) ref.current = node;
-  }
+  const mergedInputRef = useMergedRefs(inputRef, ref);
 
-  useEffect(
-    () => ask.registerOption(question.id, { key, value: "", disabled, freeform: true }),
-    [ask.registerOption, question.id, key, disabled],
-  );
-  useEffect(() => () => ask.unregisterOption(question.id, key), [ask.unregisterOption, question.id, key]);
+  const rowRef = useRef<HTMLElement>(null);
+  const attachRow = (row: HTMLElement | null) => {
+    rowRef.current = row;
+  };
+  useLayoutEffect(() => ask.registerOption(question.id, { key, value: "", disabled, freeform: true }, rowRef.current));
+  useLayoutEffect(() => () => ask.unregisterOption(question.id, key), [ask.unregisterOption, question.id, key]);
 
-  const index = ask.optionsFor(question.id).findIndex((entry) => entry.key === key);
+  const position = optionPosition(ask.optionsFor(question.id), key);
   const selected = ask.isSelected(question.id, key);
 
   // digits, arrows, and clicks all land here — move caret in so typing starts immediately
@@ -405,6 +428,7 @@ export function UserAskOptionInput({
     return (
       // biome-ignore lint/a11y/useAriaPropsSupportedByRole: role resolves to radio or checkbox at runtime; both support aria-checked.
       <button
+        ref={attachRow}
         type="button"
         role={question.multiple ? "checkbox" : "radio"}
         aria-checked={false}
@@ -416,7 +440,7 @@ export function UserAskOptionInput({
         data-multiple={question.multiple ? "" : undefined}
         data-freeform=""
         onClick={() => ask.select(question.id, key)}
-        className={cn(optionRowClasses, className)}
+        className={cn("cui-user-ask", optionRowClasses, className)}
         style={style}
       >
         <span
@@ -425,11 +449,11 @@ export function UserAskOptionInput({
           data-control-family="user-ask"
           data-slot="option-indicator"
           data-multiple={question.multiple ? "" : undefined}
-          className="inline-flex shrink-0 items-center justify-center"
+          className="cui-user-ask inline-flex shrink-0 items-center justify-center"
         >
-          {index + 1}
+          {position}
         </span>
-        <span data-control-ui="user-ask" data-control-family="user-ask" data-slot="freeform-label" className="min-w-0">
+        <span data-control-ui="user-ask" data-control-family="user-ask" data-slot="freeform-label" className="cui-user-ask min-w-0">
           {label}
         </span>
       </button>
@@ -438,13 +462,14 @@ export function UserAskOptionInput({
 
   return (
     <div
+      ref={attachRow}
       data-control-ui="user-ask"
       data-control-family="user-ask"
       data-slot="option"
       data-multiple={question.multiple ? "" : undefined}
       data-selected=""
       data-freeform=""
-      className={cn(optionRowClasses, className)}
+      className={cn("cui-user-ask", optionRowClasses, className)}
       style={style}
     >
       {question.multiple ? (
@@ -461,7 +486,7 @@ export function UserAskOptionInput({
           data-multiple=""
           data-selected=""
           onClick={() => ask.select(question.id, key)}
-          className="inline-flex shrink-0 items-center justify-center"
+          className="cui-user-ask inline-flex shrink-0 items-center justify-center"
         >
           <CheckGlyph />
         </button>
@@ -479,14 +504,14 @@ export function UserAskOptionInput({
           data-slot="option-indicator"
           data-selected=""
           onClick={() => inputRef.current?.focus()}
-          className="inline-flex shrink-0 items-center justify-center"
+          className="cui-user-ask inline-flex shrink-0 items-center justify-center"
         >
           <EditGlyph />
         </button>
       )}
       <input
         {...props}
-        ref={setInputRef}
+        ref={mergedInputRef}
         type="text"
         aria-label={label}
         disabled={disabled}
@@ -496,7 +521,7 @@ export function UserAskOptionInput({
         value={ask.freeformTextFor(question.id)}
         onChange={handleChange}
         placeholder={placeholder}
-        className="min-w-0"
+        className="cui-user-ask min-w-0"
       />
     </div>
   );
@@ -510,15 +535,19 @@ export function UserAskFooter({ className, ...props }: UserAskFooterProps) {
       data-control-ui="user-ask"
       data-control-family="user-ask"
       data-slot="footer"
-      className={cn("flex items-center justify-end", className)}
+      className={cn("cui-user-ask flex items-center justify-end", className)}
       {...props}
     />
   );
 }
 
-export type UserAskDismissProps = ComponentProps<typeof Button> & { label?: string };
+export type UserAskDismissProps = ComponentProps<typeof Button> & {
+  label?: string;
+  /** The key shown after the label; `null` hides it. */
+  shortcut?: ReactNode;
+};
 
-export function UserAskDismiss({ label = "Dismiss", className, children, onClick, ...props }: UserAskDismissProps) {
+export function UserAskDismiss({ label = "Dismiss", shortcut = "Esc", className, children, onClick, ...props }: UserAskDismissProps) {
   const ask = useUserAskContext();
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
@@ -542,18 +571,24 @@ export function UserAskDismiss({ label = "Dismiss", className, children, onClick
       {children ?? (
         <>
           {label}
-          <Kbd aria-hidden="true">Esc</Kbd>
+          {shortcut ? <Kbd aria-hidden="true">{shortcut}</Kbd> : null}
         </>
       )}
     </Button>
   );
 }
 
-export type UserAskSubmitProps = ComponentProps<typeof Button> & { continueLabel?: string; submitLabel?: string };
+export type UserAskSubmitProps = ComponentProps<typeof Button> & {
+  continueLabel?: string;
+  submitLabel?: string;
+  /** The key shown after the label; `null` hides it. */
+  shortcut?: ReactNode;
+};
 
 export function UserAskSubmit({
   continueLabel = "Continue",
   submitLabel = "Submit answers",
+  shortcut = "⏎",
   className,
   children,
   disabled,
@@ -583,7 +618,7 @@ export function UserAskSubmit({
       variant="solid"
       tone="primary"
       size="xs"
-      disabled={disabled ?? !ask.canContinue}
+      disabled={disabled || !ask.canContinue}
       aria-keyshortcuts="Enter"
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -593,7 +628,7 @@ export function UserAskSubmit({
       {children ?? (
         <>
           {ask.isLastQuestion ? submitLabel : continueLabel}
-          <Kbd aria-hidden="true">⏎</Kbd>
+          {shortcut ? <Kbd aria-hidden="true">{shortcut}</Kbd> : null}
         </>
       )}
     </Button>

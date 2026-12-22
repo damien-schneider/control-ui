@@ -2,9 +2,10 @@
 
 import { ChevronRight, CircleCheck, CircleDashed, Loader2 } from "lucide-react";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
-import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { TaskListKnobStyle } from "@/components/control-ui/knob-contracts/task-list-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import type { SkinIconComponent, SkinIconName } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import type { CollapsibleProps } from "@/components/control-ui/ui/collapsible";
@@ -130,7 +131,7 @@ export function TaskList({ statusLabels, completedLabel = "All tasks completed",
           data-control-family="task-list"
           data-slot="root"
           data-surface="panel"
-          className={cn("w-full overflow-hidden", className)}
+          className={cn("cui-task-list w-full overflow-hidden", className)}
           {...props}
         >
           {children}
@@ -152,7 +153,7 @@ export function TaskListTrigger({ className, children, ...props }: TaskListTrigg
       data-control-ui="task-list"
       data-control-family="task-list"
       data-slot="trigger"
-      className={cn("flex w-full items-center", className)}
+      className={cn("cui-task-list flex w-full items-center", className)}
       {...props}
     >
       {children ?? (
@@ -165,7 +166,7 @@ export function TaskListTrigger({ className, children, ...props }: TaskListTrigg
             data-control-ui="task-list"
             data-control-family="task-list"
             data-slot="chevron"
-            className="shrink-0"
+            className="cui-task-list shrink-0"
           />
           {/* expanded list already shows current task, so pill's preview hides while open */}
           <TaskListLabel className="in-data-[state=open]:hidden" />
@@ -188,7 +189,13 @@ export function TaskListProgress({ label = taskProgressLabel, className, childre
   const { currentNumber, total } = useTaskListContext();
 
   return (
-    <span data-control-ui="task-list" data-control-family="task-list" data-slot="progress" className={cn("shrink-0", className)} {...props}>
+    <span
+      data-control-ui="task-list"
+      data-control-family="task-list"
+      data-slot="progress"
+      className={cn("cui-task-list shrink-0", className)}
+      {...props}
+    >
       {children ?? label(currentNumber, total)}
     </span>
   );
@@ -206,7 +213,7 @@ export function TaskListLabel({ className, children, ...props }: TaskListLabelPr
       data-control-family="task-list"
       data-slot="label"
       title={typeof text === "string" ? text : undefined}
-      className={cn("min-w-0 flex-1 truncate", className)}
+      className={cn("cui-task-list min-w-0 flex-1 truncate", className)}
       {...props}
     >
       {text}
@@ -226,7 +233,7 @@ export function TaskListContent({ className, children, ...props }: TaskListConte
         data-control-ui="task-list"
         data-control-family="task-list"
         data-slot="items"
-        className={cn("flex flex-col", className)}
+        className={cn("cui-task-list flex flex-col", className)}
         {...props}
       >
         {children}
@@ -246,21 +253,18 @@ export function TaskListItem({ label, status = "pending", className, children, r
   const key = useId();
   const itemRef = useRef<HTMLLIElement>(null);
 
-  useEffect(() => registerTask({ key, status, label, node: itemRef.current }), [registerTask, key, status, label]);
-  useEffect(() => () => unregisterTask(key), [unregisterTask, key]);
+  // Registered before paint, or a list that mounts mid-stream shows "Task 0 of 0" for a frame.
+  useLayoutEffect(() => registerTask({ key, status, label, node: itemRef.current }), [registerTask, key, status, label]);
+  useLayoutEffect(() => () => unregisterTask(key), [unregisterTask, key]);
 
   return (
     <li
-      ref={(node) => {
-        itemRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={useMergedRefs(itemRef, ref)}
       data-control-ui="task-list"
       data-control-family="task-list"
       data-slot="item"
       data-status={status}
-      className={cn("flex items-center", className)}
+      className={cn("cui-task-list flex items-center", className)}
       {...props}
     >
       <TaskListIndicator status={status} />
@@ -290,7 +294,7 @@ export function TaskListIndicator({ status = "pending", className, ...props }: T
       data-control-family="task-list"
       data-slot="item-indicator"
       data-status={status}
-      className={cn("inline-flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-task-list inline-flex shrink-0 items-center justify-center", className)}
       {...props}
     >
       <IndicatorGlyph aria-hidden="true" data-motion-essential={status === "active" ? "" : undefined} />

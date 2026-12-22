@@ -2,6 +2,7 @@
 
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import type { ComponentProps, CSSProperties } from "react";
+import { knobOverrides } from "@/components/control-ui/control-props";
 import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/field-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
@@ -20,7 +21,7 @@ function NativeSelectChevronIcon(props: SkinIconProps) {
   );
 }
 
-// `className` sizes the wrapper so the select and its chevron follow one width; `style` stays on the select, which carries the field knobs.
+// `className` sizes the wrapper so the select and its chevron follow one width; `style` stays on the select and hands its knobs to the chevron beside it.
 export function NativeSelect({
   ref,
   id,
@@ -31,6 +32,7 @@ export function NativeSelect({
   autoFocus,
   size = "md",
   className,
+  style,
   children,
   ...props
 }: NativeSelectProps) {
@@ -41,7 +43,7 @@ export function NativeSelect({
       data-control-family="field"
       data-field-kind="native-select"
       data-slot="wrapper"
-      className={cn("relative inline-flex w-full items-center", className)}
+      className={cn("cui-field relative inline-flex w-full items-center", className)}
     >
       <InputPrimitive
         ref={ref}
@@ -54,13 +56,14 @@ export function NativeSelect({
         render={
           <select
             {...props}
+            style={style}
             data-control-ui="native-select"
             data-field-kind="native-select"
             data-slot="root"
             data-size={size}
             data-control-family="field"
             data-control="true"
-            className="w-full min-w-0"
+            className="cui-field w-full min-w-0"
           >
             {children}
           </select>
@@ -72,7 +75,8 @@ export function NativeSelect({
         data-control-family="field"
         data-field-kind="native-select"
         data-slot="icon"
-        className="pointer-events-none absolute"
+        className="cui-field pointer-events-none absolute"
+        style={knobOverrides(style)}
       >
         <ChevronDownGlyph aria-hidden="true" />
       </span>

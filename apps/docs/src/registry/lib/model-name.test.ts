@@ -18,6 +18,15 @@ describe("modelIdentity", () => {
     ["glm-4.6", "GLM 4.6"],
     ["mistral-large-latest", "Mistral Large"],
     ["opus", "Opus"],
+    ["anthropic.claude-3-5-sonnet-20241022-v2:0", "Claude 3.5 Sonnet"],
+    ["us.anthropic.claude-sonnet-4-5-20250929-v1:0", "Claude Sonnet 4.5"],
+    ["claude-sonnet-4-5@20250929", "Claude Sonnet 4.5"],
+    ["deepseek-v3:free", "DeepSeek V3"],
+    ["qwen2.5-coder", "Qwen2.5 Coder"],
+    ["anthropic.claude-v2:1", "Claude V2"],
+    ["amazon.nova-pro-v1:0", "Nova Pro"],
+    ["llama-2-7b-chat.Q4_K_M.gguf", "Llama 2 7B Chat"],
+    ["qwen2-7b.gguf", "Qwen2 7B"],
   ])("%s reads as %s", (id, name) => {
     expect(modelIdentity(id).name).toBe(name);
   });
@@ -34,7 +43,11 @@ describe("modelIdentity", () => {
     ["some-house-model", "acme", "acme"],
     ["openrouter/acme/house-model", undefined, "acme"],
     ["bedrock/house-model", undefined, "amazon"],
+    ["us.anthropic.claude-sonnet-4-5-20250929-v1:0", "bedrock", "anthropic"],
+    ["ai21.jamba-1-5-large-v1:0", "bedrock", "ai21"],
     ["some-house-model", undefined, undefined],
+    ["phi-2.Q4_K_M.gguf", undefined, "microsoft"],
+    ["house-model-2.instruct", undefined, undefined],
   ])("%s from %s is made by %s", (id, provider, lab) => {
     expect(modelIdentity(id, provider).lab).toBe(lab);
   });

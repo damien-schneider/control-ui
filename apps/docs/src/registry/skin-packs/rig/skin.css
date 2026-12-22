@@ -1,5 +1,12 @@
 [data-skin="rig"] {
   --rig-chamfer: 9px;
+  --rig-corner-radius: 0px;
+}
+
+@supports (corner-shape: bevel) {
+  [data-skin="rig"] {
+    --rig-corner-radius: var(--rig-chamfer);
+  }
 }
 
 @layer base {
@@ -9,23 +16,161 @@
 }
 
 @layer components {
-  [data-skin="rig"] [data-control-family][data-control="true"] {
+  [data-skin="rig"] [data-control-family][data-control="true"],
+  [data-skin="rig"] [data-control-family="button-group"][data-slot="text"] {
+    --rig-cut-top: var(--rig-chamfer);
+    --rig-cut-bottom: var(--rig-chamfer);
     clip-path: polygon(
       0 0,
-      calc(100% - var(--rig-chamfer)) 0,
-      100% var(--rig-chamfer),
+      calc(100% - var(--rig-cut-top)) 0,
+      100% var(--rig-cut-top),
       100% 100%,
-      var(--rig-chamfer) 100%,
-      0 calc(100% - var(--rig-chamfer))
+      var(--rig-cut-bottom) 100%,
+      0 calc(100% - var(--rig-cut-bottom))
     );
+  }
+
+  [data-skin="rig"] [data-control-family][data-control="true"] {
     text-shadow: none;
     letter-spacing: 0.01em;
     transition-property: transform, filter;
     transition-timing-function: var(--ease-standard);
   }
 
+  /* The clip cuts the rim away with the corner. A radius of the same size, beveled, draws the rim along the cut; a larger one, such as a pill's, would cut the whole control away. */
+  [data-skin="rig"] [data-control-family][data-control="true"],
+  [data-skin="rig"] [data-control-family="button-group"][data-slot="text"] {
+    --corner-shape: square bevel;
+  }
+
+  /* The shape inherits: only the control itself is cut, not the parts inside it. */
+  [data-skin="rig"]
+    :where([data-control-family][data-control="true"], [data-control-family="button-group"][data-slot="text"])
+    > :not([data-control="true"]) {
+    --corner-shape: round;
+  }
+
+  /* These buttons sit in the field's corner, so they are cut along with it. */
+  [data-skin="rig"] [data-control-family="field"]:where([data-field-kind="combobox"][data-slot="trigger"]),
+  [data-skin="rig"] [data-control-family="field"]:where([data-field-kind="autocomplete"][data-slot="clear"]) {
+    --corner-shape: square bevel;
+  }
+
+  /* The group squares the corners its segments share, which the clip would still cut. */
+  @supports (corner-shape: bevel) {
+    [data-skin="rig"]
+      [data-control-family="button-group"][data-slot="root"]
+      > :is([data-control-family][data-control="true"], [data-control-family="button-group"][data-slot="text"]) {
+      clip-path: none;
+    }
+  }
+
+  @supports not (corner-shape: bevel) {
+    /* 225deg runs from the top right corner to the bottom left one, so the two ends of one gradient draw the rim along both cuts. */
+    [data-skin="rig"] [data-control-family][data-control="true"],
+    [data-skin="rig"] [data-control-family="button-group"][data-slot="text"] {
+      --rig-cut-rim-color: var(--control-rim);
+      --rig-cut-rim-width: var(--control-rim-width);
+      --rig-cut-top-rim: min(var(--rig-cut-top), var(--rig-cut-top) * 0.7071 + var(--rig-cut-rim-width));
+      --rig-cut-bottom-rim: min(var(--rig-cut-bottom), var(--rig-cut-bottom) * 0.7071 + var(--rig-cut-rim-width));
+      --rig-cut-rims: linear-gradient(
+        225deg,
+        var(--rig-cut-rim-color) calc(var(--rig-cut-top-rim) - 0.5px),
+        transparent calc(var(--rig-cut-top-rim) + 0.5px) calc(100% - var(--rig-cut-bottom-rim) - 0.5px),
+        var(--rig-cut-rim-color) calc(100% - var(--rig-cut-bottom-rim) + 0.5px)
+      );
+    }
+
+    [data-skin="rig"] [data-control-family="button-group"][data-slot="text"] {
+      background-image: var(--rig-cut-rims);
+      background-origin: border-box;
+    }
+
+    /* A field's background knob takes a color, so its cuts are drawn by the border image, which covers the box without needing a border. */
+    [data-skin="rig"] [data-control-family="field"][data-control="true"],
+    [data-skin="rig"] [data-control-family="pagination"][data-control="true"][data-active="true"] {
+      border-image: var(--rig-cut-rims) 0 fill / 0;
+    }
+
+    [data-skin="rig"] [data-control-family="markdown-editor"][data-slot="source"] > [data-control-family="field"] {
+      border-image: none;
+    }
+
+    @media (hover: hover) {
+      [data-skin="rig"]
+        [data-control-family="button"][data-control="true"]:is(
+          [data-variant="surface"],
+          [data-variant="ghost"],
+          [data-variant="quiet"]
+        ):hover:not(:disabled, [data-disabled], [aria-disabled="true"], [data-active="true"], [data-popup-open]) {
+        --rig-cut-rim-color: var(--primary);
+        --rig-cut-rim-width: 1.5px;
+      }
+
+      [data-skin="rig"]
+        [data-control-family="button"][data-control="true"][data-variant="dashed"]:hover:not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled="true"]
+        ) {
+        --rig-cut-rim-color: var(--cui-button-hover-border-color);
+      }
+    }
+
+    [data-skin="rig"]
+      [data-control-family="button"][data-control="true"]:is(
+        [data-variant="surface"],
+        [data-variant="ghost"],
+        [data-variant="quiet"]
+      ):active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+      --cui-button-background-image: none;
+      --cui-button-hover-background-image: none;
+    }
+
+    [data-skin="rig"]
+      label[data-control-family="button"][data-control="true"]:is(
+        [data-variant="surface"],
+        [data-variant="ghost"],
+        [data-variant="quiet"]
+      ):active:has(:disabled) {
+      --cui-button-background-image: var(--rig-cut-rims, none);
+      --cui-button-hover-background-image: var(--rig-cut-rims, none);
+    }
+
+    [data-skin="rig"]
+      :is([data-control-family="button-group"][data-slot="root"][data-orientation="horizontal"]:dir(ltr) > *):nth-child(
+        n + 2 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])
+      ),
+    [data-skin="rig"]
+      :is([data-control-family="button-group"][data-slot="root"]:is([data-orientation="vertical"], :dir(rtl)) > *):nth-last-child(
+        n + 2 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])
+      ) {
+      --rig-cut-bottom: 0px;
+    }
+
+    [data-skin="rig"]
+      :is([data-control-family="button-group"][data-slot="root"][data-orientation="horizontal"]:dir(ltr) > *):nth-last-child(
+        n + 2 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])
+      ),
+    [data-skin="rig"]
+      :is([data-control-family="button-group"][data-slot="root"]:is([data-orientation="vertical"], :dir(rtl)) > *):nth-child(
+        n + 2 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])
+      ) {
+      --rig-cut-top: 0px;
+    }
+  }
+
+  [data-skin="rig"] [data-control-family="button-group"][data-slot="root"] {
+    --cui-button-group-radius: clamp(var(--rig-corner-radius), var(--nest-radius, 0px), var(--rig-chamfer));
+  }
+
+  /* A link has no box: the chamfer would cut its first and last letters. */
+  [data-skin="rig"] [data-control-family="button"][data-control="true"][data-variant="link"] {
+    clip-path: none;
+  }
+
   [data-skin="rig"] [data-control-family="button"][data-control="true"] {
-    --cui-button-radius: var(--nest-radius, 0px);
+    --cui-button-radius: clamp(var(--rig-corner-radius), var(--nest-radius, 0px), var(--rig-chamfer));
     --cui-button-shadow: none;
     --cui-button-hover-shadow: none;
     --cui-button-press-shadow: none;
@@ -33,9 +178,9 @@
   }
 
   [data-skin="rig"] [data-control-family="field"][data-control="true"] {
-    --cui-field-radius: var(--nest-radius, 0px);
+    --cui-field-radius: clamp(var(--rig-corner-radius), var(--nest-radius, 0px), var(--rig-chamfer));
     --cui-field-border-width: 0px;
-    --cui-field-shadow: 0 0 transparent;
+    --cui-field-shadow: inset 0 0 0 var(--control-rim-width) var(--control-rim);
   }
 
   /* The recipe's invalid ring is an outward box-shadow, which the chamfer clip-path eats (same reason --focus-ring-offset is negative): redraw it inside. */
@@ -45,23 +190,26 @@
       [data-control-family="field"][data-slot="input"]:is([data-invalid], [aria-invalid="true"])
     ) {
     --cui-field-shadow: inset 0 0 0 2px var(--destructive);
+    --rig-cut-rim-color: var(--destructive);
+    --rig-cut-rim-width: 2px;
   }
 
-  [data-skin="rig"] [data-control-family="pagination"][data-control="true"] {
-    --cui-pagination-link-radius: 0px;
+  [data-skin="rig"] [data-control-family="pagination"][data-slot="root"] {
+    --cui-pagination-link-radius: var(--rig-corner-radius);
     --cui-pagination-link-active-border-color: var(--control-rim);
     --cui-pagination-link-active-shadow: 0 0 transparent;
   }
 
-  [data-skin="rig"] [data-control-family="toolbar"][data-control="true"] {
+  [data-skin="rig"] [data-control-family="toolbar"][data-slot="root"] {
     --cui-toolbar-item-radius: 0px;
-    --cui-toolbar-item-shadow: none;
-    font-weight: 600;
   }
 
-  [data-skin="rig"] [data-control-family="code-diff"][data-slot="expand-button"][data-control="true"] {
+  [data-skin="rig"] [data-control-family="code-diff"][data-slot="root"] {
     --cui-code-diff-expand-button-radius: 0px;
-    --cui-code-diff-expand-button-shadow: none;
+  }
+
+  [data-skin="rig"] [data-control-family="toolbar"][data-control="true"],
+  [data-skin="rig"] [data-control-family="code-diff"][data-slot="expand-button"][data-control="true"] {
     font-weight: 600;
   }
 
@@ -89,19 +237,22 @@
     filter: none;
   }
 
-  [data-skin="rig"] [data-control-family="button"][data-control="true"][data-variant="solid"] {
-    --cui-button-background: var(--primary);
+  [data-skin="rig"] [data-control-family="button"][data-control="true"][data-variant="solid"]:not([data-tone="danger"]) {
     --cui-button-background-image: linear-gradient(180deg, oklch(1 0 0 / 0.08), transparent 46%);
     --cui-button-hover-background-image: linear-gradient(180deg, oklch(1 0 0 / 0.1), transparent 52%);
-    --cui-button-foreground: var(--primary-foreground);
+    --cui-button-hover-background: oklch(from var(--cui-button-background) calc(l - 0.03) c h);
   }
 
   [data-skin="rig"]
     [data-control-family="button"][data-control="true"]:is([data-variant="surface"], [data-variant="ghost"], [data-variant="quiet"]) {
-    --cui-button-background-image: none;
+    --cui-button-background-image: var(--rig-cut-rims, none);
     --cui-button-shadow: inset 0 0 0 var(--control-rim-width) var(--control-rim);
     --cui-button-hover-background: oklch(from var(--foreground) l c h / 0.09);
     --cui-button-hover-shadow: inset 0 0 0 1.5px var(--primary), inset 0 0 0 5px oklch(from var(--primary) l c h / 0.12);
+  }
+
+  [data-skin="rig"] [data-control-family="button"][data-control="true"][data-variant="dashed"] {
+    --cui-button-background-image: var(--rig-cut-rims, none);
   }
 
   [data-skin="rig"] [data-control-family="button"][data-control="true"]:is([data-variant="ghost"], [data-variant="quiet"]) {
@@ -114,7 +265,7 @@
     --cui-chat-message-foreground: oklch(0.9313 0.0143 81.504);
   }
 
-  [data-skin="rig"] :where([data-slot="root"][data-control-family="tabs"]) {
+  [data-skin="rig"] [data-control-family="tabs"]:where([data-slot="root"]) {
     --cui-tabs-trigger-radius: 0px;
     --cui-tabs-active-foreground: var(--primary-foreground);
     --cui-tabs-indicator-background: var(--primary);
@@ -199,7 +350,7 @@
     transform: translateX(2px);
   }
 
-  [data-skin="rig"] :where([data-slot="root"][data-control-family="sidebar"]) {
+  [data-skin="rig"] [data-control-family="sidebar"]:where([data-slot="root"]) {
     --cui-sidebar-menu-button-radius: 0px;
     --cui-sidebar-menu-button-hover-shadow: inset 2px 0 0 var(--primary);
     --cui-sidebar-menu-button-active-shadow: inset 2px 0 0 var(--primary);

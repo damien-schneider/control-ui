@@ -2,6 +2,9 @@ import { ChatMessage } from "@ctrl-ui/react/chat-message";
 import { EmailLayout } from "@ctrl-ui/react/email/email";
 import { emailThemeFromCss } from "@ctrl-ui/react/email/theme";
 import { buttonKnobs } from "@ctrl-ui/react/knob-contracts/button-knobs";
+import type { ControlUiSkin } from "@ctrl-ui/react/skin";
+import { SkinProvider } from "@ctrl-ui/react/skin-provider";
+import { skin as refined } from "@ctrl-ui/react/skins/refined";
 import { Button, ButtonLink } from "@ctrl-ui/react/ui/button";
 import { Combobox, ComboboxContent, ComboboxItem, ComboboxList } from "@ctrl-ui/react/ui/combobox";
 import {
@@ -21,6 +24,21 @@ import {
 import { SidebarGroupContent, SidebarMenuAction } from "@ctrl-ui/react/ui/sidebar";
 
 export const smoke = [Button, ButtonLink, ChatMessage, buttonKnobs, EmailLayout, emailThemeFromCss];
+
+const acme: ControlUiSkin = { ...refined, id: "acme", motion: "reduced", adornments: { dialog: { titlebar: <b>Acme</b> } } };
+
+// @ts-expect-error a misspelled skin key has to fail the build
+export const misspelledSkin: ControlUiSkin = { id: "acme", colourScheme: "dark" };
+
+export function ThemedActions() {
+  return (
+    <SkinProvider skin={acme}>
+      <Button style={{ "--cui-button-radius": "4px" }}>Save</Button>
+      {/* @ts-expect-error a knob the button never registered has to fail the build */}
+      <Button style={{ "--cui-button-corner": "4px" }}>Save</Button>
+    </SkinProvider>
+  );
+}
 
 export function ComposedMenu() {
   return (

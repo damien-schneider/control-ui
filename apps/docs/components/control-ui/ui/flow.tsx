@@ -2,6 +2,7 @@
 
 import {
   Background,
+  type BackgroundProps,
   BackgroundVariant,
   BaseEdge,
   type BaseEdgeProps,
@@ -31,7 +32,7 @@ export type FlowProps<NodeType extends Node = Node, EdgeType extends Edge = Edge
   "forceColorMode" | "style"
 > & { style?: CSSProperties & FlowKnobStyle };
 
-export type FlowBackgroundProps = { id?: string; className?: string };
+export type FlowBackgroundProps = Pick<BackgroundProps, "id" | "className" | "gap" | "size" | "offset">;
 
 export type FlowPanelProps = Omit<ComponentProps<typeof Panel>, "style"> & { style?: CSSProperties & FlowKnobStyle };
 
@@ -65,7 +66,7 @@ function viewportTransitionMs(element: Element) {
   return prefersReducedMotion(element) ? 0 : readDurationMs(element, "--duration-base");
 }
 
-export function Flow<NodeType extends Node = Node, EdgeType extends Edge = Edge>(props: FlowProps<NodeType, EdgeType>) {
+export function Flow<NodeType extends Node = Node, EdgeType extends Edge = Edge>({ className, ...props }: FlowProps<NodeType, EdgeType>) {
   return (
     <ReactFlow<NodeType, EdgeType>
       defaultMarkerColor={null}
@@ -73,16 +74,17 @@ export function Flow<NodeType extends Node = Node, EdgeType extends Edge = Edge>
       data-control-ui="flow"
       data-control-family="flow"
       data-slot="root"
+      className={cn("cui-flow", className)}
     />
   );
 }
 
-export function FlowBackground(props: FlowBackgroundProps) {
-  return <Background {...props} variant={BackgroundVariant.Dots} gap={CANVAS_GRID_GAP} size={CANVAS_GRID_DOT_RADIUS * 2} />;
+export function FlowBackground({ gap = CANVAS_GRID_GAP, size = CANVAS_GRID_DOT_RADIUS * 2, ...props }: FlowBackgroundProps) {
+  return <Background {...props} variant={BackgroundVariant.Dots} gap={gap} size={size} />;
 }
 
-export function FlowPanel(props: FlowPanelProps) {
-  return <Panel {...props} data-control-ui="flow" data-control-family="flow" data-slot="panel" />;
+export function FlowPanel({ className, ...props }: FlowPanelProps) {
+  return <Panel {...props} data-control-ui="flow" data-control-family="flow" data-slot="panel" className={cn("cui-flow", className)} />;
 }
 
 export function FlowControls({
@@ -111,7 +113,7 @@ export function FlowControls({
       data-control-ui="flow"
       data-control-family="flow"
       data-slot="controls"
-      className={cn("flex items-center", className)}
+      className={cn("cui-flow flex items-center", className)}
     >
       <Button
         type="button"
@@ -159,7 +161,7 @@ export function FlowNode({ selected, className, ...props }: FlowNodeProps) {
       data-control-family="flow"
       data-slot="node"
       data-selected={selected || undefined}
-      className={cn("flex flex-col", className)}
+      className={cn("cui-flow flex flex-col", className)}
     />
   );
 }
@@ -171,23 +173,38 @@ export function FlowNodeHeader({ className, ...props }: FlowNodePartProps) {
       data-control-ui="flow"
       data-control-family="flow"
       data-slot="node-header"
-      className={cn("flex items-center", className)}
+      className={cn("cui-flow flex items-center", className)}
     />
   );
 }
 
 export function FlowNodeBody({ className, ...props }: FlowNodePartProps) {
   return (
-    <div {...props} data-control-ui="flow" data-control-family="flow" data-slot="node-body" className={cn("flex flex-col", className)} />
+    <div
+      {...props}
+      data-control-ui="flow"
+      data-control-family="flow"
+      data-slot="node-body"
+      className={cn("cui-flow flex flex-col", className)}
+    />
   );
 }
 
-export function FlowHandle(props: FlowHandleProps) {
-  return <Handle {...props} data-control-ui="flow" data-control-family="flow" data-slot="handle" />;
+export function FlowHandle({ className, ...props }: FlowHandleProps) {
+  return <Handle {...props} data-control-ui="flow" data-control-family="flow" data-slot="handle" className={cn("cui-flow", className)} />;
 }
 
-export function FlowEdge({ dashed, ...props }: FlowEdgeProps) {
-  return <BaseEdge {...props} data-control-ui="flow" data-control-family="flow" data-slot="edge" data-dashed={dashed || undefined} />;
+export function FlowEdge({ dashed, className, ...props }: FlowEdgeProps) {
+  return (
+    <BaseEdge
+      {...props}
+      data-control-ui="flow"
+      data-control-family="flow"
+      data-slot="edge"
+      data-dashed={dashed || undefined}
+      className={cn("cui-flow", className)}
+    />
+  );
 }
 
 export function FlowEdgeLabel({ x, y, className, style, ...props }: FlowEdgeLabelProps) {
@@ -198,7 +215,7 @@ export function FlowEdgeLabel({ x, y, className, style, ...props }: FlowEdgeLabe
         data-control-ui="flow"
         data-control-family="flow"
         data-slot="edge-label"
-        className={cn("nodrag nopan pointer-events-auto absolute flex items-center", className)}
+        className={cn("cui-flow nodrag nopan pointer-events-auto absolute flex items-center", className)}
         style={{ ...style, transform: `translate(-50%, -50%) translate(${x}px, ${y}px)` }}
       />
     </EdgeLabelRenderer>
@@ -212,7 +229,7 @@ export function FlowEdgeLabelChip({ className, ...props }: FlowEdgeLabelChipProp
       data-control-ui="flow"
       data-control-family="flow"
       data-slot="edge-label-chip"
-      className={cn("max-w-40 truncate", className)}
+      className={cn("cui-flow max-w-40 truncate", className)}
     />
   );
 }

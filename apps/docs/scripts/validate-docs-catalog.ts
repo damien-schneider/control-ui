@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { practiceSkills, skillConcerns } from "@control-ui/skills";
 import { catalogEntries } from "../app/(features)/catalog";
-import { blockEntries, templateKinds } from "../app/(features)/catalog/blocks";
+import { blockEntries } from "../app/(features)/catalog/blocks";
 import { catalogCategories } from "../app/(features)/catalog/categories";
 import { componentEntries } from "../app/(features)/catalog/components";
 import { extensionEntries } from "../app/(features)/catalog/extensions";
@@ -10,6 +10,7 @@ import { hookEntries, utilEntries } from "../app/(features)/catalog/hooks-utils"
 import { kitEntries } from "../app/(features)/catalog/kits";
 import type { CatalogSourceFile } from "../app/(features)/catalog/shared";
 import { skinMetas } from "../app/(features)/catalog/skins";
+import { templateKinds } from "../app/(features)/catalog/template-kinds";
 import { registryMetadata } from "../app/(features)/model/generated-registry";
 
 const root = process.cwd();

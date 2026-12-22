@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { releaseBeforeRender, waitForReactHydration } from "./browser-test-helpers";
 
 async function dragBy(page: Page, target: Locator, delta: { x: number; y: number }) {
   const box = await target.boundingBox();
@@ -49,6 +49,10 @@ test("the hand tool pans the canvas from over a layer without moving it", async 
 });
 
 test("scrubbing a prefix label or a suffix unit changes the value without typing", async ({ page }) => {
+  // Headless Chromium undoes every move under pointer lock with an equal move back, so the scrub runs unlocked.
+  await page.evaluate(() => {
+    Element.prototype.requestPointerLock = () => Promise.reject(new DOMException("Pointer lock is off", "NotSupportedError"));
+  });
   const xPosition = page.getByRole("textbox", { name: "X position" });
   const xLabel = page.locator('[data-slot="scrub-area"]', { hasText: /^X$/ });
   await dragBy(page, xLabel, { x: 40, y: 0 });
@@ -74,15 +78,33 @@ test("a shape tool draws a new layer at the dragged size, even over existing lay
   await page.getByRole("button", { name: "Frame", exact: true }).click();
   const box = await canvas.boundingBox();
   if (!box) throw new Error("Expected canvas bounds.");
-  await page.mouse.move(box.x + 300, box.y + 150);
+  const wholePixel = { x: Math.round(box.x), y: Math.round(box.y) };
+  await page.mouse.move(wholePixel.x + 300, wholePixel.y + 150);
   await page.mouse.down();
-  await page.mouse.move(box.x + 100, box.y + 270, { steps: 8 });
+  await page.mouse.move(wholePixel.x + 100, wholePixel.y + 270, { steps: 8 });
   await page.mouse.up();
 
   await expect(page.getByRole("textbox", { name: "Width" })).toHaveValue("200");
   await expect(page.getByRole("textbox", { name: "Height" })).toHaveValue("120");
-  await expect(page.getByRole("textbox", { name: "X position" })).toHaveValue("4");
+  await expect(page.getByRole("textbox", { name: "X position" })).toHaveValue("5");
   await expect(canvas).toHaveAttribute("data-tool", "move");
+});
+
+test("a shape ends where the pointer let go, even when the page was too busy to follow it there", async ({ page }) => {
+  const canvas = page.getByRole("application", { name: "Design canvas" });
+  await page.getByRole("button", { name: "Frame", exact: true }).click();
+  const box = await canvas.boundingBox();
+  if (!box) throw new Error("Expected canvas bounds.");
+  const start = { x: Math.round(box.x) + 100, y: Math.round(box.y) + 150 };
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await releaseBeforeRender(canvas, [
+    { x: start.x + 40, y: start.y + 40 },
+    { x: start.x + 200, y: start.y + 120 },
+  ]);
+
+  await expect(page.getByRole("textbox", { name: "Width" })).toHaveValue("200");
+  await expect(page.getByRole("textbox", { name: "Height" })).toHaveValue("120");
 });
 
 test("a shape tool click without dragging places a default-size layer", async ({ page }) => {
@@ -120,4 +142,18 @@ test("zoom controls ease the canvas to the next zoom level", async ({ page }) =>
   await page.getByRole("button", { name: "Zoom in" }).click();
   await expect(canvas).toHaveAttribute("data-easing", "true");
   await expect(page.getByRole("button", { name: /Reset canvas zoom, currently 120%/ })).toBeVisible();
+});
+
+test("the floating properties panel goes back to its size when a quick drag ends where it began", async ({ page }) => {
+  const handle = page.getByRole("separator", { name: "Resize panel" }).last();
+  const before = await handle.getAttribute("aria-valuenow");
+  if (!before) throw new Error("Expected the panel's size.");
+  const box = await handle.boundingBox();
+  if (!box) throw new Error("Expected the panel's edge.");
+  const start = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await releaseBeforeRender(handle, [{ x: start.x - 40, y: start.y }, start]);
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  await expect(handle).toHaveAttribute("aria-valuenow", before);
 });

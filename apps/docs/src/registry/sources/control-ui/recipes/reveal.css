@@ -1,23 +1,22 @@
-@layer components {
-  :where([data-control-family="reveal"][data-slot="scope"]) {
+@layer components.recipes {
+  .cui-reveal:where([data-control-family="reveal"][data-slot="scope"]) {
     --cui-reveal-hidden-opacity: 0;
     --_reveal-pinned: 0;
   }
 
-  :where([data-control-family="reveal"][data-slot="scope"]:has([data-popup-open])) {
+  .cui-reveal:where([data-control-family="reveal"][data-slot="scope"]:has([data-popup-open])) {
     --_reveal-pinned: 1;
   }
 
-  :where([data-control-family="reveal"][data-slot="content"]) {
+  .cui-reveal:where([data-control-family="reveal"][data-slot="content"]) {
     transition-property: opacity;
     transition-duration: var(--duration-fast);
     transition-timing-function: var(--ease-standard);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :where(
-        [data-control-family="reveal"][data-slot="scope"]:not(:hover, :focus-within) [data-control-family="reveal"][data-slot="content"]
-      ) {
+    :where([data-control-family="reveal"][data-slot="scope"]:not(.cui-reveal:hover, .cui-reveal:focus-within))
+      .cui-reveal:where([data-control-family="reveal"][data-slot="content"]) {
       opacity: max(var(--cui-reveal-hidden-opacity), var(--_reveal-pinned, 0));
     }
   }

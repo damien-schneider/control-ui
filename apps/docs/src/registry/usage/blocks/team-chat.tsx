@@ -38,7 +38,6 @@ export default function TeamChatPage({ messages, onSend }: { messages: Message[]
 
   return (
     <TeamChatBlock
-      className="h-svh"
       sidebar={
         <Sidebar>
           <SidebarContent>

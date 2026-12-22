@@ -21,6 +21,7 @@ for (const skin of ["refined", "mastra", "linear", "cuicui"]) {
         const badge = document.createElement("span");
         badge.dataset.controlUi = "badge";
         badge.dataset.controlFamily = "badge";
+        badge.classList.add("cui-badge");
         badge.dataset.slot = "root";
         badge.dataset.size = size;
         badge.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg>Label';
@@ -47,6 +48,7 @@ test("a ghost badge keeps the outline badge's box but draws no frame until hover
       const badge = document.createElement("button");
       badge.dataset.controlUi = "badge";
       badge.dataset.controlFamily = "badge";
+      badge.classList.add("cui-badge");
       badge.dataset.slot = "root";
       badge.dataset.size = "md";
       badge.dataset.color = "neutral";

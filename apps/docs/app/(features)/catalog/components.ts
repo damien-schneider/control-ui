@@ -1,3 +1,153 @@
+import {
+  loadAspectRatioRuntimeExample,
+  loadChartBarExample,
+  loadChartBarHorizontalExample,
+  loadChartDonutExample,
+  loadChartHatchedExample,
+  loadChartLegendExample,
+  loadChartLineExample,
+  loadChartRadialBarExample,
+  loadChartScatterExample,
+  loadChartSparklineExample,
+  loadChartStatesExample,
+  loadChartStatusExample,
+  loadEmojiReactionsExample,
+  loadPrimitiveAccordionExample,
+  loadPrimitiveAlertDialogExample,
+  loadPrimitiveAlertExample,
+  loadPrimitiveAppShellCollapsedExample,
+  loadPrimitiveAppShellCornersExample,
+  loadPrimitiveAppShellExample,
+  loadPrimitiveAspectRatioExample,
+  loadPrimitiveAutocompleteExample,
+  loadPrimitiveAutocompleteInputGroupExample,
+  loadPrimitiveAvatarExample,
+  loadPrimitiveBadgeExample,
+  loadPrimitiveBreadcrumbExample,
+  loadPrimitiveButtonExample,
+  loadPrimitiveButtonGroupExample,
+  loadPrimitiveCalendarExample,
+  loadPrimitiveCardExample,
+  loadPrimitiveChannelStripExample,
+  loadPrimitiveChartExample,
+  loadPrimitiveCheckboxExample,
+  loadPrimitiveCheckboxGroupExample,
+  loadPrimitiveCodeDiffExample,
+  loadPrimitiveCodeDiffHeaderlessExample,
+  loadPrimitiveCodeDiffReviewExample,
+  loadPrimitiveCodeEditableExample,
+  loadPrimitiveCodeExample,
+  loadPrimitiveCodeHeaderlessExample,
+  loadPrimitiveCollapsibleExample,
+  loadPrimitiveColorPickerExample,
+  loadPrimitiveColorPickerInlineExample,
+  loadPrimitiveColorPickerStripsExample,
+  loadPrimitiveColorPickerWheelExample,
+  loadPrimitiveComboboxExample,
+  loadPrimitiveComboboxInputGroupExample,
+  loadPrimitiveCommandDescriptionsExample,
+  loadPrimitiveCommandExample,
+  loadPrimitiveContextMenuExample,
+  loadPrimitiveControlledStepperExample,
+  loadPrimitiveDatePickerExample,
+  loadPrimitiveDialogExample,
+  loadPrimitiveDockablePanelExample,
+  loadPrimitiveDrawerExample,
+  loadPrimitiveDrawerSidesExample,
+  loadPrimitiveDropdownMenuExample,
+  loadPrimitiveDropzoneCompactExample,
+  loadPrimitiveDropzoneExample,
+  loadPrimitiveDropzoneOverlayExample,
+  loadPrimitiveEmojiIconPickerExample,
+  loadPrimitiveEmojiPickerExample,
+  loadPrimitiveEmptyExample,
+  loadPrimitiveFieldChoiceCardExample,
+  loadPrimitiveFieldExample,
+  loadPrimitiveFloatingDrawerExample,
+  loadPrimitiveFloatingToolbarExample,
+  loadPrimitiveFlowExample,
+  loadPrimitiveFormExample,
+  loadPrimitiveGradientEditorExample,
+  loadPrimitiveHoverCardExample,
+  loadPrimitiveIconPickerExample,
+  loadPrimitiveInfiniteCanvasEmbeddedExample,
+  loadPrimitiveInfiniteCanvasExample,
+  loadPrimitiveInputExample,
+  loadPrimitiveInputGroupExample,
+  loadPrimitiveInputOtpExample,
+  loadPrimitiveItemExample,
+  loadPrimitiveKbdExample,
+  loadPrimitiveLevelMeterExample,
+  loadPrimitiveLiveStatusExample,
+  loadPrimitiveMarkdownExample,
+  loadPrimitiveMenubarExample,
+  loadPrimitiveMeterExample,
+  loadPrimitiveMorphingPanelConfirmationExample,
+  loadPrimitiveMorphingPanelExample,
+  loadPrimitiveMorphingPanelMenuExample,
+  loadPrimitiveNativeSelectExample,
+  loadPrimitiveNavigationMenuExample,
+  loadPrimitiveNestedDrawerExample,
+  loadPrimitiveNumberFieldExample,
+  loadPrimitivePageLayoutExample,
+  loadPrimitivePaginationExample,
+  loadPrimitivePhoneInputExample,
+  loadPrimitivePopoverExample,
+  loadPrimitiveProgressExample,
+  loadPrimitiveProgressiveBlurExample,
+  loadPrimitiveRadioGroupExample,
+  loadPrimitiveResizableExample,
+  loadPrimitiveResizableFloatingExample,
+  loadPrimitiveResizableHoverHandleExample,
+  loadPrimitiveResizableLayoutExample,
+  loadPrimitiveResizeHandleExample,
+  loadPrimitiveResponsiveDialogExample,
+  loadPrimitiveRevealExample,
+  loadPrimitiveRichTooltipExample,
+  loadPrimitiveRichTooltipInPanelExample,
+  loadPrimitiveScrollAreaExample,
+  loadPrimitiveScrollableDrawerExample,
+  loadPrimitiveSelectExample,
+  loadPrimitiveSeparatorExample,
+  loadPrimitiveSheetExample,
+  loadPrimitiveSidebarBottomNavExample,
+  loadPrimitiveSidebarDoubleContentExample,
+  loadPrimitiveSidebarDoubleExample,
+  loadPrimitiveSidebarExample,
+  loadPrimitiveSidebarFloatingExample,
+  loadPrimitiveSidebarInsetExample,
+  loadPrimitiveSidebarMobileFloatingExample,
+  loadPrimitiveSidebarNestedExample,
+  loadPrimitiveSidebarResizableExample,
+  loadPrimitiveSidebarRightExample,
+  loadPrimitiveSkeletonExample,
+  loadPrimitiveSliderExample,
+  loadPrimitiveSpinnerExample,
+  loadPrimitiveStepperExample,
+  loadPrimitiveSwapExample,
+  loadPrimitiveSwitchExample,
+  loadPrimitiveTableExample,
+  loadPrimitiveTableOfContentsExample,
+  loadPrimitiveTableStickyHeaderExample,
+  loadPrimitiveTabsExample,
+  loadPrimitiveTextareaExample,
+  loadPrimitiveTimelineExample,
+  loadPrimitiveToastExample,
+  loadPrimitiveToggleExample,
+  loadPrimitiveToggleSlideExample,
+  loadPrimitiveToolbarExample,
+  loadPrimitiveTooltipExample,
+  loadPrimitiveTrackHighlightExample,
+  loadPrimitiveTrackHighlightSelectionExample,
+  loadPrimitiveTreeExample,
+  loadPrimitiveTreeMultipleExample,
+  loadPrimitiveTreeOpenAndExpandExample,
+  loadPrimitiveTriggerMenuExample,
+  loadProgressiveBlurHorizontalExample,
+  loadProgressiveBlurScrollExample,
+  loadScrollAreaGutterExample,
+  loadTypographyTokensExample,
+} from "./preview-loaders";
 import { preview, sourceFile } from "./shared";
 
 const surfaceVariantsFile = sourceFile("Surface variants", "src/registry/sources/control-ui/surface-variants.ts", "surface-variants");
@@ -293,9 +443,7 @@ export const componentEntries = [
         registryKind: "button",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/button").then((mod) => ({ default: mod.PrimitiveButtonExample })),
-    ),
+    preview: preview(loadPrimitiveButtonExample),
   },
   {
     id: "collapsible",
@@ -313,9 +461,7 @@ export const componentEntries = [
         registryKind: "collapsible",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/collapsible").then((mod) => ({ default: mod.PrimitiveCollapsibleExample })),
-    ),
+    preview: preview(loadPrimitiveCollapsibleExample),
   },
   {
     id: "tabs",
@@ -333,9 +479,7 @@ export const componentEntries = [
         registryKind: "tabs",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/tabs").then((mod) => ({ default: mod.PrimitiveTabsExample })),
-    ),
+    preview: preview(loadPrimitiveTabsExample),
   },
   {
     id: "track-highlight",
@@ -358,11 +502,7 @@ export const componentEntries = [
         registryKind: "track-highlight",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/track-highlight").then((mod) => ({
-        default: mod.PrimitiveTrackHighlightExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveTrackHighlightExample),
     additionalPreviews: [
       {
         id: "selection",
@@ -371,11 +511,7 @@ export const componentEntries = [
         description:
           'Use a relative, isolated container with data-track="slide", mark its controls with data-track-item, and place TrackHighlight after them. data-active="true" identifies the selection. Hover or keyboard focus previews another item; leaving returns to the selection. Keep hit areas touching for continuous hover: the highlight follows actual targets, without nearest-item detection or gap clicks.',
         source: sourceFile("Selection highlight preview", "src/registry/examples/control-ui/primitives/track-highlight.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/track-highlight").then((mod) => ({
-            default: mod.PrimitiveTrackHighlightSelectionExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveTrackHighlightSelectionExample),
       },
     ],
   },
@@ -410,9 +546,7 @@ export const componentEntries = [
         registryKind: "sidebar",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/sidebar").then((mod) => ({ default: mod.PrimitiveSidebarExample })),
-    ),
+    preview: preview(loadPrimitiveSidebarExample),
     additionalPreviews: [
       {
         id: "bottom-navigation",
@@ -421,11 +555,7 @@ export const componentEntries = [
         description:
           'Below lg, SidebarMobileNav shows four primary destinations and Menu. Define destinations, icons, availability, and active state once, then render the same items with SidebarMenuButton or SidebarMobileNavItem. Sidebar mobileVariant="drawer" reuses the complete navigation in a bottom drawer, including with collapsible="none". Keep at most five visible controls, counting Menu. Desktop navigation stays in the sidebar.',
         source: sourceFile("Shared mobile navigation", "src/registry/examples/control-ui/primitives/sidebar-mobile.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar-mobile").then((mod) => ({
-            default: mod.PrimitiveSidebarBottomNavExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveSidebarBottomNavExample),
       },
       {
         id: "mobile-floating",
@@ -434,11 +564,7 @@ export const componentEntries = [
         description:
           'Use SidebarMobileNav variant="floating" with SidebarMobileTrigger when a persistent destination bar is not useful. The labelled Menu button opens the same complete navigation. Both presentations share SidebarProvider, support safe areas, reserve content space, and stay inside a layout="contained" preview. Keep the navigation definition and route matching in your application; use render for your router links.',
         source: sourceFile("Floating mobile menu", "src/registry/examples/control-ui/primitives/sidebar-mobile.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar-mobile").then((mod) => ({
-            default: mod.PrimitiveSidebarMobileFloatingExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveSidebarMobileFloatingExample),
       },
       {
         id: "resizable",
@@ -447,11 +573,7 @@ export const componentEntries = [
         description:
           "SidebarRail resizes by default: drag it or use the arrow keys. Drag below minWidth to collapse; click or press Enter to toggle. Pass resizable={false} for a rail that only toggles. SidebarProvider accepts defaultWidth or width/onWidthChange in pixels. Keep saved preferences in your application.",
         source: sourceFile("Resizable sidebar", "src/registry/examples/control-ui/primitives/sidebar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar").then((mod) => ({
-            default: mod.PrimitiveSidebarResizableExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveSidebarResizableExample),
       },
       {
         id: "right",
@@ -460,9 +582,7 @@ export const componentEntries = [
         description:
           'Use side="right" for navigation on the other edge. The rail follows that edge for pointer and keyboard resizing. This example controls width through SidebarProvider.',
         source: sourceFile("Right sidebar", "src/registry/examples/control-ui/primitives/sidebar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar").then((mod) => ({ default: mod.PrimitiveSidebarRightExample })),
-        ),
+        preview: preview(loadPrimitiveSidebarRightExample),
       },
       {
         id: "sheet",
@@ -470,9 +590,7 @@ export const componentEntries = [
         description:
           "Sheet is the edge panel the sidebar uses on small screens, and it works on its own. SheetTrigger opens it, showCloseButton adds a close button named by closeLabel, and SheetHeader, SheetBody, and SheetFooter keep the title and actions in place while the body scrolls.",
         source: sourceFile("Sheet preview", "src/registry/examples/control-ui/primitives/sheet.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sheet").then((mod) => ({ default: mod.PrimitiveSheetExample })),
-        ),
+        preview: preview(loadPrimitiveSheetExample),
       },
 
       {
@@ -482,9 +600,7 @@ export const componentEntries = [
         description:
           "Compose Collapsible with SidebarMenuButton and SidebarMenuSub for project subpages. Group labels also render CollapsibleTrigger to fold entire categories. Nested menus hide when the desktop sidebar collapses to icons.",
         source: sourceFile("Nested sidebar", "src/registry/examples/control-ui/primitives/sidebar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar").then((mod) => ({ default: mod.PrimitiveSidebarNestedExample })),
-        ),
+        preview: preview(loadPrimitiveSidebarNestedExample),
       },
       {
         id: "floating",
@@ -493,9 +609,7 @@ export const componentEntries = [
         description:
           'Use variant="floating" to give the navigation its own bordered surface. On mobile it opens as an edge sheet with the same navigation.',
         source: sourceFile("Floating sidebar", "src/registry/examples/control-ui/primitives/sidebar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar").then((mod) => ({ default: mod.PrimitiveSidebarFloatingExample })),
-        ),
+        preview: preview(loadPrimitiveSidebarFloatingExample),
       },
       {
         id: "inset",
@@ -504,9 +618,7 @@ export const componentEntries = [
         description:
           'Use variant="inset" with SidebarInset to frame the content inside the workspace. Each preview contains one complete app shell; use its trigger to collapse the sidebar or open it on mobile.',
         source: sourceFile("Inset sidebar", "src/registry/examples/control-ui/primitives/sidebar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar").then((mod) => ({ default: mod.PrimitiveSidebarInsetExample })),
-        ),
+        preview: preview(loadPrimitiveSidebarInsetExample),
       },
       {
         id: "double-sidebar",
@@ -515,11 +627,7 @@ export const componentEntries = [
         description:
           'Compose SidebarIconRail and SidebarPanel inside one Sidebar for an icon rail beside a secondary navigation panel. Both share one collapse state, landmark, and mobile sheet: collapsible="icon" keeps the rail and hides the panel. The rail always shows icons with tooltips. layer="raised" lifts a pane onto its own card at the content level; in the inset layout it takes the content card\'s radius, border, and shadow. SidebarProvider defaultWidth sets the combined width in pixels.',
         source: sourceFile("Double sidebar", "src/registry/examples/control-ui/primitives/sidebar-double.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar-double").then((mod) => ({
-            default: mod.PrimitiveSidebarDoubleExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveSidebarDoubleExample),
       },
       {
         id: "double-sidebar-content",
@@ -528,11 +636,7 @@ export const componentEntries = [
         description:
           'SidebarPanel layer="content" paints the panel with the SidebarInset surface. In the inset layout, the panel and the content form one card with a single outer edge; the rail stays on the sidebar surface. Collapsing the sidebar returns the content card to its own corners.',
         source: sourceFile("Panel on the content layer", "src/registry/examples/control-ui/primitives/sidebar-double.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/sidebar-double").then((mod) => ({
-            default: mod.PrimitiveSidebarDoubleContentExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveSidebarDoubleContentExample),
       },
     ],
   },
@@ -556,14 +660,11 @@ export const componentEntries = [
         registryKind: "app-shell",
       },
     },
-    preview: preview(
-      () => import("@/src/registry/examples/control-ui/primitives/app-shell").then((mod) => ({ default: mod.PrimitiveAppShellExample })),
-      {
-        layout: "contained",
-        description:
-          'The outlined area is the AppShell container. Collapse the sidebar or toggle loading: the frame stays in place while page content changes. This embedded preview uses layout="contained"; a full application uses the default viewport layout.',
-      },
-    ),
+    preview: preview(loadPrimitiveAppShellExample, {
+      layout: "contained",
+      description:
+        'The outlined area is the AppShell container. Collapse the sidebar or toggle loading: the frame stays in place while page content changes. This embedded preview uses layout="contained"; a full application uses the default viewport layout.',
+    }),
     galleryPreview: "collapsed",
     additionalPreviews: [
       {
@@ -572,13 +673,7 @@ export const componentEntries = [
         description:
           "Start the sidebar as icons with defaultOpen={false} when the shell is narrow, so the page keeps its width until someone expands the navigation.",
         source: sourceFile("App shell collapsed example", "src/registry/examples/control-ui/primitives/app-shell-collapsed.tsx", "example"),
-        preview: preview(
-          () =>
-            import("@/src/registry/examples/control-ui/primitives/app-shell-collapsed").then((mod) => ({
-              default: mod.PrimitiveAppShellCollapsedExample,
-            })),
-          { layout: "contained" },
-        ),
+        preview: preview(loadPrimitiveAppShellCollapsedExample, { layout: "contained" }),
       },
       {
         id: "corners",
@@ -586,13 +681,7 @@ export const componentEntries = [
         description:
           "Pin chrome to the corners of the shell. The corners stay put when the sidebar collapses; while it is open, the start corners span its column and the column starts and ends between them.",
         source: sourceFile("App shell corners example", "src/registry/examples/control-ui/primitives/app-shell-corners.tsx", "example"),
-        preview: preview(
-          () =>
-            import("@/src/registry/examples/control-ui/primitives/app-shell-corners").then((mod) => ({
-              default: mod.PrimitiveAppShellCornersExample,
-            })),
-          { layout: "contained" },
-        ),
+        preview: preview(loadPrimitiveAppShellCornersExample, { layout: "contained" }),
       },
     ],
   },
@@ -612,9 +701,7 @@ export const componentEntries = [
         registryKind: "page-layout",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/page-layout").then((mod) => ({ default: mod.PrimitivePageLayoutExample })),
-    ),
+    preview: preview(loadPrimitivePageLayoutExample),
   },
   {
     id: "scroll-area",
@@ -632,9 +719,7 @@ export const componentEntries = [
         registryKind: "scroll-area",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/scroll-area").then((mod) => ({ default: mod.PrimitiveScrollAreaExample })),
-    ),
+    preview: preview(loadPrimitiveScrollAreaExample),
     additionalPreviews: [
       {
         id: "stable-gutter",
@@ -643,9 +728,7 @@ export const componentEntries = [
         description:
           'Set scrollbarGutter="stable" to reserve space for each unlocked scrollbar, even when the content fits; the reserved gutter stays empty until that axis overflows. Combine it with scrollbarVisibility="always" for persistent tracks on overflowing content. Both props override the skin defaults; Windows XP uses always-visible, space-reserving scrollbars.',
         source: sourceFile("Stable scrollbar gutter", "src/registry/examples/control-ui/primitives/scroll-area.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/scroll-area").then((mod) => ({ default: mod.ScrollAreaGutterExample })),
-        ),
+        preview: preview(loadScrollAreaGutterExample),
       },
       {
         id: "progressive-blur",
@@ -654,11 +737,7 @@ export const componentEntries = [
         description:
           "Enable blur to soften overflowing edges. Combine it with the default mask, or use mask={false} for blur alone. blurProps.style accepts the ProgressiveBlur knobs. Effects follow each unlocked edge without adding scroll listeners. Where non-round corner shapes are supported, those shapes take priority and disable scroll-edge blur; the mask remains available. Blur samples what is painted inside the nearest masked ancestor, so a scroll area nested in a masked one needs an opaque surface between them; PageLayout's inset viewport paints the page surface for that reason.",
         source: sourceFile("Progressive scroll edges", "src/registry/examples/control-ui/primitives/progressive-blur.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/progressive-blur").then((mod) => ({
-            default: mod.ProgressiveBlurScrollExample,
-          })),
-        ),
+        preview: preview(loadProgressiveBlurScrollExample),
       },
     ],
   },
@@ -679,9 +758,7 @@ export const componentEntries = [
         registryKind: "reveal",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/reveal").then((mod) => ({ default: mod.PrimitiveRevealExample })),
-    ),
+    preview: preview(loadPrimitiveRevealExample),
   },
   {
     id: "progressive-blur",
@@ -699,11 +776,7 @@ export const componentEntries = [
         registryKind: "progressive-blur",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/progressive-blur").then((mod) => ({
-        default: mod.PrimitiveProgressiveBlurExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveProgressiveBlurExample),
     additionalPreviews: [
       {
         id: "scroll-edges",
@@ -712,11 +785,7 @@ export const componentEntries = [
         description:
           "ScrollArea owns overflow and positions the overlays. The viewport fades before sibling blur layers sample the visible surface, keeping text weight stable and scrollbars sharp. Toggle either effect without resetting the scroll position. Reduced motion removes transitions; reduced transparency and forced colors remove both effects.",
         source: sourceFile("Progressive scroll edges", "src/registry/examples/control-ui/primitives/progressive-blur.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/progressive-blur").then((mod) => ({
-            default: mod.ProgressiveBlurScrollExample,
-          })),
-        ),
+        preview: preview(loadProgressiveBlurScrollExample),
       },
       {
         id: "horizontal-blur",
@@ -725,11 +794,7 @@ export const componentEntries = [
         description:
           'Inline edges follow the scroll direction. Keyboard focus clears the effects so controls stay readable. Pointer input passes through the decorative layers. With Next.js/Turbopack, set experimental.lightningCssFeatures.exclude to ["dir-selector"] to preserve native :dir() matching instead of approximating direction from language.',
         source: sourceFile("Horizontal blur", "src/registry/examples/control-ui/primitives/progressive-blur.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/progressive-blur").then((mod) => ({
-            default: mod.ProgressiveBlurHorizontalExample,
-          })),
-        ),
+        preview: preview(loadProgressiveBlurHorizontalExample),
       },
     ],
   },
@@ -748,11 +813,7 @@ export const componentEntries = [
         registryKind: "table-of-contents",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/table-of-contents").then((mod) => ({
-        default: mod.PrimitiveTableOfContentsExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveTableOfContentsExample),
   },
   {
     id: "timeline",
@@ -769,9 +830,7 @@ export const componentEntries = [
         registryKind: "timeline",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/timeline").then((mod) => ({ default: mod.PrimitiveTimelineExample })),
-    ),
+    preview: preview(loadPrimitiveTimelineExample),
   },
   {
     id: "stepper",
@@ -788,9 +847,7 @@ export const componentEntries = [
         registryKind: "stepper",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/stepper").then((mod) => ({ default: mod.PrimitiveStepperExample })),
-    ),
+    preview: preview(loadPrimitiveStepperExample),
     additionalPreviews: [
       {
         id: "controlled-vertical",
@@ -798,11 +855,7 @@ export const componentEntries = [
         description: "Application state owns navigation while Stepper derives progress and keeps inactive panels mounted.",
         previewClassName: "min-h-[420px] items-start",
         source: sourceFile("Controlled stepper preview", "src/registry/examples/control-ui/primitives/stepper-controlled.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/stepper-controlled").then((mod) => ({
-            default: mod.PrimitiveControlledStepperExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveControlledStepperExample),
       },
     ],
   },
@@ -823,9 +876,7 @@ export const componentEntries = [
         registryKind: "skeleton",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/skeleton").then((mod) => ({ default: mod.PrimitiveSkeletonExample })),
-    ),
+    preview: preview(loadPrimitiveSkeletonExample),
   },
   {
     id: "slider",
@@ -843,9 +894,7 @@ export const componentEntries = [
         registryKind: "slider",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/slider").then((mod) => ({ default: mod.PrimitiveSliderExample })),
-    ),
+    preview: preview(loadPrimitiveSliderExample),
   },
   {
     id: "channel-strip",
@@ -863,9 +912,7 @@ export const componentEntries = [
         registryKind: "channel-strip",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/channel-strip").then((mod) => ({ default: mod.PrimitiveChannelStripExample })),
-    ),
+    preview: preview(loadPrimitiveChannelStripExample),
   },
   {
     id: "select",
@@ -887,9 +934,7 @@ export const componentEntries = [
         registryKind: "select",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/select").then((mod) => ({ default: mod.PrimitiveSelectExample })),
-    ),
+    preview: preview(loadPrimitiveSelectExample),
   },
   {
     id: "dropdown-menu",
@@ -911,9 +956,7 @@ export const componentEntries = [
         registryKind: "dropdown-menu",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/dropdown-menu").then((mod) => ({ default: mod.PrimitiveDropdownMenuExample })),
-    ),
+    preview: preview(loadPrimitiveDropdownMenuExample),
   },
   {
     id: "context-menu",
@@ -931,9 +974,7 @@ export const componentEntries = [
         registryKind: "context-menu",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/context-menu").then((mod) => ({ default: mod.PrimitiveContextMenuExample })),
-    ),
+    preview: preview(loadPrimitiveContextMenuExample),
   },
   {
     id: "toggle",
@@ -951,9 +992,7 @@ export const componentEntries = [
         registryKind: "toggle",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/toggle").then((mod) => ({ default: mod.PrimitiveToggleExample })),
-    ),
+    preview: preview(loadPrimitiveToggleExample),
     additionalPreviews: [
       {
         id: "sliding-selection",
@@ -961,11 +1000,7 @@ export const componentEntries = [
         description:
           'indicator="slide" draws the selection as one thumb that slides to the pressed item, and the pressed item drops its own fill. The thumb follows resizes and moves instantly under reduced motion. Style it with the --cui-track-highlight-* knobs. A group with multiple keeps painting each pressed item itself. Set indicators: { "toggle-group": "slide" } in a skin to make it the default.',
         source: sourceFile("Toggle sliding selection preview", "src/registry/examples/control-ui/primitives/toggle-slide.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/toggle-slide").then((mod) => ({
-            default: mod.PrimitiveToggleSlideExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveToggleSlideExample),
       },
     ],
   },
@@ -985,9 +1020,7 @@ export const componentEntries = [
         registryKind: "switch",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/switch").then((mod) => ({ default: mod.PrimitiveSwitchExample })),
-    ),
+    preview: preview(loadPrimitiveSwitchExample),
   },
   {
     id: "dialog",
@@ -1005,9 +1038,7 @@ export const componentEntries = [
         registryKind: "dialog",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/dialog").then((mod) => ({ default: mod.PrimitiveDialogExample })),
-    ),
+    preview: preview(loadPrimitiveDialogExample),
   },
   {
     id: "popover",
@@ -1025,9 +1056,7 @@ export const componentEntries = [
         registryKind: "popover",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/popover").then((mod) => ({ default: mod.PrimitivePopoverExample })),
-    ),
+    preview: preview(loadPrimitivePopoverExample),
   },
   {
     id: "tooltip",
@@ -1045,9 +1074,7 @@ export const componentEntries = [
         registryKind: "tooltip",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/tooltip").then((mod) => ({ default: mod.PrimitiveTooltipExample })),
-    ),
+    preview: preview(loadPrimitiveTooltipExample),
   },
   {
     id: "rich-tooltip",
@@ -1070,11 +1097,7 @@ export const componentEntries = [
         registryKind: "rich-tooltip",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/rich-tooltip").then((mod) => ({
-        default: mod.PrimitiveRichTooltipExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveRichTooltipExample),
     galleryPreview: "in-panel",
     additionalPreviews: [
       {
@@ -1087,11 +1110,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/rich-tooltip-in-panel.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/rich-tooltip-in-panel").then((mod) => ({
-            default: mod.PrimitiveRichTooltipInPanelExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveRichTooltipInPanelExample),
       },
     ],
   },
@@ -1111,9 +1130,7 @@ export const componentEntries = [
         registryKind: "drawer",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/drawer").then((mod) => ({ default: mod.PrimitiveDrawerExample })),
-    ),
+    preview: preview(loadPrimitiveDrawerExample),
     additionalPreviews: [
       {
         id: "nested",
@@ -1121,11 +1138,7 @@ export const componentEntries = [
         description: "Open a multi-step flow without unmounting the parent drawer or losing its focus-managed context.",
         previewClassName: "min-h-[240px]",
         source: sourceFile("Nested drawer preview", "src/registry/examples/control-ui/primitives/drawer-nested.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/drawer-nested").then((mod) => ({
-            default: mod.PrimitiveNestedDrawerExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveNestedDrawerExample),
       },
       {
         id: "sides",
@@ -1133,11 +1146,7 @@ export const componentEntries = [
         description: "Match the drawer placement and dismissal gesture to any viewport edge.",
         previewClassName: "min-h-[240px]",
         source: sourceFile("Drawer sides preview", "src/registry/examples/control-ui/primitives/drawer-sides.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/drawer-sides").then((mod) => ({
-            default: mod.PrimitiveDrawerSidesExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveDrawerSidesExample),
       },
       {
         id: "floating",
@@ -1145,11 +1154,7 @@ export const componentEntries = [
         description: "Inset the popup from its edge on any side so the panel reads as a detached, fully rounded surface.",
         previewClassName: "min-h-[240px]",
         source: sourceFile("Floating drawer preview", "src/registry/examples/control-ui/primitives/drawer-floating.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/drawer-floating").then((mod) => ({
-            default: mod.PrimitiveFloatingDrawerExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveFloatingDrawerExample),
       },
       {
         id: "scrollable",
@@ -1157,11 +1162,7 @@ export const componentEntries = [
         description: "Keep the header and close action visible while a longer drawer body scrolls.",
         previewClassName: "min-h-[240px]",
         source: sourceFile("Scrollable drawer preview", "src/registry/examples/control-ui/primitives/drawer-scrollable.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/drawer-scrollable").then((mod) => ({
-            default: mod.PrimitiveScrollableDrawerExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveScrollableDrawerExample),
       },
     ],
   },
@@ -1179,11 +1180,7 @@ export const componentEntries = [
         registryKind: "responsive-dialog",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/responsive-dialog").then((mod) => ({
-        default: mod.PrimitiveResponsiveDialogExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveResponsiveDialogExample),
   },
   {
     id: "toast",
@@ -1201,9 +1198,7 @@ export const componentEntries = [
         registryKind: "toast",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/toast").then((mod) => ({ default: mod.PrimitiveToastExample })),
-    ),
+    preview: preview(loadPrimitiveToastExample),
   },
   {
     id: "input",
@@ -1224,9 +1219,7 @@ export const componentEntries = [
         registryKind: "input",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/input").then((mod) => ({ default: mod.PrimitiveInputExample })),
-    ),
+    preview: preview(loadPrimitiveInputExample),
   },
   {
     id: "input-group",
@@ -1247,9 +1240,7 @@ export const componentEntries = [
         registryKind: "input-group",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/input-group").then((mod) => ({ default: mod.PrimitiveInputGroupExample })),
-    ),
+    preview: preview(loadPrimitiveInputGroupExample),
   },
   {
     id: "dropzone",
@@ -1272,11 +1263,7 @@ export const componentEntries = [
         registryKind: "dropzone",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/dropzone").then((mod) => ({
-        default: mod.PrimitiveDropzoneExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveDropzoneExample),
     additionalPreviews: [
       {
         id: "invisible-overlay",
@@ -1284,11 +1271,7 @@ export const componentEntries = [
         description: "Document drag tracking reveals a bounded workspace overlay; only the Area accepts the drop.",
         previewClassName: "min-h-[420px]",
         source: sourceFile("Invisible overlay preview", "src/registry/examples/control-ui/primitives/dropzone-overlay.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/dropzone-overlay").then((mod) => ({
-            default: mod.PrimitiveDropzoneOverlayExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveDropzoneOverlayExample),
       },
       {
         id: "compact",
@@ -1296,11 +1279,7 @@ export const componentEntries = [
         description:
           'size="sm" turns the trigger into a one-row drop bar for composers and forms: a control-height surface, start-aligned content, and a smaller default icon. The --cui-dropzone-surface-* knobs size both the trigger and the overlay.',
         source: sourceFile("Compact dropzone", "src/registry/examples/control-ui/primitives/dropzone-compact.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/dropzone-compact").then((mod) => ({
-            default: mod.PrimitiveDropzoneCompactExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveDropzoneCompactExample),
       },
     ],
   },
@@ -1324,9 +1303,7 @@ export const componentEntries = [
         registryKind: "phone-input",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/phone-input").then((mod) => ({ default: mod.PrimitivePhoneInputExample })),
-    ),
+    preview: preview(loadPrimitivePhoneInputExample),
   },
   {
     id: "command",
@@ -1344,9 +1321,7 @@ export const componentEntries = [
         registryKind: "command",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/command").then((mod) => ({ default: mod.PrimitiveCommandExample })),
-    ),
+    preview: preview(loadPrimitiveCommandExample),
     additionalPreviews: [
       {
         id: "descriptions",
@@ -1358,11 +1333,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/command-descriptions.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/command-descriptions").then((mod) => ({
-            default: mod.PrimitiveCommandDescriptionsExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveCommandDescriptionsExample),
       },
     ],
   },
@@ -1382,9 +1353,7 @@ export const componentEntries = [
         registryKind: "kbd",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/kbd").then((mod) => ({ default: mod.PrimitiveKbdExample })),
-    ),
+    preview: preview(loadPrimitiveKbdExample),
   },
   {
     id: "checkbox",
@@ -1402,9 +1371,7 @@ export const componentEntries = [
         registryKind: "checkbox",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/checkbox").then((mod) => ({ default: mod.PrimitiveCheckboxExample })),
-    ),
+    preview: preview(loadPrimitiveCheckboxExample),
   },
   {
     id: "radio-group",
@@ -1422,9 +1389,7 @@ export const componentEntries = [
         registryKind: "radio-group",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/radio-group").then((mod) => ({ default: mod.PrimitiveRadioGroupExample })),
-    ),
+    preview: preview(loadPrimitiveRadioGroupExample),
   },
   {
     id: "accordion",
@@ -1442,9 +1407,7 @@ export const componentEntries = [
         registryKind: "accordion",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/accordion").then((mod) => ({ default: mod.PrimitiveAccordionExample })),
-    ),
+    preview: preview(loadPrimitiveAccordionExample),
   },
   {
     id: "avatar",
@@ -1462,9 +1425,7 @@ export const componentEntries = [
         registryKind: "avatar",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/avatar").then((mod) => ({ default: mod.PrimitiveAvatarExample })),
-    ),
+    preview: preview(loadPrimitiveAvatarExample),
   },
   {
     id: "progress",
@@ -1482,9 +1443,7 @@ export const componentEntries = [
         registryKind: "progress",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/progress").then((mod) => ({ default: mod.PrimitiveProgressExample })),
-    ),
+    preview: preview(loadPrimitiveProgressExample),
   },
   {
     id: "hover-card",
@@ -1502,9 +1461,7 @@ export const componentEntries = [
         registryKind: "hover-card",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/hover-card").then((mod) => ({ default: mod.PrimitiveHoverCardExample })),
-    ),
+    preview: preview(loadPrimitiveHoverCardExample),
   },
   {
     id: "alert-dialog",
@@ -1522,9 +1479,7 @@ export const componentEntries = [
         registryKind: "alert-dialog",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/alert-dialog").then((mod) => ({ default: mod.PrimitiveAlertDialogExample })),
-    ),
+    preview: preview(loadPrimitiveAlertDialogExample),
   },
   {
     id: "menubar",
@@ -1546,9 +1501,7 @@ export const componentEntries = [
         registryKind: "menubar",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/menubar").then((mod) => ({ default: mod.PrimitiveMenubarExample })),
-    ),
+    preview: preview(loadPrimitiveMenubarExample),
   },
   {
     id: "navigation-menu",
@@ -1570,11 +1523,7 @@ export const componentEntries = [
         registryKind: "navigation-menu",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/navigation-menu").then((mod) => ({
-        default: mod.PrimitiveNavigationMenuExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveNavigationMenuExample),
   },
   {
     id: "field",
@@ -1592,9 +1541,7 @@ export const componentEntries = [
         registryKind: "field",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/field").then((mod) => ({ default: mod.PrimitiveFieldExample })),
-    ),
+    preview: preview(loadPrimitiveFieldExample),
     additionalPreviews: [
       {
         id: "choice-card",
@@ -1602,11 +1549,7 @@ export const componentEntries = [
         description:
           'FieldLabel variant="card" turns a label around a Radio or Checkbox into a selectable tile. The whole card selects the control, its border and fill follow the checked state, one focus ring wraps the card, and a disabled control disables the card. Wrap each card in FieldItem so every label targets its own control inside one Field; in a grid, every card fills its row to the tallest one.',
         source: sourceFile("Choice card", "src/registry/examples/control-ui/primitives/field-choice-card.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/field-choice-card").then((mod) => ({
-            default: mod.PrimitiveFieldChoiceCardExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveFieldChoiceCardExample),
       },
     ],
   },
@@ -1625,9 +1568,7 @@ export const componentEntries = [
         registryKind: "form",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/form").then((mod) => ({ default: mod.PrimitiveFormExample })),
-    ),
+    preview: preview(loadPrimitiveFormExample),
   },
   {
     id: "native-select",
@@ -1648,9 +1589,7 @@ export const componentEntries = [
         registryKind: "native-select",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/native-select").then((mod) => ({ default: mod.PrimitiveNativeSelectExample })),
-    ),
+    preview: preview(loadPrimitiveNativeSelectExample),
   },
   {
     id: "textarea",
@@ -1668,9 +1607,7 @@ export const componentEntries = [
         registryKind: "textarea",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/textarea").then((mod) => ({ default: mod.PrimitiveTextareaExample })),
-    ),
+    preview: preview(loadPrimitiveTextareaExample),
   },
   {
     id: "input-otp",
@@ -1688,9 +1625,7 @@ export const componentEntries = [
         registryKind: "input-otp",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/input-otp").then((mod) => ({ default: mod.PrimitiveInputOtpExample })),
-    ),
+    preview: preview(loadPrimitiveInputOtpExample),
   },
   {
     id: "combobox",
@@ -1714,9 +1649,7 @@ export const componentEntries = [
         registryKind: "combobox",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/combobox").then((mod) => ({ default: mod.PrimitiveComboboxExample })),
-    ),
+    preview: preview(loadPrimitiveComboboxExample),
     additionalPreviews: [
       {
         id: "leading-addon",
@@ -1728,11 +1661,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/combobox-input-group.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/combobox-input-group").then((mod) => ({
-            default: mod.PrimitiveComboboxInputGroupExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveComboboxInputGroupExample),
       },
     ],
   },
@@ -1753,9 +1682,7 @@ export const componentEntries = [
         registryKind: "alert",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/alert").then((mod) => ({ default: mod.PrimitiveAlertExample })),
-    ),
+    preview: preview(loadPrimitiveAlertExample),
   },
   {
     id: "badge",
@@ -1773,9 +1700,7 @@ export const componentEntries = [
         registryKind: "badge",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/badge").then((mod) => ({ default: mod.PrimitiveBadgeExample })),
-    ),
+    preview: preview(loadPrimitiveBadgeExample),
   },
   {
     id: "card",
@@ -1794,9 +1719,7 @@ export const componentEntries = [
         registryKind: "card",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/card").then((mod) => ({ default: mod.PrimitiveCardExample })),
-    ),
+    preview: preview(loadPrimitiveCardExample),
   },
   {
     id: "table",
@@ -1814,9 +1737,7 @@ export const componentEntries = [
         registryKind: "table",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/table").then((mod) => ({ default: mod.PrimitiveTableExample })),
-    ),
+    preview: preview(loadPrimitiveTableExample),
     additionalPreviews: [
       {
         id: "sticky-header",
@@ -1824,11 +1745,7 @@ export const componentEntries = [
         description:
           "maxHeight turns the table into a vertical scroll region, and stickyHeader keeps the column headings pinned while the rows scroll beneath them.",
         source: sourceFile("Sticky header table preview", "src/registry/examples/control-ui/primitives/table-sticky-header.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/table-sticky-header").then((mod) => ({
-            default: mod.PrimitiveTableStickyHeaderExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveTableStickyHeaderExample),
       },
     ],
   },
@@ -1847,11 +1764,7 @@ export const componentEntries = [
         registryKind: "aspect-ratio",
       },
     },
-    preview: preview(
-      () =>
-        import("@/src/registry/examples/control-ui/primitives/aspect-ratio").then((mod) => ({ default: mod.PrimitiveAspectRatioExample })),
-      { layout: "grid" },
-    ),
+    preview: preview(loadPrimitiveAspectRatioExample, { layout: "grid" }),
     additionalPreviews: [
       {
         id: "runtime-ratio",
@@ -1860,13 +1773,7 @@ export const componentEntries = [
         description:
           "Reach for the component when the ratio only exists at runtime. Tailwind compiles the classes it can read in the source, so an aspect-[] class assembled from a variable never becomes a rule; the component writes the value as an inline style instead.",
         source: sourceFile("Runtime aspect ratio", "src/registry/examples/control-ui/primitives/aspect-ratio.tsx", "example"),
-        preview: preview(
-          () =>
-            import("@/src/registry/examples/control-ui/primitives/aspect-ratio").then((mod) => ({
-              default: mod.AspectRatioRuntimeExample,
-            })),
-          { layout: "stack" },
-        ),
+        preview: preview(loadAspectRatioRuntimeExample, { layout: "stack" }),
       },
     ],
   },
@@ -1887,9 +1794,7 @@ export const componentEntries = [
         registryKind: "button-group",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/button-group").then((mod) => ({ default: mod.PrimitiveButtonGroupExample })),
-    ),
+    preview: preview(loadPrimitiveButtonGroupExample),
   },
   {
     id: "empty",
@@ -1908,9 +1813,7 @@ export const componentEntries = [
         registryKind: "empty",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/empty").then((mod) => ({ default: mod.PrimitiveEmptyExample })),
-    ),
+    preview: preview(loadPrimitiveEmptyExample),
   },
   {
     id: "item",
@@ -1930,9 +1833,7 @@ export const componentEntries = [
         registryKind: "item",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/item").then((mod) => ({ default: mod.PrimitiveItemExample })),
-    ),
+    preview: preview(loadPrimitiveItemExample),
   },
   {
     id: "pagination",
@@ -1950,9 +1851,7 @@ export const componentEntries = [
         registryKind: "pagination",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/pagination").then((mod) => ({ default: mod.PrimitivePaginationExample })),
-    ),
+    preview: preview(loadPrimitivePaginationExample),
   },
   {
     id: "breadcrumb",
@@ -1970,9 +1869,7 @@ export const componentEntries = [
         registryKind: "breadcrumb",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/breadcrumb").then((mod) => ({ default: mod.PrimitiveBreadcrumbExample })),
-    ),
+    preview: preview(loadPrimitiveBreadcrumbExample),
   },
   {
     id: "separator",
@@ -1990,9 +1887,7 @@ export const componentEntries = [
         registryKind: "separator",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/separator").then((mod) => ({ default: mod.PrimitiveSeparatorExample })),
-    ),
+    preview: preview(loadPrimitiveSeparatorExample),
   },
   {
     id: "live-status",
@@ -2008,9 +1903,7 @@ export const componentEntries = [
         registryKind: "live-status",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/live-status").then((mod) => ({ default: mod.PrimitiveLiveStatusExample })),
-    ),
+    preview: preview(loadPrimitiveLiveStatusExample),
   },
   {
     id: "spinner",
@@ -2028,9 +1921,7 @@ export const componentEntries = [
         registryKind: "spinner",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/spinner").then((mod) => ({ default: mod.PrimitiveSpinnerExample })),
-    ),
+    preview: preview(loadPrimitiveSpinnerExample),
   },
   {
     id: "swap",
@@ -2047,9 +1938,7 @@ export const componentEntries = [
         registryKind: "swap",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/swap").then((mod) => ({ default: mod.PrimitiveSwapExample })),
-    ),
+    preview: preview(loadPrimitiveSwapExample),
   },
   {
     id: "meter",
@@ -2066,9 +1955,7 @@ export const componentEntries = [
         registryKind: "meter",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/meter").then((mod) => ({ default: mod.PrimitiveMeterExample })),
-    ),
+    preview: preview(loadPrimitiveMeterExample),
   },
   {
     id: "level-meter",
@@ -2085,9 +1972,7 @@ export const componentEntries = [
         registryKind: "level-meter",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/level-meter").then((mod) => ({ default: mod.PrimitiveLevelMeterExample })),
-    ),
+    preview: preview(loadPrimitiveLevelMeterExample),
   },
   {
     id: "chart",
@@ -2113,9 +1998,7 @@ export const componentEntries = [
         registryKind: "chart",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/chart").then((mod) => ({ default: mod.PrimitiveChartExample })),
-    ),
+    preview: preview(loadPrimitiveChartExample),
     previewClassName: "min-h-[480px]",
     additionalPreviews: [
       {
@@ -2123,65 +2006,49 @@ export const componentEntries = [
         title: "Line",
         description: "Smooth lines with dots for comparing a few series over time; the crosshair groups every series at the hovered month.",
         source: sourceFile("Line chart", "src/registry/examples/control-ui/primitives/chart-cartesian.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-cartesian").then((mod) => ({ default: mod.ChartLineExample })),
-        ),
+        preview: preview(loadChartLineExample),
       },
       {
         id: "bar",
         title: "Bar",
         description: "Grouped vertical bars compare categories side by side; negative values hang below the zero line.",
         source: sourceFile("Bar chart", "src/registry/examples/control-ui/primitives/chart-cartesian.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-cartesian").then((mod) => ({ default: mod.ChartBarExample })),
-        ),
+        preview: preview(loadChartBarExample),
       },
       {
         id: "bar-horizontal",
         title: "Horizontal stacked bar",
         description: "Horizontal bars fit long category names. Switch between absolute stacks and a percent share of each row.",
         source: sourceFile("Horizontal bar chart", "src/registry/examples/control-ui/primitives/chart-cartesian.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-cartesian").then((mod) => ({
-            default: mod.ChartBarHorizontalExample,
-          })),
-        ),
+        preview: preview(loadChartBarHorizontalExample),
       },
       {
         id: "scatter",
         title: "Scatter",
         description: "Correlation between two measures, with bubble size for a third and color for the group.",
         source: sourceFile("Scatter chart", "src/registry/examples/control-ui/primitives/chart-cartesian.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-cartesian").then((mod) => ({ default: mod.ChartScatterExample })),
-        ),
+        preview: preview(loadChartScatterExample),
       },
       {
         id: "donut",
         title: "Donut",
         description: "Share of a total, with the total itself in ChartCenter. A hatched slice marks the catch-all bucket.",
         source: sourceFile("Donut chart", "src/registry/examples/control-ui/primitives/chart-polar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-polar").then((mod) => ({ default: mod.ChartDonutExample })),
-        ),
+        preview: preview(loadChartDonutExample),
       },
       {
         id: "radial-bar",
         title: "Radial bar",
         description: "Progress rings toward a shared goal; the hatched track shows what remains.",
         source: sourceFile("Radial bar chart", "src/registry/examples/control-ui/primitives/chart-polar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-polar").then((mod) => ({ default: mod.ChartRadialBarExample })),
-        ),
+        preview: preview(loadChartRadialBarExample),
       },
       {
         id: "sparkline",
         title: "Sparkline",
         description: "Axis-free trend lines sized for KPI cards; they skip focus and tooltips so the card stays one tab stop.",
         source: sourceFile("Sparkline KPI cards", "src/registry/examples/control-ui/primitives/chart-showcase.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-showcase").then((mod) => ({ default: mod.ChartSparklineExample })),
-        ),
+        preview: preview(loadChartSparklineExample),
       },
       {
         id: "status",
@@ -2189,9 +2056,7 @@ export const componentEntries = [
         description:
           "Axis-free status charts. xScale and yScale take axis: false; a series color accepts any CSS color such as var(--success), and on bars a function of the row colors each bar by its own day. A numeric radius rounds every bar corner, and formatValue(value, row) reads the whole row for the tooltip.",
         source: sourceFile("Status page", "src/registry/examples/control-ui/primitives/chart-status.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-status").then((mod) => ({ default: mod.ChartStatusExample })),
-        ),
+        preview: preview(loadChartStatusExample),
       },
       {
         id: "hatched",
@@ -2199,18 +2064,14 @@ export const componentEntries = [
         description:
           "Hatching separates projected from measured values: a dashed hatched forecast area, and a hatched planned series in bars. Hatch patterns come from the palette, so a series with a CSS color paints solid.",
         source: sourceFile("Hatched forecast", "src/registry/examples/control-ui/primitives/chart-showcase.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-showcase").then((mod) => ({ default: mod.ChartHatchedExample })),
-        ),
+        preview: preview(loadChartHatchedExample),
       },
       {
         id: "interactive-legend",
         title: "Interactive legend",
         description: "Legend toggles hide series. Colors resolve from the full series list, so the remaining series keep their hue.",
         source: sourceFile("Interactive legend", "src/registry/examples/control-ui/primitives/chart-showcase.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-showcase").then((mod) => ({ default: mod.ChartLegendExample })),
-        ),
+        preview: preview(loadChartLegendExample),
       },
       {
         id: "states",
@@ -2218,9 +2079,7 @@ export const componentEntries = [
         description:
           "Compose Skeleton while data loads and Empty when it arrives with no rows; presets accept an empty array without throwing.",
         source: sourceFile("Loading and empty states", "src/registry/examples/control-ui/primitives/chart-showcase.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/chart-showcase").then((mod) => ({ default: mod.ChartStatesExample })),
-        ),
+        preview: preview(loadChartStatesExample),
       },
     ],
   },
@@ -2240,9 +2099,7 @@ export const componentEntries = [
         registryKind: "tree",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/tree").then((mod) => ({ default: mod.PrimitiveTreeExample })),
-    ),
+    preview: preview(loadPrimitiveTreeExample),
     additionalPreviews: [
       {
         id: "multiple-selection",
@@ -2250,11 +2107,7 @@ export const componentEntries = [
         description:
           'selectionMode="multiple" lets Ctrl or Command click toggle items and Shift click or Shift with the arrow keys extend a range; Ctrl or Command with A selects every item. The sliding selection indicator is off in this mode.',
         source: sourceFile("Tree multiple selection preview", "src/registry/examples/control-ui/primitives/tree-multiple.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/tree-multiple").then((mod) => ({
-            default: mod.PrimitiveTreeMultipleExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveTreeMultipleExample),
       },
       {
         id: "open-and-expand",
@@ -2266,11 +2119,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/tree-open-and-expand.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/tree-open-and-expand").then((mod) => ({
-            default: mod.PrimitiveTreeOpenAndExpandExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveTreeOpenAndExpandExample),
       },
     ],
   },
@@ -2288,11 +2137,7 @@ export const componentEntries = [
         registryKind: "checkbox-group",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/checkbox-group").then((mod) => ({
-        default: mod.PrimitiveCheckboxGroupExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveCheckboxGroupExample),
   },
   {
     id: "autocomplete",
@@ -2315,9 +2160,7 @@ export const componentEntries = [
         registryKind: "autocomplete",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/autocomplete").then((mod) => ({ default: mod.PrimitiveAutocompleteExample })),
-    ),
+    preview: preview(loadPrimitiveAutocompleteExample),
     additionalPreviews: [
       {
         id: "leading-addon",
@@ -2329,11 +2172,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/autocomplete-input-group.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/autocomplete-input-group").then((mod) => ({
-            default: mod.PrimitiveAutocompleteInputGroupExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveAutocompleteInputGroupExample),
       },
     ],
   },
@@ -2355,11 +2194,7 @@ export const componentEntries = [
         registryKind: "number-field",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/number-field").then((mod) => ({
-        default: mod.PrimitiveNumberFieldExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveNumberFieldExample),
   },
   {
     id: "trigger-menu",
@@ -2383,9 +2218,7 @@ export const componentEntries = [
         registryKind: "trigger-menu",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/trigger-menu").then((mod) => ({ default: mod.PrimitiveTriggerMenuExample })),
-    ),
+    preview: preview(loadPrimitiveTriggerMenuExample),
   },
   {
     id: "toolbar",
@@ -2402,9 +2235,7 @@ export const componentEntries = [
         registryKind: "toolbar",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/toolbar").then((mod) => ({ default: mod.PrimitiveToolbarExample })),
-    ),
+    preview: preview(loadPrimitiveToolbarExample),
     additionalPreviews: [
       {
         id: "floating-editor",
@@ -2412,11 +2243,7 @@ export const componentEntries = [
         description:
           'Use variant="floating" for the shared popover surface, with skin-aware glass, borders, and shadows. Position it with layout classes.',
         source: sourceFile("Floating toolbar preview", "src/registry/examples/control-ui/primitives/toolbar-floating.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/toolbar-floating").then((mod) => ({
-            default: mod.PrimitiveFloatingToolbarExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveFloatingToolbarExample),
         previewClassName: "min-h-[256px]",
       },
     ],
@@ -2442,11 +2269,7 @@ export const componentEntries = [
         registryKind: "dockable-panel",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/dockable-panel").then((mod) => ({
-        default: mod.PrimitiveDockablePanelExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveDockablePanelExample),
   },
   {
     id: "infinite-canvas",
@@ -2470,11 +2293,7 @@ export const componentEntries = [
         registryKind: "infinite-canvas",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/infinite-canvas").then((mod) => ({
-        default: mod.PrimitiveInfiniteCanvasExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveInfiniteCanvasExample),
     previewClassName: "min-h-[640px]",
     additionalPreviews: [
       {
@@ -2487,11 +2306,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/infinite-canvas-embedded.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/infinite-canvas-embedded").then((mod) => ({
-            default: mod.PrimitiveInfiniteCanvasEmbeddedExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveInfiniteCanvasEmbeddedExample),
       },
     ],
   },
@@ -2512,11 +2327,7 @@ export const componentEntries = [
         registryKind: "flow",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/flow").then((mod) => ({
-        default: mod.PrimitiveFlowExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveFlowExample),
     previewClassName: "min-h-[640px]",
   },
   {
@@ -2536,11 +2347,7 @@ export const componentEntries = [
         registryKind: "resize-handle",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/resize-handle").then((mod) => ({
-        default: mod.PrimitiveResizeHandleExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveResizeHandleExample),
   },
   {
     id: "morphing-panel",
@@ -2559,11 +2366,7 @@ export const componentEntries = [
         registryKind: "morphing-panel",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/morphing-panel").then((mod) => ({
-        default: mod.PrimitiveMorphingPanelExample,
-      })),
-    ),
+    preview: preview(loadPrimitiveMorphingPanelExample),
     previewClassName: "h-[360px]",
     additionalPreviews: [
       {
@@ -2573,13 +2376,7 @@ export const componentEntries = [
         description:
           "MorphingPanelPositioner keeps the bottom-start edge fixed as the surface expands. Give the positioner a bounded area; start and end follow the reading direction. Use ordinary navigation controls inside the panel.",
         source: sourceFile("Anchored workspace menu", "src/registry/examples/control-ui/primitives/morphing-panel.tsx", "example"),
-        preview: preview(
-          () =>
-            import("@/src/registry/examples/control-ui/primitives/morphing-panel").then((mod) => ({
-              default: mod.PrimitiveMorphingPanelMenuExample,
-            })),
-          { layout: "full" },
-        ),
+        preview: preview(loadPrimitiveMorphingPanelMenuExample, { layout: "full" }),
       },
       {
         id: "save-confirmation",
@@ -2588,13 +2385,7 @@ export const componentEntries = [
         description:
           "A save control expands into a labelled, non-modal confirmation. autoFocus moves focus into the surface; Cancel, Confirm save, and Escape return it to the trigger. Header, Body, and Footer keep actions visible while long content scrolls. For a blocking modal, use Dialog instead.",
         source: sourceFile("Inline save confirmation", "src/registry/examples/control-ui/primitives/morphing-panel.tsx", "example"),
-        preview: preview(
-          () =>
-            import("@/src/registry/examples/control-ui/primitives/morphing-panel").then((mod) => ({
-              default: mod.PrimitiveMorphingPanelConfirmationExample,
-            })),
-          { layout: "full" },
-        ),
+        preview: preview(loadPrimitiveMorphingPanelConfirmationExample, { layout: "full" }),
       },
     ],
   },
@@ -2624,9 +2415,7 @@ export const componentEntries = [
         registryKind: "color-picker",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/color-picker").then((mod) => ({ default: mod.PrimitiveColorPickerExample })),
-    ),
+    preview: preview(loadPrimitiveColorPickerExample),
     galleryPreview: "inline-panel",
     additionalPreviews: [
       {
@@ -2635,33 +2424,21 @@ export const componentEntries = [
         description:
           "Render the editor in place with ColorPickerPanel when the color is the main task, like a theme or brand settings page.",
         source: sourceFile("Inline color panel example", "src/registry/examples/control-ui/primitives/color-picker-inline.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/color-picker-inline").then((mod) => ({
-            default: mod.PrimitiveColorPickerInlineExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveColorPickerInlineExample),
       },
       {
         id: "wheel",
         title: "Color wheel",
         description: "The wheel sets hue by angle and saturation by distance from the center; the brightness strip completes the color.",
         source: sourceFile("Color wheel example", "src/registry/examples/control-ui/primitives/color-picker-wheel.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/color-picker-wheel").then((mod) => ({
-            default: mod.PrimitiveColorPickerWheelExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveColorPickerWheelExample),
       },
       {
         id: "strips",
         title: "Inline strips",
         description: "Each strip edits one coordinate of the same color, so the parts fit a toolbar or inspector row without a popup.",
         source: sourceFile("Inline color strips example", "src/registry/examples/control-ui/primitives/color-picker-strips.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/color-picker-strips").then((mod) => ({
-            default: mod.PrimitiveColorPickerStripsExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveColorPickerStripsExample),
       },
       {
         id: "gradient-editor",
@@ -2669,11 +2446,7 @@ export const componentEntries = [
         description:
           "Drag stops along the track, pick each stop color with the same picker, and read back a CSS gradient. readOnly keeps the gradient visible and focusable without edits; disabled dims it and blocks interaction.",
         source: sourceFile("Gradient editor example", "src/registry/examples/control-ui/primitives/gradient-editor.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/gradient-editor").then((mod) => ({
-            default: mod.PrimitiveGradientEditorExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveGradientEditorExample),
       },
     ],
   },
@@ -2693,9 +2466,7 @@ export const componentEntries = [
         registryKind: "emoji-picker",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/emoji-picker").then((mod) => ({ default: mod.PrimitiveEmojiPickerExample })),
-    ),
+    preview: preview(loadPrimitiveEmojiPickerExample),
     additionalPreviews: [
       {
         id: "reactions",
@@ -2704,9 +2475,7 @@ export const componentEntries = [
         description:
           "Pick a common reaction or expand the same popover to search all emoji. The app owns reaction counts and recent emoji.",
         source: sourceFile("Chat reaction example", "src/registry/examples/control-ui/primitives/emoji-reactions.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/emoji-reactions").then((mod) => ({ default: mod.EmojiReactionsExample })),
-        ),
+        preview: preview(loadEmojiReactionsExample),
       },
       {
         id: "emoji-or-icon",
@@ -2714,11 +2483,7 @@ export const componentEntries = [
         title: "Emoji or icon",
         description: "Emoji and icon selection in one popover with an animated height between panels.",
         source: sourceFile("Emoji and icon picker example", "src/registry/examples/control-ui/primitives/emoji-icon-picker.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/emoji-icon-picker").then((mod) => ({
-            default: mod.PrimitiveEmojiIconPickerExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveEmojiIconPickerExample),
       },
     ],
   },
@@ -2738,9 +2503,7 @@ export const componentEntries = [
         registryKind: "icon-picker",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/icon-picker").then((mod) => ({ default: mod.PrimitiveIconPickerExample })),
-    ),
+    preview: preview(loadPrimitiveIconPickerExample),
   },
   {
     id: "resizable",
@@ -2758,9 +2521,7 @@ export const componentEntries = [
         registryKind: "resizable",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/resizable").then((mod) => ({ default: mod.PrimitiveResizableExample })),
-    ),
+    preview: preview(loadPrimitiveResizableExample),
     additionalPreviews: [
       {
         id: "hover-handle",
@@ -2769,11 +2530,7 @@ export const componentEntries = [
           'variant="hover" leaves the track transparent until the separator is hovered, focused, or dragged, then fades in a gradient line from --cui-resizable-handle-hover-background (--cui-resizable-handle-active-background while dragging) to transparent.',
         previewClassName: "min-h-[320px]",
         source: sourceFile("Hover handle example", "src/registry/examples/control-ui/primitives/resizable-hover-handle.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/resizable-hover-handle").then((mod) => ({
-            default: mod.PrimitiveResizableHoverHandleExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveResizableHoverHandleExample),
       },
       {
         id: "layout",
@@ -2782,11 +2539,7 @@ export const componentEntries = [
           'layout="static" keeps the group\'s box and orientation but drops its panels and handles, so each panel\'s children become flex items of the group; space them with gap. layout="contents" drops the group too, so the children join the parent\'s layout. Both disable resizing. Switching layout only changes CSS: panel children stay mounted and keep their state, such as a live video preview.',
         previewClassName: "min-h-[400px]",
         source: sourceFile("Layout example", "src/registry/examples/control-ui/primitives/resizable.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/resizable").then((mod) => ({
-            default: mod.PrimitiveResizableLayoutExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveResizableLayoutExample),
       },
       {
         id: "floating-panel",
@@ -2795,11 +2548,7 @@ export const componentEntries = [
           "ResizableFloatingPanel floats one panel over its positioned parent, so the content behind stays full-bleed. Its width lives in --resizable-floating-width: drag the inner edge, use the arrow keys (Shift for bigger steps), Home and End for the limits, or double-click to restore defaultSize. Sizes are pixels; the panel never grows past its parent.",
         previewClassName: "min-h-[360px]",
         source: sourceFile("Floating panel example", "src/registry/examples/control-ui/primitives/resizable-floating.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/resizable-floating").then((mod) => ({
-            default: mod.PrimitiveResizableFloatingExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveResizableFloatingExample),
       },
     ],
   },
@@ -2818,9 +2567,7 @@ export const componentEntries = [
         registryKind: "calendar",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/calendar").then((mod) => ({ default: mod.PrimitiveCalendarExample })),
-    ),
+    preview: preview(loadPrimitiveCalendarExample),
     additionalPreviews: [
       {
         id: "date-picker",
@@ -2828,11 +2575,7 @@ export const componentEntries = [
         description: "Compose Calendar with a Button trigger and Popover when the date grid should open from a field.",
         previewClassName: "min-h-[320px]",
         source: sourceFile("Date picker example", "src/registry/examples/control-ui/primitives/date-picker.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/date-picker").then((mod) => ({
-            default: mod.PrimitiveDatePickerExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveDatePickerExample),
       },
     ],
   },
@@ -2849,16 +2592,11 @@ export const componentEntries = [
         target: "components/control-ui/ui/typography.tsx",
         example: sourceFile("Type specimen", "src/registry/examples/control-ui/primitives/typography.tsx", "example"),
         source: sourceFile("Heading and Text", "src/registry/sources/control-ui/ui/typography.tsx", "component"),
-        supportFiles: [
-          sourceFile("Theme tokens", "src/registry/sources/control-ui/theme.css", "tokens"),
-          sourceFile("Markdown headings", "src/registry/sources/control-ui/ui/markdown-heading.ts", "component"),
-        ],
+        supportFiles: [sourceFile("Theme tokens", "src/registry/sources/control-ui/theme.css", "tokens")],
         registryKind: "typography",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/typography").then((mod) => ({ default: mod.TypographyTokensExample })),
-    ),
+    preview: preview(loadTypographyTokensExample),
   },
   {
     id: "code",
@@ -2879,20 +2617,14 @@ export const componentEntries = [
         registryKind: "code",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/code").then((mod) => ({ default: mod.PrimitiveCodeExample })),
-    ),
+    preview: preview(loadPrimitiveCodeExample),
     additionalPreviews: [
       {
         id: "headerless",
         title: "Headerless copy",
         description: "Use an icon copy action when the filename row would add noise.",
         source: sourceFile("Headerless code preview", "src/registry/examples/control-ui/primitives/code-headerless.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/code-headerless").then((mod) => ({
-            default: mod.PrimitiveCodeHeaderlessExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveCodeHeaderlessExample),
         previewClassName: "min-h-[220px]",
       },
       {
@@ -2900,11 +2632,7 @@ export const componentEntries = [
         title: "Editable files",
         description: "CodeEditable makes the surface writable; wrap Code in Tabs and put TabsList in the header to switch files.",
         source: sourceFile("Editable code preview", "src/registry/examples/control-ui/primitives/code-editable.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/code-editable").then((mod) => ({
-            default: mod.PrimitiveCodeEditableExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveCodeEditableExample),
         previewClassName: "min-h-[320px]",
       },
     ],
@@ -2929,9 +2657,7 @@ export const componentEntries = [
         registryKind: "code-diff",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/code-diff").then((mod) => ({ default: mod.PrimitiveCodeDiffExample })),
-    ),
+    preview: preview(loadPrimitiveCodeDiffExample),
     additionalPreviews: [
       {
         id: "headerless",
@@ -2942,11 +2668,7 @@ export const componentEntries = [
           "src/registry/examples/control-ui/primitives/code-diff-headerless.tsx",
           "example",
         ),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/code-diff-headerless").then((mod) => ({
-            default: mod.PrimitiveCodeDiffHeaderlessExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveCodeDiffHeaderlessExample),
         previewClassName: "min-h-[220px]",
       },
       {
@@ -2954,11 +2676,7 @@ export const componentEntries = [
         title: "Line selection and annotations",
         description: "Select line numbers by click, drag, Shift, Cmd/Ctrl or arrow keys, and anchor a full-width annotation after a line.",
         source: sourceFile("Code diff review preview", "src/registry/examples/control-ui/primitives/code-diff-review.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/primitives/code-diff-review").then((mod) => ({
-            default: mod.PrimitiveCodeDiffReviewExample,
-          })),
-        ),
+        preview: preview(loadPrimitiveCodeDiffReviewExample),
         previewClassName: "min-h-[300px]",
       },
     ],
@@ -2985,6 +2703,7 @@ export const componentEntries = [
             "src/registry/sources/control-ui/ui/markdown-components.tsx",
             "component",
           ),
+          sourceFile("Markdown headings", "src/registry/sources/control-ui/ui/markdown-heading.ts", "component"),
           sourceFile("Diff engine", "src/registry/lib/diff.ts", "diff-engine"),
           sourceFile("Shiki tokenizer", "src/registry/lib/code-tokens.ts", "tokenizer"),
           sourceFile("Code + diff tokens", "src/registry/sources/control-ui/code.css", "code-css"),
@@ -2993,8 +2712,6 @@ export const componentEntries = [
         registryKind: "markdown",
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/primitives/markdown").then((mod) => ({ default: mod.PrimitiveMarkdownExample })),
-    ),
+    preview: preview(loadPrimitiveMarkdownExample),
   },
 ] as const;

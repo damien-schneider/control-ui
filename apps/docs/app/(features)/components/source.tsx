@@ -97,7 +97,7 @@ export function SourceTabs({ files, overflow }: { files: SourceFile[]; overflow?
   return (
     <Tabs value={selectedPath} onValueChange={setActivePath} className="min-w-0">
       {files.length > 1 ? (
-        <ScrollArea>
+        <ScrollArea lockAxis="y">
           <TabsList
             aria-label="Source files"
             variant={scrollsPage ? "default" : "browser"}
@@ -116,7 +116,7 @@ export function SourceTabs({ files, overflow }: { files: SourceFile[]; overflow?
           </TabsList>
         </ScrollArea>
       ) : null}
-      {connected ? <TabsSurface>{content}</TabsSurface> : content}
+      {files.length > 1 ? <TabsSurface framed={connected}>{content}</TabsSurface> : content}
     </Tabs>
   );
 }
@@ -144,7 +144,6 @@ export function PreviewTabs({
   const [codeVisited, setCodeVisited] = useState(false);
   const scrollsPage = usePageScroll() === "page";
   const showPanelFrame = previewFramed && !scrollsPage;
-  const Surface = showPanelFrame ? TabsSurface : "div";
 
   return (
     <div id={anchorId ?? undefined} className="mb-8 min-w-0 scroll-mt-20">
@@ -170,9 +169,11 @@ export function PreviewTabs({
             {tab === "code" ? <CodeCopy value={code} /> : null}
           </div>
         </div>
-        <Surface>
+        <TabsSurface framed={showPanelFrame}>
           <TabsPanel value="preview" keepMounted>
-            <div className={cn("flex min-h-[280px] items-center justify-center p-6", previewClassName)}>
+            <div
+              className={cn("flex min-h-[280px] items-center justify-center p-[max(--spacing(6),var(--radius-panel))]", previewClassName)}
+            >
               <PreviewFrame layout={previewLayout}>{children}</PreviewFrame>
             </div>
           </TabsPanel>
@@ -181,7 +182,7 @@ export function PreviewTabs({
               <CodeContent code={code} lang="tsx" />
             </Code>
           </TabsPanel>
-        </Surface>
+        </TabsSurface>
       </Tabs>
     </div>
   );

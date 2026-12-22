@@ -1,6 +1,6 @@
 "use client";
 
-import type { RefObject } from "react";
+import type { RefCallback, RefObject } from "react";
 import { createContext, useContext, useState } from "react";
 
 export type ChatWorkspaceSide = "left" | "right";
@@ -26,11 +26,10 @@ export type ChatWorkspaceContextValue = {
 };
 
 export type ChatWorkspaceElements = {
-  rootRef: RefObject<HTMLDivElement | null>;
   mainRef: RefObject<HTMLDivElement | null>;
-  panelRef: RefObject<HTMLElement | null>;
-  registerPanel: (panel: HTMLElement | null) => void;
-  registerInset: (inset: HTMLDivElement | null) => void;
+  panel: HTMLElement | null;
+  registerPanel: RefCallback<HTMLElement>;
+  registerInset: RefCallback<HTMLDivElement>;
 };
 
 export const ChatWorkspaceContext = createContext<ChatWorkspaceContextValue | null>(null);

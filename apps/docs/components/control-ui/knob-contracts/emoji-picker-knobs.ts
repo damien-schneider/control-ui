@@ -9,5 +9,11 @@ export const emojiPickerKnobs = [
   "--cui-emoji-picker-header-foreground",
   "--cui-emoji-picker-header-font-size",
   "--cui-emoji-picker-search-font-size",
+  "--cui-emoji-picker-search-background",
+  "--cui-emoji-picker-search-foreground",
+  "--cui-emoji-picker-search-border-color",
+  "--cui-emoji-picker-search-radius",
+  "--cui-emoji-picker-skin-tone-radius",
+  "--cui-emoji-picker-search-shadow",
 ] as const;
 export type EmojiPickerKnobStyle = Partial<Record<(typeof emojiPickerKnobs)[number], string>>;

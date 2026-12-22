@@ -144,3 +144,25 @@ test("shared tokens and link-state knobs preserve keyboard navigation and reduce
     .evaluate((node) => Number.parseFloat(getComputedStyle(node).transitionDuration));
   expect(duration).toBeLessThanOrEqual(0.001);
 });
+
+test("the outline follows sections that were replaced after it mounted", async ({ page }) => {
+  await page.goto("/components/button");
+  const outline = page.getByRole("navigation", { name: "On this page", exact: true });
+  const links = outline.getByRole("link");
+  await expect(links.first()).toHaveAttribute("data-active", "true");
+  const ids = await links.evaluateAll((anchors) => anchors.map((anchor) => (anchor.getAttribute("href") ?? "").split("#")[1]));
+  await page.evaluate((sectionIds) => {
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      section?.replaceWith(section.cloneNode(true));
+    }
+  }, ids);
+  const scrollTo = (id: string | undefined) =>
+    page.evaluate((target) => document.getElementById(target)?.scrollIntoView({ behavior: "instant" }), id ?? "");
+  await scrollTo(ids.at(-1));
+  await expect(links.last()).toHaveAttribute("data-active", "true");
+  await expect(links.first()).not.toHaveAttribute("data-active", "true");
+  await scrollTo(ids[0]);
+  await expect(links.first()).toHaveAttribute("data-active", "true");
+  await expect(links.last()).not.toHaveAttribute("data-active", "true");
+});

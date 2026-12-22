@@ -4,11 +4,13 @@ import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { mergeProps } from "@base-ui/react/merge-props";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { createContext, use, useEffect, useState } from "react";
+import { knobOverrides } from "@/components/control-ui/control-props";
 import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/field-knobs";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
-import { listboxNameRef } from "@/components/control-ui/lib/listbox-name";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
+import { nameListboxAfterOwner } from "@/components/control-ui/lib/listbox-name";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { popupItemFocusProps } from "@/components/control-ui/lib/popup-item-focus";
 import { type SkinIconProps, skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
@@ -36,18 +38,27 @@ export type ComboboxProps<Value = string, Multiple extends boolean | undefined =
   | "open"
   | "defaultOpen"
   | "onOpenChange"
+  | "onOpenChangeComplete"
+  | "actionsRef"
+  | "id"
+  | "inputRef"
   | "disabled"
   | "readOnly"
   | "required"
   | "name"
   | "form"
   | "autoHighlight"
+  | "highlightItemOnHover"
+  | "loopFocus"
+  | "grid"
+  | "locale"
   | "itemToStringLabel"
   | "itemToStringValue"
   | "isItemEqualToValue"
   | "onItemHighlighted"
   | "openOnInputClick"
   | "filter"
+  | "filteredItems"
   | "limit"
   | "virtualized"
   | "modal"
@@ -67,7 +78,7 @@ export type ComboboxContentProps = Omit<
   ComboboxPrimitive.Popup.Props &
     Pick<
       ComboboxPrimitive.Positioner.Props,
-      "side" | "sideOffset" | "align" | "alignOffset" | "anchor" | "collisionBoundary" | "collisionPadding"
+      "side" | "sideOffset" | "align" | "alignOffset" | "anchor" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
     >,
   "style"
 > & { style?: CSSProperties & PopupKnobStyle };
@@ -123,8 +134,8 @@ export function Combobox<Value = string, Multiple extends boolean | undefined = 
             eventDetails.cancel();
             return;
           }
-          setCommittedValue(value);
           onValueChange?.(value, eventDetails);
+          if (!eventDetails.isCanceled) setCommittedValue(value);
         }}
       >
         {children}
@@ -150,11 +161,17 @@ export function ComboboxTrigger({ className, children, "aria-label": ariaLabel =
       data-field-kind="combobox"
       data-slot="trigger"
       aria-label={ariaLabel}
-      className={cn("group inline-flex size-6 shrink-0 items-center justify-center", className)}
+      className={cn("cui-field group inline-flex size-6 shrink-0 items-center justify-center", className)}
       {...props}
     >
       {children ?? (
-        <ComboboxPrimitive.Icon data-control-ui="combobox" data-control-family="field" data-field-kind="combobox" data-slot="icon">
+        <ComboboxPrimitive.Icon
+          data-control-ui="combobox"
+          data-control-family="field"
+          className="cui-field"
+          data-field-kind="combobox"
+          data-slot="icon"
+        >
           <ChevronDownGlyph aria-hidden="true" />
         </ComboboxPrimitive.Icon>
       )}
@@ -167,6 +184,7 @@ export function ComboboxInputGroup(props: ComboboxInputGroupProps) {
 }
 
 export function ComboboxInput({ ref, size = "md", className, triggerLabel, ...props }: ComboboxInputProps) {
+  const triggerStyle = knobOverrides(props.style);
   const groupControlRef = useInputGroupControlRef(ref);
   if (useIsInsideInputGroup()) {
     return (
@@ -178,10 +196,10 @@ export function ComboboxInput({ ref, size = "md", className, triggerLabel, ...pr
           data-control-family="field"
           data-field-kind="input-group"
           data-slot="input"
-          className={cn("h-full min-w-0 flex-1", className)}
+          className={cn("cui-field h-full min-w-0 flex-1", className)}
         />
         <InputGroupAddon>
-          <ComboboxTrigger aria-label={triggerLabel} />
+          <ComboboxTrigger aria-label={triggerLabel} style={triggerStyle} />
         </InputGroupAddon>
       </>
     );
@@ -192,7 +210,7 @@ export function ComboboxInput({ ref, size = "md", className, triggerLabel, ...pr
       data-control-family="field"
       data-field-kind="combobox"
       data-slot="input-group"
-      className="relative flex w-full items-center"
+      className="cui-field relative flex w-full items-center"
     >
       <ComboboxPrimitive.Input
         ref={ref}
@@ -202,10 +220,10 @@ export function ComboboxInput({ ref, size = "md", className, triggerLabel, ...pr
         data-control="true"
         data-control-family="field"
         data-size={size}
-        className={cn("w-full min-w-0", className)}
+        className={cn("cui-field w-full min-w-0", className)}
         {...props}
       />
-      <ComboboxTrigger aria-label={triggerLabel} className="absolute end-1.5 top-1/2 -translate-y-1/2" />
+      <ComboboxTrigger aria-label={triggerLabel} className="absolute end-1.5 top-1/2 -translate-y-1/2" style={triggerStyle} />
     </ComboboxPrimitive.InputGroup>
   );
 }
@@ -222,6 +240,7 @@ export function ComboboxContent({
   anchor,
   collisionBoundary,
   collisionPadding,
+  collisionAvoidance,
   ...props
 }: ComboboxContentProps) {
   const skin = useSkin();
@@ -240,7 +259,8 @@ export function ComboboxContent({
         anchor={anchor}
         collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
-        className="z-(--z-popup)"
+        collisionAvoidance={collisionAvoidance}
+        className="cui-popup z-(--z-popup)"
       >
         <ComboboxPrimitive.Popup
           data-control-ui="combobox"
@@ -249,11 +269,7 @@ export function ComboboxContent({
           data-slot="content"
           data-surface="floating"
           data-popup-part="list-surface"
-          className={
-            typeof className === "function"
-              ? (state) => cn(comboboxContentClasses, className(state))
-              : cn(comboboxContentClasses, className)
-          }
+          className={stateClassName(cn("cui-popup", comboboxContentClasses), className)}
           {...props}
         >
           {children}
@@ -264,7 +280,7 @@ export function ComboboxContent({
 }
 
 export function ComboboxList<Value = unknown>({ className, children, ref, ...props }: ComboboxListProps<Value>) {
-  const listRef = listboxNameRef(ref);
+  const listRef = useMergedRefs(nameListboxAfterOwner, ref);
   return (
     <ScrollArea
       className="w-full"
@@ -278,7 +294,7 @@ export function ComboboxList<Value = unknown>({ className, children, ref, ...pro
         data-slot="list"
         data-control-family="popup"
         data-popup-part="list-content"
-        className={className}
+        className={cn("cui-popup", className)}
         {...props}
         ref={listRef}
       >
@@ -295,7 +311,7 @@ export function ComboboxEmpty({ className, children, ...props }: ComboboxEmptyPr
       data-control-family="popup"
       data-popup-kind="combobox"
       data-slot="empty"
-      className={cn("empty:h-0 empty:overflow-hidden empty:p-0", className)}
+      className={cn("cui-popup empty:h-0 empty:overflow-hidden empty:p-0", className)}
       {...props}
     >
       {children}
@@ -328,7 +344,7 @@ export function ComboboxItem<Value = unknown>({ className, children, disabled, v
       aria-disabled={disabled || undefined}
       disabled={disabled}
       value={value}
-      className={cn(popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...mergeProps(popupItemFocusProps, props)}
     >
       <span
@@ -336,7 +352,7 @@ export function ComboboxItem<Value = unknown>({ className, children, disabled, v
         data-control-family="popup"
         data-popup-kind="combobox"
         data-slot="item-text"
-        className="flex min-w-0 flex-1 items-center truncate"
+        className="cui-popup flex min-w-0 flex-1 items-center"
       >
         {children}
       </span>
@@ -345,7 +361,7 @@ export function ComboboxItem<Value = unknown>({ className, children, disabled, v
         data-popup-kind="combobox"
         data-control-family="popup"
         data-slot="item-indicator"
-        className="flex shrink-0 items-center justify-center"
+        className="cui-popup flex shrink-0 items-center justify-center"
       >
         <ComboboxPrimitive.ItemIndicator>
           <CheckGlyph aria-hidden="true" />
@@ -362,7 +378,7 @@ export function ComboboxGroup({ className, children, ...props }: ComboboxGroupPr
       data-control-family="field"
       data-field-kind="combobox"
       data-slot="group"
-      className={className}
+      className={cn("cui-field", className)}
       {...props}
     >
       {children}
@@ -378,7 +394,7 @@ export function ComboboxGroupLabel({ className, children, ...props }: ComboboxGr
       data-slot="group-label"
       data-control-family="popup"
       data-popup-part="label"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     >
       {children}

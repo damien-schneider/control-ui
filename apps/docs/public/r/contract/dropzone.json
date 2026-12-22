@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "dropzone",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "dropzone"
   ],
@@ -11,6 +11,12 @@
       "syntax": "<length-percentage>",
       "initialValue": "0px",
       "defaultValue": "var(--radius-panel)"
+    },
+    {
+      "name": "--cui-dropzone-surface-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--card)"
     },
     {
       "name": "--cui-dropzone-surface-foreground",

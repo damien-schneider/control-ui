@@ -17,6 +17,8 @@ import { THEME_AUDIT_CATEGORIES, type ThemeAuditCategory, type ThemeAuditResult,
 import { useThemeAudit } from "./use-theme-audit";
 
 const CLI_COMMAND = "bun run theme:a11y path/to/theme.css";
+const FIRST_ROWS = 60;
+const ROWS_PER_REVEAL = 300;
 
 function AuditOutcome({ result }: { result: ThemeAuditResult }) {
   const statusLabel: Record<ThemeAuditStatus, string> = {
@@ -58,7 +60,10 @@ function ContrastSample({ result }: { result: ThemeAuditResult }) {
 }
 
 function AuditTable({ category, results }: { category: ThemeAuditCategory; results: ThemeAuditResult[] }) {
+  const [rowLimit, setRowLimit] = useState(FIRST_ROWS);
   const issueCount = results.filter((result) => result.status !== "pass").length;
+  const rows = results.slice(0, rowLimit);
+  const hiddenCount = results.length - rows.length;
 
   return (
     <section className="grid grid-cols-1 gap-3" aria-labelledby={`audit-${category.replaceAll(" ", "-").toLowerCase()}`}>
@@ -87,7 +92,7 @@ function AuditTable({ category, results }: { category: ThemeAuditCategory; resul
           </TableRow>
         </TableHeader>
         <TableBody>
-          {results.map((result) => (
+          {rows.map((result) => (
             <TableRow key={result.id}>
               <TableCell>
                 <ContrastSample result={result} />
@@ -122,6 +127,16 @@ function AuditTable({ category, results }: { category: ThemeAuditCategory; resul
           ))}
         </TableBody>
       </Table>
+      {hiddenCount > 0 && (
+        <Button
+          variant="quiet"
+          size="sm"
+          className="justify-self-center"
+          onClick={() => setRowLimit((current) => current + ROWS_PER_REVEAL)}
+        >
+          Show {Math.min(hiddenCount, ROWS_PER_REVEAL)} of {hiddenCount.toLocaleString("en")} more
+        </Button>
+      )}
     </section>
   );
 }
@@ -183,7 +198,7 @@ function AuditResults({ loading, results }: { loading: boolean; results: ThemeAu
 }
 
 export function ThemeAccessibility() {
-  const results = useThemeAudit();
+  const { results, measuringParts } = useThemeAudit();
   const [issuesOnly, setIssuesOnly] = useState(false);
   const requiredResults = results.filter((result) => result.severity === "error");
   const requiredFailures = requiredResults.filter((result) => result.status !== "pass");
@@ -195,10 +210,10 @@ export function ThemeAccessibility() {
   if (results.length === 0) auditSummary = "Checking the active theme…";
   else if (requiredFailures.length > 0) auditSummary = `${requiredFailures.length} required ${failureNoun}`;
   const warningNoun = advisoryWarnings.length === 1 ? "warning" : "warnings";
-  const advisorySummary =
-    advisoryWarnings.length > 0
-      ? `${advisoryWarnings.length} advisory ${warningNoun} on boundaries, indicators and parts harvested from these pages. Each depends on context WCAG leaves to the design.`
-      : "Boundaries, indicators and every harvested part clear their ratio too.";
+  let advisorySummary = "Boundaries, indicators and every harvested part clear their ratio too.";
+  if (measuringParts) advisorySummary = "Measuring the parts harvested from these pages…";
+  else if (advisoryWarnings.length > 0)
+    advisorySummary = `${advisoryWarnings.length} advisory ${warningNoun} on boundaries, indicators and parts harvested from these pages. Each depends on context WCAG leaves to the design.`;
 
   return (
     <div className="grid grid-cols-1 gap-10" data-testid="theme-accessibility-audit">
@@ -210,7 +225,7 @@ export function ThemeAccessibility() {
             Resolves contract colors and rendered active-tab paint, including alpha layers and sampled gradient stops. Switch modes to
             inspect light and dark independently.
           </AlertDescription>
-          <AlertAction className="flex-wrap gap-2">
+          <AlertAction className="flex-col items-end gap-2 sm:flex-row sm:items-center">
             <ThemeModeSwitch />
             <ButtonLink variant="surface" size="sm" render={<IntentLink href="/theme-editor" />}>
               <PaintbrushIcon aria-hidden /> Edit theme
@@ -228,7 +243,7 @@ export function ThemeAccessibility() {
         </div>
       </section>
 
-      <AuditResults loading={results.length === 0} results={displayedResults} />
+      <AuditResults loading={results.length === 0 || (measuringParts && displayedResults.length === 0)} results={displayedResults} />
 
       <Separator />
 

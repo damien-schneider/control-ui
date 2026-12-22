@@ -34,7 +34,7 @@ for (const skin of ["refined", "mastra"]) {
         await expect(copy).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       }
       await copy.click();
-      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(source.join("\n"));
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(`${source.join("\n")}\n`);
       await expect(code.getByRole("status")).toHaveText("Copied to clipboard");
     });
 

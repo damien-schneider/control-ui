@@ -29,11 +29,15 @@ function LayersList() {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dropTargetId, setDropTargetId] = useState<string | null>(null);
 
-  const moveSelection = (event: KeyboardEvent<HTMLElement>, index: number) => {
+  const handleArrowKeys = (event: KeyboardEvent<HTMLElement>, index: number) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     const next = step === undefined ? undefined : layers[index + step];
-    if (!next) return;
+    if (step === undefined || !next) return;
     event.preventDefault();
+    if (event.altKey) {
+      setLayers(layers.with(index, next).with(index + step, layers[index]));
+      return;
+    }
     setSelectedId(next.id);
     event.currentTarget.parentElement?.querySelector<HTMLElement>(`[data-layer="${next.id}"]`)?.focus();
   };
@@ -67,8 +71,13 @@ function LayersList() {
           data-dragging={layer.id === draggingId || undefined}
           data-drop-target={(layer.id === dropTargetId && layer.id !== draggingId) || undefined}
           onClick={() => setSelectedId(layer.id)}
-          onKeyDown={(event) => moveSelection(event, index)}
-          onDragStart={() => setDraggingId(layer.id)}
+          aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+          onKeyDown={(event) => handleArrowKeys(event, index)}
+          onDragStart={(event) => {
+            // WebKit on Linux cancels a drag that carries no data.
+            event.dataTransfer.setData("text/plain", layer.label);
+            setDraggingId(layer.id);
+          }}
           onDragEnter={() => setDropTargetId(layer.id)}
           onDragOver={(event) => event.preventDefault()}
           onDrop={() => dropOn(layer.id)}

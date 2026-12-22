@@ -23,6 +23,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 - `button`
 - `core`
 - `live-status`
+- `merge-refs`
 - `popover`
 - `source-badge`
 
@@ -95,7 +96,7 @@ export function InlineCitationExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `inline-citation`
   - `content`: `data-slide` (`scope`)
@@ -134,6 +135,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-inline-citation-quote-background`: `oklch(from var(--muted) l c h / 0.55)`
 - `--cui-inline-citation-quote-radius`: `var(--radius-control)`
 - `--cui-inline-citation-favicon-background`: `var(--muted)`
+- `--cui-inline-citation-favicon-gap`: `calc(var(--spacing) * -1)`
 - `--cui-inline-citation-favicon-radius`: `9999px`
 
 ## Links

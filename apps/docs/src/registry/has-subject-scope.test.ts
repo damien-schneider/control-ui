@@ -35,9 +35,14 @@ const OUTSIDE_SUBJECT_HAS_VARIANT = /\b(?:group|peer)-has-|\[[^\s"'`\]]*:has\([^
 const isLogical = (node: Node): node is selectorParser.Pseudo =>
   node.type === "pseudo" && (node.value === ":is" || node.value === ":where" || node.value === ":not");
 
+const matchesEveryPart = (node: selectorParser.Attribute) => node.attribute === "data-control-family" && node.value === undefined;
+
 function anchorsOnPart(compound: Node[]): boolean {
   const pinsPart = compound.some(
-    (node) => (node.type === "attribute" && !DOCUMENT_SCOPE_ATTRIBUTES[node.attribute]) || node.type === "class" || node.type === "id",
+    (node) =>
+      (node.type === "attribute" && !DOCUMENT_SCOPE_ATTRIBUTES[node.attribute] && !matchesEveryPart(node)) ||
+      node.type === "class" ||
+      node.type === "id",
   );
   const reachesDocument = compound.some(
     (node) =>
@@ -83,13 +88,52 @@ function compoundsOffend(compounds: Node[][], subjectPosition = true, subjectAnc
   });
 }
 
-function costlyHasSelectors(file: string): string[] {
+/** WebKit cannot tell which part such a condition may reach, so it checks the whole document each time an element comes or goes. */
+function conditionLeavesItsScope(selector: selectorParser.Selector): boolean {
+  let leavesScope = false;
+  selector.walkPseudos((has) => {
+    if (has.value !== ":has") return;
+    has.walkPseudos((condition) => {
+      if (isLogical(condition) && condition.nodes.some((argument) => compoundsOf(argument).length > 1)) leavesScope = true;
+    });
+  });
+  return leavesScope;
+}
+
+function looksPastChildrenAndSiblings(condition: selectorParser.Selector): boolean {
+  const [first, ...rest] = condition.nodes;
+  return first?.type !== "combinator" || first.value.trim() === "" || rest.some((node) => node.type === "combinator");
+}
+
+/** WebKit restyles the whole document when an element such a condition describes comes or goes, unless it is a child or a sibling. */
+function excludesDescendants(selector: selectorParser.Selector): boolean {
+  let excludes = false;
+  selector.walkPseudos((not) => {
+    if (not.value !== ":not") return;
+    not.walkPseudos((has) => {
+      if (has.value === ":has" && has.nodes.some(looksPastChildrenAndSiblings)) excludes = true;
+    });
+  });
+  return excludes;
+}
+
+/** WebKit never matches this query, so its rules cost nothing there. */
+const appliesInForcedColorsOnly = (rule: postcss.Rule): boolean => {
+  let parent: postcss.Container | postcss.Document | undefined = rule.parent;
+  while (parent) {
+    if (parent instanceof postcss.AtRule && parent.name === "media" && parent.params === "(forced-colors: active)") return true;
+    parent = parent.parent;
+  }
+  return false;
+};
+
+function selectorsThat(offends: (selector: selectorParser.Selector, rule: postcss.Rule) => boolean, file: string): string[] {
   const offenders: string[] = [];
   postcss.parse(readFileSync(path.join(DOCS_DIR, file), "utf8")).walkRules((rule) => {
     if (rule.parent?.type === "atrule" && rule.parent.name.endsWith("keyframes")) return;
     selectorParser((selectors) => {
       selectors.each((selector) => {
-        if (compoundsOffend(compoundsOf(selector)))
+        if (offends(selector, rule))
           offenders.push(`${file}:${rule.source?.start?.line ?? "?"} ${selector.toString().replace(/\s+/g, " ").trim()}`);
       });
     }).processSync(rule.selector);
@@ -98,7 +142,18 @@ function costlyHasSelectors(file: string): string[] {
 }
 
 test("a :has() only qualifies the component part it styles, so hover and focus restyle that part, not the document or a subtree", () => {
-  expect(stylesheets.flatMap(costlyHasSelectors)).toEqual([]);
+  const stylesOutsideItsPart = (selector: selectorParser.Selector) => compoundsOffend(compoundsOf(selector));
+  expect(stylesheets.flatMap((file) => selectorsThat(stylesOutsideItsPart, file))).toEqual([]);
+});
+
+test("a :has() spells its paths out rather than inside :is(), :where() or :not(), so adding an element costs the same on a long page", () => {
+  expect(stylesheets.flatMap((file) => selectorsThat(conditionLeavesItsScope, file))).toEqual([]);
+});
+
+test("no rule excludes parts by what they contain, so adding or removing a disabled, checked or focused control restyles that part alone", () => {
+  const costsWholeDocument = (selector: selectorParser.Selector, rule: postcss.Rule) =>
+    excludesDescendants(selector) && !appliesInForcedColorsOnly(rule);
+  expect(stylesheets.flatMap((file) => selectorsThat(costsWholeDocument, file))).toEqual([]);
 });
 
 test("Tailwind classes keep :has() on the element they style: no group-has, peer-has, or [ancestor:has(...)_&] variants", () => {

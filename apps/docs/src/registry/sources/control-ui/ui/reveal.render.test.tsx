@@ -26,7 +26,7 @@ describe("Reveal anatomy", () => {
     );
 
     expect(html).toMatch(
-      /^<ul><li class="flex"[^>]*data-slot="scope"[^>]*><div style="--cui-reveal-hidden-opacity:0.4"[^>]*data-slot="content"/,
+      /^<ul><li[^>]*data-slot="scope" class="cui-reveal flex"><div style="--cui-reveal-hidden-opacity:0.4"[^>]*data-slot="content"/,
     );
     expect(html).toContain('<button type="button">Rename</button>');
   });

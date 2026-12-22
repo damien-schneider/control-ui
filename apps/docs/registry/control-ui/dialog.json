@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "button",
-    "core"
+    "core",
+    "popup-parts"
   ],
   "files": [
     {
@@ -20,11 +21,6 @@
     {
       "path": "src/registry/knob-contracts/popup-knobs.ts",
       "target": "@components/control-ui/knob-contracts/popup-knobs.ts",
-      "type": "registry:component"
-    },
-    {
-      "path": "src/registry/sources/control-ui/popup-parts.tsx",
-      "target": "@components/control-ui/popup-parts.tsx",
       "type": "registry:component"
     },
     {

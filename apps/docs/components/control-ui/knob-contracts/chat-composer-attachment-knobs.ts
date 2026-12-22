@@ -11,5 +11,7 @@ export const chatComposerAttachmentKnobs = [
   "--cui-chat-composer-attachment-progress-background",
   "--cui-chat-composer-attachment-progress-foreground",
   "--cui-chat-composer-attachment-image-outline-color",
+  "--cui-chat-composer-attachment-preview-background",
+  "--cui-chat-composer-attachment-preview-foreground",
 ] as const;
 export type ChatComposerAttachmentKnobStyle = Partial<Record<(typeof chatComposerAttachmentKnobs)[number], string>>;

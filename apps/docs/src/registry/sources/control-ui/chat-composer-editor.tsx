@@ -3,13 +3,13 @@
 import { baseKeymap, splitBlock } from "prosemirror-commands";
 import { history, redo, undo } from "prosemirror-history";
 import { keymap } from "prosemirror-keymap";
-import { EditorState, Plugin } from "prosemirror-state";
+import type { Node as ProseMirrorNode } from "prosemirror-model";
+import { EditorState, Plugin, Selection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useChatComposerContext, useChatComposerMessageRef } from "@/components/control-ui/chat-composer";
 import type { ChatComposerSubmitPayload } from "@/components/control-ui/hooks/use-chat-composer";
-import type { ChatComposerKnobStyle } from "@/components/control-ui/knob-contracts/chat-composer-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { isFilePaste } from "@/components/control-ui/lib/file-paste";
 import { MESSAGE_GHOST_INHERIT, spawnExitGhost } from "./chat-composer-editor/ghost";
@@ -29,6 +29,12 @@ const fileTransferPassthrough = {
   paste: (_view: EditorView, event: ClipboardEvent) => isFilePaste(event.clipboardData),
 };
 
+/** Keeps the caret as far from the end as it was, so a value the application trims or fills in while someone types does not send it to the start. */
+function replaceDocument({ doc: previous, selection, schema, plugins }: EditorState, doc: ProseMirrorNode) {
+  const caret = Math.max(0, doc.content.size - (previous.content.size - selection.head));
+  return EditorState.create({ schema, doc, plugins, selection: Selection.near(doc.resolve(caret), -1) });
+}
+
 export function ChatComposerEditor({
   className,
   placeholder,
@@ -37,7 +43,9 @@ export function ChatComposerEditor({
   "aria-label": ariaLabel = "Message",
   "aria-labelledby": ariaLabelledby,
   "aria-describedby": ariaDescribedby,
-}: ChatComposerEditorProps & { style?: CSSProperties & ChatComposerKnobStyle }) {
+  "aria-invalid": ariaInvalid,
+  ...props
+}: ChatComposerEditorProps) {
   const input = useChatComposerContext();
   const messageRef = useChatComposerMessageRef();
 
@@ -58,12 +66,13 @@ export function ChatComposerEditor({
       "aria-multiline": "true",
       ...(ariaLabelledby ? { "aria-labelledby": ariaLabelledby } : { "aria-label": ariaLabel }),
       ...(ariaDescribedby ? { "aria-describedby": ariaDescribedby } : {}),
+      ...(ariaInvalid ? { "aria-invalid": String(ariaInvalid) } : {}),
       ...(placeholder ? { "aria-placeholder": placeholder } : {}),
       ...(isDisabled ? { "aria-disabled": "true" } : {}),
       ...(isLocked ? { "aria-readonly": "true", "aria-busy": "true" } : {}),
       ...hostAria,
     }),
-    [ariaLabel, ariaLabelledby, ariaDescribedby, placeholder, isDisabled, isLocked, hostAria],
+    [ariaLabel, ariaLabelledby, ariaDescribedby, ariaInvalid, placeholder, isDisabled, isLocked, hostAria],
   );
   const hostAttributesRef = useRef(hostAttributes);
 
@@ -179,7 +188,7 @@ export function ChatComposerEditor({
       registerInsertionTarget((text) => {
         const view = viewRef.current;
         if (!view) return;
-        view.dispatch(view.state.tr.insertText(text));
+        view.dispatch(view.state.tr.replaceSelection(sliceFromText(view.state.schema, text)).scrollIntoView());
         view.focus();
       }),
     [registerInsertionTarget],
@@ -193,8 +202,7 @@ export function ChatComposerEditor({
       spawnExitGhost(view.dom, MESSAGE_GHOST_INHERIT);
     }
     lastSerialized.current = input.value;
-    const { schema } = view.state;
-    view.updateState(EditorState.create({ schema, doc: docFromText(schema, input.value), plugins: view.state.plugins }));
+    view.updateState(replaceDocument(view.state, docFromText(view.state.schema, input.value)));
   }, [input.value]);
 
   useEffect(() => {
@@ -208,10 +216,17 @@ export function ChatComposerEditor({
       data-control-family="chat-composer"
       data-slot="editor-root"
       style={style}
-      className={cn("relative", className)}
+      className={cn("cui-chat-composer relative", className)}
+      {...props}
     >
       {input.value === "" && placeholder ? (
-        <div aria-hidden="true" data-control-ui="chat-composer-editor" data-control-family="chat-composer" data-slot="placeholder">
+        <div
+          aria-hidden="true"
+          data-control-ui="chat-composer-editor"
+          data-control-family="chat-composer"
+          className="cui-chat-composer"
+          data-slot="placeholder"
+        >
           {placeholder}
         </div>
       ) : null}
@@ -220,16 +235,18 @@ export function ChatComposerEditor({
         data-control-ui="chat-composer-editor"
         data-control-family="chat-composer"
         data-slot="editor"
-        className={mounted ? undefined : "hidden"}
+        className={cn("cui-chat-composer", mounted ? undefined : "hidden")}
       />
       {mounted ? null : (
         <textarea
           data-control-ui="chat-composer-editor"
           data-control-family="chat-composer"
+          className="cui-chat-composer"
           data-slot="fallback"
           aria-label={ariaLabelledby ? undefined : ariaLabel}
           aria-labelledby={ariaLabelledby}
           aria-describedby={ariaDescribedby}
+          aria-invalid={ariaInvalid}
           defaultValue={input.value}
           readOnly
           disabled={input.isDisabled}

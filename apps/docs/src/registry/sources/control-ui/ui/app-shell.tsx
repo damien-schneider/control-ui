@@ -45,7 +45,7 @@ export function AppShellHeader({ className, ...props }: AppShellHeaderProps) {
       data-control-ui="app-shell"
       data-control-family="app-shell-header"
       data-slot="root"
-      className={cn("sticky top-0 z-(--z-nav) flex shrink-0 items-center gap-2", className)}
+      className={cn("cui-app-shell-header sticky top-0 z-(--z-nav) flex shrink-0 items-center gap-2", className)}
       {...props}
     />
   );
@@ -68,7 +68,7 @@ export function AppShellCorner({ placement, className, ...props }: AppShellCorne
       data-control-family="app-shell-corner"
       data-slot="corner"
       data-placement={placement}
-      className={cn(layout === "contained" ? "absolute" : "fixed", "z-(--z-nav) flex items-center", className)}
+      className={cn("cui-app-shell-corner", layout === "contained" ? "absolute" : "fixed", "z-(--z-nav) flex items-center", className)}
       {...props}
     />
   );

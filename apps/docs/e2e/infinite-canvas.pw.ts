@@ -255,7 +255,7 @@ test("pinches with two touch points around their midpoint", async ({ page }) => 
   if (!box) throw new Error("Expected Infinite Canvas bounds.");
   const session = await page.context().newCDPSession(page);
   await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 2 });
-  const center = { x: box.x + box.width - 120, y: box.y + box.height - 140 };
+  const center = { x: Math.round(box.x + box.width - 120), y: Math.round(box.y + box.height - 140) };
   const touchesAt = (spread: number) => [
     { x: center.x - spread, y: center.y, id: 0 },
     { x: center.x + spread, y: center.y, id: 1 },

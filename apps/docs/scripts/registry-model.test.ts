@@ -64,21 +64,31 @@ describe("Control UI starter registry items", () => {
   });
 });
 
+function installedBy(name: string) {
+  const installed = new Set<string>();
+  const pending = [name];
+  for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+    if (installed.has(next)) continue;
+    installed.add(next);
+    pending.push(...registryItem(next).registryDependencies);
+  }
+  return installed;
+}
+
 describe("optional accessories", () => {
   test("chat does not pull in the audio recorder, directly or through a dependency", () => {
-    const installed = new Set<string>();
-    const pending = ["chat"];
-    for (let name = pending.pop(); name !== undefined; name = pending.pop()) {
-      if (installed.has(name)) continue;
-      installed.add(name);
-      const item = registryItems.find((candidate) => candidate.name === name);
-      if (item) pending.push(...item.registryDependencies);
-    }
+    const installed = installedBy("chat");
     const installedFiles = registryItems.filter((item) => installed.has(item.name)).flatMap((item) => item.files.map((file) => file.path));
 
     expect(installed.has("chat-composer")).toBe(true);
     expect(installed.has("audio-recorder")).toBe(false);
     expect(installedFiles.filter((file) => file.includes("audio-recorder"))).toEqual([]);
+  });
+
+  test("a component that shares a small helper with another does not install that other component", () => {
+    expect(installedBy("tabs").has("user-ask")).toBe(false);
+    expect(installedBy("dockable-panel").has("sidebar")).toBe(false);
+    expect(installedBy("thread-rail").has("chat-message")).toBe(false);
   });
 });
 

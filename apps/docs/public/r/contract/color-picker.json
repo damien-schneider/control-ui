@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "color-picker",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "color-picker"
   ],
@@ -22,7 +22,7 @@
       "name": "--cui-color-picker-area-radius",
       "syntax": "<length-percentage>+",
       "initialValue": "0px",
-      "defaultValue": "var(--radius-field)"
+      "defaultValue": "min(var(--radius-field), var(--radius-panel))"
     },
     {
       "name": "--cui-color-picker-trigger-radius",
@@ -47,6 +47,24 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "transparent"
+    },
+    {
+      "name": "--cui-color-picker-ring-color",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--foreground) l c h / 0.1)"
+    },
+    {
+      "name": "--cui-color-picker-slider-thumb-border-color",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(1 0 0)"
+    },
+    {
+      "name": "--cui-color-picker-swatch-selected-ring-color",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
     }
   ],
   "parts": {
@@ -80,6 +98,13 @@
         ]
       },
       "area-brightness": {
+        "family": "color-picker",
+        "registryItems": [
+          "color-picker"
+        ],
+        "states": []
+      },
+      "area-color": {
         "family": "color-picker",
         "registryItems": [
           "color-picker"

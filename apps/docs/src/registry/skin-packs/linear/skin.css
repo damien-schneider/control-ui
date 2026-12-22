@@ -6,7 +6,7 @@
 
 [data-skin="linear"] {
   --linear-text-quaternary: oklch(0.6954 0.0033 282.58);
-  --linear-placeholder: oklch(0.7071 0.0026 282.62);
+  --linear-placeholder: oklch(0.54 0.0026 282.62);
   --linear-nav-foreground: oklch(0.4638 0.0033 282.46);
   --linear-nav-active: oklch(0.9099 0.0013 282.73);
   --linear-popup-border: oklch(0.9302 0 0);
@@ -41,13 +41,13 @@
 :where(.dark) [data-skin="linear"],
 .dark[data-skin="linear"] {
   --linear-text-quaternary: oklch(0.4568 0.0032 271.25);
-  --linear-placeholder: oklch(0.4782 0.0038 271.21);
+  --linear-placeholder: oklch(0.63 0.0038 271.21);
   --linear-nav-foreground: oklch(0.6607 0.0032 271.36);
   --linear-nav-active: oklch(0.2575 0.0034 270.93);
   --linear-popup-border: oklch(0.3596 0.0051 270.89);
   --linear-chip-border: oklch(0.2788 0.0039 270.9);
   --linear-input-focus-border: oklch(0.3805 0.0186 269.11);
-  --linear-primary-hover: oklch(0.6065 0.1634 275.87);
+  --linear-primary-hover: oklch(0.54 0.1634 275.87);
   --linear-control-bg: oklch(0.2255 0.0018 271.2);
   --linear-control-hover: oklch(0.2587 0.0016 271.3);
   --linear-control-selected: oklch(0.2821 0.0026 271.14);

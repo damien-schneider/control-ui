@@ -5,11 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -26,11 +25,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -41,6 +39,80 @@
           "data-slot": "root",
           "data-state": "open",
           "data-surface": "panel"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-closed": "",
+          "data-control-family": "morphing-panel",
+          "data-control-ui": "morphing-panel",
+          "data-slot": "root",
+          "data-state": "closed",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control": "true",
+          "data-control-family": "morphing-panel",
+          "data-control-ui": "morphing-panel",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "trigger",
+          "data-state": "closed",
+          "data-tone": "neutral",
+          "data-variant": "quiet",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "morphing-panel",
+          "data-control-ui": "morphing-panel",
+          "data-open": "",
+          "data-slot": "root",
+          "data-state": "open",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "true",
+          "data-control": "true",
+          "data-control-family": "morphing-panel",
+          "data-control-ui": "morphing-panel",
+          "data-layout": "inline",
+          "data-open": "",
+          "data-panel-open": "",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "trigger",
+          "data-state": "open",
+          "data-tone": "neutral",
+          "data-variant": "quiet",
+          "tabindex": "0"
         }
       }
     ]
@@ -63,6 +135,22 @@
       "anatomy": 1,
       "rendersText": true,
       "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-morphing-panel-trigger-hover-background"
+      },
+      "anatomy": 2,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-morphing-panel-trigger-hover-background"
+      },
+      "anatomy": 3,
+      "rendersText": false,
+      "state": true
     }
   ]
 }

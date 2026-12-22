@@ -39,7 +39,7 @@ export function PrimitiveGradientEditorExample() {
           if (nextMode.length > 0) setMode(nextMode);
         }}
         aria-label="Editor state"
-        className="self-start"
+        className="flex-wrap self-start"
       >
         <Toggle value="editable">Editable</Toggle>
         <Toggle value="read-only">Read-only</Toggle>
@@ -53,7 +53,7 @@ export function PrimitiveGradientEditorExample() {
       >
         <GradientEditorPreview />
         <GradientEditorTrack />
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <GradientEditorStopColor />
           <GradientEditorTypeSelect className="flex-1" />
           <GradientEditorInterpolationSelect className="flex-1" />

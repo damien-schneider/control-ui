@@ -1,14 +1,14 @@
-@layer components {
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="header"]) {
+@layer components.recipes {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="header"]) {
     gap: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="footer"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="footer"]) {
     margin-block-start: calc(var(--spacing) * 2);
     gap: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="progress"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="progress"]) {
     gap: calc(var(--spacing) * 1.5);
     --_rich-tooltip-dot-radius: var(--_rich-tooltip-content-dot-radius);
     --_rich-tooltip-dot-opacity: var(--_rich-tooltip-content-dot-opacity);
@@ -22,7 +22,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="dot"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="dot"]) {
     inline-size: calc(var(--spacing) * 1.5);
     block-size: calc(var(--spacing) * 1.5);
     border-radius: var(--_rich-tooltip-dot-radius);
@@ -33,11 +33,11 @@
     transition-duration: var(--_rich-tooltip-dot-transition-duration);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="dot"][data-active]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="dot"][data-active]) {
     --_rich-tooltip-dot-opacity: 100%;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="description"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="description"]) {
     --_rich-tooltip-description-font-size: var(--_rich-tooltip-content-description-font-size);
     font-size: var(--_rich-tooltip-description-font-size);
     --_rich-tooltip-description-line-height: var(--_rich-tooltip-content-description-line-height);
@@ -45,9 +45,13 @@
     --_rich-tooltip-description-foreground: var(--_rich-tooltip-content-description-foreground);
     color: var(--_rich-tooltip-description-foreground);
     text-wrap: pretty;
+    /* The bleed keeps the focus ring of a link at the edge of the text inside the scroller. */
+    margin: calc(var(--spacing) * -1);
+    padding: calc(var(--spacing) * 1);
+    overflow-y: auto;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="title"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="title"]) {
     --_rich-tooltip-title-font-size: var(--_rich-tooltip-content-title-font-size);
     font-size: var(--_rich-tooltip-title-font-size);
     --_rich-tooltip-title-font-weight: var(--_rich-tooltip-content-title-font-weight);
@@ -59,7 +63,7 @@
     text-wrap: balance;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"]) {
     gap: calc(var(--spacing) * 2);
     padding: calc(var(--spacing) * 4);
     --cui-rich-tooltip-action-background: transparent;
@@ -134,7 +138,11 @@
     --cui-rich-tooltip-focus-ring-color: var(--cui-rich-tooltip-content-foreground);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"][data-tone="accent"]) {
+  [data-control-family="popup"]:where([data-popup-kind="rich-tooltip"][data-slot="content"]) > :where(:not([data-slot="description"])) {
+    flex-shrink: 0;
+  }
+
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"][data-tone="accent"]) {
     --focus-ring: var(--cui-rich-tooltip-focus-ring-color);
     --_rich-tooltip-description-foreground: var(--primary-foreground);
     --_rich-tooltip-progress-foreground: var(--primary-foreground);
@@ -148,11 +156,11 @@
     box-shadow: var(--cui-rich-tooltip-content-shadow);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="arrow"][data-tone="accent"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="arrow"][data-tone="accent"]) {
     color: var(--cui-rich-tooltip-content-background);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="media"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="media"]) {
     margin-inline: calc(var(--spacing) * -4);
     margin-block-start: calc(var(--spacing) * -4);
     margin-block-end: calc(var(--spacing) * 1);
@@ -160,19 +168,23 @@
     border-start-end-radius: inherit;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"][data-tone="accent"][data-starting-style]) {
+  .cui-popup:where(
+    [data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"][data-tone="accent"][data-starting-style]
+  ) {
     --_rich-tooltip-content-scale: 95% 95%;
     scale: var(--_rich-tooltip-content-scale);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"][data-tone="accent"][data-ending-style]) {
+  .cui-popup:where(
+    [data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="content"][data-tone="accent"][data-ending-style]
+  ) {
     --_rich-tooltip-content-scale: 95% 95%;
     scale: var(--_rich-tooltip-content-scale);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"]),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"]),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"]) {
     --_rich-tooltip-action-background: var(--cui-rich-tooltip-action-background);
     block-size: var(--control-h-xs);
     min-inline-size: var(--control-h-xs);
@@ -187,31 +199,31 @@
     cursor: pointer;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"] svg),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"] svg),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"] svg) {
+  [data-control-family="popup"]:where([data-popup-kind="rich-tooltip"][data-slot="previous"]) :where(svg),
+  [data-control-family="popup"]:where([data-popup-kind="rich-tooltip"][data-slot="next"]) :where(svg),
+  [data-control-family="popup"]:where([data-popup-kind="rich-tooltip"][data-slot="close"]) :where(svg) {
     inline-size: calc(var(--spacing) * 4);
     block-size: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"][data-icon-only="true"]),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"][data-icon-only="true"]),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"][data-icon-only="true"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"][data-icon-only="true"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"][data-icon-only="true"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"][data-icon-only="true"]) {
     inline-size: var(--control-h-xs);
     padding-inline: 0;
   }
 
   @media (hover: hover) {
-    :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"]:hover:not(:disabled)),
-    :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"]:hover:not(:disabled)),
-    :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"]:hover:not(:disabled)) {
+    .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"]:hover:not(:disabled)),
+    .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"]:hover:not(:disabled)),
+    .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"]:hover:not(:disabled)) {
       --_rich-tooltip-action-background: var(--cui-rich-tooltip-action-hover-background);
     }
   }
 
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"]:disabled),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"]:disabled),
-  :where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"]:disabled) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="previous"]:disabled),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="next"]:disabled),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="rich-tooltip"][data-slot="close"]:disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }

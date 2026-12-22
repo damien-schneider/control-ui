@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "audio-visualizer",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "audio-visualizer",
     "audio-visualizer-bar",
@@ -54,7 +54,7 @@
       "name": "--cui-audio-visualizer-baseline-stroke",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--border) l c h / 0.55)"
+      "defaultValue": "oklch(from var(--border) l c h / calc(alpha * 0.55))"
     },
     {
       "name": "--cui-audio-visualizer-animation-duration",

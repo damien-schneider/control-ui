@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pointer-capture",
+  "type": "registry:item",
+  "title": "Pointer capture",
+  "description": "Lets go of a dragged pointer, including one the browser has already dropped.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://control-ui.dev/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/pointer-capture.ts",
+      "target": "@components/control-ui/lib/pointer-capture.ts",
+      "type": "registry:lib",
+      "content": "export function releaseCapture(element: Element, pointerId: number) {\n  if (!element.hasPointerCapture(pointerId)) return;\n  try {\n    element.releasePointerCapture(pointerId);\n  } catch {\n    // Firefox reports the capture of a pointer lifted outside the window, then throws when it is released.\n  }\n}\n"
+    }
+  ],
+  "meta": {
+    "internal": true
+  }
+}

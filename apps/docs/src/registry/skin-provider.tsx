@@ -28,10 +28,17 @@ export type SkinIconElementProps = Omit<SkinIconProps, "name"> & {
   fallback: SkinIconComponent;
 };
 
+let reducedMotionClaims = 0;
+
 function reduceRootMotion(root: HTMLElement) {
-  if (root.getAttribute("data-motion") === "reduced") return undefined;
+  const reducedByHost = reducedMotionClaims === 0 && root.getAttribute("data-motion") === "reduced";
+  if (reducedByHost) return undefined;
+  reducedMotionClaims += 1;
   root.setAttribute("data-motion", "reduced");
-  return () => root.removeAttribute("data-motion");
+  return () => {
+    reducedMotionClaims -= 1;
+    if (reducedMotionClaims === 0) root.removeAttribute("data-motion");
+  };
 }
 
 function lockRootColorScheme(root: HTMLElement, colorScheme: "light" | "dark") {
@@ -53,17 +60,39 @@ function lockRootColorScheme(root: HTMLElement, colorScheme: "light" | "dark") {
   };
 }
 
+function claimRoot(root: HTMLElement, motion: ControlUiSkin["motion"], colorScheme: ControlUiSkin["colorScheme"]) {
+  const restoreMotion = motion === "reduced" ? reduceRootMotion(root) : undefined;
+  const unlockColorScheme = colorScheme ? lockRootColorScheme(root, colorScheme) : undefined;
+  return () => {
+    restoreMotion?.();
+    unlockColorScheme?.();
+  };
+}
+
 // A skin installed on <html> declares page-wide intents no stylesheet can derive from data-skin alone. Nested
 // scopes carry motion through skinScopeAttributes instead; a fixed color scheme only exists at the root.
 function useRootSkinScope({ id, motion, colorScheme }: ControlUiSkin) {
   useLayoutEffect(() => {
+    if (!id || !(motion || colorScheme)) return undefined;
     const root = document.documentElement;
-    if (!id || root.getAttribute("data-skin") !== id) return undefined;
-    const restoreMotion = motion === "reduced" ? reduceRootMotion(root) : undefined;
-    const unlockColorScheme = colorScheme ? lockRootColorScheme(root, colorScheme) : undefined;
+    let releaseRoot: (() => void) | undefined;
+    const syncClaim = () => {
+      const skinsRoot = root.getAttribute("data-skin") === id;
+      if (skinsRoot === Boolean(releaseRoot)) return;
+      if (skinsRoot) {
+        releaseRoot = claimRoot(root, motion, colorScheme);
+      } else {
+        releaseRoot?.();
+        releaseRoot = undefined;
+      }
+    };
+    syncClaim();
+    // a skin switcher can stamp data-skin after this effect ran
+    const observer = new MutationObserver(syncClaim);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-skin"] });
     return () => {
-      restoreMotion?.();
-      unlockColorScheme?.();
+      observer.disconnect();
+      releaseRoot?.();
     };
   }, [id, motion, colorScheme]);
 }

@@ -1,5 +1,5 @@
 export function isEditorUrl(value: string, image = false): boolean {
-  if (!value || /[\s\\]/.test(value) || Array.from(value).some((character) => character.charCodeAt(0) < 32)) return false;
+  if (!value || /[\s\\\p{Cc}]/u.test(value)) return false;
   if (value.startsWith("/") && !value.startsWith("//")) return true;
   if (!image && value.startsWith("#")) return true;
   try {

@@ -21,11 +21,12 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `merge-refs`
 
 ## Exports
 
 - `@/components/control-ui/knob-contracts/popup-knobs`: `popupKnobs`, types `PopupKnobStyle`
-- `@/components/control-ui/ui/popover`: `popoverContentPaddings`, `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`, `PopoverViewport`, `PopoverHeader`, `PopoverTitle`, `PopoverDescription`, `PopoverClose`, types `PopoverContentPadding`, `PopoverContentProps`, `PopoverAnchorProps`
+- `@/components/control-ui/ui/popover`: `popoverContentPaddings`, `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`, `PopoverViewport`, `PopoverHeader`, `PopoverTitle`, `PopoverDescription`, `PopoverClose`, types `PopoverContentPadding`, `PopoverContentProps`, `PopoverProps`, `PopoverTriggerProps`, `PopoverAnchorProps`, `PopoverViewportProps`, `PopoverHeaderProps`, `PopoverTitleProps`, `PopoverDescriptionProps`, `PopoverCloseProps`
 
 ## Composition
 
@@ -132,7 +133,7 @@ export function PrimitivePopoverExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `popover`
   - `anchor`: `data-popup-kind` (`popover`)
@@ -159,6 +160,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-popup-description-foreground`: `var(--muted-foreground)`
 - `--cui-popup-description-font-size`: `var(--text-body)`
 - `--cui-popup-close-inset`: `calc(var(--spacing) * 3)`
+- `--cui-popup-handle-background`: `oklch(from var(--muted-foreground) l c h / 0.3)`
+- `--cui-popup-handle-radius`: `9999px`
 - `--cui-popup-item-inset`: `calc(var(--spacing) * 8)`
 - `--cui-popup-label-padding-block`: `var(--cui-popup-item-padding-block)`
 - `--cui-popup-label-padding-inline`: `var(--cui-popup-item-padding-inline)`

@@ -96,6 +96,7 @@ export const skinMetas = [
     kind: "advanced",
     description: "Polished metal skin with a WebGL shader control surface.",
     packManifestPath: "registry/liquid-metal/skin.json",
+    docs: 'Import skin-theme.css and skin.css in your global CSS, then mount <LiquidMetalSkinRuntime /> once in your root layout from "@/components/control-ui/liquid-metal-runtime". It draws the metal rim on a shader canvas inside each control. Without WebGL2, controls keep the plain skin.',
     paths: skinPackFiles("liquid-metal", [
       sourceFile(
         "liquid-metal-runtime.tsx — the root-mounted WebGL extension (metal-fx) that injects a shader canvas into every control; mount it once, like the ripple <ControlEffectsRuntime />",

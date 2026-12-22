@@ -3,10 +3,13 @@
 import {
   createInstance,
   destroyInstance,
+  getSharedPreset,
   isMetalFxSupported,
+  type MaskFn,
   type MetalFxInstance,
   type MetalFxPreset,
   PRESETS,
+  type PresetMode,
   setSharedPreset,
   setSharedPresetMode,
   updateInstance,
@@ -14,35 +17,34 @@ import {
 import { useEffect } from "react";
 import { prefersReducedMotion } from "@/components/control-ui/lib/motion";
 
-const controlSelector = '[data-control-ui][data-control="true"]';
-const skinScopeSelector = "[data-skin-scope]";
+const skinId = "liquid-metal";
+const controlSelector = '[data-control-ui][data-control="true"]:not([data-variant="link"])';
 const canvasNode = "liquid-metal-canvas";
 const innerNode = "liquid-metal-inner";
 const chromeSelector = '[data-extension-node="liquid-metal-canvas"], [data-extension-node="liquid-metal-inner"]';
 const defaultPreset: MetalFxPreset = "chromatic";
-const squircleExponent = 4;
-const squircleCornerSteps = 10;
+const roundCurve = 1;
+/** Curves this far out are square corners, or notches below 0, to well under a pixel. */
+const sharpestCurve = 16;
+const cornerSteps = 12;
 
-type LiquidCornerShape = "round" | "squircle" | "scoop";
+type CornerRadii = readonly [topLeft: number, topRight: number, bottomRight: number, bottomLeft: number];
 
 type LiquidMetalGeometry = {
   cssWidth: number;
   cssHeight: number;
-  cornerRadius: number;
-  cornerShape: LiquidCornerShape;
+  cornerRadii: CornerRadii;
+  cornerCurve: number;
   kind: "circle" | "pill";
   ringCssPx: number;
   shaderScale: number;
 };
 
 type LiquidMetalMaskState = {
-  canvas: HTMLCanvasElement;
   cache?: {
-    innerPath: Path2D;
     key: string;
-    outerPath: Path2D;
+    outline: Path2D;
   };
-  ctx?: CanvasRenderingContext2D | null;
   geometry: LiquidMetalGeometry;
 };
 
@@ -61,38 +63,119 @@ type LiquidMetalAttachment = {
   };
 };
 
+let drawsOffscreen: boolean | undefined;
+
+function supportsOffscreenWebGl2() {
+  if (typeof OffscreenCanvas === "undefined") return false;
+  const context = new OffscreenCanvas(1, 1).getContext("webgl2");
+  context?.getExtension("WEBGL_lose_context")?.loseContext();
+  return context !== null;
+}
+
+/**
+ * metal-fx picks an OffscreenCanvas wherever one exists. WebKit on Linux and Safari before 17 have WebGL2 only on a
+ * page canvas, so there it starts without seeing the other kind.
+ */
+function onAvailableCanvas(start: () => void) {
+  drawsOffscreen ??= supportsOffscreenWebGl2();
+  const offscreenCanvas = Object.getOwnPropertyDescriptor(globalThis, "OffscreenCanvas");
+  if (drawsOffscreen || !offscreenCanvas) {
+    start();
+    return;
+  }
+  Object.defineProperty(globalThis, "OffscreenCanvas", { configurable: true, value: undefined });
+  try {
+    start();
+  } finally {
+    Object.defineProperty(globalThis, "OffscreenCanvas", offscreenCanvas);
+  }
+}
+
+/**
+ * metal-fx asks for medium precision, which most phones run in 16 bits: its noise overflows there, and the metal turns
+ * flat, dark, and still.
+ */
+function inHighPrecision(start: () => void) {
+  const { prototype } = WebGL2RenderingContext;
+  const { shaderSource } = prototype;
+  prototype.shaderSource = function pinHighPrecision(firstShader, firstSource) {
+    // The context keeps its own method: after a loss, metal-fx builds the shaders again.
+    this.shaderSource = (shader, source) =>
+      shaderSource.call(this, shader, source.replace("precision mediump float", "precision highp float"));
+    this.shaderSource(firstShader, firstSource);
+  };
+  try {
+    start();
+  } finally {
+    prototype.shaderSource = shaderSource;
+  }
+}
+
+function setSharedMode(mode: PresetMode | null) {
+  const setMode = () => setSharedPresetMode(mode);
+  const isRendererRunning = getSharedPreset() !== null;
+  if (isRendererRunning) setMode();
+  else onAvailableCanvas(() => inHighPrecision(setMode));
+}
+
 // Without WebGL2 the shared renderer throws on first use: controls keep the recipe look instead.
 function activeSkin() {
-  return document.documentElement.dataset.skin === "liquid-metal" && isMetalFxSupported();
+  return document.documentElement.dataset.skin === skinId && isMetalFxSupported();
+}
+
+function wearsLiquidMetal(control: HTMLElement) {
+  return control.closest<HTMLElement>("[data-skin]")?.dataset.skin === skinId;
 }
 
 function activeTheme(): "dark" | "light" {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
-function normalizeCornerShape(value: string): LiquidCornerShape {
-  const normalized = value.toLowerCase();
-  if (normalized.includes("squircle") || normalized.includes("superellipse")) return "squircle";
-  if (normalized.includes("scoop")) return "scoop";
-  return "round";
+/**
+ * The `superellipse()` parameter of the painted corners: 1 is round, 2 a squircle, 0 a bevel, below 0 curves inward.
+ * Browsers resolve every `corner-shape` keyword to that function, and one that lacks the property paints round corners.
+ */
+function controlCornerCurve(styles: CSSStyleDeclaration) {
+  const [, curve] = /superellipse\(([^)]+)\)/.exec(styles.getPropertyValue("corner-shape")) ?? [];
+  if (curve === undefined) return roundCurve;
+  if (curve.includes("infinity")) return curve.startsWith("-") ? -sharpestCurve : sharpestCurve;
+  return Math.max(-sharpestCurve, Math.min(sharpestCurve, Number.parseFloat(curve)));
 }
 
-function controlCornerShape(styles: CSSStyleDeclaration): LiquidCornerShape {
-  return normalizeCornerShape([styles.getPropertyValue("corner-shape"), styles.getPropertyValue("--corner-shape")].join(" "));
-}
-
-function controlKind(rect: DOMRectReadOnly, cornerRadius: number, cornerShape: LiquidCornerShape): "circle" | "pill" {
-  if (cornerShape !== "round") return "pill";
+function controlKind(rect: DOMRectReadOnly, cornerRadii: CornerRadii, cornerCurve: number): "circle" | "pill" {
+  if (cornerCurve !== roundCurve) return "pill";
 
   const minSide = Math.min(rect.width, rect.height);
   const isNearlySquare = rect.width <= rect.height * 1.18 && rect.height <= rect.width * 1.18;
-  return isNearlySquare && cornerRadius >= minSide / 2 - 0.5 ? "circle" : "pill";
+  return isNearlySquare && Math.min(...cornerRadii) >= minSide / 2 - 0.5 ? "circle" : "pill";
 }
 
-function controlRadius(styles: CSSStyleDeclaration, rect: DOMRectReadOnly) {
-  const parsed = Number.parseFloat(styles.borderTopLeftRadius);
-  if (Number.isFinite(parsed)) return Math.min(Math.max(parsed, 0), Math.min(rect.width, rect.height) / 2);
-  return Math.min(rect.width, rect.height) / 2;
+function cornerLength(value: string, side: number) {
+  const parsed = Number.parseFloat(value);
+  if (!Number.isFinite(parsed)) return 0;
+  return value.trim().split(" ")[0]?.endsWith("%") ? (parsed / 100) * side : parsed;
+}
+
+/** The four corners as CSS paints them: radii that overrun a side shrink together. */
+function controlRadii(styles: CSSStyleDeclaration, rect: DOMRectReadOnly): CornerRadii {
+  const width = Math.max(1, rect.width);
+  const height = Math.max(1, rect.height);
+  const topLeft = cornerLength(styles.borderTopLeftRadius, width);
+  const topRight = cornerLength(styles.borderTopRightRadius, width);
+  const bottomRight = cornerLength(styles.borderBottomRightRadius, width);
+  const bottomLeft = cornerLength(styles.borderBottomLeftRadius, width);
+  const fit = Math.min(
+    1,
+    width / (topLeft + topRight),
+    width / (bottomLeft + bottomRight),
+    height / (topLeft + bottomLeft),
+    height / (topRight + bottomRight),
+  );
+  return [topLeft * fit, topRight * fit, bottomRight * fit, bottomLeft * fit];
+}
+
+function hasEvenCorners([topLeft, ...others]: CornerRadii) {
+  return others.every((radius) => Math.abs(radius - topLeft) < 0.5);
 }
 
 function controlTuning(kind: LiquidMetalGeometry["kind"]) {
@@ -107,96 +190,82 @@ function measureControl(control: HTMLElement) {
   const styles = getComputedStyle(control);
   const cssWidth = Math.max(1, Math.round(rect.width));
   const cssHeight = Math.max(1, Math.round(rect.height));
-  const cornerRadius = controlRadius(styles, rect);
-  const cornerShape = controlCornerShape(styles);
-  const kind = controlKind(rect, cornerRadius, cornerShape);
+  const cornerRadii = controlRadii(styles, rect);
+  const cornerCurve = controlCornerCurve(styles);
+  const kind = controlKind(rect, cornerRadii, cornerCurve);
 
   return {
     cssWidth,
     cssHeight,
-    cornerRadius,
-    cornerShape,
+    cornerRadii,
+    cornerCurve,
     kind,
     ...controlTuning(kind),
   };
 }
 
-function appendSquircleCorner(path: Path2D, cx: number, cy: number, radius: number, start: number, end: number) {
-  const power = 2 / squircleExponent;
+type CornerDirection = readonly [x: -1 | 1, y: -1 | 1];
 
-  for (let i = 1; i <= squircleCornerSteps; i++) {
-    const angle = start + ((end - start) * i) / squircleCornerSteps;
-    const cos = Math.cos(angle);
-    const sin = Math.sin(angle);
-    const x = cx + Math.sign(cos) * Math.abs(cos) ** power * radius;
-    const y = cy + Math.sign(sin) * Math.abs(sin) ** power * radius;
-    path.lineTo(x, y);
+/** One corner from its horizontal side to its vertical one, or back when `reversed`. An inward curve mirrors the outward one. */
+function appendCorner(
+  path: Path2D,
+  [cx, cy]: readonly [number, number],
+  radius: number,
+  curve: number,
+  direction: CornerDirection,
+  reversed: boolean,
+) {
+  const power = 2 / 2 ** Math.abs(curve);
+  for (let step = 0; step <= cornerSteps; step += 1) {
+    const along = Math.sin((step / cornerSteps) * (Math.PI / 2)) ** power;
+    const across = Math.sin((1 - step / cornerSteps) * (Math.PI / 2)) ** power;
+    const [fromStart, fromEnd] = curve < 0 ? [1 - across, 1 - along] : [along, across];
+    const [x, y] = reversed ? [fromEnd, fromStart] : [fromStart, fromEnd];
+    path.lineTo(cx + direction[0] * x * radius, cy + direction[1] * y * radius);
   }
 }
 
-function squircleRectPath(x: number, y: number, width: number, height: number, radius: number) {
+function controlOutline({ cornerRadii, cornerCurve }: LiquidMetalGeometry, dpr: number, width: number, height: number) {
   const path = new Path2D();
-  const safeWidth = Math.max(0, width);
-  const safeHeight = Math.max(0, height);
-  const safeRadius = Math.min(Math.max(radius, 0), Math.min(safeWidth, safeHeight) / 2);
-
-  if (safeWidth <= 0 || safeHeight <= 0) return path;
-  if (safeRadius <= 0) {
-    path.rect(x, y, safeWidth, safeHeight);
+  const [topLeft, topRight, bottomRight, bottomLeft] = cornerRadii.map((radius) => radius * dpr);
+  if (cornerCurve === roundCurve) {
+    path.roundRect(0, 0, width, height, [topLeft, topRight, bottomRight, bottomLeft]);
     return path;
   }
-
-  const right = x + safeWidth;
-  const bottom = y + safeHeight;
-
-  path.moveTo(x + safeRadius, y);
-  path.lineTo(right - safeRadius, y);
-  appendSquircleCorner(path, right - safeRadius, y + safeRadius, safeRadius, -Math.PI / 2, 0);
-  path.lineTo(right, bottom - safeRadius);
-  appendSquircleCorner(path, right - safeRadius, bottom - safeRadius, safeRadius, 0, Math.PI / 2);
-  path.lineTo(x + safeRadius, bottom);
-  appendSquircleCorner(path, x + safeRadius, bottom - safeRadius, safeRadius, Math.PI / 2, Math.PI);
-  path.lineTo(x, y + safeRadius);
-  appendSquircleCorner(path, x + safeRadius, y + safeRadius, safeRadius, Math.PI, (Math.PI * 3) / 2);
+  appendCorner(path, [width - topRight, topRight], topRight, cornerCurve, [1, -1], false);
+  appendCorner(path, [width - bottomRight, height - bottomRight], bottomRight, cornerCurve, [1, 1], true);
+  appendCorner(path, [bottomLeft, height - bottomLeft], bottomLeft, cornerCurve, [-1, 1], false);
+  appendCorner(path, [topLeft, topLeft], topLeft, cornerCurve, [-1, -1], true);
   path.closePath();
-
   return path;
 }
 
-function applySquircleCanvasMask(maskState: LiquidMetalMaskState) {
-  const { canvas, geometry } = maskState;
-  if (geometry.cornerShape !== "squircle" || geometry.cornerRadius <= 0) return;
+/** Keeps the shader only on the inner half of a stroke around the control's own outline, so the rim is as wide in a corner as on a side. */
+function carveRing(maskState: LiquidMetalMaskState, ctx: CanvasRenderingContext2D, width: number, height: number, dpr: number) {
+  const { geometry } = maskState;
+  const key = [width, height, dpr, geometry.cornerCurve, ...geometry.cornerRadii.map((radius) => radius.toFixed(3))].join(":");
+  if (maskState.cache?.key !== key) maskState.cache = { key, outline: controlOutline(geometry, dpr, width, height) };
 
-  const width = canvas.width;
-  const height = canvas.height;
-  if (width <= 1 || height <= 1) return;
+  ctx.fill(maskState.cache.outline);
+  ctx.strokeStyle = "#000";
+  ctx.lineWidth = geometry.ringCssPx * dpr * 2;
+  ctx.stroke(maskState.cache.outline);
+}
 
-  const ctx = maskState.ctx ?? canvas.getContext("2d");
-  if (!ctx) return;
-  maskState.ctx = ctx;
-
-  const dpr = Math.min(width / geometry.cssWidth, height / geometry.cssHeight);
-  const ringPx = Math.max(0, geometry.ringCssPx * dpr);
-  const outerRadius = Math.min(geometry.cornerRadius * dpr, Math.min(width, height) / 2);
-  const innerRadius = Math.max(0, outerRadius - ringPx);
-  const innerWidth = Math.max(0, width - ringPx * 2);
-  const innerHeight = Math.max(0, height - ringPx * 2);
-  const cacheKey = [width, height, ringPx.toFixed(3), outerRadius.toFixed(3), innerRadius.toFixed(3)].join(":");
-
-  if (maskState.cache?.key !== cacheKey) {
-    maskState.cache = {
-      key: cacheKey,
-      outerPath: squircleRectPath(0, 0, width, height, outerRadius),
-      innerPath: squircleRectPath(ringPx, ringPx, innerWidth, innerHeight, innerRadius),
-    };
-  }
-
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-in";
-  ctx.fill(maskState.cache.outerPath);
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.fill(maskState.cache.innerPath);
-  ctx.restore();
+/** metal-fx draws a round ring with one radius, so other corner shapes and uneven corners, such as a group's end segment, bring their own. */
+function ringOptions(maskState: LiquidMetalMaskState) {
+  const { cornerCurve, cornerRadii, cssHeight, cssWidth, kind, ringCssPx, shaderScale } = maskState.geometry;
+  const drawsOwnRing = cornerCurve !== roundCurve || !hasEvenCorners(cornerRadii);
+  const mask: MaskFn = (ctx, width, height, dpr) => carveRing(maskState, ctx, width, height, dpr);
+  return {
+    cornerRadius: Math.max(...cornerRadii),
+    cssHeight,
+    cssWidth,
+    kind,
+    mask: drawsOwnRing ? mask : null,
+    ringCssPx,
+    shaderScale,
+  };
 }
 
 function createChromeNode<K extends keyof HTMLElementTagNameMap>(tagName: K, node: string) {
@@ -204,34 +273,6 @@ function createChromeNode<K extends keyof HTMLElementTagNameMap>(tagName: K, nod
   element.setAttribute("aria-hidden", "true");
   element.dataset.extensionNode = node;
   return element;
-}
-
-function styleChromeNodes(canvas: HTMLCanvasElement, inner: HTMLSpanElement) {
-  Object.assign(canvas.style, {
-    borderRadius: "var(--liquid-metal-radius, inherit)",
-    display: "block",
-    height: "100%",
-    inset: "0",
-    opacity: "0",
-    pointerEvents: "none",
-    position: "absolute",
-    transition: "opacity var(--duration-fast) var(--ease-standard)",
-    width: "100%",
-    zIndex: "1",
-  });
-  canvas.style.setProperty("corner-shape", "var(--corner-shape, round)");
-
-  Object.assign(inner.style, {
-    background:
-      "linear-gradient(180deg, var(--liquid-control-fill-top, oklch(1 0 0 / 0.04)), transparent 48%), var(--liquid-control-fill, oklch(0.2484 0 0 / 0.76))",
-    borderRadius: "max(0px, calc(var(--liquid-metal-radius, var(--radius-control)) - 3px))",
-    boxShadow: "inset 0 0 0 1px oklch(1 0 0 / 0.03), inset 0 1px 0 oklch(1 0 0 / 0.05)",
-    inset: "3px",
-    pointerEvents: "none",
-    position: "absolute",
-    zIndex: "1",
-  });
-  inner.style.setProperty("corner-shape", "var(--corner-shape, round)");
 }
 
 function primeControl(control: HTMLElement) {
@@ -278,7 +319,6 @@ function cleanupStaleChrome(root: HTMLElement, attachments: Map<HTMLElement, Liq
     if (!attachments.has(control)) {
       delete control.dataset.liquidMetal;
       delete control.dataset.liquidMetalReady;
-      delete control.dataset.liquidCornerShape;
     }
   }
 }
@@ -289,33 +329,21 @@ function attachControl(control: HTMLElement, attachments: Map<HTMLElement, Liqui
   const geometry = measureControl(control);
   const canvas = createChromeNode("canvas", canvasNode);
   const inner = createChromeNode("span", innerNode);
-  const maskState: LiquidMetalMaskState = { canvas, geometry };
-  styleChromeNodes(canvas, inner);
+  const maskState: LiquidMetalMaskState = { geometry };
 
   const previousStyle = primeControl(control);
   control.prepend(canvas, inner);
   control.dataset.liquidMetal = "active";
-  control.dataset.liquidCornerShape = geometry.cornerShape;
 
   try {
     const instance = createInstance({
       hostCanvas: canvas,
-      cssWidth: geometry.cssWidth,
-      cssHeight: geometry.cssHeight,
-      cornerRadius: geometry.cornerRadius,
-      kind: geometry.kind,
-      ringCssPx: geometry.ringCssPx,
-      shaderScale: geometry.shaderScale,
+      ...ringOptions(maskState),
       opacityMul: 1,
-      onAfterFrame: () => {
-        applySquircleCanvasMask(maskState);
-      },
       onFirstCopy: () => {
         control.dataset.liquidMetalReady = "true";
-        canvas.style.opacity = "1";
       },
     });
-    maskState.ctx = instance.ctx;
 
     const resizeObserver = new ResizeObserver(() => {
       syncControlGeometry(control, instance, maskState);
@@ -334,30 +362,19 @@ function attachControl(control: HTMLElement, attachments: Map<HTMLElement, Liqui
       attachment.intersectionObserver.observe(control);
     }
 
-    control.style.setProperty("--liquid-metal-radius", `${geometry.cornerRadius}px`);
     attachments.set(control, attachment);
   } catch {
     canvas.remove();
     inner.remove();
     restoreControl(control, previousStyle);
     control.dataset.liquidMetal = "unsupported";
-    delete control.dataset.liquidCornerShape;
   }
 }
 
 function syncControlGeometry(control: HTMLElement, instance: MetalFxInstance, maskState: LiquidMetalMaskState) {
   const next = measureControl(control);
   maskState.geometry = next;
-  updateInstance(instance, {
-    cornerRadius: next.cornerRadius,
-    cssHeight: next.cssHeight,
-    cssWidth: next.cssWidth,
-    kind: next.kind,
-    ringCssPx: next.ringCssPx,
-    shaderScale: next.shaderScale,
-  });
-  control.style.setProperty("--liquid-metal-radius", `${next.cornerRadius}px`);
-  control.dataset.liquidCornerShape = next.cornerShape;
+  updateInstance(instance, ringOptions(maskState));
 }
 
 function detachControl(control: HTMLElement, attachment: LiquidMetalAttachment) {
@@ -367,10 +384,8 @@ function detachControl(control: HTMLElement, attachment: LiquidMetalAttachment) 
   attachment.canvas.remove();
   attachment.inner.remove();
   restoreControl(control, attachment.previousStyle);
-  control.style.removeProperty("--liquid-metal-radius");
   delete control.dataset.liquidMetal;
   delete control.dataset.liquidMetalReady;
-  delete control.dataset.liquidCornerShape;
 }
 
 function syncControls(root: HTMLElement, attachments: Map<HTMLElement, LiquidMetalAttachment>) {
@@ -387,20 +402,19 @@ function syncControls(root: HTMLElement, attachments: Map<HTMLElement, LiquidMet
 
   const theme = activeTheme();
   // metal-fx only stills its cursor light under reduced motion: a zero-speed mode holds the shader on one frame.
-  setSharedPresetMode(prefersReducedMotion(document.documentElement) ? { ...PRESETS[defaultPreset].modes[theme], speed: 0 } : null);
+  const mode = prefersReducedMotion(document.documentElement) ? { ...PRESETS[defaultPreset].modes[theme], speed: 0 } : null;
+  setSharedMode(mode);
   setSharedPreset(defaultPreset, theme);
 
   // Attach new controls before detaching stale ones: metal-fx's shared WebGL context tears
   // down when instance count hits 0 and can't rebuild same-tick. Skin swaps remount whole
   // subtree, so attach-before-detach keeps count >0 across swap.
-  for (const scope of root.querySelectorAll<HTMLElement>(skinScopeSelector)) {
-    for (const control of scope.querySelectorAll<HTMLElement>(controlSelector)) {
-      attachControl(control, attachments);
-    }
+  for (const control of root.querySelectorAll<HTMLElement>(controlSelector)) {
+    if (wearsLiquidMetal(control)) attachControl(control, attachments);
   }
 
   for (const [control, attachment] of attachments) {
-    if (!root.contains(control) || !control.matches(controlSelector) || !control.closest(skinScopeSelector)) {
+    if (!root.contains(control) || !control.matches(controlSelector) || !wearsLiquidMetal(control)) {
       detachControl(control, attachment);
       attachments.delete(control);
     } else {

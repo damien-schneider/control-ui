@@ -38,7 +38,7 @@ export function PrimitiveEmojiIconPickerExample() {
   return (
     <div className="flex items-center gap-3">
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger render={<Button variant="surface" aria-label="Choose item emoji or icon" />}>
+        <PopoverTrigger render={<Button variant="surface" aria-label="Project notes: choose emoji or icon" />}>
           <span aria-hidden="true" style={{ color: symbol.kind === "icon" ? symbol.color : undefined }}>
             {symbol.kind === "emoji" ? symbol.emoji.emoji : selectedIcon?.icon}
           </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 import type { TocItem } from "@/components/control-ui/ui/table-of-contents";
 import { TableOfContents } from "@/components/control-ui/ui/table-of-contents";
 import { Heading, Text } from "@/components/control-ui/ui/typography";
@@ -84,13 +85,17 @@ const sections = [
 export function PrimitiveTableOfContentsExample() {
   return (
     <div className="@container w-full max-w-4xl">
-      <div className="grid grid-cols-2 gap-5 @xl:grid-cols-[minmax(0,1fr)_12rem_12rem]">
-        <article className="h-96 min-w-0 overflow-y-auto scroll-smooth rounded-xl border bg-background p-5">
-          {sections.map((section) => (
-            <PreviewSection key={section.href} section={section} />
-          ))}
+      <div className="grid gap-5 @md:grid-cols-2 @3xl:grid-cols-[minmax(0,1fr)_12rem_12rem]">
+        <article className="min-w-0 rounded-xl border bg-background @md:col-span-full @3xl:col-span-1">
+          <ScrollArea aria-label="Component guide" lockAxis="x" className="h-72 @3xl:h-96" viewportClassName="scroll-smooth">
+            <div className="p-5">
+              {sections.map((section) => (
+                <PreviewSection key={section.href} section={section} />
+              ))}
+            </div>
+          </ScrollArea>
         </article>
-        <TableOfContents items={sections} label="Range" className="static h-fit @max-xl:hidden" />
+        <TableOfContents items={sections} label="Range" className="static h-fit min-w-0 @max-md:hidden" />
         <TableOfContents
           items={sections}
           label="Progress"

@@ -1,6 +1,6 @@
-@layer components {
-  :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]) {
+@layer components.recipes {
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]) {
     --cui-choice-size: calc(var(--spacing) * 4);
     --cui-choice-indicator-size: calc(var(--cui-choice-size) * 0.75);
     inline-size: var(--cui-choice-size);
@@ -11,6 +11,7 @@
     --cui-choice-border-width: var(--control-rim-width);
     --cui-choice-checked-background: var(--primary);
     --cui-choice-checked-border-color: var(--primary);
+    --cui-choice-checked-foreground: var(--primary-foreground);
     --cui-choice-background: var(--control-fill);
     --_choice-background: var(--cui-choice-background);
     --_choice-border-color: var(--cui-choice-border-color);
@@ -28,13 +29,13 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]) {
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]) {
     --cui-choice-radius: 9999px;
     --cui-choice-indicator-size: calc(var(--cui-choice-size) * 0.375);
   }
 
   @media (hover: hover) {
-    :where(
+    .cui-choice:where(
         [data-control-family="choice"]:is(
           [data-choice-kind="checkbox"][data-slot="root"],
           [data-choice-kind="radio-group"][data-slot="item"]
@@ -44,52 +45,69 @@
     }
   }
 
-  :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:is([data-checked], [data-indeterminate])),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]:is([data-checked], [data-indeterminate])) {
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:is([data-checked], [data-indeterminate])),
+  .cui-choice:where(
+    [data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]:is([data-checked], [data-indeterminate])
+  ) {
     --_choice-background: var(--cui-choice-checked-background);
     --_choice-border-color: var(--cui-choice-checked-border-color);
-    color: var(--primary-foreground);
+    color: var(--cui-choice-checked-foreground);
   }
 
-  :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"][data-disabled]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"][data-disabled]) {
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"][data-disabled]),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"][data-disabled]) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
-  :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:is([data-invalid], [aria-invalid="true"])),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]:is([data-invalid], [aria-invalid="true"])) {
+  .cui-choice:where(
+    [data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:is([data-invalid], [aria-invalid="true"])
+  ),
+  .cui-choice:where(
+    [data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]:is([data-invalid], [aria-invalid="true"])
+  ) {
     --_choice-border-color: var(--destructive);
     --_choice-ring: 0 0 0 1px var(--destructive);
   }
 
-  :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"] [data-slot="indicator"]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"] [data-slot="indicator"]) {
+  :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]) [data-slot="indicator"],
+  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]) [data-slot="indicator"] {
     color: currentColor;
   }
 
-  :where([data-control-family="choice"][data-choice-kind="radio-group"] [data-slot="indicator"]) {
+  :where([data-control-family="choice"][data-choice-kind="radio-group"]) [data-slot="indicator"] {
     border-radius: 9999px;
-    background: var(--primary-foreground);
+    background: var(--cui-choice-checked-foreground);
   }
 
-  :where([data-control-family="checkbox-group"][data-slot="root"]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"]) {
-    gap: calc(var(--spacing) * 2);
+  .cui-checkbox-group:where([data-control-family="checkbox-group"][data-slot="root"]),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"]) {
+    --_choice-group-gap: calc(var(--spacing) * 2);
+    gap: var(--_choice-group-gap);
   }
 
-  :where([data-control-family="checkbox-group"][data-slot="root"][data-orientation="horizontal"]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"][data-orientation="horizontal"]) {
-    gap: calc(var(--spacing) * 4);
+  .cui-checkbox-group:where([data-control-family="checkbox-group"][data-slot="root"][data-orientation="horizontal"]),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"][data-orientation="horizontal"]) {
+    --_choice-group-gap: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="checkbox-group"][data-slot="root"][data-track="hover"]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"][data-track="hover"]) {
+  .cui-checkbox-group:where([data-control-family="checkbox-group"][data-slot="root"][data-track="hover"]),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"][data-track="hover"]) {
     gap: 0;
   }
 
-  :where([data-control-family="checkbox-group"][data-slot="item"]),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="label"]) {
+  .cui-choice:where(
+    [data-control-family="choice"][data-choice-kind="radio-group"][data-slot="root"][data-track="hover"]:has(
+      > [data-control-family="field"][data-variant="card"],
+      > * > [data-control-family="field"][data-variant="card"]
+    )
+  ) {
+    gap: var(--_choice-group-gap);
+  }
+
+  .cui-checkbox-group:where([data-control-family="checkbox-group"][data-slot="item"]),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="label"]) {
+    overflow-wrap: anywhere;
     gap: calc(var(--spacing) * 2.5);
     padding: calc(var(--spacing) * 2);
     border-radius: var(--radius-control);
@@ -98,19 +116,30 @@
     cursor: pointer;
   }
 
-  :where([data-control-family="checkbox-group"][data-slot="item"]:has([data-disabled])),
-  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="label"]:has([data-disabled])) {
+  /* a control beside its wrapping label text centers on the first line, at any choice size */
+  :where([data-control-family="checkbox-group"][data-slot="item"]) > .cui-choice:where([data-control-family="choice"]),
+  :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="label"])
+    > .cui-choice:where([data-control-family="choice"]),
+  :where([data-control-family="field"][data-field-kind="field"][data-slot="label"][data-variant="card"])
+    > .cui-choice:where([data-control-family="choice"]) {
+    margin-block-start: calc((1lh - var(--cui-choice-size)) / 2);
+  }
+
+  .cui-checkbox-group:where([data-control-family="checkbox-group"][data-slot="item"]:has([data-disabled])),
+  .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="label"]:has([data-disabled])) {
     cursor: not-allowed;
   }
 
-  :where([data-control-family="choice"][data-slot="indicator"]:is([data-choice-kind="radio-group"], [data-choice-kind="checkbox"])) {
+  .cui-choice:where(
+    [data-control-family="choice"][data-slot="indicator"]:is([data-choice-kind="radio-group"], [data-choice-kind="checkbox"])
+  ) {
     inline-size: var(--cui-choice-indicator-size);
     block-size: var(--cui-choice-indicator-size);
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"])::after,
-    :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"])::after {
+    .cui-choice:where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"])::after,
+    .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"])::after {
       content: "";
       position: absolute;
       inset: 50% auto auto 50%;
@@ -121,19 +150,21 @@
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:not(:focus-visible)),
-    :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]:not(:focus-visible)) {
+    .cui-choice:where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:not(:focus-visible)),
+    .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"]:not(:focus-visible)) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
 
-    :where([data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:is([data-checked], [data-indeterminate])),
-    :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"][data-checked]) {
+    .cui-choice:where(
+        [data-control-family="choice"][data-choice-kind="checkbox"][data-slot="root"]:is([data-checked], [data-indeterminate])
+      ),
+    .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="item"][data-checked]) {
       background: Highlight;
       color: HighlightText;
     }
 
-    :where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="indicator"]) {
+    .cui-choice:where([data-control-family="choice"][data-choice-kind="radio-group"][data-slot="indicator"]) {
       background: HighlightText;
     }
   }
@@ -182,6 +213,12 @@
 }
 
 @property --cui-choice-checked-border-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-choice-checked-foreground {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;

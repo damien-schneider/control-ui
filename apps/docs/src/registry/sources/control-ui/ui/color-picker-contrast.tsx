@@ -64,10 +64,10 @@ export function ColorPickerContrast({
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="contrast"
-      className={cn("flex items-center", className)}
+      className={cn("cui-color-picker flex items-center", className)}
       {...props}
     >
-      <span data-control-ui="color-picker" data-control-family="color-picker" data-slot="contrast-ratio">
+      <span data-control-ui="color-picker" data-control-family="color-picker" className="cui-color-picker" data-slot="contrast-ratio">
         {formatContrastRatio(ratio)}:1
       </span>
       <WcagPill ok={levels.AA} passLabel={passLabel} failLabel={failLabel}>
@@ -84,7 +84,7 @@ export function ColorPickerContrast({
           data-slot="contrast-fix"
           disabled={disabled}
           onClick={applyFix}
-          className="ms-auto"
+          className="cui-color-picker ms-auto"
         >
           {fixLabel(target)}
         </button>
@@ -119,7 +119,7 @@ function WcagPill({ ok, passLabel, failLabel, children }: { ok: boolean; passLab
       data-control-family="color-picker"
       data-slot="contrast-level"
       data-passing={ok ? "true" : undefined}
-      className="inline-flex items-center"
+      className="cui-color-picker inline-flex items-center"
     >
       <StatusGlyph className="size-3 shrink-0" aria-hidden="true" />
       <span className="sr-only">{ok ? passLabel : failLabel}</span> {children}
@@ -158,14 +158,14 @@ export function ColorPickerAreaContrast({ background = "#ffffff", level = "AA", 
       data-control-family="color-picker"
       data-slot="area-contrast"
       aria-hidden
-      className={cn("pointer-events-none absolute inset-0", className)}
+      className={cn("cui-color-picker pointer-events-none absolute inset-0", className)}
       {...props}
     >
       <span
         data-control-ui="color-picker"
         data-control-family="color-picker"
         data-slot="area-contrast-fail"
-        className="absolute inset-0"
+        className="cui-color-picker absolute inset-0"
         style={{ clipPath: failRegionClipPath(bands) }}
       />
       <svg
@@ -176,7 +176,7 @@ export function ColorPickerAreaContrast({ background = "#ffffff", level = "AA", 
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         fill="none"
-        className="absolute inset-0 size-full"
+        className="cui-color-picker absolute inset-0 size-full"
       >
         <path d={thresholdPath(bands, "failsFrom") + thresholdPath(bands, "failsTo")} vectorEffect="non-scaling-stroke" />
       </svg>

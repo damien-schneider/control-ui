@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "chat-composer",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "chat-composer"
   ],
@@ -301,7 +301,6 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-chat-composer-input-placeholder-foreground",
     "--cui-chat-composer-mention-background"
   ],
   "contrast": "/r/contract/chat-composer.contrast.json"

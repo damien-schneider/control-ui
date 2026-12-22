@@ -124,7 +124,7 @@ export function PrimitiveNumberFieldExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `number-field`
   - `decrement`: `data-dirty`, `data-disabled`, `data-field-kind` (`number-field`), `data-filled`, `data-focused`, `data-invalid`, `data-readonly`, `data-required`, `data-scrubbing`, `data-touched`, `data-valid`

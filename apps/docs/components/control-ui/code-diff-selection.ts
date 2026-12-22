@@ -1,4 +1,4 @@
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   type DiffFile,
@@ -22,6 +22,8 @@ export type DiffLineButtonProps = {
   ref: ElementRef;
   onPointerDown: (event: PointerEvent<HTMLElement>) => void;
   onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
+  onKeyUp: (event: KeyboardEvent<HTMLElement>) => void;
+  onClick: (event: MouseEvent<HTMLElement>) => void;
   onFocus: () => void;
 };
 
@@ -211,10 +213,11 @@ export function useDiffLineSelection({
     commitGesture(finished);
   }
 
-  function startDrag(started: Gesture) {
+  function startDrag(started: Gesture, pointerId: number) {
     let current = started;
     setGesture(started);
     const move = (event: globalThis.PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
       const line = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-control-family="code-diff"][data-slot="line"]');
       const target = line ? lineTargets.current.get(line) : undefined;
       if (!target) return;
@@ -229,11 +232,13 @@ export function useDiffLineSelection({
       window.removeEventListener("pointercancel", cancel);
       endDrag.current = null;
     };
-    const finish = () => {
+    const finish = (event: globalThis.PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
       stop();
       release(current);
     };
-    const cancel = () => {
+    const cancel = (event: globalThis.PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
       stop();
       setGesture(null);
     };
@@ -249,7 +254,7 @@ export function useDiffLineSelection({
     event.preventDefault();
     setActiveId(target.id);
     event.currentTarget.focus({ preventScroll: true });
-    startDrag(press(file, ranges, target.point, pressMode(event), anchor.current));
+    startDrag(press(file, ranges, target.point, pressMode(event), anchor.current), event.pointerId);
   }
 
   function moveVertically(event: KeyboardEvent<HTMLElement>, target: DiffLineTarget, step: 1 | -1) {
@@ -278,6 +283,18 @@ export function useDiffLineSelection({
     }
   }
 
+  // Firefox still clicks when Space is released, even though its keydown was handled
+  function onKeyUp(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === " ") event.preventDefault();
+  }
+
+  // a pointer press is handled on pointerdown; a click without one comes from assistive technology or a script
+  function onClick(event: MouseEvent<HTMLElement>, target: DiffLineTarget) {
+    if (event.detail !== 0) return;
+    setActiveId(target.id);
+    commitGesture(press(file, ranges, target.point, pressMode(event), anchor.current));
+  }
+
   function buttonProps(target: DiffLineTarget): DiffLineButtonProps {
     return {
       tabIndex: target === tabStop ? 0 : -1,
@@ -291,6 +308,8 @@ export function useDiffLineSelection({
       },
       onPointerDown: (event: PointerEvent<HTMLElement>) => onPointerDown(event, target),
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => onKeyDown(event, target),
+      onKeyUp,
+      onClick: (event: MouseEvent<HTMLElement>) => onClick(event, target),
       onFocus: () => setActiveId(target.id),
     };
   }

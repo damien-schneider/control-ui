@@ -135,6 +135,13 @@ function Composer({ name }: { name: string }) {
                 <Plus aria-hidden="true" />
               </Button>
             </ChatComposerTools>
+            {parameters.has("loose")
+              ? ["Search", "Reason"].map((label) => (
+                  <Button key={label} size="xs" variant="ghost">
+                    {label}
+                  </Button>
+                ))
+              : null}
             <ModelSwitcher models={models} value={model} onValueChange={setModel} size="xs" variant="ghost" />
             <ChatComposerSubmit iconOnly aria-label="Send">
               <ArrowUp aria-hidden="true" />

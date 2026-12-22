@@ -1,7 +1,8 @@
 "use client";
 
-import type { ComponentProps, PointerEvent, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, PointerEvent, ReactNode } from "react";
 import { useId, useRef, useState } from "react";
+import type { ThinkingLevelKnobStyle } from "@/components/control-ui/knob-contracts/thinking-level-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
 import { Button } from "@/components/control-ui/ui/button";
 
@@ -11,15 +12,17 @@ export type ThinkingLevel = {
   hint?: ReactNode;
 };
 
-export type ThinkingLevelRampProps = {
+export type ThinkingLevelRampProps = Omit<ComponentProps<"div">, "children" | "style"> & {
   levels: readonly ThinkingLevel[];
   value: string | undefined;
   onValueChange: (value: string) => void;
   label?: string;
+  /** Read by assistive tech while `value` names none of the levels. */
+  unsetLabel?: string;
   disabled?: boolean;
   /** A text button at the end of the label row, e.g. back to an inherited level. */
   reset?: { label: string; onClick: () => void };
-  className?: string;
+  style?: CSSProperties & ThinkingLevelKnobStyle;
 };
 
 /** How many plain cells the picked cell spans once it widens to fit its name. */
@@ -56,7 +59,7 @@ export function ThinkingLevelBrain({ depth, className, ...props }: Omit<Componen
       data-control-ui="thinking-level"
       data-control-family="thinking-level"
       data-slot="brain"
-      className={className}
+      className={cn("cui-thinking-level", className)}
       {...props}
     >
       <clipPath id={clipId}>
@@ -85,9 +88,11 @@ export function ThinkingLevelRamp({
   value,
   onValueChange,
   label = "Thinking",
+  unsetLabel = "Not set",
   disabled = false,
   reset,
   className,
+  ...props
 }: ThinkingLevelRampProps) {
   const settled = levels.findIndex((level) => level.value === value);
   const [dragged, setDragged] = useState<number>();
@@ -111,10 +116,14 @@ export function ThinkingLevelRamp({
     setDragged(stop);
   }
 
-  function commit(stop: number | undefined) {
+  function endDrag() {
     drag.current = undefined;
     setDragged(undefined);
-    const level = stop === undefined ? undefined : levels[stop];
+  }
+
+  function commit(stop: number) {
+    endDrag();
+    const level = levels[stop];
     if (level && stop !== settled) onValueChange(level.value);
   }
 
@@ -154,8 +163,12 @@ export function ThinkingLevelRamp({
     }
   }
 
-  function onPointerEnd() {
+  function onPointerUp() {
     if (drag.current !== undefined) commit(drag.current);
+  }
+
+  function abandonDrag() {
+    if (drag.current !== undefined) endDrag();
   }
 
   return (
@@ -164,15 +177,16 @@ export function ThinkingLevelRamp({
       data-control-family="thinking-level"
       data-slot="root"
       aria-disabled={inert || undefined}
-      className={cn("flex flex-col", className)}
+      className={cn("cui-thinking-level flex flex-col", className)}
+      {...props}
     >
       <div
         data-control-ui="thinking-level"
         data-control-family="thinking-level"
         data-slot="header"
-        className="flex items-center justify-between"
+        className="cui-thinking-level flex items-center justify-between"
       >
-        <span data-control-ui="thinking-level" data-control-family="thinking-level" data-slot="label">
+        <span data-control-ui="thinking-level" data-control-family="thinking-level" className="cui-thinking-level" data-slot="label">
           {label}
         </span>
         {reset ? (
@@ -187,11 +201,11 @@ export function ThinkingLevelRamp({
         data-slot="track"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onLostPointerCapture={onPointerEnd}
+        onPointerUp={onPointerUp}
+        onPointerCancel={abandonDrag}
+        onLostPointerCapture={abandonDrag}
         onPointerLeave={() => setHovered(undefined)}
-        className="relative flex touch-pan-y select-none"
+        className="cui-thinking-level relative flex touch-pan-y select-none"
       >
         {shown >= 0 ? (
           <span
@@ -199,11 +213,11 @@ export function ThinkingLevelRamp({
             data-control-ui="thinking-level"
             data-control-family="thinking-level"
             data-slot="pill"
-            className="absolute"
+            data-direction={forward ? "forward" : "backward"}
+            className="cui-thinking-level absolute"
             style={{
-              left: edge(shown, Math.min(lean, 0)),
-              right: edge(lastStop - shown, -Math.max(lean, 0)),
-              transitionDuration: forward ? "var(--duration-base), var(--duration-slow)" : "var(--duration-slow), var(--duration-base)",
+              insetInlineStart: edge(shown, Math.min(lean, 0)),
+              insetInlineEnd: edge(lastStop - shown, -Math.max(lean, 0)),
             }}
           />
         ) : null}
@@ -221,11 +235,16 @@ export function ThinkingLevelRamp({
               data-slot="stop"
               data-picked={picked ? "" : undefined}
               data-passed={shown >= 0 && stop < shown ? "" : undefined}
-              className="relative flex min-w-0 basis-0 items-center justify-center"
+              className="cui-thinking-level relative flex min-w-0 basis-0 items-center justify-center"
               style={{ flexGrow: picked ? PICKED_GROW : 1 }}
             >
               <ThinkingLevelBrain depth={lastStop === 0 ? 1 : stop / lastStop} />
-              <span data-control-ui="thinking-level" data-control-family="thinking-level" data-slot="stop-label">
+              <span
+                data-control-ui="thinking-level"
+                data-control-family="thinking-level"
+                className="cui-thinking-level"
+                data-slot="stop-label"
+              >
                 {level.label}
               </span>
             </span>
@@ -234,10 +253,11 @@ export function ThinkingLevelRamp({
         <input
           ref={input}
           type="range"
-          min={0}
+          // Unset sits one step below the first level, so the keyboard can reach every level from there.
+          min={shown < 0 ? -1 : 0}
           max={lastStop}
           step={1}
-          value={Math.max(shown, 0)}
+          value={shown}
           onChange={(event) => {
             const stop = Number(event.target.value);
             if (drag.current !== undefined) {
@@ -248,12 +268,12 @@ export function ThinkingLevelRamp({
             commit(stop);
           }}
           aria-label={label}
-          aria-valuetext={levels[shown]?.label}
+          aria-valuetext={levels[shown]?.label ?? unsetLabel}
           disabled={inert}
           data-control-ui="thinking-level"
           data-control-family="thinking-level"
           data-slot="input"
-          className="pointer-events-none absolute inset-0 size-full appearance-none"
+          className="cui-thinking-level pointer-events-none absolute inset-0 size-full appearance-none"
         />
       </div>
     </div>

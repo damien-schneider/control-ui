@@ -222,6 +222,25 @@ test("visible dropzone validates chooser and drag intake", async ({ page }) => {
   await expect(selectedFiles).toContainText("four.png");
 });
 
+test("a drag that entered through an icon the state swaps out still ends when it leaves", async ({ page }) => {
+  await page.goto("/components/dropzone");
+  const main = page
+    .locator('[data-control-ui="dropzone"][data-slot="root"]')
+    .filter({ has: page.locator('input[type="file"][accept*=".png"]') })
+    .first();
+  const trigger = main.locator('[data-control-ui="dropzone"][data-slot="trigger"]');
+  const icon = main.locator('[data-control-ui="dropzone"][data-slot="feedback-icon"] svg');
+  await waitForReactHydration(trigger);
+
+  const idleIcon = await icon.elementHandle();
+  await dispatchFileEvent(icon, "dragenter", [rejectedExecutable]);
+  await expect(trigger).toHaveAttribute("data-state", "reject");
+  expect(await idleIcon?.evaluate((element) => element.isConnected)).toBe(false);
+
+  await crossNestedChildWithoutLeavingArea(trigger, rejectedExecutable);
+  await expect(trigger).toHaveAttribute("data-state", "idle");
+});
+
 test("compact dropzone is one start-aligned row that keeps file intake", async ({ page }) => {
   await page.goto("/components/dropzone");
 

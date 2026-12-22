@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "field",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "autocomplete",
     "combobox",
@@ -84,7 +84,7 @@
     },
     {
       "name": "--cui-field-legend-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-semibold)"
     },
@@ -186,7 +186,7 @@
     },
     {
       "name": "--cui-field-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-normal)"
     },
@@ -258,7 +258,7 @@
     },
     {
       "name": "--cui-field-label-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
@@ -2631,8 +2631,7 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-field-affordance-hover-background",
-    "--cui-field-focus-border-color"
+    "--cui-field-group-separator-color"
   ],
   "contrast": "/r/contract/field.contrast.json"
 }

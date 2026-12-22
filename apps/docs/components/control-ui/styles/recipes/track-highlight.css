@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="track-highlight"]) {
+@layer components.recipes {
+  .cui-track-highlight:where([data-control-family="track-highlight"]) {
     --cui-track-highlight-background: var(--card);
     --cui-track-highlight-hover-background: var(--hover-fill);
     --cui-track-highlight-radius: var(--radius-popup-item);
@@ -8,8 +8,8 @@
     --cui-track-highlight-transition-duration: var(--duration-fast);
   }
 
-  :where([data-control-family="track-highlight"][data-slot="root"]),
-  :where([data-control-family="track-highlight"][data-slot="hover"]) {
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="root"]),
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="hover"]) {
     --_track-highlight-opacity: 0;
     border-radius: var(--cui-track-highlight-radius);
     opacity: var(--_track-highlight-opacity);
@@ -18,7 +18,7 @@
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="track-highlight"][data-slot="root"]) {
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="root"]) {
     --_track-highlight-fill: var(--cui-track-highlight-background);
     --_track-highlight-ring-color: var(--cui-track-highlight-ring-color);
     --_track-highlight-shadow: var(--cui-track-highlight-shadow);
@@ -28,53 +28,50 @@
       var(--_track-highlight-shadow);
   }
 
-  :where([data-control-family="track-highlight"][data-slot="root"][data-hover]),
-  :where([data-track="hover"] > [data-control-family="track-highlight"][data-slot="root"]) {
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="root"][data-hover]),
+  :where([data-track="hover"]) > .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="root"]) {
     --_track-highlight-fill: var(--cui-track-highlight-hover-background);
     --_track-highlight-ring-color: transparent;
     --_track-highlight-shadow: 0 0 transparent;
   }
 
-  :where([data-control-family="track-highlight"][data-slot="hover"]) {
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="hover"]) {
     background: var(--cui-track-highlight-hover-background);
   }
 
-  :where([data-track="hover"] > [data-control-family="track-highlight"]),
-  :where([data-control-family="track-highlight"][data-slot="hover"]) {
+  :where([data-track="hover"]) > .cui-track-highlight:where([data-control-family="track-highlight"]),
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="hover"]) {
     transition: none;
   }
 
-  :where([data-control-family="track-highlight"][data-slot="root"][data-visible]),
-  :where([data-control-family="track-highlight"][data-slot="hover"][data-visible]) {
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="root"][data-visible]),
+  .cui-track-highlight:where([data-control-family="track-highlight"][data-slot="hover"][data-visible]) {
     --_track-highlight-opacity: 1;
   }
 
+  :where([data-track] > [data-control-family="button"][data-track-item])
+    ~ .cui-track-highlight:where([data-control-family="track-highlight"]),
+  :where([data-track])
+    > .cui-track-highlight:where([data-control-family="track-highlight"]:has(~ [data-control-family="button"][data-track-item])),
   :where(
-    [data-track]
-      > [data-control-family="track-highlight"]:is(
-        [data-control-family="button"][data-track-item] ~ *,
-        :has(~ [data-control-family="button"][data-track-item])
-      )
-  ),
-  :where(
-    [data-track]:is(
+      [data-track]:is(
         [data-control-family="button-group"],
         [data-control-family="button"][data-slot="group"],
         [data-control-family="checkbox-group"],
         [data-control-family="choice"][data-choice-kind="radio-group"]
       )
-      > [data-control-family="track-highlight"]
-  ) {
+    )
+    > .cui-track-highlight:where([data-control-family="track-highlight"]) {
     --cui-track-highlight-radius: var(--radius-control);
   }
 
-  :where([data-control-family="button-group"][data-track="hover"]) {
+  .cui-button-group:where([data-control-family="button-group"][data-track="hover"]) {
     --_button-group-leading-cap: 0;
     --_button-group-trailing-cap: 0;
   }
 
   @media (hover: hover) {
-    :where(
+    .cui-button-group:where(
         [data-control-family="button-group"][data-track="hover"]:has(
           > :nth-child(1 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])):hover
         )
@@ -82,7 +79,7 @@
       --_button-group-leading-cap: 1;
     }
 
-    :where(
+    .cui-button-group:where(
         [data-control-family="button-group"][data-track="hover"]:has(
           > :nth-last-child(1 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])):hover
         )
@@ -91,12 +88,12 @@
     }
   }
 
-  :where([data-control-family="button-group"][data-track="hover"]:has(:focus-visible)) {
+  .cui-button-group:where([data-control-family="button-group"][data-track="hover"]:has(:focus-visible)) {
     --_button-group-leading-cap: 0;
     --_button-group-trailing-cap: 0;
   }
 
-  :where(
+  .cui-button-group:where(
     [data-control-family="button-group"][data-track="hover"]:has(
       > :nth-child(1 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])):is(
           :focus-visible,
@@ -107,7 +104,7 @@
     --_button-group-leading-cap: 1;
   }
 
-  :where(
+  .cui-button-group:where(
     [data-control-family="button-group"][data-track="hover"]:has(
       > :nth-last-child(1 of :not([data-control-family="track-highlight"], [data-base-ui-focus-guard], span[aria-owns])):is(
           :focus-visible,
@@ -118,16 +115,16 @@
     --_button-group-trailing-cap: 1;
   }
 
-  :where(
-    [data-control-family="button-group"][data-track="hover"][data-orientation="horizontal"] > [data-control-family="track-highlight"]
-  ) {
+  :where([data-control-family="button-group"][data-track="hover"][data-orientation="horizontal"])
+    > .cui-track-highlight:where([data-control-family="track-highlight"]) {
     border-start-start-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-leading-cap));
     border-end-start-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-leading-cap));
     border-start-end-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-trailing-cap));
     border-end-end-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-trailing-cap));
   }
 
-  :where([data-control-family="button-group"][data-track="hover"][data-orientation="vertical"] > [data-control-family="track-highlight"]) {
+  :where([data-control-family="button-group"][data-track="hover"][data-orientation="vertical"])
+    > .cui-track-highlight:where([data-control-family="track-highlight"]) {
     border-start-start-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-leading-cap));
     border-start-end-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-leading-cap));
     border-end-start-radius: calc(var(--cui-track-highlight-radius) * var(--_button-group-trailing-cap));
@@ -135,32 +132,53 @@
   }
 
   @supports ((anchor-name: --cui-track) and (anchor-scope: --cui-track)) {
-    :where([data-track]:has(> [data-control-family="track-highlight"])) {
+    [data-track]:where(:has(> [data-control-family="track-highlight"])) {
       anchor-scope: --cui-track-active, --cui-track-hover, --cui-track-focus;
-      --_track-anchor: --cui-track-active;
-      --_track-display: none;
+      --_track-rest-anchor: --cui-track-active;
+      --_track-rest-display: none;
+      --_track-pointed-anchor: var(--_track-rest-anchor);
+      --_track-pointed-display: var(--_track-rest-display);
+      --_track-anchor: var(--_track-pointed-anchor);
+      --_track-display: var(--_track-pointed-display);
       --_track-active-anchor: --cui-track-active;
       --_track-hover-anchor: --cui-track-hover;
       --_track-focus-anchor: --cui-track-focus;
     }
 
-    :where(
-        [data-track="slide"]:has(> [data-control-family="track-highlight"]):has(
+    [data-track="slide"]:where(
+        :has(> [data-control-family="track-highlight"]):has(
           [data-track-item][data-active="true"]:not(:disabled, [aria-disabled="true"], [data-disabled])
         )
       ) {
-      --_track-display: block;
+      --_track-rest-display: block;
     }
 
-    :where([data-track="hover"]:has(> [data-control-family="track-highlight"])) {
-      --_track-anchor: --cui-track-idle;
+    [data-track="hover"]:where(:has(> [data-control-family="track-highlight"])) {
+      --_track-rest-anchor: --cui-track-idle;
     }
 
-    :where([data-track-item][data-active="true"]:not(:disabled, [aria-disabled="true"], [data-disabled])) {
+    [data-track-item]:where(:has(:is([role="checkbox"], [role="radio"])[data-disabled])) {
+      --_track-hover-anchor: none;
+    }
+
+    [data-track-item]:where(:has([role="checkbox"][data-disabled])) {
+      --_track-focus-anchor: none;
+    }
+
+    [data-track-item]:where([data-active="true"]:has(:is([role="checkbox"], [role="radio"])[data-disabled])) {
+      --_track-hover-anchor: var(--_track-active-anchor);
+    }
+
+    [data-track-item]:where([data-active="true"]:has([role="checkbox"][data-disabled])) {
+      --_track-focus-anchor: var(--_track-active-anchor);
+    }
+
+    [data-track-item]:where([data-active="true"]:not(:disabled, [aria-disabled="true"], [data-disabled])) {
       anchor-name: var(--_track-active-anchor, none);
     }
 
-    :where([data-track] > [data-control-family="track-highlight"][data-positioning="anchor"]:not([data-measured])) {
+    :where([data-track])
+      > .cui-track-highlight:where([data-control-family="track-highlight"][data-positioning="anchor"]:not([data-measured])) {
       display: var(--_track-display);
       position-anchor: var(--_track-anchor);
       top: anchor(top, 0px);
@@ -175,69 +193,77 @@
     }
 
     @media (hover: hover) {
-      :where(
-          [data-track-item]:hover:not(
-            :disabled,
-            [aria-disabled="true"],
-            [data-disabled],
-            :has(:is([role="checkbox"], [role="radio"])[data-disabled])
-          )
-        ) {
+      [data-track-item]:where(:hover:not(:disabled, [aria-disabled="true"], [data-disabled])) {
         anchor-name: var(--_track-hover-anchor, none);
       }
 
-      :where(
-          [data-track]:has(> [data-control-family="track-highlight"]):has(
+      [data-track]:where(
+          :has(> [data-control-family="track-highlight"]):has(
             [data-track-item]:hover:not(:disabled, [aria-disabled="true"], [data-disabled])
-          ):not(:has([data-track-item]:hover :is([role="checkbox"], [role="radio"])[data-disabled])):not(
-            :has([data-track] [data-track-item]:hover)
           )
         ) {
-        --_track-anchor: --cui-track-hover;
-        --_track-display: block;
+        --_track-pointed-anchor: --cui-track-hover;
+        --_track-pointed-display: block;
       }
 
-      :where(
-          [data-track="slide"]:has(> [data-control-family="track-highlight"]):has(
+      [data-track]:where(
+          :has(> [data-control-family="track-highlight"]):has(
+            [data-track-item]:hover :is([role="checkbox"], [role="radio"])[data-disabled],
+            [data-track] [data-track-item]:hover
+          )
+        ) {
+        --_track-pointed-anchor: var(--_track-rest-anchor);
+        --_track-pointed-display: var(--_track-rest-display);
+      }
+
+      [data-track="slide"]:where(
+          :has(> [data-control-family="track-highlight"]):has(
             [data-track-item]:hover:not([data-active="true"], :disabled, [aria-disabled="true"], [data-disabled])
-          ):not(:has(:focus-visible, [data-track] [data-track-item]:hover))
+          )
         ) {
         --_track-preview: 1;
       }
+
+      [data-track="slide"]:where(
+          :has(> [data-control-family="track-highlight"]):has(
+            :focus-visible,
+            [data-track-item]:hover :is([role="checkbox"], [role="radio"])[data-disabled],
+            [data-track] [data-track-item]:hover
+          )
+        ) {
+        --_track-preview: 0;
+      }
     }
 
-    :where(
-        [data-track-item]:is(:focus-visible, :has(:focus-visible)):not(
-          :disabled,
-          [aria-disabled="true"],
-          [data-disabled],
-          :has([role="checkbox"][data-disabled])
-        )
-      ) {
+    [data-track-item]:where(:is(:focus-visible, :has(:focus-visible)):not(:disabled, [aria-disabled="true"], [data-disabled])) {
       anchor-name: var(--_track-focus-anchor, none);
     }
 
-    :where(
-        [data-track]:has(> [data-control-family="track-highlight"]):has(
-          [data-track-item]:focus-visible,
-          [data-track-item] :focus-visible
-        ):not(:has([data-track] :focus-visible))
+    [data-track]:where(
+        :has(> [data-control-family="track-highlight"]):has([data-track-item]:focus-visible, [data-track-item] :focus-visible)
       ) {
       --_track-anchor: --cui-track-focus;
       --_track-display: block;
     }
 
-    :where(
-        [data-track="slide"]:has(> [data-control-family="track-highlight"]):has(
+    [data-track="slide"]:where(
+        :has(> [data-control-family="track-highlight"]):has(
           [data-track-item]:not([data-active="true"]):focus-visible,
           [data-track-item]:not([data-active="true"]) :focus-visible
-        ):not(:has([data-track] :focus-visible))
+        )
       ) {
       --_track-preview: 1;
     }
 
+    [data-track]:where(:has(> [data-control-family="track-highlight"]):has([data-track] :focus-visible)) {
+      --_track-anchor: var(--_track-pointed-anchor);
+      --_track-display: var(--_track-pointed-display);
+      --_track-preview: 0;
+    }
+
     @container style(--_track-preview: 1) {
-      :where([data-track="slide"] > [data-control-family="track-highlight"][data-positioning="anchor"]:not([data-measured])) {
+      :where([data-track="slide"])
+        > .cui-track-highlight:where([data-control-family="track-highlight"][data-positioning="anchor"]:not([data-measured])) {
         --_track-highlight-fill: var(--cui-track-highlight-hover-background);
         --_track-highlight-ring-color: transparent;
         --_track-highlight-shadow: 0 0 transparent;

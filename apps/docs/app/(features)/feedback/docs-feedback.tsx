@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useIsMobile } from "@/components/control-ui/hooks/use-mobile";
 import { Button } from "@/components/control-ui/ui/button";
 import { useThemeRuntime } from "@/components/theme-drawer/theme-runtime-context";
-import { env } from "@/env";
+import { publicEnv } from "@/lib/public-env";
 
 const RefletFeedback = dynamic(() => import("reflet-sdk/feedback").then((module) => module.RefletFeedback), {
   ssr: false,
@@ -13,7 +13,7 @@ const RefletFeedback = dynamic(() => import("reflet-sdk/feedback").then((module)
 export function DocsFeedback() {
   const { isDark } = useThemeRuntime();
   const isMobile = useIsMobile("--breakpoint-sidebar");
-  const publicKey = env.NEXT_PUBLIC_REFLET_PUBLIC_KEY;
+  const publicKey = publicEnv.NEXT_PUBLIC_REFLET_PUBLIC_KEY;
   if (!publicKey) return null;
   return (
     <RefletFeedback

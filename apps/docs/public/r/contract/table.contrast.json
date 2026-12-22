@@ -5,15 +5,6 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
-        }
-      },
-      {
-        "attributes": {
           "data-control-family": "card",
           "data-control-ui": "card",
           "data-size": "sm",
@@ -33,41 +24,22 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "viewport",
           "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
         }
       },
       {
         "attributes": {
-          "data-control-family": "table",
-          "data-control-ui": "table",
-          "data-slot": "root",
-          "data-sticky-header": "true"
-        }
-      }
-    ],
-    [
-      {
-        "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
-      {
-        "attributes": {
-          "data-control-family": "table",
-          "data-control-ui": "table",
-          "data-slot": "root"
-        }
-      }
-    ],
-    [
       {
         "attributes": {
           "data-control-family": "page-layout",
@@ -88,11 +60,53 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -102,25 +116,26 @@
           "data-slot": "root",
           "data-sticky-header": "true"
         }
-      },
-      {
-        "attributes": {
-          "data-control-family": "table",
-          "data-control-ui": "table",
-          "data-slot": "head"
-        }
       }
     ],
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      }
+    ],
+    [
       {
         "attributes": {
           "data-control-family": "card",
@@ -149,11 +164,43 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "head"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-layout": "contained",
+          "data-slot": "wrapper",
+          "data-surface": "transparent"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "sidebar",
+          "data-control-ui": "sidebar",
+          "data-slot": "inset",
+          "tabindex": "-1"
         }
       },
       {
@@ -174,11 +221,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "wide"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -186,6 +232,31 @@
           "data-control-family": "table",
           "data-control-ui": "table",
           "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "head"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "table",
+          "data-control-ui": "table",
+          "data-slot": "root",
+          "data-sticky-header": "true"
         }
       },
       {
@@ -236,7 +307,8 @@
     },
     {
       "knobs": {
-        "fill": "--cui-table-header-sticky-background"
+        "fill": "--cui-table-background",
+        "text": "--cui-table-foreground"
       },
       "anatomy": 4,
       "rendersText": true,
@@ -244,7 +316,8 @@
     },
     {
       "knobs": {
-        "text": "--cui-table-header-foreground"
+        "fill": "--cui-table-background",
+        "text": "--cui-table-foreground"
       },
       "anatomy": 5,
       "rendersText": true,
@@ -252,14 +325,7 @@
     },
     {
       "knobs": {
-        "text": "--cui-table-header-foreground"
-      },
-      "anatomy": 4,
-      "rendersText": true,
-      "state": false
-    },
-    {
-      "knobs": {
+        "fill": "--cui-table-header-background",
         "text": "--cui-table-header-foreground"
       },
       "anatomy": 6,
@@ -268,9 +334,36 @@
     },
     {
       "knobs": {
+        "fill": "--cui-table-header-background",
         "text": "--cui-table-header-foreground"
       },
       "anatomy": 7,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-table-header-background",
+        "text": "--cui-table-header-foreground"
+      },
+      "anatomy": 8,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-table-header-background",
+        "text": "--cui-table-header-foreground"
+      },
+      "anatomy": 9,
+      "rendersText": true,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-table-header-sticky-background"
+      },
+      "anatomy": 10,
       "rendersText": true,
       "state": false
     }

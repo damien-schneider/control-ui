@@ -12,6 +12,7 @@
     "button",
     "canvas-grid",
     "core",
+    "pointer-capture",
     "toolbar"
   ],
   "files": [

@@ -26,6 +26,8 @@ export type ActivityProps = Omit<CollapsibleProps, "children" | "style"> & {
   name?: string;
   state?: ActivityState;
   statusLabel?: ReactNode;
+  /** What screen readers hear when the state changes; pass it when `statusLabel` is not plain text. */
+  statusText?: string;
   style?: CSSProperties & ActivityKnobStyle;
 };
 
@@ -74,7 +76,16 @@ function formatActivityTitle(value: string) {
   return words ? `${words.charAt(0).toUpperCase()}${words.slice(1)}` : value;
 }
 
-export function Activity({ kind = "default", name, state = "pending", statusLabel, className, children, ...props }: ActivityProps) {
+export function Activity({
+  kind = "default",
+  name,
+  state = "pending",
+  statusLabel,
+  statusText,
+  className,
+  children,
+  ...props
+}: ActivityProps) {
   const context = {
     isRunning: state === "running",
     kind,
@@ -82,7 +93,7 @@ export function Activity({ kind = "default", name, state = "pending", statusLabe
     state,
     statusLabel: statusLabel ?? activityStatusLabels[state],
   };
-  const statusText = typeof context.statusLabel === "string" ? context.statusLabel : activityStatusLabels[state];
+  const spokenStatus = statusText ?? (typeof context.statusLabel === "string" ? context.statusLabel : activityStatusLabels[state]);
   return (
     <ActivityContext.Provider value={context}>
       <Collapsible
@@ -92,10 +103,10 @@ export function Activity({ kind = "default", name, state = "pending", statusLabe
         data-activity-state={state}
         data-activity-kind={kind}
         data-activity-name={name}
-        className={cn("group/activity min-w-0", className)}
+        className={cn("cui-activity group/activity min-w-0", className)}
         {...props}
       >
-        <LiveStatus message={name ? `${formatActivityTitle(name)}: ${statusText}` : statusText} />
+        <LiveStatus message={name ? `${formatActivityTitle(name)}: ${spokenStatus}` : spokenStatus} />
         {children}
       </Collapsible>
     </ActivityContext.Provider>
@@ -113,7 +124,7 @@ export function ActivityRow({ className, ...props }: ActivityRowProps) {
       data-control-family="activity"
       data-slot="row"
       {...props}
-      className={cn(activityRowClassName, className)}
+      className={cn("cui-activity", activityRowClassName, className)}
     />
   );
 }
@@ -130,7 +141,7 @@ export function ActivityTrigger({ className, children, chevronProps, ...props }:
       data-control-family="activity"
       data-slot="trigger"
       {...props}
-      className={cn(activityRowClassName, className)}
+      className={cn("cui-activity", activityRowClassName, className)}
     >
       {children}
       <ChevronRightGlyph
@@ -140,7 +151,7 @@ export function ActivityTrigger({ className, children, chevronProps, ...props }:
         data-control-family="activity"
         data-slot="chevron"
         {...chevronProps}
-        className={cn("shrink-0", chevronProps?.className)}
+        className={cn("cui-activity shrink-0", chevronProps?.className)}
       />
     </CollapsibleTrigger>
   );
@@ -160,7 +171,7 @@ export function ActivityIcon({ className, children, ...props }: ActivityIconProp
       data-status-icon={children === undefined ? "" : undefined}
       data-slot="icon"
       {...props}
-      className={cn("flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-activity flex shrink-0 items-center justify-center", className)}
     >
       {children ?? <StatusGlyph data-motion-essential={activity.isRunning ? "" : undefined} />}
     </span>
@@ -180,7 +191,7 @@ export function ActivityTitle({ className, children, ...props }: ActivityTitlePr
       data-slot="title"
       title={rolls ? text : undefined}
       {...props}
-      className={cn("min-w-0 flex-1", !rolls && "truncate", className)}
+      className={cn("cui-activity min-w-0 flex-1", !rolls && "truncate", className)}
     >
       {rolls ? <SwapText>{text}</SwapText> : text}
     </span>
@@ -199,7 +210,7 @@ export function ActivityStatus({ className, children, ...props }: ActivityStatus
       data-kind={activity.kind}
       {...props}
       data-status={activity.state}
-      className={cn("shrink-0", className)}
+      className={cn("cui-activity shrink-0", className)}
     >
       {children ?? activity.statusLabel}
     </span>
@@ -234,7 +245,12 @@ export function ActivityContent({
         className={cn("min-w-0", scrollAreaClassName)}
         {...resolvedScrollAreaProps}
       >
-        <div data-control-ui="activity" data-control-family="activity" data-slot="content-grid" className="grid min-w-0">
+        <div
+          data-control-ui="activity"
+          data-control-family="activity"
+          data-slot="content-grid"
+          className="cui-activity grid min-w-0 grid-cols-1"
+        >
           {children}
         </div>
       </ScrollArea>
@@ -251,15 +267,23 @@ export function ActivityDetail({ className, ...props }: ActivityDetailProps) {
       data-control-family="activity"
       data-slot="detail"
       {...props}
-      className={cn("grid min-w-0", className)}
+      className={cn("cui-activity grid min-w-0 grid-cols-1", className)}
     />
   );
 }
 
 export type ActivityDetailLabelProps = ActivityStyleProps<ComponentProps<"div">, ActivityKnobStyle>;
 
-export function ActivityDetailLabel(props: ActivityDetailLabelProps) {
-  return <div data-control-ui="activity" data-control-family="activity" data-slot="detail-label" {...props} />;
+export function ActivityDetailLabel({ className, ...props }: ActivityDetailLabelProps) {
+  return (
+    <div
+      data-control-ui="activity"
+      data-control-family="activity"
+      data-slot="detail-label"
+      {...props}
+      className={cn("cui-activity", className)}
+    />
+  );
 }
 
 export type ActivityDetailTone = "neutral" | "danger";
@@ -278,7 +302,7 @@ export function ActivityDetailContent({ format = "text", tone = "neutral", class
       data-format={format}
       data-tone={tone}
       {...props}
-      className={cn("min-w-0 whitespace-pre-wrap wrap-anywhere", format === "code" && "w-fit max-w-full", className)}
+      className={cn("cui-activity min-w-0 whitespace-pre-wrap wrap-anywhere", format === "code" && "w-fit max-w-full", className)}
     />
   );
 }

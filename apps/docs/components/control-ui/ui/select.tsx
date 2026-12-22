@@ -9,7 +9,8 @@ import type { ButtonKnobStyle } from "@/components/control-ui/knob-contracts/but
 import type { FieldKnobStyle } from "@/components/control-ui/knob-contracts/field-knobs";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
-import { listboxNameRef } from "@/components/control-ui/lib/listbox-name";
+import { nameListboxAfterOwner } from "@/components/control-ui/lib/listbox-name";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { popupItemFocusProps } from "@/components/control-ui/lib/popup-item-focus";
 import { type SkinIconProps, skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
@@ -17,28 +18,40 @@ import { popupItemStructureClasses } from "@/components/control-ui/surface-varia
 import { Button } from "@/components/control-ui/ui/button";
 import { ScrollArea } from "@/components/control-ui/ui/scroll-area";
 
-export type SelectProps<TValue extends string = string> = Omit<ControlledChoice<TValue>, "value"> & {
-  value?: TValue | null;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  disabled?: boolean;
-  items?: Record<string, ReactNode> | readonly { value: TValue; label: ReactNode }[];
-  name?: string;
-  form?: string;
-  required?: boolean;
-  readOnly?: boolean;
-  children?: ReactNode;
-};
+export type SelectProps<TValue extends string = string> = Omit<ControlledChoice<TValue>, "value"> &
+  Pick<
+    SelectPrimitive.Root.Props<TValue>,
+    | "open"
+    | "defaultOpen"
+    | "onOpenChange"
+    | "onOpenChangeComplete"
+    | "actionsRef"
+    | "modal"
+    | "highlightItemOnHover"
+    | "disabled"
+    | "readOnly"
+    | "required"
+    | "id"
+    | "name"
+    | "form"
+    | "autoComplete"
+    | "inputRef"
+  > & {
+    value?: TValue | null;
+    items?: Record<string, ReactNode> | readonly { value: TValue; label: ReactNode }[];
+    children?: ReactNode;
+  };
 
 export const selectTriggerVariants = ["surface", "ghost"] as const;
 
 export type SelectTriggerVariant = (typeof selectTriggerVariants)[number];
 
-export type SelectTriggerProps = Omit<ComponentProps<"button">, "style"> & { style?: CSSProperties & FieldKnobStyle & ButtonKnobStyle } & {
-  size?: ControlSize;
-  variant?: SelectTriggerVariant;
-};
+export type SelectTriggerProps = Omit<ComponentProps<"button">, "style"> &
+  Pick<SelectPrimitive.Trigger.Props, "nativeButton" | "render"> & {
+    style?: CSSProperties & FieldKnobStyle & ButtonKnobStyle & PopupKnobStyle;
+    size?: ControlSize;
+    variant?: SelectTriggerVariant;
+  };
 
 export type SelectValueProps = Omit<ComponentProps<"span">, "children"> & {
   placeholder?: ReactNode;
@@ -48,7 +61,15 @@ export type SelectValueProps = Omit<ComponentProps<"span">, "children"> & {
 export type SelectContentProps = Omit<ComponentProps<"div">, "style"> &
   Pick<
     ComponentProps<typeof SelectPrimitive.Positioner>,
-    "alignItemWithTrigger" | "side" | "sideOffset" | "align" | "alignOffset" | "collisionBoundary" | "collisionPadding"
+    | "alignItemWithTrigger"
+    | "side"
+    | "sideOffset"
+    | "align"
+    | "alignOffset"
+    | "anchor"
+    | "collisionBoundary"
+    | "collisionPadding"
+    | "collisionAvoidance"
   > & { style?: CSSProperties & PopupKnobStyle };
 
 export type SelectItemProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & PopupKnobStyle } & {
@@ -62,9 +83,6 @@ export type SelectGroupProps = Omit<ComponentProps<"div">, "style"> & { style?: 
 export type SelectGroupLabelProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & PopupKnobStyle };
 
 export type SelectSeparatorProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & PopupKnobStyle };
-
-type RefinedSelectTriggerProps = SelectTriggerProps &
-  Pick<ComponentProps<typeof SelectPrimitive.Trigger>, "nativeButton" | "render"> & { style?: CSSProperties & PopupKnobStyle };
 
 export function Select<TValue extends string = string>({ children, onValueChange, ...props }: SelectProps<TValue>) {
   return (
@@ -105,14 +123,14 @@ function SelectIcon() {
       data-control-family="popup"
       data-popup-kind="select"
       data-slot="icon"
-      className="relative z-1"
+      className="cui-popup relative z-1"
     >
       <ChevronDownGlyph aria-hidden="true" />
     </SelectPrimitive.Icon>
   );
 }
 
-export function SelectTrigger({ size = "md", variant = "surface", className, children, disabled, ...props }: RefinedSelectTriggerProps) {
+export function SelectTrigger({ size = "md", variant = "surface", className, children, disabled, ...props }: SelectTriggerProps) {
   if (variant === "ghost") {
     return (
       <SelectPrimitive.Trigger
@@ -134,7 +152,7 @@ export function SelectTrigger({ size = "md", variant = "surface", className, chi
       data-slot="trigger"
       data-control="true"
       data-size={size}
-      className={cn(selectTriggerLayoutClasses, className)}
+      className={cn("cui-field", selectTriggerLayoutClasses, className)}
       disabled={disabled}
       {...props}
     >
@@ -143,7 +161,7 @@ export function SelectTrigger({ size = "md", variant = "surface", className, chi
         data-control-family="field"
         data-field-kind="select"
         data-slot="value"
-        className="inline-flex min-w-0 items-center gap-[inherit]"
+        className="cui-field inline-flex min-w-0 items-center gap-[inherit]"
       >
         {children}
       </span>
@@ -159,7 +177,7 @@ export function SelectValue({ className, children, ...props }: SelectValueProps)
       data-control-family="popup"
       data-popup-kind="select"
       data-slot="value-text"
-      className={cn("min-w-0 truncate", className)}
+      className={cn("cui-popup min-w-0 truncate", className)}
       {...props}
     >
       {children}
@@ -175,13 +193,15 @@ export function SelectContent({
   sideOffset = 6,
   align = "start",
   alignOffset,
+  anchor,
   collisionBoundary,
   collisionPadding,
+  collisionAvoidance,
   ref,
   ...props
 }: SelectContentProps) {
   const skin = useSkin();
-  const popupRef = listboxNameRef(ref);
+  const popupRef = useMergedRefs(nameListboxAfterOwner, ref);
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -190,8 +210,10 @@ export function SelectContent({
         align={align}
         sideOffset={sideOffset}
         alignOffset={alignOffset}
+        anchor={anchor}
         collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
+        collisionAvoidance={collisionAvoidance}
         alignItemWithTrigger={alignItemWithTrigger ?? skin.selectAlignItemWithTrigger ?? false}
         className="z-(--z-popup)"
       >
@@ -202,7 +224,10 @@ export function SelectContent({
           data-surface="floating"
           data-control-family="popup"
           data-popup-part="list-surface"
-          className={cn("grid min-w-[var(--anchor-width)] grid-rows-[minmax(0,1fr)]", className)}
+          className={cn(
+            "cui-popup grid min-w-[min(var(--anchor-width),var(--available-width,100vw))] grid-rows-[minmax(0,1fr)]",
+            className,
+          )}
           {...props}
           ref={popupRef}
         >
@@ -230,7 +255,7 @@ export function SelectItem({ className, children, disabled, ...props }: SelectIt
       data-control-family="popup"
       data-popup-part="item"
       disabled={disabled}
-      className={cn(popupItemStructureClasses, className)}
+      className={cn("cui-popup", popupItemStructureClasses, className)}
       {...mergeProps(popupItemFocusProps, props)}
     >
       <SelectPrimitive.ItemText
@@ -238,7 +263,7 @@ export function SelectItem({ className, children, disabled, ...props }: SelectIt
         data-control-family="popup"
         data-popup-kind="select"
         data-slot="item-text"
-        className="flex min-w-0 flex-1 items-center"
+        className="cui-popup flex min-w-0 flex-1 items-center"
       >
         {children}
       </SelectPrimitive.ItemText>
@@ -247,7 +272,7 @@ export function SelectItem({ className, children, disabled, ...props }: SelectIt
         data-control-family="popup"
         data-popup-kind="select"
         data-slot="item-indicator"
-        className="flex shrink-0 items-center justify-center"
+        className="cui-popup flex shrink-0 items-center justify-center"
       >
         <SelectPrimitive.ItemIndicator>
           <CheckGlyph aria-hidden="true" />
@@ -264,7 +289,7 @@ export function SelectGroup({ className, ...props }: SelectGroupProps) {
       data-control-family="popup"
       data-popup-kind="select"
       data-slot="group"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -278,7 +303,7 @@ export function SelectGroupLabel({ className, ...props }: SelectGroupLabelProps)
       data-popup-kind="select"
       data-slot="group-label"
       data-popup-part="label"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );
@@ -292,7 +317,7 @@ export function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
       data-popup-kind="select"
       data-slot="separator"
       data-popup-part="separator"
-      className={className}
+      className={cn("cui-popup", className)}
       {...props}
     />
   );

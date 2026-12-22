@@ -1,7 +1,7 @@
-import { templateKinds } from "@/app/(features)/catalog/blocks";
 import { catalogCategories } from "@/app/(features)/catalog/categories";
 import { type GuideGroupId, guideGroups, referenceOverview } from "@/app/(features)/catalog/guides";
 import { skinsOverview } from "@/app/(features)/catalog/skins";
+import { templateKinds } from "@/app/(features)/catalog/template-kinds";
 import type { ActivePageId, DocsStatus, SearchItem } from "@/app/(features)/model/types";
 import type { CatalogNavGroupId, DocsNavCatalog, DocsNavItem, SidebarPane } from "./types";
 

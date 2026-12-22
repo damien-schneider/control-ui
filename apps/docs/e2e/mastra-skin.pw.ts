@@ -43,7 +43,7 @@ test("Mastra restores its fonts and pill controls with readable primary buttons 
   expect(await page.evaluate(() => document.fonts.check('500 13px "Mona Sans"'))).toBe(true);
 
   const medium = page.getByRole("button", { name: "Medium", exact: true }).first();
-  await expect(medium).toHaveCSS("font-family", /"Mona Sans"/);
+  await expect(medium).toHaveCSS("font-family", /Mona Sans/);
   await expect(page.getByRole("button", { name: "Disabled", exact: true }).first()).toBeDisabled();
 
   const primary = page.locator('[data-control-ui="button"][data-variant="solid"][data-tone="primary"]').first();
@@ -71,7 +71,7 @@ test("Mastra reaches portalled fields and retains keyboard focus", async ({ page
   await trigger.press("Enter");
   const width = page.getByRole("textbox", { name: "Width", exact: true });
   await expect(width).toBeVisible();
-  await expect(width).toHaveCSS("font-family", /"Mona Sans"/);
+  await expect(width).toHaveCSS("font-family", /Mona Sans/);
   await width.fill("480px");
   await expect(width).toHaveValue("480px");
   await expect(width).toHaveCSS("transition-duration", "0s");

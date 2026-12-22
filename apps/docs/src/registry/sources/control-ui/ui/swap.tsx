@@ -3,6 +3,8 @@
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { Children, createContext, useContext, useLayoutEffect, useRef, useState } from "react";
 import type { SwapKnobStyle } from "@/components/control-ui/knob-contracts/swap-knobs";
+import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 
 export type SwapItemState = "active" | "exiting" | "inactive";
 
@@ -16,10 +18,12 @@ function useSwap() {
   return context;
 }
 
-function naturalInlineSize(item: HTMLSpanElement) {
+// A range only reports painted boxes, which a popup still scaling into place shrinks; the item's own layout size gives that scale back.
+function naturalInlineSize(item: HTMLSpanElement, layoutInlineSize: number) {
   const range = document.createRange();
   range.selectNodeContents(item);
-  return Math.ceil(range.getBoundingClientRect().width);
+  const paintedScale = item.getBoundingClientRect().width / layoutInlineSize;
+  return Math.ceil(range.getBoundingClientRect().width / paintedScale);
 }
 
 function fitRootToItem(item: HTMLSpanElement) {
@@ -30,7 +34,11 @@ function fitRootToItem(item: HTMLSpanElement) {
     const [borderBox] = entry.borderBoxSize;
     // A hidden item measures 0: release the width so the next reveal snaps to size instead of growing from 0.
     if (borderBox.inlineSize === 0) root.style.removeProperty("--_swap-inline-size");
-    else root.style.setProperty("--_swap-inline-size", `${truncates ? naturalInlineSize(item) : borderBox.inlineSize}px`);
+    else
+      root.style.setProperty(
+        "--_swap-inline-size",
+        `${truncates ? naturalInlineSize(item, borderBox.inlineSize) : borderBox.inlineSize}px`,
+      );
   });
   observer.observe(item);
   return () => observer.disconnect();
@@ -41,7 +49,7 @@ export type SwapProps = Omit<ComponentProps<"span">, "style"> & {
   style?: CSSProperties & SwapKnobStyle;
 };
 
-export function Swap({ value, children, ...props }: SwapProps) {
+export function Swap({ value, className, children, ...props }: SwapProps) {
   const [transition, setTransition] = useState<SwapTransition>({ value, previous: null });
   if (transition.value !== value) setTransition({ value, previous: transition.value });
 
@@ -51,6 +59,7 @@ export function Swap({ value, children, ...props }: SwapProps) {
         data-control-ui="swap"
         data-control-family="swap"
         data-slot="root"
+        className={cn("cui-swap", className)}
         data-swapped={transition.previous === null ? undefined : ""}
         {...props}
       >
@@ -69,7 +78,7 @@ function itemState({ value, previous }: SwapTransition, itemValue: string): Swap
 function wrapLabelText(children: ReactNode): ReactNode {
   return Children.map(children, (child) =>
     typeof child === "string" || typeof child === "number" ? (
-      <span data-control-ui="swap" data-control-family="swap" data-slot="label">
+      <span data-control-ui="swap" data-control-family="swap" className="cui-swap" data-slot="label">
         {child}
       </span>
     ) : (
@@ -82,9 +91,10 @@ export type SwapItemProps = ComponentProps<"span"> & {
   value: string;
 };
 
-export function SwapItem({ value, children, ref, ...props }: SwapItemProps) {
+export function SwapItem({ value, className, children, ref, ...props }: SwapItemProps) {
   const state = itemState(useSwap(), value);
   const itemRef = useRef<HTMLSpanElement | null>(null);
+  const mergedRef = useMergedRefs(itemRef, ref);
   const fitsRoot = state === "active";
   useLayoutEffect(() => (fitsRoot && itemRef.current ? fitRootToItem(itemRef.current) : undefined), [fitsRoot]);
 
@@ -93,14 +103,11 @@ export function SwapItem({ value, children, ref, ...props }: SwapItemProps) {
       data-control-ui="swap"
       data-control-family="swap"
       data-slot="item"
+      className={cn("cui-swap", className)}
       data-state={state}
       aria-hidden={state === "active" ? undefined : true}
       {...props}
-      ref={(item) => {
-        itemRef.current = item;
-        if (typeof ref === "function") return ref(item);
-        if (ref) ref.current = item;
-      }}
+      ref={mergedRef}
     >
       {wrapLabelText(children)}
     </span>
@@ -120,8 +127,8 @@ export function SwapText({ children, ...props }: SwapTextProps) {
     <Swap value={texts.current} data-text="" {...props}>
       {shown.map((text) => (
         <SwapItem key={text} value={text}>
-          <span data-control-ui="swap" data-control-family="swap" data-slot="label">
-            <span data-control-ui="swap" data-control-family="swap" data-slot="text">
+          <span data-control-ui="swap" data-control-family="swap" className="cui-swap" data-slot="label">
+            <span data-control-ui="swap" data-control-family="swap" className="cui-swap" data-slot="text">
               {text}
             </span>
           </span>

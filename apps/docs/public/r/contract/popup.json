@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "popup",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "alert-dialog",
     "autocomplete",
@@ -41,19 +41,19 @@
     },
     {
       "name": "--cui-popup-title-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-semibold)"
     },
     {
       "name": "--cui-popup-title-line-height",
-      "syntax": "<number>",
+      "syntax": "<number> | <length-percentage> | normal",
       "initialValue": "1.5",
       "defaultValue": "var(--text-heading-3--line-height)"
     },
     {
       "name": "--cui-popup-title-letter-spacing",
-      "syntax": "<length>",
+      "syntax": "<length> | normal",
       "initialValue": "0px",
       "defaultValue": "-0.025em"
     },
@@ -74,6 +74,18 @@
       "syntax": "<length-percentage>",
       "initialValue": "0px",
       "defaultValue": "calc(var(--spacing) * 3)"
+    },
+    {
+      "name": "--cui-popup-handle-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--muted-foreground) l c h / 0.3)"
+    },
+    {
+      "name": "--cui-popup-handle-radius",
+      "syntax": "<length-percentage>",
+      "initialValue": "0px",
+      "defaultValue": "9999px"
     },
     {
       "name": "--cui-popup-item-inset",
@@ -101,13 +113,13 @@
     },
     {
       "name": "--cui-popup-label-font-weight",
-      "syntax": "<number>",
+      "syntax": "<number> | normal | bold | bolder | lighter",
       "initialValue": "400",
       "defaultValue": "var(--font-weight-medium)"
     },
     {
       "name": "--cui-popup-label-letter-spacing",
-      "syntax": "<length>",
+      "syntax": "<length> | normal",
       "initialValue": "0px",
       "defaultValue": "0.08em"
     },
@@ -131,7 +143,7 @@
     },
     {
       "name": "--cui-popup-shortcut-letter-spacing",
-      "syntax": "<length>",
+      "syntax": "<length> | normal",
       "initialValue": "0px",
       "defaultValue": "0.02em"
     },
@@ -173,7 +185,7 @@
     },
     {
       "name": "--cui-popup-command-heading-letter-spacing",
-      "syntax": "<length>",
+      "syntax": "<length> | normal",
       "initialValue": "0px",
       "defaultValue": "calc(var(--cui-popup-command-heading-font-size) * 0.08)"
     },
@@ -1729,6 +1741,52 @@
           }
         ]
       },
+      "item-indicator": {
+        "family": "popup",
+        "registryItems": [
+          "context-menu"
+        ],
+        "states": [
+          {
+            "attribute": "data-checked",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-disabled",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-ending-style",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-popup-kind",
+            "source": "control-ui",
+            "valueKind": "enum",
+            "values": [
+              "context-menu"
+            ]
+          },
+          {
+            "attribute": "data-starting-style",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-unchecked",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          }
+        ]
+      },
       "label": {
         "family": "popup",
         "registryItems": [
@@ -2726,6 +2784,44 @@
           }
         ]
       },
+      "item-indicator": {
+        "family": "popup",
+        "registryItems": [
+          "dropdown-menu"
+        ],
+        "states": [
+          {
+            "attribute": "data-checked",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-disabled",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-ending-style",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-starting-style",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-unchecked",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          }
+        ]
+      },
       "label": {
         "family": "popup",
         "registryItems": [
@@ -3209,6 +3305,52 @@
               "danger",
               "neutral"
             ]
+          }
+        ]
+      },
+      "item-indicator": {
+        "family": "popup",
+        "registryItems": [
+          "menubar"
+        ],
+        "states": [
+          {
+            "attribute": "data-checked",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-disabled",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-ending-style",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-popup-kind",
+            "source": "control-ui",
+            "valueKind": "enum",
+            "values": [
+              "menubar"
+            ]
+          },
+          {
+            "attribute": "data-starting-style",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
+          },
+          {
+            "attribute": "data-unchecked",
+            "source": "external",
+            "valueKind": "presence",
+            "values": []
           }
         ]
       },
@@ -5091,6 +5233,12 @@
         ],
         "states": [
           {
+            "attribute": "data-align",
+            "source": "control-ui",
+            "valueKind": "open",
+            "values": []
+          },
+          {
             "attribute": "data-expanded",
             "source": "external",
             "valueKind": "presence",
@@ -5103,6 +5251,12 @@
             "values": [
               "toast"
             ]
+          },
+          {
+            "attribute": "data-side",
+            "source": "control-ui",
+            "valueKind": "open",
+            "values": []
           }
         ]
       }
@@ -5580,10 +5734,13 @@
   },
   "adornments": {},
   "uncovered": [
+    "--cui-popup-item-highlight-muted-foreground",
+    "--cui-popup-shortcut-highlight-foreground",
     "--cui-popup-status-error-foreground",
     "--cui-popup-status-info-foreground",
     "--cui-popup-status-success-foreground",
-    "--cui-popup-status-warning-foreground"
+    "--cui-popup-status-warning-foreground",
+    "--cui-popup-submenu-indicator-highlight-foreground"
   ],
   "contrast": "/r/contract/popup.contrast.json"
 }

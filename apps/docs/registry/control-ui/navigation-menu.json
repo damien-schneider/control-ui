@@ -8,7 +8,9 @@
     "@base-ui/react@^1.9.0"
   ],
   "registryDependencies": [
-    "core"
+    "core",
+    "keyboard-focus-ring",
+    "merge-refs"
   ],
   "files": [
     {

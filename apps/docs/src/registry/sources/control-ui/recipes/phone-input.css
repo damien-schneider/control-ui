@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="field"][data-field-kind="phone-input"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-field:where([data-control-family="field"][data-field-kind="phone-input"][data-slot="root"]) {
     --cui-phone-input-country-border-color: var(--border);
     --cui-phone-input-country-border-width: var(--control-rim-width);
     --cui-phone-input-trigger-hover-background: var(--hover-fill);
@@ -8,43 +8,43 @@
     --cui-phone-input-chevron-foreground: var(--muted-foreground);
   }
 
-  :where([data-control-family="phone-input"][data-slot="root"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="root"]) {
     --cui-phone-input-metadata-foreground: var(--muted-foreground);
   }
 
-  :where([data-control-family="field"][data-phone-input-country]) {
+  .cui-field:where([data-control-family="field"][data-phone-input-country]) {
     border-inline-end: var(--cui-phone-input-country-border-width) solid var(--cui-phone-input-country-border-color);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="phone-input"][data-slot="country-trigger"]:hover:not(:disabled)) {
+    .cui-phone-input:where([data-control-family="phone-input"][data-slot="country-trigger"]:hover:not(:disabled)) {
       background-color: var(--cui-phone-input-trigger-hover-background);
     }
   }
 
-  :where([data-control-family="phone-input"][data-slot="country-trigger"]:focus-visible) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="country-trigger"]:focus-visible) {
     background-color: var(--cui-phone-input-trigger-focus-background);
   }
 
-  :where([data-control-family="phone-input"][data-slot="flag"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="flag"]) {
     inline-size: calc(var(--spacing) * 5);
     block-size: calc(var(--spacing) * 3.5);
     border-radius: min(var(--radius-sm), 2px);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="phone-input"][data-slot="metadata"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="metadata"]) {
     color: var(--cui-phone-input-metadata-foreground);
     font-size: var(--text-caption);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="phone-input"][data-slot="country-code"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="country-code"]) {
     color: currentColor;
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="phone-input"][data-slot="chevron"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="chevron"]) {
     --_phone-input-chevron-rotate: 0deg;
     inline-size: calc(var(--spacing) * 3);
     block-size: calc(var(--spacing) * 3);
@@ -55,36 +55,36 @@
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="phone-input"][data-slot="chevron"][data-open]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="chevron"][data-open]) {
     --_phone-input-chevron-rotate: 180deg;
   }
 
-  :where([data-control-family="phone-input"][data-slot="check"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="check"]) {
     inline-size: calc(var(--spacing) * 3.5);
     block-size: calc(var(--spacing) * 3.5);
   }
 
-  :where([data-control-family="phone-input"][data-slot="check"] > svg) {
+  [data-control-family="phone-input"]:where([data-slot="check"]) > :where(svg) {
     inline-size: calc(var(--spacing) * 3);
     block-size: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="phone-input"][data-slot="check"]:not([data-visible])) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="check"]:not([data-visible])) {
     opacity: 0;
   }
 
-  :where([data-control-family="phone-input"][data-slot="country-trigger"]) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="country-trigger"]) {
     min-inline-size: calc(var(--spacing) * 14);
     gap: calc(var(--spacing) * 2);
     padding-inline: calc(var(--spacing) * 3);
     cursor: pointer;
   }
 
-  :where([data-control-family="phone-input"][data-slot="country-trigger"]:disabled) {
+  .cui-phone-input:where([data-control-family="phone-input"][data-slot="country-trigger"]:disabled) {
     cursor: not-allowed;
   }
 
-  :where(
+  .cui-phone-input:where(
     [data-control-family="phone-input"][data-slot="country-trigger"]:disabled:not(
       [data-control-family="field"][data-control="true"][data-disabled] *
     )
@@ -92,10 +92,8 @@
     opacity: var(--disabled-opacity);
   }
 
-  :where(
-    [data-control-family="field"][data-field-kind="phone-input"][data-slot="root"]
-      [data-control-family="field"][data-field-kind="input-group"][data-slot="input"]
-  ) {
+  :where([data-control-family="field"][data-field-kind="phone-input"][data-slot="root"])
+    .cui-field:where([data-control-family="field"][data-field-kind="input-group"][data-slot="input"]) {
     padding-inline: calc(var(--spacing) * 3);
     font-variant-numeric: tabular-nums;
   }

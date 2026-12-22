@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="kbd"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-kbd:where([data-control-family="kbd"][data-slot="root"]) {
     block-size: calc(var(--spacing) * 5);
     min-inline-size: calc(var(--spacing) * 5);
     gap: calc(var(--spacing) * 1);
@@ -8,10 +8,14 @@
     --cui-kbd-font-size: var(--text-micro);
     --cui-kbd-font-weight: var(--font-weight-medium);
     --cui-kbd-radius: var(--radius-control);
-    --cui-kbd-background: oklch(from var(--card) l c h / 0.6);
-    --cui-kbd-foreground: var(--muted-foreground);
-    --cui-kbd-border-color: var(--control-rim);
-    --cui-kbd-shadow: var(--shadow-sm);
+    --_kbd-background: oklch(from var(--card) l c h / 0.6);
+    --_kbd-foreground: var(--muted-foreground);
+    --_kbd-border-color: var(--control-rim);
+    --_kbd-shadow: var(--shadow-sm);
+    --cui-kbd-background: var(--_kbd-background);
+    --cui-kbd-foreground: var(--_kbd-foreground);
+    --cui-kbd-border-color: var(--_kbd-border-color);
+    --cui-kbd-shadow: var(--_kbd-shadow);
     border-radius: var(--cui-kbd-radius);
     background: var(--cui-kbd-background);
     box-shadow:
@@ -23,28 +27,32 @@
     font-weight: var(--cui-kbd-font-weight);
   }
 
-  :where([data-control-family="kbd"][data-slot="root"][data-variant="ghost"]) {
+  .cui-kbd:where([data-control-family="kbd"][data-slot="root"][data-variant="ghost"]) {
     min-inline-size: 0;
     padding-inline: 0;
     background: transparent;
     box-shadow: none;
   }
 
-  :where([data-control-family="button"]:is([data-variant="solid"], [data-variant="scrim"]) [data-control-family="kbd"][data-slot="root"]) {
-    --cui-kbd-background: oklch(from currentColor l c h / 0.16);
-    --cui-kbd-foreground: currentColor;
-    --cui-kbd-border-color: oklch(from currentColor l c h / 0.2);
-    --cui-kbd-shadow: 0 0 transparent;
+  /* On a filled host the key takes the host's text colour, over a tint of the opposite tone that can only widen the contrast. */
+  :where([data-control-family="button"]:is([data-variant="solid"], [data-variant="scrim"]))
+    .cui-kbd:where([data-control-family="kbd"][data-slot="root"]),
+  :where([data-popup-part="item"]:is([data-highlighted], [data-selected="true"]))
+    .cui-kbd:where([data-control-family="kbd"][data-slot="root"]) {
+    --_kbd-background: oklch(from currentColor calc(1 - l) 0 h / 0.16);
+    --_kbd-foreground: currentColor;
+    --_kbd-border-color: oklch(from currentColor l c h / 0.2);
+    --_kbd-shadow: 0 0 transparent;
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="kbd"][data-slot="root"]:not([data-variant="ghost"])) {
+    .cui-kbd:where([data-control-family="kbd"][data-slot="root"]:not([data-variant="ghost"])) {
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
   }
 
-  :where([data-control-family="kbd"][data-slot="group"]) {
+  .cui-kbd:where([data-control-family="kbd"][data-slot="group"]) {
     gap: calc(var(--spacing) * 1);
   }
 }
@@ -91,7 +99,7 @@
 }
 
 @property --cui-kbd-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }

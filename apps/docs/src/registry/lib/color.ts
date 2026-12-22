@@ -4,7 +4,8 @@ export type Hsva = { h: number; s: number; v: number; a: number };
 export type Rgba = { r: number; g: number; b: number; a: number };
 export type Hsla = { h: number; s: number; l: number; a: number };
 export type Oklcha = { L: number; C: number; H: number; a: number };
-export type ColorFormat = "hex" | "rgb" | "hsl" | "oklch";
+export const COLOR_FORMATS = ["hex", "rgb", "hsl", "oklch"] as const;
+export type ColorFormat = (typeof COLOR_FORMATS)[number];
 
 // tagged by color space so numeric fields stay exhaustive without casts
 export type ChannelId = "r" | "g" | "b" | "h" | "s" | "l" | "okl" | "okc" | "okh" | "a";
@@ -196,9 +197,11 @@ export function rgbaToHex(rgba: Rgba, withAlpha = rgba.a < 1): string {
 const trimNum = (n: number, d: number) => n.toFixed(d).replace(/\.?0+$/, "");
 
 // near-neutral colors drop chroma+hue noise, matching shadcn v4 gray convention: `oklch(0.985 0 0)`
+const isAchromatic = (chroma: number) => chroma < 1e-4;
+
 function oklchTriplet(L: number, C: number, H: number): string {
   const Ls = trimNum(L, 4);
-  if (C < 1e-4) return `${Ls} 0 0`;
+  if (isAchromatic(C)) return `${Ls} 0 0`;
   return `${Ls} ${trimNum(C, 4)} ${trimNum(H, 3)}`;
 }
 
@@ -337,7 +340,7 @@ export function getChannels(hsva: Hsva, format: ColorFormat): ChannelSpec[] {
       return [
         { id: "okl", label: "L", value: Number(trimNum(L, 3)), min: 0, max: 1, step: 0.001 },
         { id: "okc", label: "C", value: Number(trimNum(C, 3)), min: 0, max: 0.4, step: 0.001 },
-        { id: "okh", label: "H", value: round(wrapHue(H)), min: 0, max: 360, step: 1 },
+        { id: "okh", label: "H", value: isAchromatic(C) ? 0 : round(wrapHue(H)), min: 0, max: 360, step: 1 },
         alpha,
       ];
     }

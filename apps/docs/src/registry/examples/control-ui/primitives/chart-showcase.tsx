@@ -185,7 +185,7 @@ export function ChartStatesExample() {
         <CardTitle>Visitors by device</CardTitle>
         <CardDescription>Loading, empty, and loaded</CardDescription>
         <CardAction>
-          <ToggleGroup value={state} onValueChange={setState} aria-label="Data state">
+          <ToggleGroup value={state} onValueChange={setState} aria-label="Data state" className="flex-wrap justify-end">
             <Toggle value="loading">Loading</Toggle>
             <Toggle value="empty">Empty</Toggle>
             <Toggle value="loaded">Loaded</Toggle>

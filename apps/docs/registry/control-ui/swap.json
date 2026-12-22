@@ -6,7 +6,8 @@
   "description": "Animated hand-off between the states of a button or label: copied, pending, done.",
   "dependencies": [],
   "registryDependencies": [
-    "core"
+    "core",
+    "merge-refs"
   ],
   "files": [
     {

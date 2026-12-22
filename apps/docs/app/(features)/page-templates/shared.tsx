@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { IntentLink } from "@/app/(features)/client/intent-link";
 import { CodeBlock, CommandBlock } from "@/app/(features)/components/source";
 import { StatusBadge } from "@/app/(features)/components/status";
@@ -34,8 +34,14 @@ export function PageHeader({
           {label}
         </Text>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <Heading level={1} size="display" ref={focusOnMount ? focusHeading : undefined} tabIndex={focusOnMount ? -1 : undefined}>
-            {title}
+          <Heading
+            level={1}
+            size="display"
+            ref={focusOnMount ? focusHeading : undefined}
+            tabIndex={focusOnMount ? -1 : undefined}
+            className="min-w-0"
+          >
+            <Breakable text={title} boundary={WORD_START} />
           </Heading>
           {status ? <StatusBadge status={status} /> : null}
         </div>
@@ -48,6 +54,20 @@ export function PageHeader({
       {actions}
     </div>
   );
+}
+
+const WORD_START = /(?<=[a-z])(?=[A-Z])/;
+const AFTER_SLASH = /(?<=\/)/;
+
+/** Lets text without spaces wrap at `boundary` where a line is too short for it: a component name between its words, a path after a slash. */
+function Breakable({ text, boundary }: { text: string; boundary: RegExp }) {
+  return text.split(boundary).map((piece, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: the pieces of one string never reorder, and a path can repeat one.
+    <Fragment key={index}>
+      {index === 0 ? null : <wbr />}
+      {piece}
+    </Fragment>
+  ));
 }
 
 function focusHeading(heading: HTMLHeadingElement | null) {
@@ -115,7 +135,7 @@ export function CompositionSection({ items }: { items: Composition }) {
               </Text>
             ) : null}
             <div className="mt-6 min-w-0">
-              <CompositionTree tree={item.tree} ownParts={item.ownParts} />
+              <CompositionTree label={`${item.title} composition tree`} tree={item.tree} ownParts={item.ownParts} />
             </div>
           </div>
         ))}
@@ -186,9 +206,9 @@ function DependencyRow({ name, detail, kind, href }: { name: string; detail: str
     <Item variant="outline" render={href ? <IntentLink href={href} /> : undefined} className="min-w-0">
       <ItemContent>
         <ItemTitle>{name}</ItemTitle>
-        <ItemDescription>
+        <ItemDescription className="line-clamp-none">
           <Text as="code" mono>
-            {detail}
+            <Breakable text={detail} boundary={AFTER_SLASH} />
           </Text>
         </ItemDescription>
       </ItemContent>

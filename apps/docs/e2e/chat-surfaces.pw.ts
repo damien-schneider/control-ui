@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY, THEME_STORAGE_KEY } from "../components/theme";
-import { waitForSkinLayout } from "./browser-test-helpers";
+import { waitForReactHydration, waitForSkinLayout } from "./browser-test-helpers";
 
 const skinsWithOwnChatSurfaceCode = ["refined", "modern-apple", "cuicui", "xp", "rig"];
 const skinsWithOwnComposerShellCode = ["refined", "cuicui"];
@@ -27,6 +27,7 @@ for (const skin of skinsWithOwnChatSurfaceCode) {
     const shell = composer.locator('[data-slot="shell"]');
     await waitForSkinLayout(page, skin);
     await expect(composer).toBeVisible();
+    await waitForReactHydration(composer);
     await expect(layout).toHaveCSS("border-width", "0px");
     await expect(layout).toHaveCSS("box-shadow", "none");
     await expect(thread).toHaveCSS("border-width", "0px");
@@ -72,17 +73,22 @@ for (const skin of skinsWithOwnChatSurfaceCode) {
       await scroller.evaluate((element, position) => {
         element.scrollTop = (element.scrollHeight - element.clientHeight) * position;
       }, fraction);
-      const edges = await dock.evaluate((element) => {
-        const viewport = element.closest('[data-control-family="scroll-area"][data-slot="viewport"]');
-        if (!(viewport instanceof HTMLElement)) throw new Error("Composer must belong to the conversation scroller");
-        return {
-          floor: viewport.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom,
-          inset: Number.parseFloat(getComputedStyle(viewport).getPropertyValue("--scroll-area-inset-end")),
-          height: element.getBoundingClientRect().height,
-        };
-      });
-      expect(Math.abs(edges.floor)).toBeLessThanOrEqual(1);
-      expect(Math.abs(edges.inset - edges.height)).toBeLessThanOrEqual(1);
+      const readEdges = () =>
+        dock.evaluate((element) => {
+          const viewport = element.closest('[data-control-family="scroll-area"][data-slot="viewport"]');
+          if (!(viewport instanceof HTMLElement)) throw new Error("Composer must belong to the conversation scroller");
+          return {
+            floor: viewport.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom,
+            inset: Number.parseFloat(getComputedStyle(viewport).getPropertyValue("--scroll-area-inset-end")),
+            height: element.getBoundingClientRect().height,
+          };
+        });
+      await expect
+        .poll(async () => {
+          const { floor, inset, height } = await readEdges();
+          return Math.max(Math.abs(floor), Math.abs(inset - height));
+        })
+        .toBeLessThanOrEqual(1);
     }
 
     const codeTab = preview.getByRole("tab", { name: "Code", exact: true });
@@ -190,6 +196,7 @@ test("components inside the composer header keep their own icon size", async ({ 
     const svg = '<svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg>';
     const nested = document.createElement("span");
     nested.dataset.controlFamily = "badge";
+    nested.classList.add("cui-badge");
     nested.dataset.slot = "root";
     nested.dataset.size = "sm";
     nested.innerHTML = svg;
@@ -199,6 +206,7 @@ test("components inside the composer header keep their own icon size", async ({ 
     const width = (host: Element) => host.querySelector("svg")?.getBoundingClientRect().width;
     const reference = document.createElement("span");
     reference.dataset.controlFamily = "badge";
+    reference.classList.add("cui-badge");
     reference.dataset.slot = "root";
     reference.dataset.size = "sm";
     reference.innerHTML = svg;
@@ -207,4 +215,21 @@ test("components inside the composer header keep their own icon size", async ({ 
   });
   expect(sizes.nested).toBe(sizes.standalone);
   expect(sizes.loose).toBe(14);
+});
+
+test("message actions show while the keyboard is in their message", async ({ page }) => {
+  await page.goto("/templates/team-chat");
+  const messages = page.locator('[data-control-family="chat-message"][data-slot="row"]');
+  const actions = messages.locator('[data-control-family="chat-message"][data-slot="actions"]');
+  const [first, second] = [actions.nth(0), actions.nth(1)];
+  await waitForReactHydration(first.getByRole("button").first());
+
+  await expect(first).toHaveCSS("opacity", "0");
+  await first.getByRole("button").first().focus();
+  await expect(first).toHaveCSS("opacity", "1");
+  await expect(second).toHaveCSS("opacity", "0");
+
+  await second.getByRole("button").first().focus();
+  await expect(first).toHaveCSS("opacity", "0");
+  await expect(second).toHaveCSS("opacity", "1");
 });

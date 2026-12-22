@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offscreen-branches",
+  "type": "registry:item",
+  "title": "Offscreen branches",
+  "description": "Keeps tree branches outside the window at their width while a panel is resized.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://control-ui.dev/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/offscreen-branches.ts",
+      "target": "@components/control-ui/lib/offscreen-branches.ts",
+      "type": "registry:lib",
+      "content": "const TREE_BRANCH = '[data-control-family=\"tree\"][data-slot=\"item-content\"]';\nconst BRANCHES_PER_FRAME = 4;\n\nconst isOffscreen = (element: Element) => {\n  const { top, bottom } = element.getBoundingClientRect();\n  return bottom < 0 || top > window.innerHeight;\n};\n\nlet finishLastHold: (() => void) | undefined;\n\n/**\n * Keeps the tree branches outside the window at their width, so each step of a resize lays out only the rows that show.\n * Once the returned function runs they follow the new width a few per frame, or all at once as soon as anything scrolls.\n * Until then each branch's row clips it, so a tree that gets narrower does not start to scroll sideways.\n */\nexport function holdOffscreenBranches(container: Element | null) {\n  finishLastHold?.();\n  const held = [...(container?.querySelectorAll<HTMLElement>(TREE_BRANCH) ?? [])].filter(isOffscreen).map((branch) => {\n    const row = branch.parentElement;\n    return {\n      branch,\n      row,\n      width: getComputedStyle(branch).inlineSize,\n      ownWidth: branch.style.inlineSize,\n      ownOverflow: row?.style.overflowX,\n    };\n  });\n  let frame = 0;\n\n  for (const { branch, row, width } of held) {\n    branch.style.inlineSize = width;\n    if (row) row.style.overflowX = \"clip\";\n  }\n\n  function letGo(count: number) {\n    for (const { branch, row, ownWidth, ownOverflow } of held.splice(0, count)) {\n      branch.style.inlineSize = ownWidth;\n      if (row) row.style.overflowX = ownOverflow ?? \"\";\n    }\n  }\n\n  function finish() {\n    window.removeEventListener(\"scroll\", finish, { capture: true });\n    cancelAnimationFrame(frame);\n    letGo(held.length);\n    if (finishLastHold === finish) finishLastHold = undefined;\n  }\n\n  function letGoGradually() {\n    letGo(BRANCHES_PER_FRAME);\n    if (held.length > 0) frame = requestAnimationFrame(letGoGradually);\n    else finish();\n  }\n\n  window.addEventListener(\"scroll\", finish, { capture: true });\n  finishLastHold = finish;\n  return letGoGradually;\n}\n"
+    }
+  ],
+  "meta": {
+    "internal": true
+  }
+}

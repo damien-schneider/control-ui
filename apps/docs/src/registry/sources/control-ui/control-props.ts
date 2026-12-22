@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactElement } from "react";
+import type { ComponentProps, CSSProperties, ReactElement } from "react";
 
 // Tracks the consumer's React types: form onSubmit is FormEvent-based before React 19.2 and SubmitEvent-based after.
 export type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
@@ -50,6 +50,12 @@ export type OpenChangeEventDetails = {
   isPropagationAllowed: boolean;
   trigger: Element | undefined;
 };
+
+/** The custom properties of a root's `style`, for inner parts that declare their own knob defaults and so cannot inherit them. */
+export function knobOverrides(style: CSSProperties | undefined, prefix: `--${string}` = "--"): CSSProperties | undefined {
+  if (!style) return undefined;
+  return Object.fromEntries(Object.entries(style).filter(([property]) => property.startsWith(prefix)));
+}
 
 export type SelectionIndicator = "none" | "slide";
 export type HoverIndicator = "none" | "hover";

@@ -2,6 +2,7 @@
 export const avatarKnobs = [
   "--cui-avatar-size",
   "--cui-avatar-radius",
+  "--cui-avatar-group-overlap-scale",
   "--cui-avatar-group-gap",
   "--cui-avatar-group-ring-size",
   "--cui-avatar-group-ring-color",

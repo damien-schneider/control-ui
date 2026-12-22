@@ -1,8 +1,11 @@
-@layer components {
-  :where([data-control-family="thread-rail"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="root"]) {
     --cui-thread-rail-item-radius: 9999px;
     --cui-thread-rail-item-background: transparent;
     --cui-thread-rail-line-radius: 9999px;
+    --cui-thread-rail-line-background: oklch(from var(--foreground) l c h / 0.2);
+    --cui-thread-rail-line-in-view-background: oklch(from var(--foreground) l c h / 0.6);
+    --cui-thread-rail-line-hover-background: var(--foreground);
     --cui-thread-rail-popover-radius: var(--radius-popover);
     --cui-thread-rail-popover-background: var(--popover);
     --cui-thread-rail-popover-border-color: var(--border);
@@ -15,20 +18,21 @@
     inline-size: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="item"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="item"]) {
+    --_thread-rail-line-fill: var(--cui-thread-rail-line-background);
     padding-block: calc(var(--spacing) * 1);
     border-radius: var(--cui-thread-rail-item-radius);
     background: var(--cui-thread-rail-item-background);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="line"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="line"]) {
     block-size: 1px;
     inline-size: var(--_thread-rail-line-size, calc(var(--spacing) * 2));
     border-radius: var(--cui-thread-rail-line-radius);
-    background: var(--_thread-rail-line-fill, oklch(from var(--foreground) l c h / 0.2));
+    background: var(--_thread-rail-line-fill);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="line"])::before {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="line"])::before {
     content: "";
     position: absolute;
     inset-block: calc(var(--spacing) * -1);
@@ -36,50 +40,58 @@
     inline-size: max(calc(var(--spacing) * 4), var(--target-min));
   }
 
-  :where([data-control-family="thread-rail"][data-slot="item"][data-in-view]) {
-    --_thread-rail-line-fill: oklch(from var(--foreground) l c h / 0.6);
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="item"][data-in-view]) {
+    --_thread-rail-line-fill: var(--cui-thread-rail-line-in-view-background);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="item"]:has(+ [data-control-family="thread-rail"][data-slot="item"]:focus-within)),
-  :where([data-control-family="thread-rail"][data-slot="item"]:focus-within + [data-control-family="thread-rail"][data-slot="item"]) {
+  .cui-thread-rail:where(
+    [data-control-family="thread-rail"][data-slot="item"]:has(+ [data-control-family="thread-rail"][data-slot="item"]:focus-within)
+  ),
+  :where([data-control-family="thread-rail"][data-slot="item"]:focus-within)
+    + .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="item"]) {
     --_thread-rail-line-size: calc(var(--spacing) * 3);
-    --_thread-rail-line-fill: oklch(from var(--foreground) l c h / 0.45);
+    --_thread-rail-line-fill: oklch(from var(--cui-thread-rail-line-hover-background) l c h / calc(alpha * 0.45));
   }
 
   @media (hover: hover) {
-    :where([data-control-family="thread-rail"][data-slot="item"]:has(+ [data-control-family="thread-rail"][data-slot="item"]:hover)),
-    :where([data-control-family="thread-rail"][data-slot="item"]:hover + [data-control-family="thread-rail"][data-slot="item"]) {
+    .cui-thread-rail:where(
+        [data-control-family="thread-rail"][data-slot="item"]:has(+ [data-control-family="thread-rail"][data-slot="item"]:hover)
+      ),
+    :where([data-control-family="thread-rail"][data-slot="item"]:hover)
+      + .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="item"]) {
       --_thread-rail-line-size: calc(var(--spacing) * 3);
-      --_thread-rail-line-fill: oklch(from var(--foreground) l c h / 0.45);
+      --_thread-rail-line-fill: oklch(from var(--cui-thread-rail-line-hover-background) l c h / calc(alpha * 0.45));
     }
   }
 
-  :where([data-control-family="thread-rail"][data-slot="item"]:focus-within) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="item"]:focus-within) {
     --_thread-rail-line-size: calc(var(--spacing) * 4);
-    --_thread-rail-line-fill: var(--foreground);
+    --_thread-rail-line-fill: var(--cui-thread-rail-line-hover-background);
   }
 
   @media (hover: hover) {
-    :where([data-control-family="thread-rail"][data-slot="item"]:hover) {
+    .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="item"]:hover) {
       --_thread-rail-line-size: calc(var(--spacing) * 4);
-      --_thread-rail-line-fill: var(--foreground);
+      --_thread-rail-line-fill: var(--cui-thread-rail-line-hover-background);
     }
   }
 
-  :where([data-control-family="thread-rail"][data-slot="item"][data-rail-current] [data-control-family="thread-rail"][data-slot="line"]) {
+  :where([data-control-family="thread-rail"][data-slot="item"][data-rail-current])
+    .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="line"]) {
     anchor-name: --_thread-rail-active;
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="thread-rail"][data-slot="line"]) {
+    .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="line"]) {
       background: ButtonText;
     }
   }
 
-  :where([data-control-family="thread-rail"][data-slot="popover"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]) {
     position: absolute;
     inset-inline-start: 100%;
     margin-inline-start: calc(var(--spacing) * 3);
+    max-inline-size: calc(100vi - var(--spacing) * 32);
     inset-block-start: 0;
     translate: 0 calc(var(--_thread-rail-inset) + var(--_thread-rail-active-index, 0) * var(--_thread-rail-pitch) - 50%);
     transform-origin: left center;
@@ -103,45 +115,49 @@
     text-align: start;
   }
 
-  :where([data-control-family="thread-rail"][data-slot="popover"]:dir(rtl)),
-  :where([data-control-family="thread-rail"][data-slot="popover-layer"]:dir(rtl)) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]:dir(rtl)),
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover-layer"]:dir(rtl)) {
     transform-origin: right center;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :where([data-control-family="thread-rail"][data-slot="item"]:hover ~ [data-control-family="thread-rail"][data-slot="popover"]) {
+    :where([data-control-family="thread-rail"][data-slot="item"]:hover)
+      ~ .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]) {
       scale: 1;
       opacity: 1;
     }
 
     @starting-style {
-      :where([data-control-family="thread-rail"][data-slot="item"]:hover ~ [data-control-family="thread-rail"][data-slot="popover"]) {
+      :where([data-control-family="thread-rail"][data-slot="item"]:hover)
+        ~ .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]) {
         scale: 0.98;
         opacity: 0;
       }
     }
   }
 
-  :where([data-control-family="thread-rail"][data-slot="root"]:focus-within [data-control-family="thread-rail"][data-slot="popover"]) {
+  :where([data-control-family="thread-rail"][data-slot="root"]:where(.cui-thread-rail:focus-within))
+    .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]) {
     scale: 1;
     opacity: 1;
   }
 
   @starting-style {
-    :where([data-control-family="thread-rail"][data-slot="root"]:focus-within [data-control-family="thread-rail"][data-slot="popover"]) {
+    :where([data-control-family="thread-rail"][data-slot="root"]:where(.cui-thread-rail:focus-within))
+      .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]) {
       scale: 0.98;
       opacity: 0;
     }
   }
 
   @supports (inset-block-start: anchor(--_thread-rail-active center)) {
-    :where([data-control-family="thread-rail"][data-slot="popover"]) {
+    .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover"]) {
       inset-block-start: anchor(--_thread-rail-active center);
       translate: 0 -50%;
     }
   }
 
-  :where([data-control-family="thread-rail"][data-slot="popover-layer"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover-layer"]) {
     padding: calc(var(--spacing) * 3.5);
     position: absolute;
     inset-inline: 0;
@@ -156,10 +172,8 @@
       filter var(--duration-base) var(--ease-standard);
   }
 
-  :where(
-    [data-control-family="thread-rail"][data-slot="root"]:focus-within
-      [data-control-family="thread-rail"][data-slot="popover-layer"][data-active]
-  ) {
+  :where([data-control-family="thread-rail"][data-slot="root"]:where(.cui-thread-rail:focus-within))
+    .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover-layer"][data-active]) {
     scale: 1;
     opacity: 1;
     filter: blur(0);
@@ -167,53 +181,53 @@
 
   @media (hover: hover) and (pointer: fine) {
     :where(
-        [data-control-family="thread-rail"][data-slot="item"]:hover
+        [data-control-family="thread-rail"][data-slot="item"]:where(.cui-thread-rail:hover)
           ~ [data-control-family="thread-rail"][data-slot="popover"]
-          [data-control-family="thread-rail"][data-slot="popover-layer"][data-active]
-      ) {
+      )
+      .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="popover-layer"][data-active]) {
       scale: 1;
       opacity: 1;
       filter: blur(0);
     }
   }
 
-  :where([data-control-family="thread-rail"][data-slot="title"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="title"]) {
     color: var(--foreground);
     font-size: var(--text-body);
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="summary"]),
-  :where([data-control-family="thread-rail"][data-slot="file"]),
-  :where([data-control-family="thread-rail"][data-slot="file-icon"]),
-  :where([data-control-family="thread-rail"][data-slot="more"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="summary"]),
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="file"]),
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="file-icon"]),
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="more"]) {
     color: var(--muted-foreground);
     font-size: var(--text-label);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="file"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="file"]) {
     gap: calc(var(--spacing) * 1.5);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="file-icon"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="file-icon"]) {
     inline-size: calc(var(--spacing) * 3.5);
     block-size: calc(var(--spacing) * 3.5);
     opacity: 0.7;
     line-height: 1;
   }
 
-  :where([data-control-family="thread-rail"][data-slot="more"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="more"]) {
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="thread-rail"][data-slot="footer"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="footer"]) {
     margin-block-start: calc(var(--spacing) * 3);
     gap: calc(var(--spacing) * 2);
     padding-block-start: calc(var(--spacing) * 2.5);
-    border-block-start: var(--control-rim-width) solid oklch(from var(--border) l c h / 0.6);
+    border-block-start: var(--control-rim-width) solid oklch(from var(--border) l c h / calc(alpha * 0.6));
   }
 
-  :where([data-control-family="thread-rail"][data-slot="summary"]) {
+  .cui-thread-rail:where([data-control-family="thread-rail"][data-slot="summary"]) {
     margin-block-start: calc(var(--spacing) * 1.5);
     line-height: var(--leading-relaxed);
   }
@@ -235,6 +249,24 @@
   syntax: "<length-percentage>";
   inherits: true;
   initial-value: 0px;
+}
+
+@property --cui-thread-rail-line-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-thread-rail-line-in-view-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-thread-rail-line-hover-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
 }
 
 @property --cui-thread-rail-popover-radius {

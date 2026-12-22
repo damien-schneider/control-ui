@@ -22,7 +22,10 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 
 - `button`
 - `core`
+- `merge-refs`
 - `motion`
+- `offscreen-branches`
+- `pointer-capture`
 - `view-transition`
 
 ## Exports
@@ -113,7 +116,7 @@ export function ChatWorkspaceExample() {
   return (
     <ChatWorkspace className="h-[36rem] w-full">
       <ChatWorkspaceMain>
-        <ScrollArea aria-label="Document" className="h-full">
+        <ScrollArea lockAxis="x" aria-label="Document" className="h-full">
           <article className="mx-auto flex max-w-prose flex-col gap-4 p-8">
             {sections.map((section) => (
               <p key={section}>{section}</p>
@@ -172,7 +175,7 @@ export function ChatWorkspaceExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `chat-workspace`
   - `collapsible`
@@ -198,9 +201,12 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-chat-workspace-border-width`: `var(--control-rim-width)`
 - `--cui-chat-workspace-radius`: `max(
       var(--radius-panel),
-      calc(var(--radius-composer) + var(--composer-padding) + var(--cui-chat-workspace-border-width))
+      calc(
+        var(--radius-composer) +
+        clamp(0px, var(--radius-composer) * 1000, var(--composer-padding) + var(--cui-chat-workspace-border-width))
+      )
     )`
-- `--cui-chat-workspace-shadow`: `var(--shadow-pop)`
+- `--cui-chat-workspace-shadow`: `var(--shadow-md)`
 - `--cui-chat-workspace-handle-background`: `oklch(from var(--foreground) l c h / 0.3)`
 
 ## Links

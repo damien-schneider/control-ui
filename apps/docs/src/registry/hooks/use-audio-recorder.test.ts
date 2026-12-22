@@ -419,6 +419,44 @@ describe("useAudioRecorder controller", () => {
     expect(controller.getSnapshot().levels).toHaveLength(1);
   });
 
+  test("notifies once per waveform bar, not once per animation frame", async () => {
+    const mock = environment();
+    const recorder = createAudioRecorderController({}, mock.env);
+    await recorder.start();
+    let notifications = 0;
+    recorder.subscribe(() => {
+      notifications += 1;
+    });
+
+    for (let elapsed = 8; elapsed <= 800; elapsed += 8) {
+      mock.setNow(1000 + elapsed);
+      mock.runFrame();
+    }
+
+    expect(notifications).toBe(10);
+    expect(recorder.getSnapshot().durationMs).toBe(800);
+  });
+
+  test("keeps recording and closes the audio context when the analyser can't attach", async () => {
+    const closed: boolean[] = [];
+    class RefusingAudioContext extends MockAudioContext {
+      createMediaStreamSource(): MockAudioSource {
+        throw new Error("Connecting AudioNodes from AudioContexts with different sample-rate is not supported");
+      }
+
+      close() {
+        closed.push(true);
+        return super.close();
+      }
+    }
+    const mock = environment(new MockStream(), { AudioContext: RefusingAudioContext });
+    const recorder = createAudioRecorderController({}, mock.env);
+
+    expect(await recorder.start()).toBe(true);
+    expect(recorder.getSnapshot().state).toBe("recording");
+    expect(closed).toEqual([true]);
+  });
+
   test("preserves short microphone peaks without exceeding the normalized range", async () => {
     const transientSetup = environment();
     const transientController = createAudioRecorderController({}, transientSetup.env);

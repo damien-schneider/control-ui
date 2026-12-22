@@ -10,6 +10,9 @@ import "./globals.css";
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <html lang="en" className="bg-background">
+      <head>
+        <title>Something went wrong — Control UI</title>
+      </head>
       <body>
         <main>
           <Empty className="min-h-svh">

@@ -36,10 +36,16 @@ export function ColorPickerSwatches({ colors, label, groupProps, className, chil
       data-control-ui="color-picker"
       data-control-family="color-picker"
       data-slot="swatches-group"
-      className={cn("grid", groupProps?.className)}
+      className={cn("cui-color-picker grid grid-cols-1", groupProps?.className)}
     >
       {label ? (
-        <span id={labelId} data-control-ui="color-picker" data-control-family="color-picker" data-slot="swatches-label">
+        <span
+          id={labelId}
+          data-control-ui="color-picker"
+          data-control-family="color-picker"
+          className="cui-color-picker"
+          data-slot="swatches-label"
+        >
           {label}
         </span>
       ) : null}
@@ -48,7 +54,7 @@ export function ColorPickerSwatches({ colors, label, groupProps, className, chil
         data-control-family="color-picker"
         data-slot="swatches"
         {...(label ? ({ role: "group", "aria-labelledby": labelId } as const) : undefined)}
-        className={cn("flex flex-wrap", className)}
+        className={cn("cui-color-picker flex flex-wrap", className)}
         {...props}
       >
         {colors?.map((color, index) => (
@@ -86,7 +92,7 @@ export function ColorPickerSwatch({
         onClick?.(event);
         if (!event.defaultPrevented) setFromString(color);
       }}
-      className={cn("relative shrink-0 overflow-hidden", className)}
+      className={cn("cui-color-picker relative shrink-0 overflow-hidden", className)}
       {...props}
     >
       <span
@@ -94,14 +100,14 @@ export function ColorPickerSwatch({
         data-control-family="color-picker"
         data-slot="swatch-checker"
         aria-hidden
-        className="absolute inset-0"
+        className="cui-color-picker absolute inset-0"
       />
       <span
         data-control-ui="color-picker"
         data-control-family="color-picker"
         data-slot="swatch-color"
         aria-hidden
-        className="absolute inset-0"
+        className="cui-color-picker absolute inset-0"
         style={{ backgroundColor: color }}
       />
     </button>

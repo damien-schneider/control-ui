@@ -6,6 +6,7 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { useEffect, useId, useRef } from "react";
 import type { FilterBarKnobStyle } from "@/components/control-ui/knob-contracts/filter-bar-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button, type ButtonProps } from "@/components/control-ui/ui/button";
 import type { ComboboxInputProps } from "@/components/control-ui/ui/combobox";
@@ -59,7 +60,7 @@ function FilterBarChipContent({ item, readOnly = false, className, ref, ...props
         data-control-family="filter-bar"
         data-slot="chip"
         data-draft={draft || undefined}
-        className={cn("inline-flex max-w-full min-w-0 items-stretch", className)}
+        className={cn("cui-filter-bar inline-flex max-w-full min-w-0 items-stretch", className)}
         {...props}
       >
         {segments.map((segment) => (
@@ -73,6 +74,7 @@ function FilterBarChipContent({ item, readOnly = false, className, ref, ...props
             iconOnly
             data-control-ui="filter-bar"
             data-control-family="filter-bar"
+            className="cui-filter-bar"
             data-slot="remove"
             aria-label={context.labels.removeFilter(describeFilter(item, context.fields, context.operators))}
             disabled={context.disabled}
@@ -101,7 +103,12 @@ function FilterBarSegment({
   const context = useFilterBarContext();
   if (locked)
     return (
-      <span data-control-ui="filter-bar" data-control-family="filter-bar" data-slot="segment" className="inline-flex min-w-0 items-center">
+      <span
+        data-control-ui="filter-bar"
+        data-control-family="filter-bar"
+        data-slot="segment"
+        className="cui-filter-bar inline-flex min-w-0 items-center"
+      >
         <span className="flex min-w-0 items-center gap-1.5">
           {segment.icon}
           <span className="truncate" title={segment.label} aria-hidden={segment.spokenLabel ? true : undefined}>
@@ -119,7 +126,7 @@ function FilterBarSegment({
       data-control-ui="filter-bar"
       data-control-family="filter-bar"
       data-slot="segment"
-      className="shrink"
+      className="cui-filter-bar shrink"
       aria-label={context.labels.editSegment(segment.stage, segment.spokenLabel ?? segment.label)}
       aria-haspopup="listbox"
       aria-expanded={context.draft?.owner === item.id && context.draft.stage === segment.stage}
@@ -143,12 +150,15 @@ export function FilterBarChip(props: FilterBarChipProps) {
   );
 }
 
+/** A spinner loops for good, and a scroll-driven animation ends with the scroll, not with time. */
+const hasEnd = (animation: Animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime);
+
 function ExitingChip({ item, style }: { item: FilterBarItem; style: CSSProperties }) {
   const context = useFilterBarContext();
   const ref = useRef<HTMLDivElement>(null);
   const releaseExit = context.releaseExit;
   useEffect(() => {
-    const animations = ref.current?.getAnimations({ subtree: true }) ?? [];
+    const animations = ref.current?.getAnimations({ subtree: true }).filter(hasEnd) ?? [];
     let mounted = true;
     const release = () => {
       if (mounted) releaseExit(item.id);
@@ -160,7 +170,16 @@ function ExitingChip({ item, style }: { item: FilterBarItem; style: CSSPropertie
     };
   }, [item.id, releaseExit]);
   return (
-    <div ref={ref} style={style} data-control-ui="filter-bar" data-control-family="filter-bar" data-slot="exit" aria-hidden="true" inert>
+    <div
+      ref={ref}
+      style={style}
+      data-control-ui="filter-bar"
+      data-control-family="filter-bar"
+      className="cui-filter-bar"
+      data-slot="exit"
+      aria-hidden="true"
+      inert
+    >
       <FilterBarChipContent item={item} readOnly />
     </div>
   );
@@ -235,13 +254,7 @@ export function FilterBarAddButton({ className, children = "Add filter", onClick
 export function FilterBarInput({ className, ref, ...props }: FilterBarInputProps) {
   const context = useFilterBarContext();
   const owner = useId();
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  function setInputRef(node: HTMLInputElement | null) {
-    inputRef.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) ref.current = node;
-  }
+  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <FilterBarEditor owner={owner} mode="input" anchorRef={inputRef}>
@@ -250,11 +263,11 @@ export function FilterBarInput({ className, ref, ...props }: FilterBarInputProps
         data-control-ui="filter-bar"
         data-control-family="filter-bar"
         data-slot="input"
-        className={cn("min-w-0 max-w-full flex-[1_1_10rem]", className)}
+        className={cn("cui-filter-bar min-w-0 max-w-full flex-[1_1_10rem]", className)}
       >
         <FilterBarInlineInput
           owner={owner}
-          inputRef={setInputRef}
+          inputRef={useMergedRefs(inputRef, ref)}
           aria-label="Add filter"
           placeholder="Filter…"
           disabled={context.disabled}
@@ -266,7 +279,7 @@ export function FilterBarInput({ className, ref, ...props }: FilterBarInputProps
   );
 }
 
-export function FilterBarClear({ children = "Clear", onClick, ...props }: FilterBarClearProps) {
+export function FilterBarClear({ children, onClick, ...props }: FilterBarClearProps) {
   const context = useFilterBarContext();
   if (context.items.length === 0 && !context.draft) return null;
   return (
@@ -275,7 +288,7 @@ export function FilterBarClear({ children = "Clear", onClick, ...props }: Filter
       size="sm"
       data-control-ui="filter-bar"
       data-slot="clear"
-      aria-label="Clear filters"
+      aria-label={typeof children === "string" ? undefined : "Clear filters"}
       disabled={context.disabled || context.readOnly}
       {...props}
       onClick={(event) => {
@@ -283,7 +296,7 @@ export function FilterBarClear({ children = "Clear", onClick, ...props }: Filter
         if (!event.defaultPrevented) context.clear();
       }}
     >
-      {children}
+      {children ?? "Clear"}
     </Button>
   );
 }

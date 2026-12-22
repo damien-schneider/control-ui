@@ -71,7 +71,7 @@ export function PrimitiveSkeletonExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `skeleton`
   - `root`: `data-shape` (`circle` | `default` | `panel`), `data-variant` (`none` | `pulse` | `shimmer`)
@@ -83,7 +83,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 ### skeleton
 
 - `--cui-skeleton-radius`: `var(--radius-control)`
-- `--cui-skeleton-background`: `var(--muted)`
+- `--cui-skeleton-background`: `oklch(from var(--foreground) l c h / 0.1)`
 - `--cui-skeleton-background-image`: `none`
 - `--cui-skeleton-highlight-background`: `oklch(from var(--foreground) l c h / 0.06)`
 - `--cui-skeleton-animation-duration`: `calc(var(--duration-slow) * 5)`

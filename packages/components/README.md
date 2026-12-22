@@ -1,6 +1,6 @@
 # @ctrl-ui/react
 
-Every Control UI component, block, and primitive with neutral defaults. The package contains no skin presets and needs no provider or skin config. Use the [registry](https://control-ui.dev/get-started) when you want to own and edit the component source.
+Every Control UI component, block, and primitive with neutral defaults. The package needs no provider or skin config, and ships one opt-in skin, [Refined](#use-the-refined-skin). Use the [registry](https://control-ui.dev/get-started) when you want to own and edit the component source.
 
 ## Install
 
@@ -56,7 +56,7 @@ These rules keep call sites honest. They come from one policy (`lint/class-polic
 
 - `no-component-style-classes` errors when `className` on a component imported from `@ctrl-ui/react` (or a `components/control-ui` directory) sets what the component owns: colors, type, padding, borders, radius, shadows, filters, state styles such as `hover:` and `data-[…]:`, arbitrary properties that paint (`[background:…]`), or `!important`. Every `text-*` class counts except alignment and wrapping (`text-center`, `text-pretty`, `text-ellipsis`…). The rule also reads string constants the `className` references in the same file, and the `className` of the element passed to the component's `render` prop. On any other element, it errors on classes that reach into a component's parts, such as `[&_[data-slot=trigger]]:` or `*:data-[slot=icon]:`. Layout classes (`flex`, `gap-*`, widths, heights, margins, placement) stay allowed. Restyle through the component's props or its `--cui-*` knobs instead.
 - `no-component-style-props` applies the same boundary to `style`: `--cui-*` knobs and layout keys pass, while paint keys error (`color`, `background`, `font*`, `padding*`, `border*`, `boxShadow`, `opacity`, `filter`…). It also checks same-file constant objects and the element passed to `render`. When the paint is data, such as a user-picked fill, put it on a plain element of your own and let the component inherit it.
-- `no-component-part-css` errors when a stylesheet paints a component part: a rule whose subject is `[data-slot]`, `[data-control-family]`, or another `[data-control…]` attribute, including nested `&` rules and `@apply`. Setting the part's `--cui-*` knobs and layout there stays allowed. The preset skips installed Control UI source under `components/control-ui`.
+- `no-component-part-css` errors when a stylesheet paints a component part: a rule whose subject is `[data-slot]`, `[data-control-family]`, another `[data-control…]` attribute, or a `.cui-…` class, including nested `&` rules and `@apply`. Setting the part's `--cui-*` knobs and layout there stays allowed. The preset skips installed Control UI source under `components/control-ui`.
 - Paint-free components own no look, so both component rules treat them like plain elements: `RevealScope` can be the painted row or card itself, through `className`, `style`, or its `render` element. Part selectors on it still error, and `Reveal` keeps the full rule because its recipe owns opacity.
 - `no-raw-type-classes` errors on text sizes in any `className`: the type rungs, Tailwind's `text-xs`…`text-9xl`, and arbitrary `text-[13px]`. It reaches beyond Control UI, so adopt it folder by folder while you migrate.
 
@@ -155,22 +155,54 @@ const skin: ControlUiSkin = { id: "acme", icons };
 
 Use `useSkinIcon(name, Fallback)` from `@ctrl-ui/react/skin-provider` to give your own components the same override.
 
+### Use the Refined skin
+
+The Refined skin is the only one in the package; the others install from the [registry](https://control-ui.dev/skins). Import its two stylesheets after the package styles:
+
+```css
+@import "@ctrl-ui/react/styles/index.css";
+@import "@ctrl-ui/react/styles/skins/refined/skin-theme.css";
+@import "@ctrl-ui/react/styles/skins/refined/skin.css";
+```
+
+Then set `data-skin="refined"` on `<html>` and pass its config to the provider:
+
+```tsx
+"use client";
+
+import type { ReactNode } from "react";
+import { SkinProvider } from "@ctrl-ui/react/skin-provider";
+import { skin } from "@ctrl-ui/react/skins/refined";
+
+export function AppTheme({ children }: { children: ReactNode }) {
+  return <SkinProvider skin={skin}>{children}</SkinProvider>;
+}
+```
+
 ## Optional peers
 
-Install a peer only when you import the component that needs it.
+Install a peer only when you import an entry that needs it.
 
-| Component | Peer |
+| Entry | Peers |
 | --- | --- |
 | `ui/calendar` | `react-day-picker` |
-| `ui/chart` | `@tanstack/charts` |
-| `ui/code`, `ui/code-diff` | `@tanstack/react-virtual`, `diff`, `shiki` |
-| `ui/command` | `cmdk` |
+| `ui/chart`, `ui/chart-cartesian`, `ui/chart-marks`, `ui/chart-polar`, `ui/chart-series` | `@tanstack/charts` |
+| `ui/code` | `@tanstack/react-virtual`, `shiki` |
+| `ui/code-diff`, `ui/markdown-components` | `@tanstack/react-virtual`, `diff`, `shiki` |
+| `code-diff-selection` | `diff` |
+| `ui/command`, `model-switcher` | `cmdk` |
+| `ui/emoji-picker` | `frimousse` |
 | `ui/flow` | `@xyflow/react` |
-| `ui/markdown` | `streamdown` |
-| `ui/phone-input` | `react-phone-number-input`, `libphonenumber-js`, `zod` |
-| `ui/resizable` | `react-resizable-panels` |
-| `chat-composer` | `prosemirror-*` |
-| `email/email`, `email/templates` | `react-email` |
+| `ui/markdown`, `markdown-block` | `@tanstack/react-virtual`, `diff`, `shiki`, `streamdown` |
+| `ui/phone-input` | `cmdk`, `libphonenumber-js`, `react-phone-number-input` |
+| `ui/resizable`, `blocks/design-canvas`, `blocks/file-explorer` | `react-resizable-panels` |
+| `chat-composer-editor` | `prosemirror-commands`, `prosemirror-history`, `prosemirror-keymap`, `prosemirror-model`, `prosemirror-state`, `prosemirror-view` |
+| `markdown-editor`, `blocks/discussion-markdown-input` | `@lezer/markdown`, `@tiptap/core`, `@tiptap/extension-image`, `@tiptap/extension-list`, `@tiptap/extension-paragraph`, `@tiptap/extension-table`, `@tiptap/markdown`, `@tiptap/pm`, `@tiptap/react`, `@tiptap/starter-kit` |
+| `markdown-editor-live` | `@codemirror/commands`, `@codemirror/lang-markdown`, `@codemirror/language`, `@codemirror/state`, `@codemirror/view`, `@lezer/common`, `@lezer/markdown` |
+| `blocks/discussion` | `@lezer/markdown`, `@tanstack/react-virtual`, `@tiptap/core`, `@tiptap/extension-image`, `@tiptap/extension-list`, `@tiptap/extension-paragraph`, `@tiptap/extension-table`, `@tiptap/markdown`, `@tiptap/pm`, `@tiptap/react`, `@tiptap/starter-kit`, `diff`, `shiki`, `streamdown` |
+| `email/email`, `email/email-brand`, `email/email-footer` | `react-email` |
+| `email/email-code`, `email/templates` | `@lezer/markdown`, `react-email` |
+| `lib/phone-number` | `react-phone-number-input`, `zod` |
 
 `ui/flow` also needs the React Flow structural stylesheet. It ships in an `xyflow` layer, so declare that layer after Tailwind's `base` and before the recipes:
 

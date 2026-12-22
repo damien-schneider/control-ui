@@ -41,6 +41,7 @@ test("nested reveal content follows its nearest scope", async ({ page }) => {
     const anatomy = (slot: string, tag: string, text: string) => {
       const element = document.createElement(tag);
       element.dataset.controlFamily = "reveal";
+      element.classList.add("cui-reveal");
       element.dataset.slot = slot;
       element.id = text;
       element.textContent = text;

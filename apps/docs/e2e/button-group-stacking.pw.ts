@@ -25,12 +25,12 @@ test("an overlapped group keeps the selected button's shared seams above adjacen
 
   await expect(center).toHaveAttribute("data-active", "true");
 
-  await center.click();
+  await center.focus();
   await page.keyboard.press("Tab");
   await expect(right).toBeFocused();
   expect(await seamOwner("right")).toBe("Center");
 
-  await center.click();
+  await center.focus();
   await page.keyboard.press("Shift+Tab");
   await expect(left).toBeFocused();
   expect(await seamOwner("left")).toBe("Center");

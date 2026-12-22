@@ -19,7 +19,8 @@ for (const [entryId, examples] of Object.entries(catalogCompositions)) {
     const parts = nodes.filter((node) => node.kind === "part");
     const nestingParts = parts.filter((node) => node.children.length > 0);
 
-    expect(countMatches(html, /aria-label="Composition tree"/g)).toBe(examples.length);
+    const treeLabels = html.match(/aria-label="[^"]* composition tree"/g);
+    expect(new Set(treeLabels).size).toBe(examples.length);
     expect(countMatches(html, /<li\b/g)).toBe(nodes.length);
     for (const node of parts) expect(html).toContain(`>${node.name}<`);
     for (const node of nestingParts) expect(html).toContain(`&lt;/${node.name}&gt;`);

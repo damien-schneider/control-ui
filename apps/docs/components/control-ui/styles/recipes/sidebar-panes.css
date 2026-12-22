@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="sidebar"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"]) {
     --cui-sidebar-icon-rail-border-width: 1px;
     --cui-sidebar-icon-rail-border-color: var(--sidebar-border);
     --cui-sidebar-raised-background: var(--cui-sidebar-inset-background);
@@ -9,12 +9,12 @@
     --cui-sidebar-raised-shadow: var(--cui-sidebar-inset-shadow);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"]:is([data-variant="page"], [data-variant="inset"])[data-state]),
-  :where([data-control-family="sidebar"][data-slot="root"][data-state="collapsed"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"]:is([data-variant="page"], [data-variant="inset"])[data-state]),
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"][data-state="collapsed"]) {
     --_sidebar-icon-rail-border-width: 0px;
   }
 
-  :where(
+  .cui-sidebar:where(
     [data-control-family="sidebar"][data-slot="root"][data-variant="sidebar"][data-state="expanded"]:has(
       [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
     )
@@ -22,75 +22,68 @@
     --_sidebar-container-border-width: 0px;
   }
 
-  :where([data-control-family="sidebar"]:is([data-slot="root"], [data-slot="inner"])) {
+  .cui-sidebar:where([data-control-family="sidebar"]:is([data-slot="root"], [data-slot="inner"])) {
     flex-direction: column;
   }
 
-  :where([data-control-family="sidebar"]:is([data-slot="root"], [data-slot="inner"]):has(> [data-slot="panel"])) {
+  .cui-sidebar:where([data-control-family="sidebar"]:is([data-slot="root"], [data-slot="inner"]):has(> [data-slot="panel"])) {
     flex-direction: row;
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-side="right"]:has(> [data-slot="panel"])),
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-side="right"]
-      [data-control-family="sidebar"][data-slot="inner"]:has(> [data-slot="panel"])
-  ) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"][data-side="right"]:has(> [data-slot="panel"])),
+  :where([data-control-family="sidebar"][data-slot="root"][data-side="right"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="inner"]:has(> [data-slot="panel"])) {
     flex-direction: row-reverse;
   }
 
-  :where([data-control-family="sidebar"][data-slot="icon-rail"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="icon-rail"]) {
     flex: none;
     inline-size: var(--sidebar-width-icon);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-side="left"] [data-control-family="sidebar"][data-slot="icon-rail"]) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-side="left"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="icon-rail"]) {
     border-inline-end: var(--_sidebar-icon-rail-border-width) solid var(--cui-sidebar-icon-rail-border-color);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-side="right"] [data-control-family="sidebar"][data-slot="icon-rail"]) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-side="right"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="icon-rail"]) {
     border-inline-start: var(--_sidebar-icon-rail-border-width) solid var(--cui-sidebar-icon-rail-border-color);
   }
 
-  :where([data-control-family="sidebar"][data-slot="panel"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"]) {
     flex: 1 1 0;
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-collapsible="icon"] [data-control-family="sidebar"][data-slot="panel"]) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-collapsible="icon"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"]) {
     visibility: hidden;
   }
 
-  :where([data-control-family="sidebar"][data-slot="icon-rail"][data-layer="raised"]),
-  :where([data-control-family="sidebar"][data-slot="panel"][data-layer="raised"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="icon-rail"][data-layer="raised"]),
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="raised"]) {
     background-color: var(--_sidebar-raised-background);
   }
 
-  :where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
     background-color: var(--_sidebar-inset-background);
     background-image: var(--cui-sidebar-inset-background-image);
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="floating"][data-state]
-      [data-control-family="sidebar"][data-slot="inner"]:has(> [data-slot="panel"])
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="floating"][data-state])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="inner"]:has(> [data-slot="panel"])) {
     overflow: clip;
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"]
-      [data-control-family="sidebar"][data-slot="inner"]:has(> [data-layer="raised"])
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="inner"]:has(> [data-layer="raised"])) {
     column-gap: var(--cui-sidebar-inset-inset);
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state]
-      [data-control-family="sidebar"][data-slot="icon-rail"][data-layer="raised"]
-  ),
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state]
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="raised"]
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="icon-rail"][data-layer="raised"]),
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="raised"]) {
     margin-block: calc(var(--cui-sidebar-inset-inset) - var(--spacing) * 2);
     --_sidebar-corner-inset: calc(var(--spacing) * 2 + var(--cui-sidebar-raised-border-width));
     border: var(--cui-sidebar-raised-border-width) solid var(--cui-sidebar-raised-border-color);
@@ -102,10 +95,8 @@
     overflow: clip;
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"]
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
     margin-block: calc(var(--cui-sidebar-inset-inset) - var(--spacing) * 2);
     border: var(--cui-sidebar-inset-border-width) solid var(--cui-sidebar-inset-border-color);
     border-radius: var(--cui-sidebar-inset-radius);
@@ -113,45 +104,33 @@
     overflow: clip;
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="left"]
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="left"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
     margin-inline-end: calc(var(--spacing) * -2 - var(--control-rim-width) * 2);
     border-inline-end-width: 0;
     border-start-end-radius: 0;
     border-end-end-radius: 0;
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="right"]
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="right"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
     margin-inline-start: calc(var(--spacing) * -2 - var(--control-rim-width) * 2);
     border-inline-start-width: 0;
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="left"]:dir(ltr)
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ),
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="right"]:dir(rtl)
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="left"]:dir(ltr))
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]),
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="right"]:dir(rtl))
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
     clip-path: inset(-100vmax var(--control-rim-width) -100vmax -100vmax);
   }
 
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="left"]:dir(rtl)
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ),
-  :where(
-    [data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="right"]:dir(ltr)
-      [data-control-family="sidebar"][data-slot="panel"][data-layer="content"]
-  ) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="left"]:dir(rtl))
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]),
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="inset"][data-state="expanded"][data-side="right"]:dir(ltr))
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="panel"][data-layer="content"]) {
     clip-path: inset(-100vmax -100vmax -100vmax var(--control-rim-width));
   }
 }

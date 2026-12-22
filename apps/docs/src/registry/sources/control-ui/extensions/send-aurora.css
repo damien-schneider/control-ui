@@ -1,44 +1,47 @@
-@layer components {
-  :where([data-send-aurora]) {
+@layer components.recipes {
+  [data-send-aurora] {
     --_send-aurora-band-1: oklch(0.66 0.24 356);
     --_send-aurora-band-2: oklch(0.71 0.19 41);
     --_send-aurora-band-3: oklch(0.85 0.15 91);
     --_send-aurora-band-4: oklch(0.86 0.03 235);
     --_send-aurora-band-5: oklch(0.45 0.19 262);
+    /* the layer stays mounted until the next send; hidden, its fifteen blurs cost nothing at rest */
+    visibility: hidden;
     opacity: 0;
     animation: cui-send-aurora-sweep calc(var(--duration-slow) * 4) var(--ease-emphasized) forwards;
   }
 
-  :where([data-send-aurora] [data-column="center"]) {
+  :where([data-send-aurora]) [data-column="center"] {
     translate: 0 calc(var(--spacing) * -20);
   }
 
-  :where([data-send-aurora] [data-band]) {
+  :where([data-send-aurora]) [data-band] {
     filter: blur(var(--blur-xl));
   }
 
-  :where([data-send-aurora] [data-band="1"]) {
+  :where([data-send-aurora]) [data-band="1"] {
     background-color: var(--_send-aurora-band-1);
   }
 
-  :where([data-send-aurora] [data-band="2"]) {
+  :where([data-send-aurora]) [data-band="2"] {
     background-color: var(--_send-aurora-band-2);
   }
 
-  :where([data-send-aurora] [data-band="3"]) {
+  :where([data-send-aurora]) [data-band="3"] {
     background-color: var(--_send-aurora-band-3);
   }
 
-  :where([data-send-aurora] [data-band="4"]) {
+  :where([data-send-aurora]) [data-band="4"] {
     background-color: var(--_send-aurora-band-4);
   }
 
-  :where([data-send-aurora] [data-band="5"]) {
+  :where([data-send-aurora]) [data-band="5"] {
     background-color: var(--_send-aurora-band-5);
   }
 
   @keyframes cui-send-aurora-sweep {
     0% {
+      visibility: visible;
       opacity: 0;
       translate: 0 30%;
     }
@@ -50,6 +53,7 @@
       translate: 0 4%;
     }
     100% {
+      visibility: hidden;
       opacity: 0;
       translate: 0 -14%;
     }

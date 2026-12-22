@@ -1,5 +1,4 @@
 import { appendFileSync, mkdirSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 
@@ -8,39 +7,30 @@ import { NextResponse } from "next/server";
 // Route stays pure — CLI stamps `ts`, never call Date here.
 const gapsDir = path.join(process.cwd(), ".gaps");
 const gapsFile = path.join(gapsDir, "gaps.jsonl");
+const MAX_FIELD_LENGTH = 2000;
+
+const fitsField = (value: unknown): value is string => typeof value === "string" && value.length <= MAX_FIELD_LENGTH;
 
 export async function POST(request: Request) {
   // request.json() types as Promise<any>; annotate binding to narrow without assertion.
   const payload: { item?: unknown; reason?: unknown; ts?: unknown } | null = await request.json().catch(() => null);
-  if (!payload || typeof payload.item !== "string" || typeof payload.reason !== "string") {
-    return NextResponse.json({ error: "Expected { item, reason }", code: "ERR_INVALID_GAP" }, { status: 400 });
+  if (!payload || !fitsField(payload.item) || !fitsField(payload.reason)) {
+    return NextResponse.json(
+      { error: `Expected { item, reason }, each at most ${MAX_FIELD_LENGTH} characters`, code: "ERR_INVALID_GAP" },
+      { status: 400 },
+    );
   }
 
   const entry = {
     item: payload.item,
     reason: payload.reason,
-    ...(typeof payload.ts === "string" ? { ts: payload.ts } : {}),
+    ...(fitsField(payload.ts) ? { ts: payload.ts } : {}),
   };
-  mkdirSync(gapsDir, { recursive: true });
-  appendFileSync(gapsFile, `${JSON.stringify(entry)}\n`);
-  return NextResponse.json({ type: "gap", data: entry });
-}
-
-function isMissingFile(error: unknown) {
-  return typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT";
-}
-
-export async function GET() {
-  let contents: string;
   try {
-    contents = await readFile(gapsFile, "utf8");
-  } catch (error) {
-    if (isMissingFile(error)) return NextResponse.json({ type: "gaps", data: [] });
-    throw error;
+    mkdirSync(gapsDir, { recursive: true });
+    appendFileSync(gapsFile, `${JSON.stringify(entry)}\n`);
+  } catch {
+    return NextResponse.json({ error: "This deployment cannot store gap reports", code: "ERR_GAP_STORAGE" }, { status: 503 });
   }
-  const gaps = contents
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => JSON.parse(line));
-  return NextResponse.json({ type: "gaps", data: gaps });
+  return NextResponse.json({ type: "gap", data: entry });
 }

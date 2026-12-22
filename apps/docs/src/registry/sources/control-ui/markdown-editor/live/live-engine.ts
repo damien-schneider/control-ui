@@ -1,7 +1,7 @@
 import { redo, redoDepth, undo, undoDepth } from "@codemirror/commands";
 import { EditorSelection, EditorState, type StateCommand } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
-import type { MarkdownEditorEngine, MarkdownEditorSnapshot, MarkdownTextBeforeCaret } from "../engine";
+import { keepSnapshot, type MarkdownEditorEngine, type MarkdownEditorSnapshot, type MarkdownTextBeforeCaret } from "../engine";
 import { createLiveBlocks } from "./drag/block-drag";
 import { activeBlocks, headingLevel, replaceWithBlock, setHeading, toggleBlock } from "./format/blocks";
 import { blockPrefix, codeBlockAt, enclosingNode, insideCode, isMarkActive, toggleMark } from "./format/inline";
@@ -109,7 +109,7 @@ export function createLiveEditor(markdown: string, editable: boolean, services: 
       const focused = view.contentDOM.contains(view.root.activeElement);
       if (cache?.state === state && cache.focused === focused) return cache.snapshot;
       if (emptiness.doc !== state.doc) emptiness = { doc: state.doc, isEmpty: state.sliceDoc().trim() === "" };
-      cache = { state, focused, snapshot: readSnapshot(state, focused, emptiness.isEmpty) };
+      cache = { state, focused, snapshot: keepSnapshot(cache?.snapshot, readSnapshot(state, focused, emptiness.isEmpty)) };
       return cache.snapshot;
     },
     onChange(listener) {

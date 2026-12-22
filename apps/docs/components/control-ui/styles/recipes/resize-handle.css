@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="resize-handle"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"]) {
     --cui-resize-handle-size: 10px;
     --cui-resize-handle-hit-size: var(--target-min);
     --cui-resize-handle-background: var(--background);
@@ -17,7 +17,7 @@
     background: transparent;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"])::before {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"])::before {
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
@@ -32,60 +32,60 @@
   }
 
   @media (hover: hover) {
-    :where([data-control-family="resize-handle"][data-slot="root"]:hover:not(:disabled))::before {
+    .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"]:hover:not(:disabled))::before {
       background: var(--cui-resize-handle-hover-background);
     }
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="n"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="n"]) {
     top: 0;
     left: 50%;
     cursor: ns-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="ne"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="ne"]) {
     top: 0;
     left: 100%;
     cursor: nesw-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="e"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="e"]) {
     top: 50%;
     left: 100%;
     cursor: ew-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="se"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="se"]) {
     top: 100%;
     left: 100%;
     cursor: nwse-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="s"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="s"]) {
     top: 100%;
     left: 50%;
     cursor: ns-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="sw"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="sw"]) {
     top: 100%;
     left: 0;
     cursor: nesw-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="w"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="w"]) {
     top: 50%;
     left: 0;
     cursor: ew-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"][data-direction="nw"]) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"][data-direction="nw"]) {
     top: 0;
     left: 0;
     cursor: nwse-resize;
   }
 
-  :where([data-control-family="resize-handle"][data-slot="root"]:disabled) {
+  .cui-resize-handle:where([data-control-family="resize-handle"][data-slot="root"]:disabled) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }

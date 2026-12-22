@@ -1,34 +1,34 @@
-@layer components {
-  :where([data-control-family="user-ask"][data-slot="option-input"]) {
+@layer components.recipes {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-input"]) {
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-indicator"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-indicator"]) {
     font-weight: var(--font-weight-medium);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-description"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-description"]) {
     font-weight: var(--font-weight-normal);
   }
 
-  :where([data-control-family="user-ask"][data-slot="recommended"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="recommended"]) {
     font-weight: var(--font-weight-normal);
   }
 
-  :where([data-control-family="user-ask"][data-slot="option-label"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="option-label"]) {
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="user-ask"][data-slot="title"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="title"]) {
     font-weight: var(--font-weight-semibold);
   }
 
-  :where([data-control-family="user-ask"][data-slot="root"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="root"]) {
     outline-style: none;
   }
 
-  :where([data-control-family="user-ask"][data-slot="pagination-count"]) {
+  .cui-user-ask:where([data-control-family="user-ask"][data-slot="pagination-count"]) {
     font-variant-numeric: tabular-nums;
   }
 }

@@ -31,7 +31,13 @@ export type TimelineMetaProps = ComponentProps<"div"> & { style?: CSSProperties 
 
 export function Timeline({ className, ...props }: TimelineProps) {
   return (
-    <ol data-control-ui="timeline" data-control-family="timeline" data-slot="root" {...props} className={cn("grid min-w-0", className)} />
+    <ol
+      data-control-ui="timeline"
+      data-control-family="timeline"
+      data-slot="root"
+      {...props}
+      className={cn("cui-timeline grid min-w-0 grid-cols-1", className)}
+    />
   );
 }
 
@@ -44,7 +50,7 @@ export function TimelineItem({ state = "neutral", className, ...props }: Timelin
       data-state={state}
       aria-current={state === "running" || state === "waiting" ? "step" : undefined}
       {...props}
-      className={cn("group/timeline-item relative grid min-w-0", className)}
+      className={cn("cui-timeline group/timeline-item relative grid min-w-0", className)}
     />
   );
 }
@@ -58,7 +64,7 @@ export function TimelineIndicator({ className, ...props }: TimelineIndicatorProp
       data-control-family="timeline"
       data-slot="indicator"
       {...props}
-      className={cn("relative z-1 col-start-1 row-start-1 flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-timeline relative z-1 col-start-1 row-start-1 flex shrink-0 items-center justify-center", className)}
     />
   );
 }
@@ -71,7 +77,7 @@ export function TimelineSeparator({ className, ...props }: TimelineSeparatorProp
       data-control-family="timeline"
       data-slot="separator"
       {...props}
-      className={cn("absolute bottom-0 col-start-1 group-last/timeline-item:hidden", className)}
+      className={cn("cui-timeline absolute bottom-0 col-start-1", className)}
     />
   );
 }
@@ -83,7 +89,7 @@ export function TimelineContent({ className, ...props }: TimelineContentProps) {
       data-control-family="timeline"
       data-slot="content"
       {...props}
-      className={cn("col-start-2 row-start-1 grid min-w-0", className)}
+      className={cn("cui-timeline col-start-2 row-start-1 grid min-w-0 grid-cols-1", className)}
     />
   );
 }
@@ -97,7 +103,7 @@ export function TimelineTitle({ render, className, ...props }: TimelineTitleProp
       "data-control-ui": "timeline",
       "data-control-family": "timeline",
       "data-slot": "title",
-      className: cn("min-w-0", className),
+      className: cn("cui-timeline min-w-0", className),
     },
   });
 }
@@ -109,7 +115,7 @@ export function TimelineDescription({ className, ...props }: TimelineDescription
       data-control-family="timeline"
       data-slot="description"
       {...props}
-      className={cn("min-w-0 wrap-anywhere", className)}
+      className={cn("cui-timeline min-w-0 wrap-anywhere", className)}
     />
   );
 }
@@ -121,7 +127,7 @@ export function TimelineMeta({ className, ...props }: TimelineMetaProps) {
       data-control-family="timeline"
       data-slot="meta"
       {...props}
-      className={cn("flex min-w-0 flex-wrap items-center", className)}
+      className={cn("cui-timeline flex min-w-0 flex-wrap items-center", className)}
     />
   );
 }

@@ -2,24 +2,23 @@ import type { Editor } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import type { MarkdownUploadPlaceholders } from "../engine";
 
-function findImageUpload(document: ProseMirrorNode, id: string) {
-  let position: number | undefined;
-  document.descendants((node, pos) => {
-    if (node.type.name === "imageUpload" && node.attrs.id === id) position = pos;
-    return position === undefined;
+function imageUploads(document: ProseMirrorNode) {
+  const found: { id: string; position: number }[] = [];
+  document.descendants((node, position) => {
+    if (node.type.name === "imageUpload") found.push({ id: String(node.attrs.id), position });
   });
-  return position;
+  return found;
 }
+
+const findImageUpload = (document: ProseMirrorNode, id: string) => imageUploads(document).find((upload) => upload.id === id)?.position;
 
 /** Each pending upload is an `imageUpload` node that serializes to nothing until its image replaces it outside the history. */
 export function createRichUploads(editor: Editor): MarkdownUploadPlaceholders {
   return {
-    insert(id, name, at) {
-      editor
-        .chain()
-        .focus()
-        .insertContentAt(at ?? editor.state.selection.to, { type: "imageUpload", attrs: { id, name } })
-        .run();
+    insert(id, label, at) {
+      // Safari, iOS and Android report the focus at once, and the editor drops uploads that have no placeholder yet
+      editor.commands.insertContentAt(at ?? editor.state.selection.to, { type: "imageUpload", attrs: { id, label } });
+      editor.commands.focus();
     },
     complete(id, image) {
       const position = findImageUpload(editor.state.doc, id);
@@ -35,6 +34,6 @@ export function createRichUploads(editor: Editor): MarkdownUploadPlaceholders {
       const position = findImageUpload(editor.state.doc, id);
       if (position !== undefined) editor.view.dispatch(editor.state.tr.delete(position, position + 1).setMeta("addToHistory", false));
     },
-    has: (id) => findImageUpload(editor.state.doc, id) !== undefined,
+    ids: () => imageUploads(editor.state.doc).map((upload) => upload.id),
   };
 }

@@ -56,7 +56,7 @@ Components stay runtime-neutral: installed files never import Mastra, the AI SDK
 
 Keep docs-only sizing, spacing, and framing out of example source. Declare the frame in the catalog with `preview(loader, { layout })`: `full`, `centered`, `stack`, `grid`, or `contained`. Add `description` to the same options when the main preview needs explaining.
 
-Preview modules start with `"use client"` and load as `import("…").then((mod) => ({ default: mod.ExportName }))`. `bun run sync` turns those loaders into static client references so previews hydrate in place instead of showing a skeleton.
+Preview modules start with `"use client"`. Add a loader for each one to `apps/docs/app/(features)/catalog/preview-loaders.ts` as `() => import("…").then((mod) => ({ default: mod.ExportName }))`, and pass that loader to `preview()`. An `import()` written in the catalog itself would put the example on every page of the site, so a test rejects it.
 
 ## Commands
 

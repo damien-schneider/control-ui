@@ -19,13 +19,13 @@
       "path": "src/registry/sources/control-ui/recipes/label.css",
       "target": "@components/control-ui/styles/recipes/label.css",
       "type": "registry:file",
-      "content": "@layer components {\n  :where([data-control-family=\"label\"][data-slot=\"root\"]) {\n    --cui-label-root-foreground: var(--foreground);\n    color: var(--cui-label-root-foreground);\n    font-size: var(--text-label);\n    font-weight: var(--font-weight-medium);\n  }\n\n  :where([data-control-family=\"label\"][data-slot=\"root\"]:is([data-disabled], :has(:disabled, [data-disabled]))) {\n    cursor: not-allowed;\n    opacity: var(--disabled-opacity);\n  }\n}\n\n@property --cui-label-root-foreground {\n  syntax: \"<color>\";\n  inherits: true;\n  initial-value: transparent;\n}\n"
+      "content": "@layer components.recipes {\n  .cui-label:where([data-control-family=\"label\"][data-slot=\"root\"]) {\n    max-inline-size: 100%;\n    --cui-label-root-foreground: var(--foreground);\n    color: var(--cui-label-root-foreground);\n    font-size: var(--text-label);\n    font-weight: var(--font-weight-medium);\n  }\n\n  .cui-label:where([data-control-family=\"label\"][data-slot=\"root\"]:is([data-disabled], :has(:disabled, [data-disabled]))) {\n    cursor: not-allowed;\n    opacity: var(--disabled-opacity);\n  }\n}\n\n@property --cui-label-root-foreground {\n  syntax: \"<color>\";\n  inherits: true;\n  initial-value: transparent;\n}\n"
     },
     {
       "path": "src/registry/sources/control-ui/ui/label.tsx",
       "target": "@components/control-ui/ui/label.tsx",
       "type": "registry:ui",
-      "content": "import type { ComponentProps, CSSProperties } from \"react\";\nimport type { LabelKnobStyle } from \"@/components/control-ui/knob-contracts/label-knobs\";\n\nexport type LabelProps = Omit<ComponentProps<\"label\">, \"style\"> & { style?: CSSProperties & LabelKnobStyle };\n\nexport function Label({ htmlFor, children, ...props }: LabelProps) {\n  return (\n    <label {...props} htmlFor={htmlFor} data-control-ui=\"label\" data-control-family=\"label\" data-slot=\"root\">\n      {children}\n    </label>\n  );\n}\n"
+      "content": "import type { ComponentProps, CSSProperties } from \"react\";\nimport type { LabelKnobStyle } from \"@/components/control-ui/knob-contracts/label-knobs\";\nimport { cn } from \"@/components/control-ui/lib/cn\";\n\nexport type LabelProps = Omit<ComponentProps<\"label\">, \"style\"> & { style?: CSSProperties & LabelKnobStyle };\n\nexport function Label({ htmlFor, className, children, ...props }: LabelProps) {\n  return (\n    <label\n      {...props}\n      htmlFor={htmlFor}\n      data-control-ui=\"label\"\n      data-control-family=\"label\"\n      data-slot=\"root\"\n      className={cn(\"cui-label\", className)}\n    >\n      {children}\n    </label>\n  );\n}\n"
     }
   ],
   "css": {

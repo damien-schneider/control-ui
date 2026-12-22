@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "context",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "context"
   ],
@@ -22,13 +22,13 @@
       "name": "--cui-context-segment-system-fill",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--foreground) l c h / 0.75)"
+      "defaultValue": "var(--chart-blue)"
     },
     {
       "name": "--cui-context-segment-cache-fill",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--muted-foreground) l c h / 0.55)"
+      "defaultValue": "var(--chart-yellow)"
     },
     {
       "name": "--cui-context-track-fill",
@@ -40,25 +40,25 @@
       "name": "--cui-context-segment-tool-fill",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "var(--primary)"
+      "defaultValue": "var(--chart-purple)"
     },
     {
       "name": "--cui-context-segment-message-fill",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--primary) l c h / 0.65)"
+      "defaultValue": "var(--chart-green)"
     },
     {
       "name": "--cui-context-segment-source-fill",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--accent-foreground) l c h / 0.65)"
+      "defaultValue": "var(--chart-orange)"
     },
     {
       "name": "--cui-context-segment-reasoning-fill",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "oklch(from var(--foreground) l c h / 0.5)"
+      "defaultValue": "var(--chart-pink)"
     },
     {
       "name": "--cui-context-overage-fill",
@@ -71,6 +71,24 @@
       "syntax": "<color>",
       "initialValue": "transparent",
       "defaultValue": "var(--destructive-text)"
+    },
+    {
+      "name": "--cui-context-segment-other-fill",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--border)"
+    },
+    {
+      "name": "--cui-context-trigger-track-stroke",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--border) l c h / calc(alpha * 0.7))"
+    },
+    {
+      "name": "--cui-context-trigger-value-stroke",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--primary)"
     }
   ],
   "parts": {
@@ -379,7 +397,8 @@
   "adornments": {},
   "uncovered": [
     "--cui-context-limit-marker-color",
-    "--cui-context-segment-cache-fill"
+    "--cui-context-segment-cache-fill",
+    "--cui-context-segment-other-fill"
   ],
   "contrast": "/r/contract/context.contrast.json"
 }

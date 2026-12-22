@@ -1,4 +1,4 @@
-import { type ClassValue, clsx } from "clsx";
+import { clsx } from "clsx";
 import { type Config, extendTailwindMerge, mergeConfigs } from "tailwind-merge";
 
 // tw-merge only knows stock sizes and misreads these as text COLOR group, so size and color in one cn() collide and one is dropped.
@@ -35,6 +35,14 @@ export function withControlUiMerge(config: Config<string, string>) {
 
 const twMerge = extendTailwindMerge(withControlUiMerge);
 
-export function cn(...inputs: ClassValue[]) {
+/** clsx's own type lets a function through as a dictionary, and a class that depends on state would then be dropped without a word. */
+export type ClassInput = string | number | bigint | boolean | null | undefined | Record<string, unknown> | ClassInput[];
+
+export function cn(...inputs: ClassInput[]) {
   return twMerge(clsx(inputs));
+}
+
+/** Base UI parts also take `className` as a function of their state. */
+export function stateClassName<State>(base: string, className: string | ((state: State) => string | undefined) | undefined) {
+  return typeof className === "function" ? (state: State) => cn(base, className(state)) : cn(base, className);
 }

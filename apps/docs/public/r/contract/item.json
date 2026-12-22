@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "item",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "item"
   ],
@@ -104,7 +104,7 @@
     },
     {
       "name": "--cui-item-description-line-height",
-      "syntax": "<number>",
+      "syntax": "<number> | <length-percentage> | normal",
       "initialValue": "1.5",
       "defaultValue": "var(--leading-relaxed)"
     },
@@ -235,8 +235,7 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-item-hover-background",
-    "--cui-item-hover-border-color"
+    "--cui-item-current-background"
   ],
   "contrast": "/r/contract/item.contrast.json"
 }

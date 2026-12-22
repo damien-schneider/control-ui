@@ -1,187 +1,188 @@
-@layer components {
-  :where([data-control-family="context"][data-slot="root"]),
-  :where([data-control-family="context"][data-slot="content"]) {
+@layer components.recipes {
+  .cui-context:where([data-control-family="context"][data-slot="root"]),
+  .cui-context:where([data-control-family="context"][data-slot="content"]) {
     --cui-context-graph-radius: 9999px;
     --cui-context-legend-indicator-radius: 9999px;
     --cui-context-limit-marker-color: var(--destructive-text);
     --cui-context-overage-fill: oklch(from var(--destructive-text) l c h / 0.22);
     --cui-context-track-fill: var(--muted);
-    --cui-context-segment-cache-fill: oklch(from var(--muted-foreground) l c h / 0.55);
-    --cui-context-segment-message-fill: oklch(from var(--primary) l c h / 0.65);
-    --cui-context-segment-reasoning-fill: oklch(from var(--foreground) l c h / 0.5);
-    --cui-context-segment-source-fill: oklch(from var(--accent-foreground) l c h / 0.65);
-    --cui-context-segment-system-fill: oklch(from var(--foreground) l c h / 0.75);
-    --cui-context-segment-tool-fill: var(--primary);
+    --cui-context-segment-cache-fill: var(--chart-yellow);
+    --cui-context-segment-message-fill: var(--chart-green);
+    --cui-context-segment-reasoning-fill: var(--chart-pink);
+    --cui-context-segment-source-fill: var(--chart-orange);
+    --cui-context-segment-system-fill: var(--chart-blue);
+    --cui-context-segment-tool-fill: var(--chart-purple);
+    --cui-context-segment-other-fill: var(--border);
+    --cui-context-trigger-track-stroke: oklch(from var(--border) l c h / calc(alpha * 0.7));
+    --cui-context-trigger-value-stroke: var(--primary);
   }
 
-  :where([data-control-family="context"][data-slot="trigger-indicator"]) {
+  .cui-context:where([data-control-family="context"][data-slot="trigger-indicator"]) {
     inline-size: calc(var(--spacing) * 4);
     block-size: calc(var(--spacing) * 4);
     fill: none;
   }
 
-  :where([data-control-family="context"][data-slot="trigger-track"]) {
-    stroke: oklch(from var(--border) l c h / 0.7);
+  .cui-context:where([data-control-family="context"][data-slot="trigger-track"]) {
+    stroke: var(--cui-context-trigger-track-stroke);
   }
 
-  :where([data-control-family="context"][data-slot="trigger-track"][data-status="unavailable"]) {
+  .cui-context:where([data-control-family="context"][data-slot="trigger-track"][data-status="unavailable"]) {
     stroke: var(--cui-context-track-fill);
   }
 
-  :where([data-control-family="context"][data-slot="trigger-value"]) {
-    stroke: var(--primary);
+  .cui-context:where([data-control-family="context"][data-slot="trigger-value"]) {
+    stroke: var(--cui-context-trigger-value-stroke);
   }
 
-  :where([data-control-family="context"][data-slot="trigger-value"][data-status="over-limit"]) {
+  .cui-context:where([data-control-family="context"][data-slot="trigger-value"][data-status="over-limit"]) {
     stroke: var(--cui-context-limit-marker-color);
   }
 
-  :where([data-control-family="context"][data-slot="trigger-label"]) {
+  .cui-context:where([data-control-family="context"][data-slot="trigger-label"]) {
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="context"][data-slot="content-grid"]) {
+  .cui-context:where([data-control-family="context"][data-slot="content-grid"]) {
     gap: calc(var(--spacing) * 4);
     padding: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="context"][data-slot="header"]) {
+  .cui-context:where([data-control-family="context"][data-slot="header"]) {
     gap: calc(var(--spacing) * 3);
     padding: calc(var(--spacing) * 4);
     padding-block-end: 0;
   }
 
-  :where([data-control-family="context"][data-slot="legend-item"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-item"]) {
     gap: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 1.5);
+    font-size: var(--text-body);
   }
 
-  :where([data-control-family="context"][data-slot="legend-item"] > div) {
+  [data-control-family="context"]:where([data-slot="legend-item"]) > :where(div) {
     gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="context"][data-slot="title"]) {
+  .cui-context:where([data-control-family="context"][data-slot="title"]) {
     font-size: var(--text-body);
     font-weight: var(--font-weight-medium);
     text-wrap: balance;
   }
 
-  :where([data-control-family="context"][data-slot="description"]) {
+  .cui-context:where([data-control-family="context"][data-slot="description"]) {
     color: var(--muted-foreground);
     font-size: var(--text-caption);
     text-wrap: pretty;
   }
 
-  :where([data-control-family="context"][data-slot="summary"]) {
-    gap: calc(var(--spacing) * 3);
+  .cui-context:where([data-control-family="context"][data-slot="summary"]) {
+    gap: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
     font-size: var(--text-body);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="context"][data-slot="summary-value"]) {
+  .cui-context:where([data-control-family="context"][data-slot="summary-value"]) {
     color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="context"][data-slot="graph"]) {
+  .cui-context:where([data-control-family="context"][data-slot="graph"]) {
     block-size: calc(var(--spacing) * 2.5);
     border-radius: var(--cui-context-graph-radius);
   }
 
-  :where([data-control-family="context"][data-slot="graph"]:dir(rtl)) {
+  .cui-context:where([data-control-family="context"][data-slot="graph"]:dir(rtl)) {
     scale: -1 1;
   }
 
-  :where([data-control-family="context"][data-slot="track"]) {
+  .cui-context:where([data-control-family="context"][data-slot="track"]) {
     fill: var(--cui-context-track-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"]) {
-    fill: var(--border);
+  .cui-context:where([data-control-family="context"][data-slot="segment"]) {
+    fill: var(--cui-context-segment-other-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"][data-kind="system"]) {
+  .cui-context:where([data-control-family="context"][data-slot="segment"][data-kind="system"]) {
     fill: var(--cui-context-segment-system-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"][data-kind="tool"]) {
+  .cui-context:where([data-control-family="context"][data-slot="segment"][data-kind="tool"]) {
     fill: var(--cui-context-segment-tool-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"][data-kind="message"]) {
+  .cui-context:where([data-control-family="context"][data-slot="segment"][data-kind="message"]) {
     fill: var(--cui-context-segment-message-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"][data-kind="source"]) {
+  .cui-context:where([data-control-family="context"][data-slot="segment"][data-kind="source"]) {
     fill: var(--cui-context-segment-source-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"][data-kind="reasoning"]) {
+  .cui-context:where([data-control-family="context"][data-slot="segment"][data-kind="reasoning"]) {
     fill: var(--cui-context-segment-reasoning-fill);
   }
 
-  :where([data-control-family="context"][data-slot="segment"][data-kind="cache"]) {
+  .cui-context:where([data-control-family="context"][data-slot="segment"][data-kind="cache"]) {
     fill: var(--cui-context-segment-cache-fill);
   }
 
-  :where([data-control-family="context"][data-slot="overage"]) {
+  .cui-context:where([data-control-family="context"][data-slot="overage"]) {
     fill: var(--cui-context-overage-fill);
   }
 
-  :where([data-control-family="context"][data-slot="limit-marker"]) {
+  .cui-context:where([data-control-family="context"][data-slot="limit-marker"]) {
     stroke: var(--cui-context-limit-marker-color);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"]) {
-    margin-block-start: calc(var(--spacing) * 1);
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"]) {
+    margin-block-start: calc((1lh - var(--spacing) * 2.5) / 2);
     inline-size: calc(var(--spacing) * 2.5);
     block-size: calc(var(--spacing) * 2.5);
     border-radius: var(--cui-context-legend-indicator-radius);
-    background: var(--border);
+    background: var(--cui-context-segment-other-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"][data-kind="system"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"][data-kind="system"]) {
     background: var(--cui-context-segment-system-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"][data-kind="tool"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"][data-kind="tool"]) {
     background: var(--cui-context-segment-tool-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"][data-kind="message"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"][data-kind="message"]) {
     background: var(--cui-context-segment-message-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"][data-kind="source"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"][data-kind="source"]) {
     background: var(--cui-context-segment-source-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"][data-kind="reasoning"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"][data-kind="reasoning"]) {
     background: var(--cui-context-segment-reasoning-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-indicator"][data-kind="cache"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-indicator"][data-kind="cache"]) {
     background: var(--cui-context-segment-cache-fill);
   }
 
-  :where([data-control-family="context"][data-slot="legend-item"][data-tone="available"] [data-slot="legend-indicator"]) {
+  :where([data-control-family="context"][data-slot="legend-item"][data-tone="available"]) [data-slot="legend-indicator"] {
     background: var(--cui-context-track-fill);
+    box-shadow: inset 0 0 0 1px oklch(from var(--muted-foreground) l c h / 0.5);
   }
 
-  :where([data-control-family="context"][data-slot="legend-item"][data-tone="over-limit"] [data-slot="legend-indicator"]) {
+  :where([data-control-family="context"][data-slot="legend-item"][data-tone="over-limit"]) [data-slot="legend-indicator"] {
     background: var(--cui-context-limit-marker-color);
   }
 
-  :where([data-control-family="context"][data-slot="legend-label"]) {
-    font-size: var(--text-body);
-  }
-
-  :where([data-control-family="context"]:is([data-slot="legend-description"], [data-slot="legend-value"])) {
+  .cui-context:where([data-control-family="context"]:is([data-slot="legend-description"], [data-slot="legend-value"])) {
     color: var(--muted-foreground);
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="context"][data-slot="legend-value"]) {
+  .cui-context:where([data-control-family="context"][data-slot="legend-value"]) {
     font-variant-numeric: tabular-nums;
   }
 }
@@ -247,6 +248,24 @@
 }
 
 @property --cui-context-limit-marker-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-context-segment-other-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-context-trigger-track-stroke {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-context-trigger-value-stroke {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;

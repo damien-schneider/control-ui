@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps, CSSProperties } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { createContext, useContext } from "react";
 import type { MarkdownBlockKnobStyle } from "@/components/control-ui/knob-contracts/markdown-block-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
@@ -29,7 +29,7 @@ export function MarkdownBlock({ code, className, children, ...props }: MarkdownB
         data-control-family="markdown-block"
         data-slot="root"
         data-surface="panel"
-        className={cn("overflow-hidden", className)}
+        className={cn("cui-markdown-block overflow-hidden", className)}
         {...props}
       >
         {children}
@@ -48,34 +48,38 @@ export function MarkdownBlockHeader({ className, ...props }: MarkdownBlockHeader
       data-control-ui="markdown-block"
       data-control-family="markdown-block"
       data-slot="header"
-      className={cn("flex items-center justify-between", className)}
+      className={cn("cui-markdown-block flex items-center justify-between", className)}
       {...props}
     />
   );
 }
 
 export type MarkdownBlockTitleProps = Omit<ComponentProps<"div">, "style"> & {
+  /** Decorative glyph before the title. Pass `null` to drop it. */
+  icon?: ReactNode;
   style?: CSSProperties & MarkdownBlockKnobStyle;
 };
 
-export function MarkdownBlockTitle({ children = "Markdown", className, ...props }: MarkdownBlockTitleProps) {
+export function MarkdownBlockTitle({ icon = "MD", children = "Markdown", className, ...props }: MarkdownBlockTitleProps) {
   return (
     <div
       data-control-ui="markdown-block"
       data-control-family="markdown-block"
       data-slot="title"
-      className={cn("flex min-w-0 items-center", className)}
+      className={cn("cui-markdown-block flex min-w-0 items-center", className)}
       {...props}
     >
-      <span
-        aria-hidden="true"
-        data-control-ui="markdown-block"
-        data-control-family="markdown-block"
-        data-slot="title-icon"
-        className="flex items-center justify-center"
-      >
-        MD
-      </span>
+      {icon === null ? null : (
+        <span
+          aria-hidden="true"
+          data-control-ui="markdown-block"
+          data-control-family="markdown-block"
+          data-slot="title-icon"
+          className="cui-markdown-block flex items-center justify-center"
+        >
+          {icon}
+        </span>
+      )}
       <span className="truncate" title={typeof children === "string" ? children : undefined}>
         {children}
       </span>
@@ -101,8 +105,15 @@ export function MarkdownBlockContent({ children, className, maxHeight = "420px",
   const code = useMarkdownBlockContext();
 
   return (
-    <ScrollArea maxHeight={maxHeight}>
-      <div data-control-ui="markdown-block" data-control-family="markdown-block" data-slot="content" className={className} {...props}>
+    // Markdown scrolls its own wide tables and code; other content may need the sideways scroll itself
+    <ScrollArea lockAxis={children === undefined || children === null ? "x" : undefined} maxHeight={maxHeight}>
+      <div
+        data-control-ui="markdown-block"
+        data-control-family="markdown-block"
+        data-slot="content"
+        className={cn("cui-markdown-block", className)}
+        {...props}
+      >
         {children ?? <Markdown content={code} />}
       </div>
     </ScrollArea>

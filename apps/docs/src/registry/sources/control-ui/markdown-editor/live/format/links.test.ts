@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorSelection, EditorState, type StateCommand } from "@codemirror/state";
-import { insertImage, linkAt, replaceWithMention, setLink } from "./links";
+import { imageMarkdown, insertImage, linkAt, replaceWithMention, setLink, unescapeUrl } from "./links";
 
 function stateOf(marked: string, readOnly = false): EditorState {
   const ranges: { anchor: number; head: number }[] = [];
@@ -129,4 +129,11 @@ describe("replaceWithMention", () => {
     });
     expect(typed).toBe(true);
   });
+});
+
+test("an uploaded file name with parentheses reads back as the address it was written from", () => {
+  const src = "https://cdn.dev/screenshot(1).png";
+  const written = /\]\((.*)\)$/.exec(imageMarkdown({ src, alt: "shot" }))?.[1] ?? "";
+  expect(written).not.toBe(src);
+  expect(unescapeUrl(written)).toBe(src);
 });

@@ -20,6 +20,7 @@ import {
 } from "react-day-picker";
 import type { CalendarKnobStyle } from "@/components/control-ui/knob-contracts/calendar-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
 import type { SkinIconComponent, SkinIconName, SkinIconProps } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
 
@@ -84,7 +85,14 @@ const chevronIconByOrientation = {
 export function Calendar({ className, showOutsideDays, style, components, ...props }: CalendarProps) {
   const skin = useSkin();
   return (
-    <div data-control-ui="calendar" data-control-family="calendar" data-slot="root" className={cn("w-fit", className)} style={style}>
+    <div
+      ref={keepRingOnKeyboardFocus}
+      data-control-ui="calendar"
+      data-control-family="calendar"
+      data-slot="root"
+      className={cn("cui-calendar w-fit", className)}
+      style={style}
+    >
       <DayPicker
         showOutsideDays={showOutsideDays ?? skin.calendarShowOutsideDays ?? true}
         components={{
@@ -119,7 +127,7 @@ function CalendarMonths({ className, ...props }: ComponentProps<typeof MonthsBas
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="months"
-      className={cn("relative flex flex-col sm:flex-row", className)}
+      className={cn("cui-calendar relative flex flex-col sm:flex-row", className)}
       {...props}
     />
   );
@@ -131,7 +139,7 @@ function CalendarMonth({ className, ...props }: ComponentProps<typeof MonthBase>
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="month"
-      className={cn("flex flex-col", className)}
+      className={cn("cui-calendar flex flex-col", className)}
       {...props}
     />
   );
@@ -143,7 +151,7 @@ function CalendarMonthCaption({ className, ...props }: ComponentProps<typeof Mon
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="month-caption"
-      className={cn("flex items-center justify-center", className)}
+      className={cn("cui-calendar flex items-center justify-center", className)}
       {...props}
     />
   );
@@ -155,7 +163,7 @@ function CalendarCaptionLabel({ className, ...props }: ComponentProps<typeof Cap
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="caption-label"
-      className={cn("select-none", className)}
+      className={cn("cui-calendar select-none", className)}
       {...props}
     />
   );
@@ -167,7 +175,7 @@ function CalendarDropdownNav({ className, ...props }: ComponentProps<"div">) {
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="dropdowns"
-      className={cn("inline-flex items-center", className)}
+      className={cn("cui-calendar inline-flex items-center", className)}
       {...props}
     />
   );
@@ -184,13 +192,13 @@ function CalendarDropdown({ options, className, ...selectProps }: DropdownProps)
       data-slot="dropdown"
       data-focus-ring="within"
       data-disabled={selectProps.disabled ? "true" : undefined}
-      className="relative inline-flex items-center"
+      className="cui-calendar relative inline-flex items-center"
     >
       <components.Select
         data-control-ui="calendar"
         data-control-family="calendar"
         data-slot="dropdown-select"
-        className={cn("absolute start-0 top-1/2 w-full -translate-y-1/2 appearance-none opacity-0", className)}
+        className={cn("cui-calendar absolute start-0 top-1/2 w-full -translate-y-1/2 appearance-none opacity-0", className)}
         {...selectProps}
       >
         {options?.map((option) => (
@@ -204,7 +212,7 @@ function CalendarDropdown({ options, className, ...selectProps }: DropdownProps)
         data-control-family="calendar"
         data-slot="dropdown-label"
         aria-hidden="true"
-        className="inline-flex items-center"
+        className="cui-calendar inline-flex items-center"
       >
         {selectedOption?.label}
         <components.Chevron orientation="down" />
@@ -213,14 +221,18 @@ function CalendarDropdown({ options, className, ...selectProps }: DropdownProps)
   );
 }
 
-// matches MonthCaption row so buttons centre on month label
-function CalendarNav({ className, ...props }: ComponentProps<typeof NavBase>) {
+// a month pager is not page navigation: every calendar would add one more landmark called "Navigation bar"
+function CalendarNav({ className, "aria-label": ariaLabel, ...props }: ComponentProps<typeof NavBase>) {
+  const isNamed = useDayPicker().dayPickerProps.labels?.labelNav !== undefined;
   return (
     <NavBase
+      role={isNamed ? undefined : "none"}
+      aria-label={isNamed ? ariaLabel : undefined}
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="nav"
-      className={cn("absolute inset-x-0 top-0 flex items-center justify-between", className)}
+      // matches the MonthCaption row, so the buttons centre on the month label
+      className={cn("cui-calendar absolute inset-x-0 top-0 flex items-center justify-between", className)}
       {...props}
     />
   );
@@ -232,7 +244,7 @@ function CalendarNavButton({ className, ...props }: ComponentProps<"button">) {
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="nav-button"
-      className={cn(navButtonClasses, className)}
+      className={cn("cui-calendar", navButtonClasses, className)}
       {...props}
     />
   );
@@ -244,14 +256,22 @@ function CalendarMonthGrid({ className, ...props }: ComponentProps<typeof MonthG
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="month-grid"
-      className={cn("w-full", className)}
+      className={cn("cui-calendar w-full", className)}
       {...props}
     />
   );
 }
 
 function CalendarWeekday({ className, ...props }: ComponentProps<typeof WeekdayBase>) {
-  return <WeekdayBase data-control-ui="calendar" data-control-family="calendar" data-slot="weekday" className={cn(className)} {...props} />;
+  return (
+    <WeekdayBase
+      data-control-ui="calendar"
+      data-control-family="calendar"
+      data-slot="weekday"
+      className={cn("cui-calendar", className)}
+      {...props}
+    />
+  );
 }
 
 function CalendarWeekNumberHeader({ className, ...props }: ComponentProps<typeof WeekNumberHeaderBase>) {
@@ -260,7 +280,7 @@ function CalendarWeekNumberHeader({ className, ...props }: ComponentProps<typeof
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="week-number-header"
-      className={className}
+      className={cn("cui-calendar", className)}
       {...props}
     />
   );
@@ -268,7 +288,13 @@ function CalendarWeekNumberHeader({ className, ...props }: ComponentProps<typeof
 
 function CalendarWeekNumber({ className, ...props }: ComponentProps<typeof WeekNumberBase>) {
   return (
-    <WeekNumberBase data-control-ui="calendar" data-control-family="calendar" data-slot="week-number" className={className} {...props} />
+    <WeekNumberBase
+      data-control-ui="calendar"
+      data-control-family="calendar"
+      data-slot="week-number"
+      className={cn("cui-calendar", className)}
+      {...props}
+    />
   );
 }
 
@@ -280,7 +306,7 @@ function CalendarDay({ className, day, ...props }: ComponentProps<typeof DayBase
       data-control-family="calendar"
       data-slot="day-cell"
       data-weekend={dayOfWeek === 0 || dayOfWeek === 6 ? true : undefined}
-      className={cn("align-middle", className)}
+      className={cn("cui-calendar align-middle", className)}
       day={day}
       {...props}
     />
@@ -307,7 +333,7 @@ function CalendarDayButton({ day, modifiers, className, ...props }: DayButtonPro
       data-range-start={modifiers.range_start && !isSingleDayRange ? true : undefined}
       data-range-middle={modifiers.range_middle ? true : undefined}
       data-range-end={modifiers.range_end && !isSingleDayRange ? true : undefined}
-      className={cn(dayButtonClasses, className)}
+      className={cn("cui-calendar", dayButtonClasses, className)}
       {...props}
     />
   );
@@ -325,7 +351,7 @@ function CalendarChevron({ className, orientation }: ChevronProps) {
       data-control-ui="calendar"
       data-control-family="calendar"
       data-slot="chevron"
-      className={className}
+      className={cn("cui-calendar", className)}
       aria-hidden="true"
       data-icon-dir={mirrorsInRtl ? "inline" : undefined}
     />

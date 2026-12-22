@@ -23,6 +23,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `merge-refs`
+- `offscreen-branches`
 
 ## Exports
 
@@ -65,7 +67,7 @@ import { Text } from "@/components/control-ui/ui/typography";
 
 function Pane({ label, hint }: { label: string; hint?: string }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
+    <div className="flex h-full flex-col items-center justify-center gap-1 px-3 text-center">
       <Text weight="medium">{label}</Text>
       {hint ? (
         <Text size="caption" tone="muted">
@@ -80,11 +82,11 @@ export function PrimitiveResizableExample() {
   return (
     <div className="h-72 w-full max-w-2xl">
       <ResizablePanelGroup orientation="horizontal">
-        <ResizablePanel defaultSize="26%" minSize="15%" collapsible collapsedSize="0%">
+        <ResizablePanel defaultSize="30%" minSize="15%" collapsible collapsedSize="0%">
           <Pane label="Sidebar" hint="Drag past the edge to collapse" />
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize="74%">
+        <ResizablePanel defaultSize="70%">
           <ResizablePanelGroup orientation="vertical" variant="nested">
             <ResizablePanel defaultSize="64%">
               <Pane label="Editor" />
@@ -115,6 +117,7 @@ export function PrimitiveResizableLayoutExample() {
     <div className="flex w-full max-w-2xl flex-col gap-3">
       <ToggleGroup
         aria-label="Panel layout"
+        className="flex-wrap"
         value={[layout]}
         onValueChange={([next]) => {
           if (next) setLayout(next);
@@ -146,7 +149,7 @@ export function PrimitiveResizableLayoutExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `resizable`
   - `floating`: `data-side` (`left` | `right`)

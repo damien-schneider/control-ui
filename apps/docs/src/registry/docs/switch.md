@@ -21,6 +21,7 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `pointer-capture`
 
 ## Exports
 
@@ -108,7 +109,7 @@ export function PrimitiveSwitchExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `switch`
   - `root`: `data-checked`, `data-dirty`, `data-disabled`, `data-drag-checked` (`false` | `true`), `data-dragging`, `data-filled`, `data-focused`, `data-invalid`, `data-readonly`, `data-required`, `data-touched`, `data-unchecked`, `data-valid`

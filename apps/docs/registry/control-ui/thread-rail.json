@@ -6,8 +6,10 @@
   "description": "Conversation minimap for scanning and jumping between chat turns.",
   "dependencies": [],
   "registryDependencies": [
-    "chat-message",
-    "core"
+    "core",
+    "keyboard-focus-ring",
+    "merge-refs",
+    "use-chat-message"
   ],
   "files": [
     {

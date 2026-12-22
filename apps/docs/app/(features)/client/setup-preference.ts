@@ -1,62 +1,41 @@
 "use client";
 
-import { createCollection, localStorageCollectionOptions } from "@tanstack/react-db";
 import { useSyncExternalStore } from "react";
-import { isCatalogIntegrationId } from "@/app/(features)/catalog/shared";
-import type { IntegrationId, SetupPreferenceUpdate } from "@/app/(features)/model/types";
+import type { SetupPreferenceUpdate } from "@/app/(features)/model/types";
+import { defaultSetupIntegration, parseSetupIntegration, SETUP_STORAGE_KEY, serializeSetupIntegration } from "./setup-preference-storage";
 
-export type DocsSetupPreference = {
-  id: "active";
-  integration: IntegrationId;
-};
-
-export const defaultSetupPreference: DocsSetupPreference = {
-  id: "active",
-  integration: "mastra",
-};
-
-const docsSetupCollection = createCollection(
-  localStorageCollectionOptions<DocsSetupPreference, DocsSetupPreference["id"]>({
-    storageKey: "control-ui-docs-setup",
-    getKey: (preference) => preference.id,
-  }),
-);
+const sameTabSubscribers = new Set<() => void>();
 
 const subscribeToHydration = () => () => {};
 const getHydratedClientSnapshot = () => true;
 const getHydratedServerSnapshot = () => false;
 
-function normalizeSetupPreference(preference?: DocsSetupPreference): DocsSetupPreference {
-  if (preference && isCatalogIntegrationId(preference.integration)) return preference;
-  return defaultSetupPreference;
-}
-
 function subscribeToSetupPreference(onChange: () => void) {
-  const subscription = docsSetupCollection.subscribeChanges(onChange);
-  return () => subscription.unsubscribe();
+  sameTabSubscribers.add(onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    sameTabSubscribers.delete(onChange);
+    window.removeEventListener("storage", onChange);
+  };
 }
 
-const readSetupIntegration = () => normalizeSetupPreference(docsSetupCollection.get(defaultSetupPreference.id)).integration;
-const readDefaultSetupIntegration = () => defaultSetupPreference.integration;
+function readSetupIntegration() {
+  try {
+    return parseSetupIntegration(localStorage.getItem(SETUP_STORAGE_KEY));
+  } catch {
+    return defaultSetupIntegration;
+  }
+}
+
+const readDefaultSetupIntegration = () => defaultSetupIntegration;
 
 export function useDocsSetupIntegration() {
   return useSyncExternalStore(subscribeToSetupPreference, readSetupIntegration, readDefaultSetupIntegration);
 }
 
-export function updateDocsSetupPreference(nextPreference: SetupPreferenceUpdate) {
-  const currentPreference = docsSetupCollection.get(defaultSetupPreference.id);
-
-  if (currentPreference) {
-    docsSetupCollection.update(defaultSetupPreference.id, (draft) => {
-      if (nextPreference.integration) draft.integration = nextPreference.integration;
-    });
-    return;
-  }
-
-  docsSetupCollection.insert({
-    ...defaultSetupPreference,
-    ...nextPreference,
-  });
+export function updateDocsSetupPreference({ integration = readSetupIntegration() }: SetupPreferenceUpdate) {
+  localStorage.setItem(SETUP_STORAGE_KEY, serializeSetupIntegration(localStorage.getItem(SETUP_STORAGE_KEY), integration));
+  for (const onChange of sameTabSubscribers) onChange();
 }
 
 export function useIsHydrated() {

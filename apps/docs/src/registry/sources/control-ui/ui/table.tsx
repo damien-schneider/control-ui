@@ -35,10 +35,15 @@ export type TableCaptionProps = Omit<ComponentProps<"caption">, "style"> & { sty
 
 export function Table({ className, containerClassName, maxHeight, stickyHeader = false, ...props }: TableProps) {
   return (
-    <div data-control-ui="table" data-control-family="table" data-slot="container" className={cn("relative w-full", containerClassName)}>
+    <div
+      data-control-ui="table"
+      data-control-family="table"
+      data-slot="container"
+      className={cn("cui-table relative w-full", containerClassName)}
+    >
       <ScrollArea
         maxHeight={maxHeight}
-        mask={!stickyHeader}
+        mask={stickyHeader ? "x" : true}
         lockAxis={maxHeight ? undefined : "y"}
         aria-label={props["aria-label"]}
         aria-labelledby={props["aria-labelledby"]}
@@ -48,7 +53,7 @@ export function Table({ className, containerClassName, maxHeight, stickyHeader =
           data-control-family="table"
           data-slot="root"
           data-sticky-header={stickyHeader ? "true" : undefined}
-          className={cn("w-full caption-bottom", className)}
+          className={cn("cui-table w-full caption-bottom", className)}
           {...props}
         />
       </ScrollArea>
@@ -57,19 +62,19 @@ export function Table({ className, containerClassName, maxHeight, stickyHeader =
 }
 
 export function TableHeader({ className, ...props }: TableHeaderProps) {
-  return <thead data-control-ui="table" data-control-family="table" data-slot="header" className={className} {...props} />;
+  return <thead data-control-ui="table" data-control-family="table" data-slot="header" className={cn("cui-table", className)} {...props} />;
 }
 
 export function TableBody({ className, ...props }: TableBodyProps) {
-  return <tbody data-control-ui="table" data-control-family="table" data-slot="body" className={className} {...props} />;
+  return <tbody data-control-ui="table" data-control-family="table" data-slot="body" className={cn("cui-table", className)} {...props} />;
 }
 
 export function TableFooter({ className, ...props }: TableFooterProps) {
-  return <tfoot data-control-ui="table" data-control-family="table" data-slot="footer" className={className} {...props} />;
+  return <tfoot data-control-ui="table" data-control-family="table" data-slot="footer" className={cn("cui-table", className)} {...props} />;
 }
 
 export function TableRow({ className, ...props }: TableRowProps) {
-  return <tr data-control-ui="table" data-control-family="table" data-slot="row" className={className} {...props} />;
+  return <tr data-control-ui="table" data-control-family="table" data-slot="row" className={cn("cui-table", className)} {...props} />;
 }
 
 export function TableHead({ className, ...props }: TableHeadProps) {
@@ -78,7 +83,7 @@ export function TableHead({ className, ...props }: TableHeadProps) {
       data-control-ui="table"
       data-control-family="table"
       data-slot="head"
-      className={cn("whitespace-nowrap align-middle [&:has([role=checkbox])]:pe-0", className)}
+      className={cn("cui-table whitespace-nowrap align-middle [&:has([role=checkbox])]:pe-0", className)}
       {...props}
     />
   );
@@ -90,17 +95,19 @@ export function TableCell({ className, ...props }: TableCellProps) {
       data-control-ui="table"
       data-control-family="table"
       data-slot="cell"
-      className={cn("whitespace-nowrap align-middle [&:has([role=checkbox])]:pe-0", className)}
+      className={cn("cui-table whitespace-nowrap align-middle [&:has([role=checkbox])]:pe-0", className)}
       {...props}
     />
   );
 }
 
 export function TableCaption({ className, ...props }: TableCaptionProps) {
-  return <caption data-control-ui="table" data-control-family="table" data-slot="caption" className={className} {...props} />;
+  return (
+    <caption data-control-ui="table" data-control-family="table" data-slot="caption" className={cn("cui-table", className)} {...props} />
+  );
 }
 
-export function TableRowLink({ render, ...props }: TableRowLinkProps) {
+export function TableRowLink({ render, className, ...props }: TableRowLinkProps) {
   return useRender({
     defaultTagName: "button",
     render,
@@ -111,6 +118,7 @@ export function TableRowLink({ render, ...props }: TableRowLinkProps) {
       "data-control-family": "table",
       "data-slot": "row-link",
       "data-focus-ring": "none",
+      className: cn("cui-table", className),
     },
   });
 }

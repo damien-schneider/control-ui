@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "task-list",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "task-list"
   ],
@@ -10,7 +10,7 @@
       "name": "--cui-task-list-radius",
       "syntax": "<length-percentage>",
       "initialValue": "0px",
-      "defaultValue": "var(--radius-field)"
+      "defaultValue": "min(var(--radius-field), var(--radius-panel))"
     },
     {
       "name": "--cui-task-list-ring-color",
@@ -183,8 +183,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-task-list-trigger-hover-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/task-list.contrast.json"
 }

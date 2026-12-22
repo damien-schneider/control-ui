@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "filter-bar",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "filter-bar"
   ],
@@ -158,8 +158,6 @@
     }
   },
   "adornments": {},
-  "uncovered": [
-    "--cui-filter-bar-hover-background"
-  ],
+  "uncovered": [],
   "contrast": "/r/contract/filter-bar.contrast.json"
 }

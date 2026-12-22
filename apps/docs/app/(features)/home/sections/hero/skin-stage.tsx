@@ -3,10 +3,10 @@
 import { ChevronsUpDownIcon, GripHorizontalIcon } from "lucide-react";
 import { type KeyboardEvent, type PointerEvent, startTransition, useEffect, useRef, useState } from "react";
 import { BlockPreview } from "@/app/(features)/components/previews";
-import { stageSceneId } from "@/app/(features)/home/home-content";
 import { AnnotationTag, annotationTagClassName } from "@/app/(features)/home/shared/annotation-tag";
 import { ArrowLink } from "@/app/(features)/home/shared/arrow-link";
 import { IsolatedSkinScope } from "@/app/(features)/home/shared/isolated-skin-scope";
+import { stageSceneId } from "@/app/(features)/home/stage-scene";
 import type { SkinMetaId } from "@/app/(features)/model/types";
 import { useDocsIntegration } from "@/app/(features)/page-templates/integration";
 import { cn } from "@/components/control-ui/lib/cn";

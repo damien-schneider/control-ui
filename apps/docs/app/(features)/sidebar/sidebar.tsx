@@ -83,7 +83,8 @@ export function DocsSidebarContent({
   const guideSections = guideNavSections(guides);
   const startGroup = guideSections.top.find((group) => group.id === "start");
   const pane = sidebarPaneForActivePage(active, searchItems, guideSections.reference);
-  const openDoor = showRoot ? undefined : [...sidebarDoors, themeEditorDoor].find((door) => door.id === pane);
+  const doors = sidebarDoors(skills);
+  const openDoor = showRoot ? undefined : [...doors, themeEditorDoor].find((door) => door.id === pane);
 
   return (
     <Sidebar data-docs-sidebar-navigation="" mobileVariant="drawer" collapsible={DOCS_SIDEBAR_COLLAPSIBLE}>
@@ -111,7 +112,7 @@ export function DocsSidebarContent({
         ) : (
           <>
             {startGroup ? <StartCard steps={startGroup} active={active} onNavigate={closeSidebar} /> : null}
-            <SidebarDoorMenu doors={sidebarDoors} onNavigate={closeSidebar} />
+            <SidebarDoorMenu doors={doors} onNavigate={closeSidebar} />
             <CatalogNavGroups
               active={active}
               onNavigate={closeSidebar}

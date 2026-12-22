@@ -208,7 +208,7 @@ export function DesignCanvasBlock({
   function commitDraft(event: PointerEvent<HTMLElement>) {
     if (draft?.pointerId !== event.pointerId) return;
     setDraft(null);
-    addLayer(layerFromDraft(draft, newLayerId(draft.kind)));
+    addLayer(layerFromDraft({ ...draft, end: worldPointAt(event) }, newLayerId(draft.kind)));
   }
 
   function cancelDraft(event: PointerEvent<HTMLElement>) {
@@ -404,7 +404,9 @@ function DesignCanvasPanel({ label, title, inDrawer = false, children }: DesignC
           </Heading>
         )}
       </div>
-      <ScrollArea className="min-h-0 flex-1">{children}</ScrollArea>
+      <ScrollArea lockAxis="x" className="min-h-0 flex-1">
+        {children}
+      </ScrollArea>
     </aside>
   );
 }
@@ -501,7 +503,7 @@ function DesignCanvasLayerNode({ layer, selected, onSelect, onKeyDown, onLayerCh
       )}
       {selected ? (
         <>
-          <span aria-hidden="true" className="absolute inset-0 outline-2 outline-primary" />
+          <span aria-hidden="true" className="absolute inset-0 outline-2 outline-primary ring-4 ring-background" />
           <Badge size="sm" color="primary" className="absolute inset-x-0 top-full mx-auto mt-1.5">
             {layer.width} × {layer.height}
           </Badge>

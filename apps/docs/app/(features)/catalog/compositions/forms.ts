@@ -288,7 +288,16 @@ export const formsCompositions = {
     ),
     example(
       "Inline color wheel",
-      part("ColorPicker", part("ColorPickerPanel", part("ColorPickerWheel"), part("ColorPickerBrightness"), part("ColorPickerInput"))),
+      part(
+        "ColorPicker",
+        part(
+          "ColorPickerPanel",
+          part("ColorPickerWheel", part("ColorPickerWheelThumb")),
+          part("ColorPickerBrightness"),
+          part("ColorPickerInput"),
+        ),
+      ),
+      "Wheel supplies its thumb when it has no children.",
     ),
     example(
       "Inline strips",

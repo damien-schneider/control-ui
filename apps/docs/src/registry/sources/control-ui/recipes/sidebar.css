@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="sidebar"][data-slot="wrapper"]) {
+@layer components.recipes {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="wrapper"]) {
     --cui-sidebar-wrapper-background: transparent;
     --cui-sidebar-wrapper-background-image: none;
     --cui-sidebar-inset-background: var(--background);
@@ -19,20 +19,24 @@
     background-image: var(--cui-sidebar-wrapper-background-image);
   }
 
-  :where([data-control-family="sidebar"][data-slot="wrapper"][data-surface="background"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="wrapper"][data-surface="background"]) {
     --cui-sidebar-wrapper-background: var(--background);
     color: var(--foreground);
   }
 
-  :where([data-control-family="sidebar"][data-slot="wrapper"]:has([data-control-family="sidebar"][data-variant="inset"][data-state])) {
+  .cui-sidebar:where(
+    [data-control-family="sidebar"][data-slot="wrapper"]:has([data-control-family="sidebar"][data-variant="inset"][data-state])
+  ) {
     --_sidebar-wrapper-background: var(--sidebar);
   }
 
-  :where([data-control-family="sidebar"][data-slot="wrapper"]:has([data-control-family="sidebar"][data-variant="page"][data-state])) {
+  .cui-sidebar:where(
+    [data-control-family="sidebar"][data-slot="wrapper"]:has([data-control-family="sidebar"][data-variant="page"][data-state])
+  ) {
     --_sidebar-inset-background: transparent;
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"]) {
     --cui-sidebar-inner-background: var(--sidebar);
     --cui-sidebar-inner-background-image: none;
     --cui-sidebar-inner-backdrop-filter: none;
@@ -91,30 +95,30 @@
     color: var(--sidebar-foreground);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-variant="page"][data-state]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"][data-variant="page"][data-state]) {
     --_sidebar-inner-background: transparent;
     --_sidebar-raised-background: transparent;
     background-color: transparent;
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"]:is([data-variant="page"], [data-variant="inset"])[data-state]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"]:is([data-variant="page"], [data-variant="inset"])[data-state]) {
     --_sidebar-header-border-width: 0px;
   }
 
-  :where([data-control-family="sidebar"][data-slot="gap"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="gap"]) {
     background-color: transparent;
-    transition: width var(--_sidebar-transition-duration) var(--ease-standard);
+    transition: width var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-variant="sidebar"][data-side="left"] [data-slot="container"]) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="sidebar"][data-side="left"]) [data-slot="container"] {
     border-inline-end: var(--_sidebar-container-border-width) solid var(--sidebar-border);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-variant="sidebar"][data-side="right"] [data-slot="container"]) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-variant="sidebar"][data-side="right"]) [data-slot="container"] {
     border-inline-start: var(--_sidebar-container-border-width) solid var(--sidebar-border);
   }
 
-  :where([data-control-family="sidebar"][data-slot="inner"]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="inner"]) {
     position: relative;
     isolation: isolate;
     --_sidebar-corner-inset: calc(var(--spacing) * 2 + var(--_sidebar-inner-border-width));
@@ -126,7 +130,7 @@
     box-shadow: var(--_sidebar-inner-shadow);
   }
 
-  :where([data-control-family="sidebar"][data-slot="inner"])::before {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="inner"])::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -140,17 +144,18 @@
     backdrop-filter: var(--cui-sidebar-inner-backdrop-filter);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-variant="floating"][data-state]) {
+  .cui-sidebar:where([data-control-family="sidebar"][data-slot="root"][data-variant="floating"][data-state]) {
     --_sidebar-inner-border-width: var(--cui-sidebar-inner-floating-border-width);
     --_sidebar-inner-radius: var(--cui-sidebar-inner-floating-radius);
     --_sidebar-inner-shadow: var(--cui-sidebar-inner-floating-shadow);
   }
 
-  :where([data-control-family="sidebar"][data-slot="menu-track"] > [data-control-family="track-highlight"]) {
+  :where([data-control-family="sidebar"][data-slot="menu-track"]) > .cui-track-highlight:where([data-control-family="track-highlight"]) {
     --cui-track-highlight-radius: var(--cui-sidebar-menu-button-radius);
   }
 
-  :where([data-control-family="sidebar"][data-slot="root"][data-side="right"] [data-control-family="sidebar"][data-slot="gap"]) {
+  :where([data-control-family="sidebar"][data-slot="root"][data-side="right"])
+    .cui-sidebar:where([data-control-family="sidebar"][data-slot="gap"]) {
     rotate: 180deg;
   }
 }
@@ -345,13 +350,13 @@
 }
 
 @property --cui-sidebar-menu-button-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }
 
 @property --cui-sidebar-menu-button-active-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }
@@ -363,13 +368,13 @@
 }
 
 @property --cui-sidebar-group-label-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }
 
 @property --cui-sidebar-group-label-letter-spacing {
-  syntax: "<length>";
+  syntax: "<length> | normal";
   inherits: true;
   initial-value: 0px;
 }

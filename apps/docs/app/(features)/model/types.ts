@@ -1,5 +1,5 @@
 import type { PracticeSkillId, SkillConcern, SkillConcernId } from "@control-ui/skills";
-import type { blockEntries, TemplateKindId } from "@/app/(features)/catalog/blocks";
+import type { blockEntries } from "@/app/(features)/catalog/blocks";
 import type { CatalogCategoryId } from "@/app/(features)/catalog/categories";
 import type { componentEntries } from "@/app/(features)/catalog/components";
 import type { CatalogCompositionExample } from "@/app/(features)/catalog/compositions/types";
@@ -10,6 +10,7 @@ import type { kitEntries } from "@/app/(features)/catalog/kits";
 import type { CatalogOverviewId } from "@/app/(features)/catalog/overviews";
 import type { CatalogStatus, integrationIds, PreviewLayout, registryKindIds } from "@/app/(features)/catalog/shared";
 import type { CatalogSkinKind, skinMetas } from "@/app/(features)/catalog/skins";
+import type { TemplateKindId } from "@/app/(features)/catalog/template-kinds";
 
 export type GuideId = (typeof guideEntries)[number]["id"];
 export type KitId = (typeof kitEntries)[number]["id"];

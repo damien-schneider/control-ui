@@ -1,29 +1,15 @@
+import {
+  loadAgentRunExample,
+  loadChatExample,
+  loadCodingAgentExample,
+  loadDesignCanvasExample,
+  loadDiscussionExample,
+  loadFileExplorerExample,
+  loadSettingsExample,
+  loadTeamChatExample,
+  loadThemeToggleExample,
+} from "./preview-loaders";
 import { preview, sourceFile } from "./shared";
-
-export const templateKinds = [
-  {
-    id: "screen",
-    slug: "screens",
-    label: "Screens",
-    singularLabel: "Screen",
-    summary: "Complete screens and workspace shells that establish the primary application layout.",
-  },
-  {
-    id: "pattern",
-    slug: "patterns",
-    label: "Patterns",
-    singularLabel: "Pattern",
-    summary: "Focused, installable compositions for one interaction or feature.",
-  },
-] as const;
-
-export type TemplateKindId = (typeof templateKinds)[number]["id"];
-
-export function getTemplateKind(id: TemplateKindId): (typeof templateKinds)[number] {
-  const kind = templateKinds.find((candidate) => candidate.id === id);
-  if (!kind) throw new Error(`Unknown template kind: ${id}`);
-  return kind;
-}
 
 export const blockEntries = [
   {
@@ -41,7 +27,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/chat.tsx", "block")],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/chat").then((mod) => ({ default: mod.ChatExample }))),
+    preview: preview(loadChatExample),
   },
   {
     id: "theme-toggle",
@@ -61,7 +47,7 @@ export const blockEntries = [
         sourceFile("Segmented switch paint + @property knobs", "src/registry/sources/control-ui/recipes/theme-toggle.css", "recipe-css"),
       ],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/theme-toggle").then((mod) => ({ default: mod.ThemeToggleExample }))),
+    preview: preview(loadThemeToggleExample),
   },
   {
     id: "discussion",
@@ -79,7 +65,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/discussion.tsx", "block")],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/discussion").then((mod) => ({ default: mod.DiscussionExample }))),
+    preview: preview(loadDiscussionExample),
   },
   {
     id: "coding-agent",
@@ -97,7 +83,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/coding-agent.tsx", "block")],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/coding-agent").then((mod) => ({ default: mod.CodingAgentExample }))),
+    preview: preview(loadCodingAgentExample),
   },
   {
     id: "agent-run",
@@ -116,9 +102,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/agent-run.tsx", "block")],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/agent-run/agent-run").then((mod) => ({ default: mod.AgentRunExample })),
-    ),
+    preview: preview(loadAgentRunExample),
   },
   {
     id: "settings",
@@ -135,7 +119,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/settings.tsx", "block")],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/settings").then((mod) => ({ default: mod.SettingsExample }))),
+    preview: preview(loadSettingsExample),
   },
   {
     id: "team-chat",
@@ -153,9 +137,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/team-chat.tsx", "block")],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/team-chat/team-chat").then((mod) => ({ default: mod.TeamChatExample })),
-    ),
+    preview: preview(loadTeamChatExample),
   },
   {
     id: "file-explorer",
@@ -173,9 +155,7 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/file-explorer.tsx", "block")],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/file-explorer").then((mod) => ({ default: mod.FileExplorerExample })),
-    ),
+    preview: preview(loadFileExplorerExample),
   },
   {
     id: "design-canvas",
@@ -193,8 +173,6 @@ export const blockEntries = [
       },
       files: [sourceFile("Block recipe", "src/registry/blocks/control-ui/design-canvas.tsx", "block")],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/design-canvas").then((mod) => ({ default: mod.DesignCanvasExample })),
-    ),
+    preview: preview(loadDesignCanvasExample),
   },
 ] as const;

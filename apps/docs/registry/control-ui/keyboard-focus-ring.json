@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keyboard-focus-ring",
+  "type": "registry:item",
+  "title": "Keyboard focus ring",
+  "description": "Keeps the focus ring on items that keys move focus to inside a group, in engines that hide it after a click.",
+  "dependencies": [],
+  "registryDependencies": [
+    "core"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/keyboard-focus-ring.ts",
+      "target": "@components/control-ui/lib/keyboard-focus-ring.ts",
+      "type": "registry:lib"
+    }
+  ],
+  "meta": {
+    "internal": true,
+    "sourceManifestPath": "registry/control-ui/keyboard-focus-ring.json"
+  }
+}

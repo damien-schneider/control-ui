@@ -96,7 +96,7 @@ export function PrimitiveCardExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `card`
   - `action`
@@ -117,7 +117,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-card-radius`: `var(--radius-panel)`
 - `--cui-card-background`: `var(--card)`
 - `--cui-card-foreground`: `var(--card-foreground)`
-- `--cui-card-section-border-color`: `oklch(from var(--border) l c h / 0.7)`
+- `--cui-card-section-border-color`: `oklch(from var(--border) l c h / calc(alpha * 0.7))`
 - `--cui-card-hover-background`: `var(--hover-fill)`
 - `--cui-card-border-color`: `var(--border)`
 - `--cui-card-border-width`: `var(--control-rim-width)`

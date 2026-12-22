@@ -1,25 +1,15 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { familyClass } from "../scripts/control-anatomy";
 import { buildKnobReachabilityProbe } from "../scripts/knob-sentinels";
 import { pinSkin, waitForReactHydration } from "./browser-test-helpers";
+import { describeSurface, openSurface, portalledSurfaces, surfacesInContract } from "./portalled-surfaces";
 
 const probe = buildKnobReachabilityProbe();
 
 const galleries = ["/components", "/kits"];
 
-/** Portalled surfaces render outside their trigger's tree, so a gallery card never mounts them. */
-const portalPages = [
-  "/kits/context",
-  "/kits/inline-citation",
-  "/components/popover",
-  "/components/dropdown-menu",
-  "/components/dialog",
-  "/components/tooltip",
-  "/components/drawer",
-  "/components/toast",
-];
-
-/** The docs shell lays itself out on `panel` surfaces; a portalled surface floats or is modal. */
-const portalledSurface = '[data-surface="floating"], [data-surface="modal"]';
+/** react-resizable-panels puts a panel's class on the element inside it, so the recipe reaches the panel through its group. */
+const PARTS_WITHOUT_A_CLASS = ["resizable/panel"];
 
 /**
  * The probe keys knobs by family and slot, so a layout wrapper shares an anatomy with the control it holds. A part
@@ -30,7 +20,7 @@ const portalledSurface = '[data-surface="floating"], [data-surface="modal"]';
  */
 async function collectOffenders(surfaces: Locator): Promise<string[]> {
   return surfaces.evaluateAll(
-    (surfaceElements, { expected, knobsByFamily }) => {
+    (surfaceElements, { expected, knobsByFamily, familyClassPrefix, partsWithoutAClass }) => {
       const probeStyle = document.querySelector("style[data-knob-probe]");
       if (!(probeStyle instanceof HTMLStyleElement)) throw new Error("The knob probe stylesheet is missing");
       const unvalued = document.createElement("div");
@@ -64,6 +54,9 @@ async function collectOffenders(surfaces: Locator): Promise<string[]> {
       return parts.flatMap(({ element, family, part, knobs }, index) => {
         const style = getComputedStyle(element);
         const identity = element.getAttribute("data-control-ui") ?? element.tagName.toLowerCase();
+        const lookupClass = `${familyClassPrefix}${family}`;
+        if (!element.classList.contains(lookupClass) && !partsWithoutAClass.includes(`${family}/${part}`))
+          return [`${identity} ${family}/${part} is painted by no recipe without .${lookupClass}`];
         return knobs
           .filter((knob) => valuedByRecipe[index].has(knob))
           .map((knob) => ({ knob, resolved: style.getPropertyValue(knob).trim() }))
@@ -71,7 +64,12 @@ async function collectOffenders(surfaces: Locator): Promise<string[]> {
           .map(({ knob, resolved }) => `${identity} ${family}/${part} ${knob} = ${resolved || "<unset>"}`);
       });
     },
-    { expected: probe.expected, knobsByFamily: probe.knobsByFamily },
+    {
+      expected: probe.expected,
+      knobsByFamily: probe.knobsByFamily,
+      familyClassPrefix: familyClass(""),
+      partsWithoutAClass: PARTS_WITHOUT_A_CLASS,
+    },
   );
 }
 
@@ -84,66 +82,47 @@ async function reValueEveryKnob(page: Page) {
   }, probe.css);
 }
 
+/** A preview mounts near the viewport and is styled while it is on screen, so a viewport as tall as the gallery holds them all at once. */
+async function showEveryPreview(page: Page, previews: Locator) {
+  const width = page.viewportSize()?.width ?? 1280;
+  const bottomOfLast = () => previews.last().evaluate((preview) => Math.ceil(preview.getBoundingClientRect().bottom));
+  await expect
+    .poll(async () => {
+      const height = await bottomOfLast();
+      await page.setViewportSize({ width, height });
+      return (await bottomOfLast()) - height;
+    })
+    .toBeLessThanOrEqual(0);
+  await expect(page.locator('[data-gallery-preview-state="deferred"], [data-gallery-preview] [data-preview-loading]')).toHaveCount(0);
+}
+
 test.beforeEach(async ({ page }) => {
   await pinSkin(page, "refined");
 });
 
-test("every knob a recipe paints reaches the part it paints in the catalog", async ({ page }) => {
-  const offenders = new Set<string>();
-
-  for (const gallery of galleries) {
+for (const gallery of galleries) {
+  test(`every knob a recipe paints reaches the part it paints in ${gallery}`, async ({ page }) => {
     await page.goto(gallery);
-    await waitForReactHydration(page.locator("[data-gallery-preview]").first());
+    const previews = page.locator("[data-gallery-preview]");
+    await waitForReactHydration(previews.first());
+    await showEveryPreview(page, previews);
     await reValueEveryKnob(page);
+    expect([...new Set(await collectOffenders(previews))].sort()).toEqual([]);
+  });
+}
 
-    const cards = page.locator("[data-gallery-preview]");
-    const total = await cards.count();
-    expect(total).toBeGreaterThan(0);
-    for (let index = 0; index < total; index += 1) {
-      await cards.nth(index).scrollIntoViewIfNeeded();
-      await expect(cards.nth(index)).toHaveAttribute("data-gallery-preview-state", "mounted");
-      for (const offender of await collectOffenders(cards.nth(index))) offenders.add(offender);
-    }
-  }
-
-  expect([...offenders].sort()).toEqual([]);
+test("every portalled surface in the skin contract is opened by a sweep", () => {
+  expect([...new Set(portalledSurfaces.map(({ surface }) => surface))].sort()).toEqual(surfacesInContract().sort());
 });
 
-test("every knob a recipe paints reaches the part it paints on a portalled surface", async ({ page }) => {
-  // Each page may try a dozen candidate triggers, each spending up to 2s hovering and 2s clicking.
-  test.setTimeout(portalPages.length * 30_000);
-  const offenders = new Set<string>();
-
-  for (const route of portalPages) {
-    await page.goto(route);
+for (const target of portalledSurfaces) {
+  test(`every knob a recipe paints reaches the part it paints in ${describeSurface(target)}`, async ({ page }) => {
+    await page.goto(target.route);
     await waitForReactHydration(page.locator("main button").first());
+    const surface = await openSurface(page, target);
     await reValueEveryKnob(page);
-
-    const openSurfaces = () => page.locator("[data-surface]:visible").count();
-    let opened = 0;
-
-    const open = async (trigger: Locator) => {
-      const before = await openSurfaces();
-      const surfaced = () => expect.poll(openSurfaces, { timeout: 2_000 }).toBeGreaterThan(before);
-      const succeeded = () => true;
-      const failed = () => false;
-      const hovered = await trigger.hover({ timeout: 2_000 }).then(surfaced).then(succeeded, failed);
-      if (!(hovered || (await trigger.click({ timeout: 2_000 }).then(surfaced).then(succeeded, failed)))) return;
-      opened += 1;
-      for (const offender of await collectOffenders(page.locator(portalledSurface))) offenders.add(offender);
-      await page.keyboard.press("Escape");
-      await page.mouse.move(0, 0);
-    };
-
-    // A tooltip's or a toast's trigger is whatever the consumer wrapped, so the trigger slot alone misses it.
-    for (const selector of ['main [data-slot="trigger"]', "main button"]) {
-      const triggers = page.locator(selector);
-      const total = Math.min(await triggers.count(), 6);
-      for (let index = 0; index < total && opened < 2; index += 1) await open(triggers.nth(index));
-      if (opened > 0) break;
-    }
-    expect(opened, `${route} opened no portalled surface`).toBeGreaterThan(0);
-  }
-
-  expect([...offenders].sort()).toEqual([]);
-});
+    // The backdrop, the positioner and the arrow sit beside the surface in its portal.
+    const portal = surface.locator("xpath=ancestor-or-self::*[parent::body]");
+    expect([...new Set(await collectOffenders(portal))].sort()).toEqual([]);
+  });
+}

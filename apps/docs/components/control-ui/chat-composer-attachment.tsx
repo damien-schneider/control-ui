@@ -175,7 +175,7 @@ export function ChatComposerAttachments({
       data-control-ui="chat-composer-attachments"
       data-control-family="chat-composer-attachment"
       data-slot="root"
-      className={cn("min-w-0", className)}
+      className={cn("cui-chat-composer-attachment min-w-0", className)}
       {...props}
     >
       <ScrollArea
@@ -191,7 +191,7 @@ export function ChatComposerAttachments({
           data-control-ui="chat-composer-attachments"
           data-control-family="chat-composer-attachment"
           data-slot="list"
-          className="flex w-max min-w-full list-none"
+          className="cui-chat-composer-attachment flex w-max min-w-full list-none"
         >
           {children}
         </ul>
@@ -283,7 +283,7 @@ export function ChatComposerAttachment({
         data-kind={resolvedKind}
         data-state={status}
         data-variant={resolvedVariant}
-        className={cn("relative isolate flex shrink-0 items-center overflow-hidden", className)}
+        className={cn("cui-chat-composer-attachment relative isolate flex shrink-0 items-center overflow-hidden", className)}
         {...props}
       >
         {children ?? (
@@ -318,24 +318,18 @@ export function ChatComposerAttachmentPreview({ className, children, ...props }:
       data-control-ui="chat-composer-attachment"
       data-control-family="chat-composer-attachment"
       data-slot="preview"
-      className={cn("relative flex shrink-0 items-center justify-center overflow-hidden", className)}
+      className={cn("cui-chat-composer-attachment relative flex shrink-0 items-center justify-center overflow-hidden", className)}
       {...props}
     >
       {children ??
         (context.previewUrl ? (
-          <img
-            src={context.previewUrl}
-            alt={context.name}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-auto max-w-full object-contain"
-          />
+          <img src={context.previewUrl} alt={context.name} decoding="async" className="h-full w-auto max-w-full object-contain" />
         ) : (
           <span
             data-control-ui="chat-composer-attachment"
             data-control-family="chat-composer-attachment"
             data-slot="preview-label"
-            className="uppercase"
+            className="cui-chat-composer-attachment uppercase"
           >
             {label}
           </span>
@@ -352,7 +346,7 @@ export function ChatComposerAttachmentContent({ className, ...props }: ChatCompo
       data-control-ui="chat-composer-attachment"
       data-control-family="chat-composer-attachment"
       data-slot="content"
-      className={cn("min-w-0 flex-1", className)}
+      className={cn("cui-chat-composer-attachment min-w-0 flex-1", className)}
       {...props}
     />
   );
@@ -372,7 +366,7 @@ export function ChatComposerAttachmentTitle({ className, children, ...props }: C
       data-control-family="chat-composer-attachment"
       data-slot="title"
       title={typeof content === "string" ? content : undefined}
-      className={cn("truncate", className)}
+      className={cn("cui-chat-composer-attachment truncate", className)}
       {...props}
     >
       {content}
@@ -394,7 +388,7 @@ export function ChatComposerAttachmentDescription({ className, children, ...prop
       data-control-family="chat-composer-attachment"
       data-slot="description"
       title={typeof content === "string" ? content : undefined}
-      className={cn("truncate", className)}
+      className={cn("cui-chat-composer-attachment truncate", className)}
       data-state={context.status}
       {...props}
     >
@@ -461,7 +455,7 @@ export function ChatComposerAttachmentProgress({ className, children, ...props }
       data-control-ui="chat-composer-attachment"
       data-control-family="chat-composer-attachment"
       data-slot="progress"
-      className={cn("pointer-events-none absolute inset-0 z-1 grid place-items-center", className)}
+      className={cn("cui-chat-composer-attachment pointer-events-none absolute inset-0 z-1 grid place-items-center", className)}
       {...props}
     >
       {children ?? (
@@ -470,7 +464,7 @@ export function ChatComposerAttachmentProgress({ className, children, ...props }
             data-control-ui="chat-composer-attachment"
             data-control-family="chat-composer-attachment"
             data-slot="progress-indicator"
-            className="absolute inset-y-0 end-0"
+            className="cui-chat-composer-attachment absolute inset-y-0 end-0"
             style={{ inlineSize: `${100 - (progress ?? 0)}%` }}
           />
           {progress === undefined && <Spinner aria-hidden="true" className="relative" size="xs" />}

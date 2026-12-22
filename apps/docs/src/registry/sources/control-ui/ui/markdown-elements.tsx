@@ -27,14 +27,16 @@ export function MarkdownRoot({ className, ...props }: MarkdownRootProps) {
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="root"
-      className={cn("[&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
+      className={cn("cui-markdown [&>*:first-child]:mt-0 [&>*:last-child]:mb-0", className)}
       {...props}
     />
   );
 }
 
-export function MarkdownFlow(props: MarkdownRootProps) {
-  return <div data-control-ui="markdown" data-control-family="markdown" data-slot="flow" {...props} />;
+export function MarkdownFlow({ className, ...props }: MarkdownRootProps) {
+  return (
+    <div data-control-ui="markdown" data-control-family="markdown" data-slot="flow" className={cn("cui-markdown", className)} {...props} />
+  );
 }
 
 const MarkdownTaskLabelContext = createContext<string | undefined>(undefined);
@@ -55,7 +57,13 @@ export function MarkdownInput({ type, checked, className, "aria-label": ariaLabe
 
 export function MarkdownInlineCode({ className, children, node: _node, ...props }: MarkdownCodeProps) {
   return (
-    <code data-control-ui="markdown" data-control-family="markdown" data-slot="inline-code" className={className} {...props}>
+    <code
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="inline-code"
+      className={cn("cui-markdown", className)}
+      {...props}
+    >
       {children}
     </code>
   );
@@ -73,7 +81,7 @@ export function MarkdownH1({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="h1"
-      className={cn(headingClass, className)}
+      className={cn("cui-markdown", headingClass, className)}
       {...props}
     />
   );
@@ -87,7 +95,7 @@ export function MarkdownH2({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="h2"
-      className={cn(headingClass, className)}
+      className={cn("cui-markdown", headingClass, className)}
       {...props}
     />
   );
@@ -101,7 +109,7 @@ export function MarkdownH3({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="h3"
-      className={cn(headingClass, className)}
+      className={cn("cui-markdown", headingClass, className)}
       {...props}
     />
   );
@@ -115,7 +123,7 @@ export function MarkdownH4({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="h4"
-      className={cn(headingClass, className)}
+      className={cn("cui-markdown", headingClass, className)}
       {...props}
     />
   );
@@ -129,7 +137,7 @@ export function MarkdownH5({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="h5"
-      className={cn(headingClass, className)}
+      className={cn("cui-markdown", headingClass, className)}
       {...props}
     />
   );
@@ -143,7 +151,7 @@ export function MarkdownH6({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="h6"
-      className={cn(headingClass, className)}
+      className={cn("cui-markdown", headingClass, className)}
       {...props}
     />
   );
@@ -159,7 +167,7 @@ function isLoneImage(children: ReactNode): boolean {
 export function MarkdownP({ className, children, node: _node, ...props }: MarkdownElementProps<"p">) {
   if (isLoneImage(children)) return children;
   return (
-    <p data-control-ui="markdown" data-control-family="markdown" data-slot="paragraph" className={className} {...props}>
+    <p data-control-ui="markdown" data-control-family="markdown" data-slot="paragraph" className={cn("cui-markdown", className)} {...props}>
       {children}
     </p>
   );
@@ -167,22 +175,54 @@ export function MarkdownP({ className, children, node: _node, ...props }: Markdo
 
 export function MarkdownImg({ className, alt, node: _node, ...props }: MarkdownElementProps<"img">) {
   return (
-    <img data-control-ui="markdown" data-control-family="markdown" data-slot="image" alt={alt ?? ""} className={className} {...props} />
+    <img
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="image"
+      alt={alt ?? ""}
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
   );
 }
 
 // the hardening pass swaps a link it refuses for a titled span carrying a palette class
 export function MarkdownSpan({ className, title, node: _node, ...props }: MarkdownElementProps<"span">) {
   if (!title?.startsWith("Blocked URL: ")) return <span className={className} title={title} {...props} />;
-  return <span data-control-ui="markdown" data-control-family="markdown" data-slot="blocked-link" title={title} {...props} />;
+  return (
+    <span
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="blocked-link"
+      className="cui-markdown"
+      title={title}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownSup({ className, node: _node, ...props }: MarkdownElementProps<"sup">) {
-  return <sup data-control-ui="markdown" data-control-family="markdown" data-slot="superscript" className={className} {...props} />;
+  return (
+    <sup
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="superscript"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownSub({ className, node: _node, ...props }: MarkdownElementProps<"sub">) {
-  return <sub data-control-ui="markdown" data-control-family="markdown" data-slot="subscript" className={className} {...props} />;
+  return (
+    <sub
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="subscript"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownUl({ className, node: _node, ...props }: MarkdownElementProps<"ul">) {
@@ -191,7 +231,7 @@ export function MarkdownUl({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="unordered-list"
-      className={cn("list-disc", className)}
+      className={cn("cui-markdown list-disc", className)}
       {...props}
     />
   );
@@ -203,7 +243,7 @@ export function MarkdownOl({ className, node: _node, ...props }: MarkdownElement
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="ordered-list"
-      className={cn("list-decimal", className)}
+      className={cn("cui-markdown list-decimal", className)}
       {...props}
     />
   );
@@ -218,7 +258,7 @@ export function MarkdownLi({ id, className, node: _node, ...props }: MarkdownEle
         data-control-ui="markdown"
         data-control-family="markdown"
         data-slot="list-item"
-        className={className}
+        className={cn("cui-markdown", className)}
         {...props}
       />
     </MarkdownTaskLabelContext>
@@ -233,7 +273,7 @@ export function MarkdownA({ className, href, target, rel, node: _node, ...props 
       data-control-ui="markdown"
       data-control-family="markdown"
       data-slot="link"
-      className={className}
+      className={cn("cui-markdown", className)}
       href={href}
       target={isInPage ? undefined : target}
       rel={isInPage ? undefined : rel}
@@ -243,26 +283,64 @@ export function MarkdownA({ className, href, target, rel, node: _node, ...props 
 }
 
 export function MarkdownBlockquote({ className, node: _node, ...props }: MarkdownElementProps<"blockquote">) {
-  return <blockquote data-control-ui="markdown" data-control-family="markdown" data-slot="blockquote" className={className} {...props} />;
+  return (
+    <blockquote
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="blockquote"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownHr({ className, node: _node, ...props }: MarkdownElementProps<"hr">) {
-  return <hr data-control-ui="markdown" data-control-family="markdown" data-slot="separator" className={className} {...props} />;
+  return (
+    <hr
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="separator"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownStrong({ className, node: _node, ...props }: MarkdownElementProps<"strong">) {
-  return <strong data-control-ui="markdown" data-control-family="markdown" data-slot="strong" className={className} {...props} />;
+  return (
+    <strong
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="strong"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownEm({ className, node: _node, ...props }: MarkdownElementProps<"em">) {
-  return <em data-control-ui="markdown" data-control-family="markdown" data-slot="emphasis" className={className} {...props} />;
+  return (
+    <em
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="emphasis"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownTable({ className, children, node: _node, ...props }: MarkdownElementProps<"table">) {
   return (
-    <div data-control-ui="markdown" data-control-family="markdown" data-slot="table-scroll">
+    <div data-control-ui="markdown" data-control-family="markdown" className="cui-markdown" data-slot="table-scroll">
       <ScrollArea lockAxis="y">
-        <table data-control-ui="markdown" data-control-family="markdown" data-slot="table" className={cn("w-full", className)} {...props}>
+        <table
+          data-control-ui="markdown"
+          data-control-family="markdown"
+          data-slot="table"
+          className={cn("cui-markdown w-full", className)}
+          {...props}
+        >
           {children}
         </table>
       </ScrollArea>
@@ -271,21 +349,61 @@ export function MarkdownTable({ className, children, node: _node, ...props }: Ma
 }
 
 export function MarkdownThead({ className, node: _node, ...props }: MarkdownElementProps<"thead">) {
-  return <thead data-control-ui="markdown" data-control-family="markdown" data-slot="table-head" className={className} {...props} />;
+  return (
+    <thead
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="table-head"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownTbody({ className, node: _node, ...props }: MarkdownElementProps<"tbody">) {
-  return <tbody data-control-ui="markdown" data-control-family="markdown" data-slot="table-body" className={className} {...props} />;
+  return (
+    <tbody
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="table-body"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownTr({ className, node: _node, ...props }: MarkdownElementProps<"tr">) {
-  return <tr data-control-ui="markdown" data-control-family="markdown" data-slot="table-row" className={className} {...props} />;
+  return (
+    <tr
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="table-row"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownTh({ className, node: _node, ...props }: MarkdownElementProps<"th">) {
-  return <th data-control-ui="markdown" data-control-family="markdown" data-slot="table-header" className={className} {...props} />;
+  return (
+    <th
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="table-header"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }
 
 export function MarkdownTd({ className, node: _node, ...props }: MarkdownElementProps<"td">) {
-  return <td data-control-ui="markdown" data-control-family="markdown" data-slot="table-cell" className={className} {...props} />;
+  return (
+    <td
+      data-control-ui="markdown"
+      data-control-family="markdown"
+      data-slot="table-cell"
+      className={cn("cui-markdown", className)}
+      {...props}
+    />
+  );
 }

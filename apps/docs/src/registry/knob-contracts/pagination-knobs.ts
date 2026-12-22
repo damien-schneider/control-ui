@@ -4,6 +4,7 @@ export const paginationKnobs = [
   "--cui-pagination-link-background",
   "--cui-pagination-link-hover-background",
   "--cui-pagination-link-foreground",
+  "--cui-pagination-link-active-foreground",
   "--cui-pagination-link-shadow",
   "--cui-pagination-link-font-size",
   "--cui-pagination-link-height",

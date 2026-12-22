@@ -122,7 +122,7 @@ export function SidebarLayout({ children, active = "Playground" }: { children: R
             data-control-family="sidebar-layout"
             data-slot="content"
             data-surface="panel"
-            className="flex flex-1 flex-col gap-4 p-4"
+            className="cui-sidebar-layout flex flex-1 flex-col gap-4 p-4"
           >
             {children}
           </div>

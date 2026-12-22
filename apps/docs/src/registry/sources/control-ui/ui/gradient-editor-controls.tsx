@@ -1,22 +1,22 @@
 "use client";
 
-import type { ControlSize } from "@/components/control-ui/control-variants";
 import type { GradientInterpolation, GradientType } from "@/components/control-ui/lib/gradient";
 import { useGradientEditor } from "@/components/control-ui/ui/gradient-editor";
-import { NumberField, NumberFieldGroup, NumberFieldInput, NumberFieldScrubArea } from "@/components/control-ui/ui/number-field";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/control-ui/ui/select";
+import {
+  NumberField,
+  NumberFieldGroup,
+  NumberFieldInput,
+  type NumberFieldProps,
+  NumberFieldScrubArea,
+} from "@/components/control-ui/ui/number-field";
+import { Select, SelectContent, SelectItem, SelectTrigger, type SelectTriggerProps, SelectValue } from "@/components/control-ui/ui/select";
 
-type GradientEditorSelectProps = {
-  size?: ControlSize;
-  className?: string;
-  "aria-label"?: string;
-  "aria-labelledby"?: string;
-};
+type GradientEditorSelectProps = Omit<SelectTriggerProps, "children" | "value">;
 
 export type GradientEditorTypeSelectProps = GradientEditorSelectProps & { labels?: Partial<Record<GradientType, string>> };
 export type GradientEditorInterpolationSelectProps = GradientEditorSelectProps;
 
-export type GradientEditorAngleProps = { size?: ControlSize; className?: string; "aria-label"?: string; "aria-labelledby"?: string };
+export type GradientEditorAngleProps = Omit<NumberFieldProps, "children" | "value" | "defaultValue" | "onValueChange">;
 
 const GRADIENT_TYPE_LABELS: Record<GradientType, string> = { linear: "Linear", radial: "Radial", conic: "Conic" };
 const GRADIENT_INTERPOLATION_LABELS: Record<GradientInterpolation, string> = { srgb: "sRGB", oklab: "OKLab", oklch: "OKLCH" };
@@ -28,9 +28,10 @@ function GradientEditorSelect<TValue extends string>({
   labels,
   defaultLabel,
   size = "sm",
-  className,
+  disabled: disabledProp,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  ...props
 }: GradientEditorSelectProps & {
   value: TValue;
   onValueChange: (value: TValue) => void;
@@ -39,12 +40,12 @@ function GradientEditorSelect<TValue extends string>({
 }) {
   const { disabled, readOnly } = useGradientEditor();
   return (
-    <Select<TValue> value={value} onValueChange={onValueChange} items={labels} disabled={disabled} readOnly={readOnly}>
+    <Select<TValue> value={value} onValueChange={onValueChange} items={labels} disabled={disabled || disabledProp} readOnly={readOnly}>
       <SelectTrigger
         size={size}
         aria-label={ariaLabelledBy === undefined ? (ariaLabel ?? defaultLabel) : ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        className={className}
+        {...props}
       >
         <SelectValue />
       </SelectTrigger>
@@ -87,22 +88,24 @@ export function GradientEditorInterpolationSelect(props: GradientEditorInterpola
 
 export function GradientEditorAngle({
   size = "sm",
-  className,
+  disabled: disabledProp,
+  readOnly: readOnlyProp,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  ...props
 }: GradientEditorAngleProps) {
   const { type, angle, setAngle, disabled, readOnly } = useGradientEditor();
   if (type === "radial") return null;
   return (
     <NumberField
       size={size}
-      className={className}
-      value={angle}
       min={0}
       max={360}
       format={WHOLE_DEGREES}
-      disabled={disabled}
-      readOnly={readOnly}
+      {...props}
+      value={angle}
+      disabled={disabled || disabledProp}
+      readOnly={readOnly || readOnlyProp}
       onValueChange={(next) => {
         if (next !== null) setAngle(next);
       }}

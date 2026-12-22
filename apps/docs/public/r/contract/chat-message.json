@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "chat-message",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "chat-message"
   ],
@@ -95,6 +95,12 @@
       "syntax": "<time>",
       "initialValue": "0s",
       "defaultValue": "calc(var(--duration-slow) * 3)"
+    },
+    {
+      "name": "--cui-chat-message-actions-radius",
+      "syntax": "<length-percentage>",
+      "initialValue": "0px",
+      "defaultValue": "calc(var(--radius-control) + min(var(--radius-control), var(--spacing) * 0.5))"
     },
     {
       "name": "--cui-chat-message-row-hover-background",

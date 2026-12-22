@@ -48,6 +48,6 @@ describe("LevelMeter", () => {
     const labels = [...html.matchAll(/data-slot="tick"[^>]*>([^<]+)</g)].map((match) => match[1]);
     expect(labels).toEqual(["+6", "0", "\u22126", "\u221212", "\u221218", "\u221224"]);
     expect(html).toContain("--_range-level-tick:0.8");
-    expect(html).toContain('--_range-level-tick:0"');
+    expect(html).toContain("--_range-level-tick:0;");
   });
 });

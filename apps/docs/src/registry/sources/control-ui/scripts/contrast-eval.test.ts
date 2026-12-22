@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { THEME_AUDIT_PAIRS } from "@/app/(features)/theme-accessibility/audit-contract";
 import { contrastRatio as referenceRatio } from "@/src/registry/lib/contrast";
-import { composite, contrastRatio, evaluate, resolveColor, tokenMaps } from "./contrast-eval.mjs";
+import { composite, contrastRatio, evaluate, importSpecifiers, resolveColor, tokenMaps } from "./contrast-eval.mjs";
 import { REQUIRED_PAIRS } from "./required-pairs.mjs";
 
 const docsRoot = fileURLToPath(new URL("../../../../../", import.meta.url));
@@ -112,4 +112,13 @@ test("application root overrides win without applying conditional motion or geom
   expect(maps.dark.get("--background")).toBe("#000");
   expect(maps.light.get("--duration-base")).toBe("200ms");
   expect(maps.light.get("--radius")).toBe("0px");
+});
+
+describe("importSpecifiers", () => {
+  test("reads either quote style and skips commented imports", () => {
+    expect(importSpecifiers(`@import "tailwindcss";\n/* @import "./old.css"; */\n@import './brand.control-ui-theme.css';`)).toEqual([
+      "tailwindcss",
+      "./brand.control-ui-theme.css",
+    ]);
+  });
 });

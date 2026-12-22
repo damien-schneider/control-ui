@@ -111,7 +111,7 @@ export function PrimitiveButtonGroupExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `button-group`
   - `root`: `data-join` (`frame` | `overlap`), `data-orientation` (`horizontal` | `vertical`), `data-track` (`hover` | `none`)
@@ -128,6 +128,8 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-button-group-text-background`: `var(--control-fill)`
 - `--cui-button-group-text-foreground`: `var(--muted-foreground)`
 - `--cui-button-group-separator-color`: `var(--border)`
+- `--cui-button-group-text-border-color`: `var(--control-rim)`
+- `--cui-button-group-text-shadow`: `var(--shadow-sm)`
 
 ## Links
 

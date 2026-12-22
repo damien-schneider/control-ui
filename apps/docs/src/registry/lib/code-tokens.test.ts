@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { CODE_VARIABLE_PREFIX, highlightToTokens, mergeCodeTokenLineWithEmphasis, normalizeLanguage } from "./code-tokens";
 
 describe("normalizeLanguage", () => {
@@ -13,6 +13,7 @@ describe("normalizeLanguage", () => {
     expect(normalizeLanguage("brainfuck")).toBeUndefined();
     expect(normalizeLanguage(null)).toBeUndefined();
     expect(normalizeLanguage(undefined)).toBeUndefined();
+    expect(normalizeLanguage("constructor")).toBeUndefined();
   });
 });
 
@@ -36,10 +37,39 @@ describe("highlightToTokens", () => {
     expect(colors.every((color) => color.startsWith(`var(${CODE_VARIABLE_PREFIX}`))).toBe(true);
   });
 
+  test("a device too slow for its first lines still gets the colors a fast one does", async () => {
+    const code = 'import { slow } from "./slow";\nexport const first = slow("first");';
+    const expected = await highlightToTokens(code, "tsx");
+    let now = Date.now();
+    const clock = spyOn(Date, "now").mockImplementation(() => {
+      now += 60_000;
+      return now;
+    });
+    try {
+      const slow = await highlightToTokens(`${code}\n`, "tsx");
+      expect(slow?.slice(0, 2)).toEqual(expected?.slice(0, 2));
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  test("a line long enough to stall the page is left plain", async () => {
+    const bundle = `const x="${"a;".repeat(20_000)}";`;
+    const [bundled, next] = (await highlightToTokens(`${bundle}\nconst y = 1;`, "js")) ?? [];
+    expect(bundled).toEqual([{ content: bundle }]);
+    expect(next?.[0]).toEqual({ content: "const", style: { color: "var(--code-token-keyword)" } });
+  });
+
   test("preserves line structure and content", async () => {
     const lines = await highlightToTokens("const a = 1;\nconst b = 2;", "ts");
     expect(lines).toHaveLength(2);
     expect((lines ?? [])[0].map((token) => token.content).join("")).toBe("const a = 1;");
+  });
+
+  test("a fence inside markdown is colored by its own grammar", async () => {
+    const lines = await highlightToTokens("# Title\n\n```py\ndef total(): pass\n```", "md");
+    const keyword = (lines ?? []).flat().find((token) => token.content.trim() === "def");
+    expect(keyword?.style?.color).toBe(`var(${CODE_VARIABLE_PREFIX}token-keyword)`);
   });
 
   test("second call is served from cache (identical result)", async () => {

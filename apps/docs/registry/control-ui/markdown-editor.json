@@ -6,6 +6,8 @@
   "description": "Compose Markdown with draggable blocks, tables, slash commands, people mentions, formatting, and application-owned image uploads. Choose a rich-text or live-preview engine.",
   "dependencies": [
     "@base-ui/react@^1.9.0",
+    "@lezer/common@1.5.6",
+    "@lezer/markdown@1.8.1",
     "@tiptap/core@3.35.0",
     "@tiptap/extension-image@3.35.0",
     "@tiptap/extension-list@3.35.0",
@@ -20,7 +22,7 @@
     "checkbox",
     "core",
     "markdown-editor-parts",
-    "typography"
+    "markdown-heading"
   ],
   "files": [
     {
@@ -49,8 +51,38 @@
       "type": "registry:component"
     },
     {
+      "path": "src/registry/sources/control-ui/markdown-editor/rich/lists.ts",
+      "target": "@components/control-ui/markdown-editor/rich/lists.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/sources/control-ui/markdown-editor/rich/meaning.ts",
+      "target": "@components/control-ui/markdown-editor/rich/meaning.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/sources/control-ui/markdown-editor/rich/outline.ts",
+      "target": "@components/control-ui/markdown-editor/rich/outline.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/sources/control-ui/markdown-editor/rich/placeholder.ts",
+      "target": "@components/control-ui/markdown-editor/rich/placeholder.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/sources/control-ui/markdown-editor/rich/table-markdown.ts",
+      "target": "@components/control-ui/markdown-editor/rich/table-markdown.ts",
+      "type": "registry:component"
+    },
+    {
       "path": "src/registry/sources/control-ui/markdown-editor/rich/tables.ts",
       "target": "@components/control-ui/markdown-editor/rich/tables.ts",
+      "type": "registry:component"
+    },
+    {
+      "path": "src/registry/sources/control-ui/markdown-editor/rich/tabs.ts",
+      "target": "@components/control-ui/markdown-editor/rich/tabs.ts",
       "type": "registry:component"
     },
     {

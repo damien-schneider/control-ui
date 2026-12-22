@@ -6,6 +6,8 @@ import { createContext, use } from "react";
 import type { ButtonKnobStyle } from "@/components/control-ui/knob-contracts/button-knobs";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { type SkinIconProps, skinScopeAttributes } from "@/components/control-ui/skin";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
 
@@ -30,19 +32,24 @@ export type NavigationMenuTriggerProps = Omit<ComponentProps<"button">, "style">
 
 export type NavigationMenuContentProps = ComponentProps<"div"> & { style?: CSSProperties & PopupKnobStyle };
 
-export type NavigationMenuLinkProps = Omit<ComponentProps<"a">, "style"> & {
-  style?: CSSProperties & ButtonKnobStyle & PopupKnobStyle;
-} & {
-  active?: boolean;
-  closeOnClick?: boolean;
-};
+export type NavigationMenuLinkProps = Omit<ComponentProps<"a">, "style"> &
+  Pick<NavigationMenuPrimitive.Link.Props, "render"> & {
+    style?: CSSProperties & ButtonKnobStyle & PopupKnobStyle;
+    active?: boolean;
+    closeOnClick?: boolean;
+  };
 
 export type NavigationMenuViewportProps = Omit<ComponentProps<"div">, "style"> &
-  Pick<ComponentProps<typeof NavigationMenuPrimitive.Positioner>, "align" | "alignOffset" | "collisionBoundary" | "collisionPadding"> & {
+  Pick<
+    NavigationMenuPrimitive.Positioner.Props,
+    "side" | "align" | "alignOffset" | "collisionBoundary" | "collisionPadding" | "collisionAvoidance"
+  > & {
+    /** Distance from the trigger in pixels. The pointer can cross it without closing the panel. */
+    sideOffset?: number;
     style?: CSSProperties & PopupKnobStyle;
   };
 
-type RefinedLinkProps = NavigationMenuLinkProps & Pick<ComponentProps<typeof NavigationMenuPrimitive.Link>, "render">;
+type NavigationMenuPositionerStyle = CSSProperties & { "--_navigation-menu-side-offset": string };
 
 const NavigationMenuPanelContext = createContext(false);
 
@@ -53,7 +60,7 @@ export function NavigationMenu({ className, children, ...props }: NavigationMenu
       data-control-family="popup"
       data-popup-kind="navigation-menu"
       data-slot="root"
-      className={cn("relative flex max-w-max flex-1 items-center justify-center", className)}
+      className={cn("cui-popup relative flex max-w-max flex-1 items-center justify-center", className)}
       {...props}
     >
       {children}
@@ -61,15 +68,17 @@ export function NavigationMenu({ className, children, ...props }: NavigationMenu
   );
 }
 
-export function NavigationMenuList({ className, ...props }: NavigationMenuListProps) {
+export function NavigationMenuList({ className, ref, ...props }: NavigationMenuListProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   return (
     <NavigationMenuPanelContext.Provider value={false}>
       <NavigationMenuPrimitive.List
+        ref={groupRef}
         data-control-ui="navigation-menu"
         data-control-family="popup"
         data-popup-kind="navigation-menu"
         data-slot="list"
-        className={cn("flex flex-1 list-none items-center justify-center", className)}
+        className={cn("cui-popup flex flex-1 list-none items-center justify-center", className)}
         {...props}
       />
     </NavigationMenuPanelContext.Provider>
@@ -83,7 +92,7 @@ export function NavigationMenuItem({ className, ...props }: NavigationMenuItemPr
       data-control-family="popup"
       data-popup-kind="navigation-menu"
       data-slot="item"
-      className={cn("relative", className)}
+      className={cn("cui-popup relative", className)}
       {...props}
     />
   );
@@ -110,13 +119,14 @@ export function NavigationMenuTrigger({ className, children, ...props }: Navigat
       data-variant="quiet"
       data-tone="neutral"
       data-shape="default"
-      className={cn("inline-flex select-none items-center", className)}
+      className={cn("cui-button inline-flex select-none items-center", className)}
       {...props}
     >
       {children}
       <NavigationMenuPrimitive.Icon
         data-control-ui="navigation-menu"
         data-control-family="popup"
+        className="cui-popup"
         data-popup-kind="navigation-menu"
         data-slot="icon"
       >
@@ -133,7 +143,10 @@ export function NavigationMenuContent({ className, children, ...props }: Navigat
       data-control-family="popup"
       data-popup-kind="navigation-menu"
       data-slot="content"
-      className={cn("h-full w-full p-[var(--popover-padding)]", className)}
+      className={cn(
+        "cui-popup h-full max-h-[var(--available-height)] w-full overflow-y-auto overscroll-contain p-[var(--popover-padding)]",
+        className,
+      )}
       {...props}
     >
       <NavigationMenuPanelContext.Provider value={true}>{children}</NavigationMenuPanelContext.Provider>
@@ -141,7 +154,7 @@ export function NavigationMenuContent({ className, children, ...props }: Navigat
   );
 }
 
-export function NavigationMenuLink({ className, active, children, ...props }: RefinedLinkProps) {
+export function NavigationMenuLink({ className, active, children, ...props }: NavigationMenuLinkProps) {
   const inPanel = use(NavigationMenuPanelContext);
 
   if (!inPanel) {
@@ -157,7 +170,7 @@ export function NavigationMenuLink({ className, active, children, ...props }: Re
         data-shape="default"
         data-active={active ? "true" : undefined}
         active={active}
-        className={cn("inline-flex select-none items-center", className)}
+        className={cn("cui-button inline-flex select-none items-center", className)}
         {...props}
       >
         {children}
@@ -173,7 +186,7 @@ export function NavigationMenuLink({ className, active, children, ...props }: Re
       data-control-family="popup"
       data-popup-part="navigation-link"
       active={active}
-      className={cn("block select-none", className)}
+      className={cn("cui-popup block select-none", className)}
       {...props}
     >
       {children}
@@ -182,16 +195,21 @@ export function NavigationMenuLink({ className, active, children, ...props }: Re
 }
 
 const viewportCollisionPadding = { top: 5, bottom: 5, left: 16, right: 16 };
+const viewportCollisionAvoidance: NavigationMenuViewportProps["collisionAvoidance"] = { side: "none" };
 
 export function NavigationMenuViewport({
   className,
+  side,
+  sideOffset = 8,
   align,
   alignOffset,
   collisionBoundary,
   collisionPadding = viewportCollisionPadding,
+  collisionAvoidance = viewportCollisionAvoidance,
   ...props
 }: NavigationMenuViewportProps) {
   const skin = useSkin();
+  const positionerStyle: NavigationMenuPositionerStyle = { "--_navigation-menu-side-offset": `${sideOffset}px` };
   return (
     <NavigationMenuPrimitive.Portal>
       <NavigationMenuPrimitive.Positioner
@@ -200,20 +218,22 @@ export function NavigationMenuViewport({
         data-popup-kind="navigation-menu"
         data-slot="positioner"
         {...skinScopeAttributes(skin)}
-        sideOffset={8}
+        side={side}
+        sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
         collisionBoundary={collisionBoundary}
         collisionPadding={collisionPadding}
-        collisionAvoidance={{ side: "none" }}
-        className="z-(--z-popup) h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] before:absolute before:inset-x-0 before:top-[-8px] before:h-2 before:content-['']"
+        collisionAvoidance={collisionAvoidance}
+        style={positionerStyle}
+        className="cui-popup z-(--z-popup) h-[var(--positioner-height)] max-h-[var(--available-height)] w-[var(--positioner-width)] max-w-[var(--available-width)]"
       >
         <NavigationMenuPrimitive.Popup
           data-control-ui="navigation-menu"
           data-control-family="popup"
           data-popup-kind="navigation-menu"
           data-slot="popup"
-          className="relative h-[var(--popup-height)] w-[var(--popup-width)]"
+          className="cui-popup relative h-[var(--popup-height)] max-h-[var(--available-height)] w-[var(--popup-width)]"
         >
           <NavigationMenuPrimitive.Viewport
             data-control-ui="navigation-menu"
@@ -222,7 +242,7 @@ export function NavigationMenuViewport({
             data-surface="floating"
             data-control-family="popup"
             data-popup-part="surface"
-            className={cn("relative h-full w-full overflow-hidden", className)}
+            className={cn("cui-popup relative h-full w-full overflow-hidden", className)}
             {...props}
           />
         </NavigationMenuPrimitive.Popup>

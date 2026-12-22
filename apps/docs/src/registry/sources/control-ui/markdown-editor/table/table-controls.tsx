@@ -7,7 +7,7 @@ import { Button } from "@/components/control-ui/ui/button";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
 import { useMarkdownEditor } from "../context";
 import type { MarkdownTableAxis } from "../engine";
-import { canMoveLine, tableSize } from "./table-geometry";
+import { canMoveLine, tableSize, visibleSpan } from "./table-geometry";
 import { TableGrip } from "./table-grip";
 import { useTableTarget } from "./use-table-target";
 
@@ -24,8 +24,7 @@ export function MarkdownEditorTableControls({ container }: { container: RefObjec
   const { tables } = engine;
   const { table } = target;
   const { rows, columns } = tableSize(table);
-  const visibleLeft = Math.max(layout.table.left, layout.clip.left);
-  const visibleRight = Math.min(layout.table.left + layout.table.width, layout.clip.left + layout.clip.width);
+  const visible = visibleSpan(layout);
 
   function move(axis: MarkdownTableAxis, from: number, to: number) {
     if (!canMoveLine(axis === "row" ? rows : columns, axis, from, to) || !tables.move(table, axis, from, to)) return;
@@ -59,7 +58,7 @@ export function MarkdownEditorTableControls({ container }: { container: RefObjec
         className="absolute"
         data-markdown-table-add="row"
         aria-label={labels.addRow}
-        style={{ top: layout.table.top + layout.table.height, left: visibleLeft, width: visibleRight - visibleLeft }}
+        style={{ top: layout.table.top + layout.table.height, left: visible.left, width: visible.right - visible.left }}
         onClick={() => tables.append(table, "row")}
       >
         <PlusGlyph aria-hidden="true" />
@@ -71,7 +70,8 @@ export function MarkdownEditorTableControls({ container }: { container: RefObjec
         className="absolute"
         data-markdown-table-add="column"
         aria-label={labels.addColumn}
-        style={{ top: layout.table.top, left: visibleRight, height: layout.table.height }}
+        data-side={layout.rtl ? "left" : "right"}
+        style={{ top: layout.table.top, left: layout.rtl ? visible.left : visible.right, height: layout.table.height }}
         onClick={() => tables.append(table, "column")}
       >
         <PlusGlyph aria-hidden="true" />
@@ -83,7 +83,13 @@ export function MarkdownEditorTableControls({ container }: { container: RefObjec
 
 function TableControlsFrame({ frame, children }: { frame: RefObject<HTMLDivElement | null>; children: ReactNode }) {
   return (
-    <div ref={frame} data-control-ui="markdown-editor" data-control-family="markdown-editor" data-slot="table-controls">
+    <div
+      ref={frame}
+      data-control-ui="markdown-editor"
+      data-control-family="markdown-editor"
+      className="cui-markdown-editor"
+      data-slot="table-controls"
+    >
       {children}
     </div>
   );

@@ -1,22 +1,24 @@
 @layer components {
+  [data-skin="windows-98"] [data-control-family="button"],
+  [data-skin="windows-98"] [data-control-family="field"],
+  [data-skin="windows-98"] [data-control-family="choice"],
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="list"]),
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="tab-frame"]),
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="tab"]),
   [data-skin="windows-98"]
-    :where(
-      [data-control-family="button"],
-      [data-control-family="field"],
-      [data-control-family="choice"],
-      [data-control-family="tabs"],
-      [data-control-family="sidebar"],
-      [data-control-family="tree"],
-      [data-control-family="popup"],
-      [data-control-family="kbd"]
-    ) {
+    [data-control-family="sidebar"]:where(
+      :not([data-control-family="sidebar"][data-slot="wrapper"], [data-control-family="sidebar"][data-slot="inset"])
+    ),
+  [data-skin="windows-98"] [data-control-family="tree"],
+  [data-skin="windows-98"] [data-control-family="popup"],
+  [data-skin="windows-98"] [data-control-family="kbd"] {
     font-family: "Control UI MS Sans Serif", Tahoma, Arial, sans-serif;
   }
-  [data-skin="windows-98"] :where([data-slot="root"][data-control-family="item"]) {
+  [data-skin="windows-98"] [data-control-family="item"]:where([data-slot="root"]) {
     --cui-item-active-scale: 1;
   }
 
-  [data-skin="windows-98"] :where([data-control-family="button"][data-control="true"]) {
+  [data-skin="windows-98"] [data-control-family="button"]:where([data-control="true"]) {
     --cui-button-radius: var(--nest-radius, 0px);
     --cui-button-icon: 13px;
     --cui-button-gap: 4px;
@@ -28,7 +30,7 @@
     line-height: 1;
     --cui-button-font-weight: 400;
   }
-  [data-skin="windows-98"] :where([data-control-family="button"][data-control="true"]:not([data-variant="scrim"])) {
+  [data-skin="windows-98"] [data-control-family="button"]:where([data-control="true"]:not([data-variant="scrim"])) {
     --cui-button-foreground: var(--foreground);
     --cui-button-hover-foreground: var(--foreground);
     --cui-button-hover-background: var(--win98-face);
@@ -38,32 +40,32 @@
     --cui-button-active-hover-background: var(--win98-light);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="button"][data-control="true"]:is([data-variant="surface"], [data-variant="solid"])) {
+    [data-control-family="button"]:where([data-control="true"]:is([data-variant="surface"], [data-variant="solid"])) {
     --cui-button-background: var(--win98-face);
     --cui-button-shadow: var(--win98-raised);
     --cui-button-hover-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="button"][data-control="true"][data-variant="solid"]) {
+  [data-skin="windows-98"] [data-control-family="button"]:where([data-control="true"][data-variant="solid"]) {
     --cui-button-shadow: var(--win98-raised), 0 0 0 1px var(--win98-dark);
   }
   [data-skin="windows-98"]
-    :where(
-      [data-control-family="button"][data-control="true"]:is([data-variant="surface"], [data-variant="solid"]):not([data-icon-only="true"])
+    [data-control-family="button"]:where(
+      [data-control="true"]:is([data-variant="surface"], [data-variant="solid"]):not([data-icon-only="true"])
     ) {
     min-inline-size: 75px;
   }
-  [data-skin="windows-98"] :where([data-control-family="button"][data-control="true"][data-tone="danger"]:not([data-variant="scrim"])) {
+  [data-skin="windows-98"] [data-control-family="button"]:where([data-control="true"][data-tone="danger"]:not([data-variant="scrim"])) {
     --cui-button-foreground: var(--destructive-text);
     --cui-button-hover-foreground: var(--destructive-text);
     --cui-button-active-foreground: var(--destructive-text);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="button"][data-control="true"]:is(:disabled, [data-disabled], [aria-disabled="true"])) {
+    [data-control-family="button"]:where([data-control="true"]:is(:disabled, [data-disabled], [aria-disabled="true"])) {
     opacity: 1;
     --cui-button-foreground: var(--win98-shadow);
     text-shadow: 1px 1px var(--win98-white);
   }
-  [data-skin="windows-98"] :where([data-control-family="field"][data-control="true"]) {
+  [data-skin="windows-98"] [data-control-family="field"]:where([data-control="true"]) {
     --cui-field-radius: var(--nest-radius, 0px);
     --cui-field-background: var(--background);
     --cui-field-foreground: var(--foreground);
@@ -74,7 +76,7 @@
     --cui-field-affordance-foreground: var(--foreground);
     --cui-field-affordance-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="popup"][data-control-ui="select"][data-slot="icon"]) {
+  [data-skin="windows-98"] [data-control-family="popup"]:where([data-control-ui="select"][data-slot="icon"]) {
     align-self: stretch;
     width: 16px;
     margin-block: 2px;
@@ -83,29 +85,25 @@
     box-shadow: var(--win98-raised);
     rotate: 0deg;
   }
-  [data-skin="windows-98"]
-    :where(
-      [data-control-family="choice"][data-slot="root"][data-choice-kind="checkbox"],
-      [data-control-family="choice"][data-slot="item"][data-choice-kind="radio-group"]
-    ) {
+  [data-skin="windows-98"] [data-control-family="choice"]:where([data-slot="root"][data-choice-kind="checkbox"]),
+  [data-skin="windows-98"] [data-control-family="choice"]:where([data-slot="item"][data-choice-kind="radio-group"]) {
     --cui-choice-background: var(--background);
     --cui-choice-checked-background: var(--background);
     --cui-choice-border-width: 0px;
     --cui-choice-size: 13px;
     /* the theme's -4px inset ring would land on the 5px mark inside a 13px box; draw it around the box instead */
     --focus-ring-offset: 1px;
-    color: var(--foreground);
+    --cui-choice-checked-foreground: var(--foreground);
     --cui-choice-shadow: var(--win98-sunken);
   }
-  [data-skin="windows-98"] :where([data-control-family="choice"][data-slot="root"][data-choice-kind="checkbox"]) {
+  [data-skin="windows-98"] [data-control-family="choice"]:where([data-slot="root"][data-choice-kind="checkbox"]) {
     --cui-choice-radius: 0px;
     --cui-choice-indicator-size: 12px;
   }
-  [data-skin="windows-98"] :where([data-control-family="choice"][data-slot="indicator"][data-choice-kind="radio-group"]) {
+  [data-skin="windows-98"] [data-control-family="choice"]:where([data-slot="item"][data-choice-kind="radio-group"]) {
     --cui-choice-indicator-size: 5px;
-    background: currentColor;
   }
-  [data-skin="windows-98"] :where([data-control-family="switch"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="switch"]:where([data-slot="root"]) {
     --cui-switch-background: var(--win98-light);
     --cui-switch-hover-background: var(--win98-light);
     --cui-switch-radius: 0px;
@@ -115,7 +113,8 @@
     --cui-switch-thumb-background: var(--win98-face);
     --cui-switch-thumb-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="tabs"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="root"]) {
+    --cui-tabs-font-weight: 400;
     --cui-tabs-trigger-radius: 3px;
     --cui-tabs-list-radius: var(--nest-radius, 0px);
     --cui-tabs-list-padding: 0px;
@@ -125,13 +124,12 @@
     --cui-tabs-indicator-background: transparent;
     --cui-tabs-indicator-shadow: none;
   }
-  [data-skin="windows-98"] :where([data-control-family="tabs"][data-slot="list"]) {
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="list"]) {
     gap: 0;
     align-items: end;
     border-bottom: 1px solid var(--win98-white);
-    --cui-tabs-font-weight: 400;
   }
-  [data-skin="windows-98"] :where([data-control-family="tabs"][data-slot="tab"]) {
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="tab"]) {
     border-end-start-radius: 0;
     border-end-end-radius: 0;
     background: var(--win98-face);
@@ -141,15 +139,18 @@
       inset -1px 0 var(--win98-dark),
       inset -2px 0 var(--win98-shadow);
   }
-  [data-skin="windows-98"] :where([data-control-family="tabs"][data-slot="tab"][aria-selected="true"]) {
+  [data-skin="windows-98"] [data-control-family="tabs"]:where([data-slot="tab"][aria-selected="true"]) {
     margin-bottom: -1px;
     padding-bottom: 2px;
     border-bottom: 1px solid var(--win98-face);
   }
-  [data-skin="windows-98"] :where([data-control-family="range"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="range"]:where([data-slot="root"]) {
     --cui-range-track-radius: var(--nest-radius, 0px);
     --cui-range-track-background: var(--win98-face);
     --cui-range-track-dragging-background: var(--cui-range-track-background);
+  }
+  /* A plain slider prints its label over the fill, so it keeps the recipe's translucent one. */
+  [data-skin="windows-98"] [data-control-family="range"]:where([data-slot="root"]:not([data-variant="plain"])) {
     --cui-range-indicator-background: var(--primary);
     --cui-range-thumb-radius: 0px;
     --cui-range-thumb-background: var(--win98-face);
@@ -158,29 +159,34 @@
     --cui-range-thumb-dragging-shadow: var(--cui-range-thumb-shadow);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="range"][data-slot="track"]:is([data-range-kind="progress"], [data-range-kind="meter"])) {
+    [data-control-family="range"]:where([data-slot="root"]:is([data-range-kind="progress"], [data-range-kind="meter"])) {
     --cui-range-track-size: 17px;
+  }
+  [data-skin="windows-98"]
+    [data-control-family="range"]:where([data-slot="track"]:is([data-range-kind="progress"], [data-range-kind="meter"])) {
     padding: 2px;
     box-shadow: var(--win98-sunken);
   }
   [data-skin="windows-98"]
-    :where([data-control-family="range"][data-slot="indicator"]:is([data-range-kind="progress"], [data-range-kind="meter"])) {
+    [data-control-family="range"]:where([data-slot="indicator"]:is([data-range-kind="progress"], [data-range-kind="meter"])) {
     max-block-size: 100%;
     mask-image: repeating-linear-gradient(90deg, oklch(0 0 0) 0 6px, transparent 6px 8px);
   }
-  [data-skin="windows-98"] :where([data-control-family="range"][data-range-kind="slider"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="range"]:where([data-range-kind="slider"][data-slot="root"]) {
     --cui-range-track-size: 4px;
   }
-  [data-skin="windows-98"] :where([data-control-family="range"][data-range-kind="slider"][data-slot="track"]:not([data-labeled])) {
+  [data-skin="windows-98"] [data-control-family="range"]:where([data-range-kind="slider"][data-slot="track"]:not([data-labeled])) {
     box-shadow: var(--win98-sunken);
   }
-  [data-skin="windows-98"] :where([data-control-family="range"][data-range-kind="slider"][data-slot="thumb"][data-variant="default"]) {
+  [data-skin="windows-98"] [data-control-family="range"]:where([data-range-kind="slider"][data-slot="root"][data-variant="default"]) {
     --cui-range-thumb-inline-size: 11px;
     --cui-range-thumb-block-size: 21px;
+  }
+  [data-skin="windows-98"] [data-control-family="range"]:where([data-range-kind="slider"][data-slot="thumb"][data-variant="default"]) {
     scale: 1;
   }
 
-  [data-skin="windows-98"] :where([data-control-family="field"][data-field-kind="native-select"][data-slot="icon"]) {
+  [data-skin="windows-98"] [data-control-family="field"]:where([data-field-kind="native-select"][data-slot="icon"]) {
     display: grid;
     place-items: center;
     inset-block: 2px;
@@ -189,16 +195,16 @@
     border: 0;
     border-radius: 0;
   }
-  [data-skin="windows-98"] :where(div[data-control-family="field"][data-field-kind="native-select"]) {
+  [data-skin="windows-98"] [data-control-family="field"]:where([data-field-kind="native-select"][data-slot="wrapper"]) {
     --cui-field-affordance-background: var(--win98-face);
     --cui-field-affordance-shadow: var(--win98-raised);
   }
-  [data-skin="windows-98"] :where([data-control-family="field"][data-field-kind="native-select"][data-slot="root"]) {
+  [data-skin="windows-98"] [data-control-family="field"]:where([data-field-kind="native-select"][data-slot="root"]) {
     padding-inline-end: 23px;
   }
   [data-skin="windows-98"]
-    :where(
-      [data-control-family="field"][data-field-kind="number-field"]:is(
+    [data-control-family="field"]:where(
+      [data-field-kind="number-field"]:is(
         [data-control-family="field"][data-slot="increment"],
         [data-control-family="field"][data-slot="decrement"]
       )
@@ -207,8 +213,8 @@
     border-radius: 0;
   }
   [data-skin="windows-98"]
-    :where(
-      [data-control-family="field"][data-field-kind="number-field"]:is(
+    [data-control-family="field"]:where(
+      [data-field-kind="number-field"]:is(
         [data-control-family="field"][data-slot="increment"],
         [data-control-family="field"][data-slot="decrement"]
       ):active

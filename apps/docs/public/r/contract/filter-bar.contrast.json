@@ -5,11 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -26,6 +25,84 @@
           "data-slot": "chip"
         }
       }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-slot": "chip"
+        }
+      },
+      {
+        "attributes": {
+          "aria-expanded": "false",
+          "data-control": "true",
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "segment",
+          "data-tone": "neutral",
+          "data-variant": "ghost",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-slot": "chip"
+        }
+      },
+      {
+        "attributes": {
+          "data-control": "true",
+          "data-control-family": "filter-bar",
+          "data-control-ui": "filter-bar",
+          "data-icon-only": "true",
+          "data-layout": "inline",
+          "data-shape": "default",
+          "data-size": "sm",
+          "data-slot": "remove",
+          "data-tone": "neutral",
+          "data-variant": "ghost",
+          "tabindex": "0"
+        }
+      }
     ]
   ],
   "probes": [
@@ -37,6 +114,22 @@
       "anatomy": 0,
       "rendersText": true,
       "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-filter-bar-hover-background"
+      },
+      "anatomy": 1,
+      "rendersText": true,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-filter-bar-hover-background"
+      },
+      "anatomy": 2,
+      "rendersText": false,
+      "state": true
     }
   ]
 }

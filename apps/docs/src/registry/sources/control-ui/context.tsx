@@ -8,7 +8,7 @@ import type { OpenChangeEventDetails } from "@/components/control-ui/control-pro
 import type { ButtonKnobStyle } from "@/components/control-ui/knob-contracts/button-knobs";
 import type { ContextKnobStyle } from "@/components/control-ui/knob-contracts/context-knobs";
 import type { PopupKnobStyle } from "@/components/control-ui/knob-contracts/popup-knobs";
-import { cn } from "@/components/control-ui/lib/cn";
+import { cn, stateClassName } from "@/components/control-ui/lib/cn";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import {
@@ -121,7 +121,7 @@ export function Context({
         data-control-family="context"
         data-slot="root"
         data-status={model.status}
-        className={cn("inline-flex", className)}
+        className={cn("cui-context inline-flex", className)}
       >
         <Popover open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
           {children ?? (
@@ -160,7 +160,7 @@ export function ContextTrigger({
       data-control-family="context"
       data-slot="trigger"
       data-status={model.status}
-      className="relative inline-flex"
+      className="cui-context relative inline-flex"
     >
       <Button
         {...props}
@@ -179,7 +179,7 @@ export function ContextTrigger({
               data-status={model.status}
               viewBox="0 0 16 16"
               aria-hidden="true"
-              className="shrink-0 -rotate-90"
+              className="cui-context shrink-0 -rotate-90"
             >
               <circle
                 cx="8"
@@ -188,6 +188,7 @@ export function ContextTrigger({
                 strokeWidth="1.5"
                 data-control-ui="context"
                 data-control-family="context"
+                className="cui-context"
                 data-slot="trigger-track"
                 data-status={model.status}
               />
@@ -202,12 +203,13 @@ export function ContextTrigger({
                   strokeWidth="1.5"
                   data-control-ui="context"
                   data-control-family="context"
+                  className="cui-context"
                   data-slot="trigger-value"
                   data-status={model.status}
                 />
               ) : null}
             </svg>
-            <span data-control-ui="context" data-control-family="context" data-slot="trigger-label">
+            <span data-control-ui="context" data-control-family="context" className="cui-context" data-slot="trigger-label">
               {label(percentage)}
             </span>
           </>
@@ -245,9 +247,9 @@ export function ContextContent({
       sideOffset={sideOffset}
       collisionPadding={collisionPadding}
       padding={padding}
-      className={cn("w-[min(28rem,calc(100vw-2rem))] overflow-hidden", className)}
+      className={stateClassName("w-[min(28rem,calc(100vw-2rem))] overflow-hidden", className)}
     >
-      <div data-control-ui="context" data-control-family="context" data-slot="content" className="overflow-hidden">
+      <div data-control-ui="context" data-control-family="context" data-slot="content" className="cui-context overflow-hidden">
         {children ?? <ContextBody />}
       </div>
     </PopoverContent>
@@ -263,7 +265,13 @@ export type ContextBodyProps = ComponentProps<"div"> & {
 export function ContextBody({ maxHeight = "min(36rem, calc(100dvh - 8rem))", className, children, ...props }: ContextBodyProps) {
   return (
     <ScrollArea maxHeight={maxHeight} lockAxis="x">
-      <div {...props} data-control-ui="context" data-control-family="context" data-slot="content-grid" className={cn("grid", className)}>
+      <div
+        {...props}
+        data-control-ui="context"
+        data-control-family="context"
+        data-slot="content-grid"
+        className={cn("cui-context grid grid-cols-1", className)}
+      >
         {children ?? (
           <>
             <ContextSummary />
@@ -285,7 +293,7 @@ export function ContextHeader({ className, children, ...props }: ContextHeaderPr
       data-control-ui="context"
       data-control-family="context"
       data-slot="header"
-      className={cn("flex items-start", className)}
+      className={cn("cui-context flex items-start", className)}
     >
       {children ?? (
         <>
@@ -304,7 +312,13 @@ export type ContextTitleProps = ContextStyleProps<ComponentProps<typeof PopoverT
 
 export function ContextTitle({ className, children, ...props }: ContextTitleProps) {
   return (
-    <PopoverTitle {...props} data-control-ui="context" data-control-family="context" data-slot="title" className={className}>
+    <PopoverTitle
+      {...props}
+      data-control-ui="context"
+      data-control-family="context"
+      data-slot="title"
+      className={stateClassName("cui-context", className)}
+    >
       {children ?? "Context window"}
     </PopoverTitle>
   );
@@ -315,7 +329,13 @@ export type ContextDescriptionProps = ContextStyleProps<ComponentProps<typeof Po
 export function ContextDescription({ className, children, ...props }: ContextDescriptionProps) {
   const { modelName } = useContextValue();
   return (
-    <PopoverDescription {...props} data-control-ui="context" data-control-family="context" data-slot="description" className={className}>
+    <PopoverDescription
+      {...props}
+      data-control-ui="context"
+      data-control-family="context"
+      data-slot="description"
+      className={stateClassName("cui-context", className)}
+    >
       {children ?? modelName ?? "Token usage by context segment"}
     </PopoverDescription>
   );
@@ -345,12 +365,12 @@ export function ContextSummary({
       data-control-family="context"
       data-slot="summary"
       data-status={model.status}
-      className={cn("flex items-baseline justify-between", className)}
+      className={cn("cui-context flex flex-wrap items-baseline justify-between", className)}
     >
       {children ?? (
         <>
           <span>{usedLabel(usedTokens, percentage)}</span>
-          <span data-control-ui="context" data-control-family="context" data-slot="summary-value">
+          <span data-control-ui="context" data-control-family="context" className="cui-context" data-slot="summary-value">
             {limitLabel(usedTokens, model.maxTokens === null ? null : numberFormatter.format(model.maxTokens))}
           </span>
         </>
@@ -386,14 +406,24 @@ export function ContextGraph({ "aria-label": ariaLabel = "Context usage", classN
       data-status={model.status}
       viewBox="0 0 100 10"
       preserveAspectRatio="none"
-      className={cn("w-full overflow-hidden", className)}
+      className={cn("cui-context w-full overflow-hidden", className)}
     >
-      <rect data-control-ui="context" data-control-family="context" data-slot="track" x="0" y="0" width="100" height="10" />
+      <rect
+        data-control-ui="context"
+        data-control-family="context"
+        className="cui-context"
+        data-slot="track"
+        x="0"
+        y="0"
+        width="100"
+        height="10"
+      />
       {model.segments.map((segment) => (
         <rect
           key={segment.segment.id}
           data-control-ui="context"
           data-control-family="context"
+          className="cui-context"
           data-slot="segment"
           data-kind={segment.kind}
           x={segment.start}
@@ -407,6 +437,7 @@ export function ContextGraph({ "aria-label": ariaLabel = "Context usage", classN
           <rect
             data-control-ui="context"
             data-control-family="context"
+            className="cui-context"
             data-slot="overage"
             x={model.limitPosition}
             y="0"
@@ -416,6 +447,7 @@ export function ContextGraph({ "aria-label": ariaLabel = "Context usage", classN
           <line
             data-control-ui="context"
             data-control-family="context"
+            className="cui-context"
             data-slot="limit-marker"
             x1={model.limitPosition}
             x2={model.limitPosition}
@@ -449,7 +481,7 @@ export function ContextLegendItem({ kind = "other", tone, label, description, va
       data-slot="legend-item"
       data-kind={kind}
       data-tone={tone}
-      className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-start", className)}
+      className={cn("cui-context grid grid-cols-[minmax(0,1fr)_auto] items-baseline", className)}
     >
       <div className="flex min-w-0 items-start">
         <span
@@ -458,21 +490,21 @@ export function ContextLegendItem({ kind = "other", tone, label, description, va
           data-slot="legend-indicator"
           data-kind={kind}
           aria-hidden="true"
-          className="shrink-0"
+          className="cui-context shrink-0"
         />
-        <div className="min-w-0">
-          <div data-control-ui="context" data-control-family="context" data-slot="legend-label">
+        <div className="min-w-0 self-baseline">
+          <div data-control-ui="context" data-control-family="context" className="cui-context" data-slot="legend-label">
             {label}
           </div>
           {description !== undefined && description !== null ? (
-            <div data-control-ui="context" data-control-family="context" data-slot="legend-description">
+            <div data-control-ui="context" data-control-family="context" className="cui-context" data-slot="legend-description">
               {description}
             </div>
           ) : null}
         </div>
       </div>
       {value !== undefined && value !== null ? (
-        <span data-control-ui="context" data-control-family="context" data-slot="legend-value">
+        <span data-control-ui="context" data-control-family="context" className="cui-context" data-slot="legend-value">
           {value}
         </span>
       ) : null}
@@ -509,7 +541,7 @@ export function ContextLegend({
       data-control-ui="context"
       data-control-family="context"
       data-slot="legend"
-      className={cn("grid", className)}
+      className={cn("cui-context grid grid-cols-1", className)}
     >
       {children ?? (
         <>

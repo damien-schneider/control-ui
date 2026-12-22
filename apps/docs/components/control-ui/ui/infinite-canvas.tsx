@@ -38,6 +38,7 @@ import {
   keyboardStep,
   runInfiniteCanvasKeyCommand,
 } from "@/components/control-ui/lib/infinite-canvas-navigation";
+import { releaseCapture } from "@/components/control-ui/lib/pointer-capture";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
 import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/control-ui/ui/toolbar";
@@ -75,6 +76,8 @@ export type InfiniteCanvasProps = Omit<ComponentProps<"section">, "onChange" | "
   chrome?: InfiniteCanvasChrome;
   /** `none` paints a plain surface, for editors that draw their own artboards. */
   grid?: InfiniteCanvasGrid;
+  /** Distance between grid dots at 100% zoom, in pixels. */
+  gridGap?: number;
   keyboardNavigation?: boolean;
   onWheel?: (event: WheelEvent) => void;
   style?: CSSProperties & InfiniteCanvasKnobStyle;
@@ -169,6 +172,7 @@ export function InfiniteCanvas({
   panOnWheel = true,
   chrome = "standalone",
   grid = "dots",
+  gridGap,
   keyboardNavigation = true,
   ref,
   className,
@@ -189,6 +193,7 @@ export function InfiniteCanvas({
     defaultTransform,
     controlled: transform !== undefined,
     paintsGrid: grid === "dots",
+    gridGap,
     onTransformChange,
   };
   const [initialTransform] = useState(
@@ -262,8 +267,12 @@ export function InfiniteCanvas({
       "aria-label": ariaLabel,
       role: "application",
       "aria-keyshortcuts": keyShortcuts || undefined,
-      className: cn("relative isolate overflow-hidden touch-none data-panning:select-none", panOnWheel && "overscroll-none", className),
-      style: grid === "dots" ? { ...style, ...infiniteCanvasGridStyle(initialTransform) } : style,
+      className: cn(
+        "cui-infinite-canvas relative isolate overflow-hidden touch-none data-panning:select-none",
+        panOnWheel && "overscroll-none",
+        className,
+      ),
+      style: grid === "dots" ? { ...style, ...infiniteCanvasGridStyle(initialTransform, gridGap) } : style,
       onPointerDown: beginBackgroundPan,
       onKeyDown: navigateWithKeyboard,
       children,
@@ -288,7 +297,7 @@ export function InfiniteCanvasContent({ className, style, ref, ...props }: Infin
       "data-control-family": "infinite-canvas",
       "data-slot": "content",
       "data-scale": initialTransform.scale,
-      className: cn("absolute top-0 left-0 h-0 w-0", className),
+      className: cn("cui-infinite-canvas absolute top-0 left-0 h-0 w-0", className),
       style: { ...style, transform: infiniteCanvasTransformCss(initialTransform) },
     },
   });
@@ -305,7 +314,7 @@ function useInfiniteCanvasItemDrag<Element extends HTMLElement>(
 
   function finishDrag(event: ReactPointerEvent<Element>) {
     if (dragRef.current?.pointerId !== event.pointerId) return;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    releaseCapture(event.currentTarget, event.pointerId);
     dragRef.current = null;
     setDragging(false);
   }
@@ -395,7 +404,7 @@ export function InfiniteCanvasItem({
         data-control-family="infinite-canvas"
         data-slot="item"
         data-dragging={dragging || undefined}
-        className={cn("absolute", onPositionChange && "touch-none select-none", className)}
+        className={cn("cui-infinite-canvas absolute", onPositionChange && "touch-none select-none", className)}
         style={{ ...style, left: x, top: y }}
       />
     </InfiniteCanvasItemContext.Provider>
@@ -469,7 +478,7 @@ export function InfiniteCanvasControls({
       data-control-ui="infinite-canvas"
       data-control-family="infinite-canvas"
       data-slot="controls"
-      className={cn("absolute z-1", className)}
+      className={cn("cui-infinite-canvas absolute z-1", className)}
     >
       <Toolbar variant="floating" aria-label={toolbarLabel}>
         <ToolbarButton

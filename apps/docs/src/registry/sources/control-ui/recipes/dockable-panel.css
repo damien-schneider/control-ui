@@ -1,6 +1,6 @@
-@layer components {
-  :where([data-control-family="dockable-panel"][data-slot="root"]),
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-dockable-panel-root]) {
+@layer components.recipes {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="root"]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-dockable-panel-root]) {
     --_dockable-panel-header-inset: calc(var(--spacing) * 1.5);
     --cui-dockable-panel-radius: min(
       var(--radius-panel),
@@ -8,7 +8,7 @@
     );
     --cui-dockable-panel-background: var(--card);
     --cui-dockable-panel-foreground: var(--card-foreground);
-    --cui-dockable-panel-border-color: oklch(from var(--border) l c h / 0.8);
+    --cui-dockable-panel-border-color: oklch(from var(--border) l c h / calc(alpha * 0.8));
     --cui-dockable-panel-border-width: var(--control-rim-width);
     --cui-dockable-panel-shadow: var(--shadow-pop);
     --cui-dockable-panel-dragging-shadow: var(--shadow-modal);
@@ -23,11 +23,11 @@
     box-shadow: var(--_dockable-panel-shadow);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="root"][data-dragging]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="root"][data-dragging]) {
     --_dockable-panel-shadow: var(--cui-dockable-panel-dragging-shadow);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="header"]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="header"]) {
     --nest-radius: max(
       0px,
       calc(var(--cui-dockable-panel-radius) - var(--cui-dockable-panel-border-width) - var(--_dockable-panel-header-inset))
@@ -38,31 +38,31 @@
     border-block-end: var(--cui-dockable-panel-border-width) solid var(--cui-dockable-panel-border-color);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="drag-handle"]) {
-    padding-inline: calc(var(--spacing) * 2);
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="drag-handle"]) {
+    padding-inline: calc(var(--spacing) * 3 - var(--_dockable-panel-header-inset));
     border-radius: var(--nest-radius);
     text-align: start;
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="drag-button"]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="drag-button"]) {
     border-radius: inherit;
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="actions"]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="actions"]) {
     gap: calc(var(--spacing) * 0.5);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="content"][data-padding="default"]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="content"][data-padding="default"]) {
     padding: calc(var(--spacing) * 3);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="title"]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="title"]) {
     color: var(--foreground);
     font-size: var(--text-body);
     font-weight: var(--font-weight-semibold);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="drop-zone"]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="drop-zone"]) {
     border-radius: var(--cui-dockable-panel-radius);
     background-color: var(--cui-dockable-panel-drop-zone-background);
     box-shadow: 0 0 0 var(--cui-dockable-panel-border-width) oklch(from var(--foreground) l c h / 0.2);
@@ -71,7 +71,7 @@
     transition-timing-function: var(--ease-standard);
   }
 
-  :where([data-control-family="dockable-panel"][data-slot="drop-zone"][data-active]) {
+  .cui-dockable-panel:where([data-control-family="dockable-panel"][data-slot="drop-zone"][data-active]) {
     background-color: var(--cui-dockable-panel-drop-zone-active-background);
     box-shadow:
       var(--shadow-sm),

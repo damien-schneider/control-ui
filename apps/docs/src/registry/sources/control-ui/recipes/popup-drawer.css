@@ -1,11 +1,11 @@
-@layer components {
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-popup-part="surface"]) {
+@layer components.recipes {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-popup-part="surface"]) {
     /* The edge is a real border drawn only on the sides the variant exposes, so the popup's inset ring stays off. */
     --cui-popup-radius: var(--radius-panel);
-    --cui-popup-background: var(--background);
-    --cui-popup-foreground: var(--foreground);
     --cui-popup-shadow: var(--shadow-overlay);
     --cui-popup-backdrop-filter: none;
+    --cui-popup-handle-background: oklch(from var(--muted-foreground) l c h / 0.3);
+    --cui-popup-handle-radius: 9999px;
     --_drawer-content-closed-translate: 0 100%;
     --_drawer-edge-inset-end: calc(var(--spacing) * 4);
     border: 0 solid var(--cui-popup-border-color);
@@ -13,145 +13,176 @@
     box-shadow: var(--cui-popup-shadow);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-popup-part="surface"][data-surface-variant="card"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-popup-part="surface"][data-surface-variant="card"]) {
     --cui-popup-background: var(--card);
     --cui-popup-foreground: var(--card-foreground);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"]) {
     border-width: var(--cui-popup-border-width);
     border-radius: var(--cui-popup-radius);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="bottom"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="bottom"]) {
     border-block-start-width: var(--cui-popup-border-width);
     border-radius: var(--cui-popup-radius) var(--cui-popup-radius) 0 0;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="top"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="top"]) {
     border-block-end-width: var(--cui-popup-border-width);
     --_drawer-content-closed-translate: 0 -100%;
     border-radius: 0 0 var(--cui-popup-radius) var(--cui-popup-radius);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="right"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="right"]) {
     border-left-width: var(--cui-popup-border-width);
     --_drawer-content-closed-translate: 100% 0;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="left"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="edge"][data-side="left"]) {
     border-right-width: var(--cui-popup-border-width);
     --_drawer-content-closed-translate: -100% 0;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="bottom"]) {
+  .cui-popup:where(
+    [data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="bottom"]
+  ) {
     --_drawer-content-closed-translate: 0 calc(100% + var(--_drawer-float-gap));
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="top"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="top"]) {
     --_drawer-content-closed-translate: 0 calc(-100% - var(--_drawer-float-gap));
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="right"]) {
+  .cui-popup:where(
+    [data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="right"]
+  ) {
     --_drawer-content-closed-translate: calc(100% + var(--_drawer-float-gap)) 0;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="left"]) {
+  .cui-popup:where(
+    [data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-variant="floating"][data-side="left"]
+  ) {
     --_drawer-content-closed-translate: calc(-100% - var(--_drawer-float-gap)) 0;
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="handle"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="handle"]) {
     margin-inline: auto;
     block-size: calc(var(--spacing) * 1.5);
     inline-size: calc(var(--spacing) * 12);
-    border-radius: 9999px;
-    background-color: oklch(from var(--muted-foreground) l c h / 0.3);
+    border-radius: var(--cui-popup-handle-radius);
+    background-color: var(--cui-popup-handle-background);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="bottom"] [data-slot="handle"]) {
+  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="bottom"]) [data-slot="handle"] {
     margin-block: calc(var(--spacing) * 2.5) calc(var(--spacing) * 1);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="top"] [data-slot="handle"]) {
+  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="top"]) [data-slot="handle"] {
     order: 9999;
     margin-block: calc(var(--spacing) * 1) calc(var(--spacing) * 2.5);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="body"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="body"]) {
     gap: calc(var(--spacing) * 4);
     overscroll-behavior: contain;
   }
 
   /* Block padding lives inside the scroller, never on the popup: the scroll edge would clip a focus ring on the first or last row. */
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="body"][data-padding="default"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="body"][data-padding="default"]) {
     padding-block: calc(var(--spacing) * 4);
     padding-inline: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="body"][data-padding="default"]:last-child) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="body"][data-padding="default"]:last-child) {
     padding-block-end: var(--_drawer-edge-inset-end);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="viewport"][data-variant="floating"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="viewport"][data-variant="floating"]) {
     padding: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="bottom"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="bottom"]) {
     --_drawer-edge-inset-end: max(calc(var(--spacing) * 4), env(safe-area-inset-bottom));
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="header"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="header"]) {
     gap: calc(var(--spacing) * 1.5);
-    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4) 0;
-    padding-inline-end: var(--_popup-header-close-clearance, calc(var(--spacing) * 4));
+    padding: calc(var(--spacing) * 4) var(--_popup-header-close-clearance, calc(var(--spacing) * 4)) 0;
     --_drawer-header-text-align: center;
     text-align: var(--_drawer-header-text-align);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="footer"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="footer"]) {
     gap: calc(var(--spacing) * 2);
     padding: 0 calc(var(--spacing) * 4) var(--_drawer-edge-inset-end);
   }
 
   @media (width >= 40rem) {
-    :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="header"]) {
+    .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="header"]) {
       --_drawer-header-text-align: start;
       text-align: var(--_drawer-header-text-align);
     }
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"]) {
     --cui-popup-title-foreground: var(--foreground);
-    transform: translate(var(--drawer-swipe-movement-x, 0), var(--drawer-swipe-movement-y, 0));
+    transform: translate(
+      var(--drawer-swipe-movement-x, 0px),
+      calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))
+    );
     transition-property: transform, translate, scale, rotate, filter;
     --_drawer-content-transition-duration: var(--duration-base);
     transition-duration: var(--_drawer-content-transition-duration);
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-nested-drawer-open]) {
+  /* A partial snap point leaves the end of the popup below the screen; the padding keeps the body and footer above that line.
+     A swipe up may shrink it, but a swipe down never grows it: a taller popup would hold its top edge still under the finger. */
+  .cui-popup:where(
+    [data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-side="bottom"]:not(
+      [data-starting-style],
+      [data-ending-style]
+    )
+  ) {
+    padding-block-end: max(0px, calc(var(--drawer-snap-point-offset, 0px) + min(0px, var(--drawer-swipe-movement-y, 0px))));
+  }
+
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-nested-drawer-open]) {
     filter: brightness(0.95);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-starting-style]),
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-ending-style]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-starting-style]),
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-ending-style]) {
     translate: var(--_drawer-content-closed-translate);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-swiping]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="content"][data-swiping]) {
     --_drawer-content-transition-duration: 0ms;
     transition-duration: var(--_drawer-content-transition-duration);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="backdrop"]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="backdrop"]) {
     transition-property: opacity;
     transition-timing-function: var(--ease-emphasized);
     --_drawer-backdrop-transition-duration: var(--duration-base);
     transition-duration: var(--_drawer-backdrop-transition-duration);
   }
 
-  :where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="backdrop"][data-swiping]) {
+  .cui-popup:where([data-control-family="popup"][data-popup-kind="drawer"][data-slot="backdrop"][data-swiping]) {
     --_drawer-backdrop-transition-duration: 0ms;
     transition-duration: var(--_drawer-backdrop-transition-duration);
   }
+}
+
+@property --cui-popup-handle-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-popup-handle-radius {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
 }

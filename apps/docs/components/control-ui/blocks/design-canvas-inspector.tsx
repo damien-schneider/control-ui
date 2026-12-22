@@ -278,7 +278,7 @@ function FillRow({ labels, fill, onFillChange, onRemove }: FillRowProps) {
             </NumberFieldGroup>
           </NumberField>
         </InputGroup>
-        <ColorPickerContent side="left" align="start">
+        <ColorPickerContent side="left" align="start" sideOffset={28}>
           <ColorPickerArea />
           <div className="flex items-center gap-2">
             <ColorPickerEyeDropper />

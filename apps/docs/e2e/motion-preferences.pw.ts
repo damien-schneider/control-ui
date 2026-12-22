@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
-import { waitForReactHydration } from "./browser-test-helpers";
+import { waitForThemeEditor } from "./browser-test-helpers";
 
 for (const preference of ["system", "manual"]) {
   test(`${preference} reduced motion overrides skin tokens and inline control durations`, async ({ page }) => {
@@ -10,12 +10,13 @@ for (const preference of ["system", "manual"]) {
     }, THEME_EDITOR_STORAGE_KEY);
     await page.goto("/components/button");
     const button = page.getByRole("tabpanel", { name: "Preview", exact: true }).getByRole("button", { name: "Solid", exact: true });
-    await waitForReactHydration(button);
+    await waitForThemeEditor(page);
     await button.evaluate((element) => {
       document.documentElement.style.setProperty("--duration-fast", "12s");
       element.style.transitionDuration = "12s";
     });
     await expect(button).toHaveCSS("transition-duration", "12s");
+    await expect(button).not.toHaveCSS("transition-property", "none");
 
     if (preference === "system") await page.emulateMedia({ reducedMotion: "reduce" });
     else
@@ -24,6 +25,10 @@ for (const preference of ["system", "manual"]) {
       });
 
     await expect(button).toHaveCSS("transition-duration", "0s");
+    for (const part of [button, page.locator("body")]) {
+      await expect(part).toHaveCSS("transition-property", "none");
+      await expect(part).toHaveCSS("transition-property", "none", { pseudo: "before" });
+    }
     expect(
       await page.locator("html").evaluate((element) => Number.parseFloat(getComputedStyle(element).getPropertyValue("--duration-fast"))),
     ).toBe(0);

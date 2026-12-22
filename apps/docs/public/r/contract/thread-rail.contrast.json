@@ -5,11 +5,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -33,11 +32,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -60,11 +58,10 @@
     [
       {
         "attributes": {
-          "data-control-family": "page-layout",
-          "data-control-ui": "page-layout",
-          "data-scroll": "page",
-          "data-slot": "root",
-          "data-width": "prose"
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
         }
       },
       {
@@ -80,6 +77,109 @@
           "data-control-ui": "thread-rail",
           "data-from": "user",
           "data-slot": "item"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-from": "user",
+          "data-rail-current": "true",
+          "data-slot": "item"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-slot": "line",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-from": "user",
+          "data-slot": "item"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-slot": "line",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-active": "true",
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-from": "user",
+          "data-in-view": "true",
+          "data-slot": "item"
+        }
+      },
+      {
+        "attributes": {
+          "aria-current": "location",
+          "data-control-family": "thread-rail",
+          "data-control-ui": "thread-rail",
+          "data-slot": "line",
+          "tabindex": "-1"
         }
       }
     ]
@@ -106,6 +206,54 @@
         "fill": "--cui-thread-rail-item-background"
       },
       "anatomy": 2,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-thread-rail-line-background"
+      },
+      "anatomy": 3,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-thread-rail-line-background"
+      },
+      "anatomy": 4,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-thread-rail-line-hover-background"
+      },
+      "anatomy": 5,
+      "rendersText": false,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-thread-rail-line-hover-background"
+      },
+      "anatomy": 3,
+      "rendersText": false,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-thread-rail-line-hover-background"
+      },
+      "anatomy": 4,
+      "rendersText": false,
+      "state": true
+    },
+    {
+      "knobs": {
+        "fill": "--cui-thread-rail-line-in-view-background"
+      },
+      "anatomy": 5,
       "rendersText": false,
       "state": false
     }

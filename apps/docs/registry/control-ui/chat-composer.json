@@ -15,15 +15,16 @@
   ],
   "registryDependencies": [
     "button",
-    "chat-message",
     "composer-engagement",
     "core",
     "file-paste",
     "live-status",
+    "merge-refs",
     "motion",
     "press-focus",
     "spinner",
-    "trigger-menu"
+    "trigger-menu",
+    "use-chat-message"
   ],
   "files": [
     {

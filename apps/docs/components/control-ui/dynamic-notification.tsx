@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChangeEvent, ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, Ref, RefObject } from "react";
+import type { ChangeEvent, ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, RefObject } from "react";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { FormSubmitEvent } from "@/components/control-ui/control-props";
 import { createDynamicNotificationGlass } from "@/components/control-ui/dynamic-notification-glass";
@@ -9,6 +9,7 @@ import type { DynamicNotificationProps, DynamicNotificationVariant } from "@/com
 import { type DynamicNotificationController, useDynamicNotification } from "@/components/control-ui/hooks/use-dynamic-notification";
 import type { DynamicNotificationKnobStyle } from "@/components/control-ui/knob-contracts/dynamic-notification-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import type { SkinIconProps } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
@@ -77,11 +78,6 @@ function resolveAnnouncement({
   if (replyFailed) return replyErrorLabel;
   if (state === "expanded") return message;
   return "";
-}
-
-function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
-  if (typeof ref === "function") ref(node);
-  else if (ref) ref.current = node;
 }
 
 function useDynamicNotificationShellContext() {
@@ -218,7 +214,7 @@ export function DynamicNotification({
           data-slot="root"
           data-state={state}
           data-variant={variant}
-          className={cn("relative flex w-full justify-center", className)}
+          className={cn("cui-dynamic-notification relative flex w-full justify-center", className)}
           {...props}
         >
           <LiveStatus message={announcement} />
@@ -236,7 +232,11 @@ export function DynamicNotificationIsland({ className, onKeyDown, ...props }: Dy
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
     onKeyDown?.(event);
-    if (event.defaultPrevented) return;
+    // Escape also cancels an IME composition in the reply, which is not a wish to close the notification.
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    // A disabled button that keeps focus cancels every key but Tab; Send is one right after a reply leaves.
+    const onDisabledButton = event.target instanceof Element && event.target.closest('[aria-disabled="true"]') !== null;
+    if (event.defaultPrevented && !onDisabledButton) return;
     if (event.key === "Escape" && open) {
       setOpen(false, "escape-key", event.nativeEvent, event.currentTarget);
     }
@@ -253,7 +253,7 @@ export function DynamicNotificationIsland({ className, onKeyDown, ...props }: Dy
       data-state={state}
       data-variant={variant}
       onKeyDown={handleKeyDown}
-      className={cn("relative isolate overflow-hidden", className)}
+      className={cn("cui-dynamic-notification relative isolate overflow-hidden", className)}
       {...props}
     />
   );
@@ -263,12 +263,7 @@ export type DynamicNotificationGlassProps = ComponentProps<"canvas"> & { style?:
 
 /** Optional upgrade for variant="glass" — CSS fallback stays underneath. */
 export function DynamicNotificationGlass({ className, ref, ...props }: DynamicNotificationGlassProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  function setCanvasRef(node: HTMLCanvasElement | null) {
-    canvasRef.current = node;
-    assignRef(ref, node);
-  }
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -278,13 +273,13 @@ export function DynamicNotificationGlass({ className, ref, ...props }: DynamicNo
 
   return (
     <canvas
-      ref={setCanvasRef}
+      ref={useMergedRefs(canvasRef, ref)}
       aria-hidden="true"
       tabIndex={-1}
       data-control-ui="dynamic-notification"
       data-control-family="dynamic-notification"
       data-slot="glass"
-      className={cn("pointer-events-none absolute inset-0 -z-1 size-full", className)}
+      className={cn("cui-dynamic-notification pointer-events-none absolute inset-0 -z-1 size-full", className)}
       {...props}
     />
   );
@@ -294,12 +289,7 @@ export type DynamicNotificationLiquidProps = ComponentProps<"canvas"> & { style?
 
 /** WebGL transmits nearest scene through surface while keeping distortion concentrated at its edge. */
 export function DynamicNotificationLiquid({ className, ref, ...props }: DynamicNotificationLiquidProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  function setCanvasRef(node: HTMLCanvasElement | null) {
-    canvasRef.current = node;
-    assignRef(ref, node);
-  }
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -309,13 +299,13 @@ export function DynamicNotificationLiquid({ className, ref, ...props }: DynamicN
 
   return (
     <canvas
-      ref={setCanvasRef}
+      ref={useMergedRefs(canvasRef, ref)}
       aria-hidden="true"
       tabIndex={-1}
       data-control-ui="dynamic-notification"
       data-control-family="dynamic-notification"
       data-slot="liquid"
-      className={cn("pointer-events-none absolute inset-0 -z-1 size-full", className)}
+      className={cn("cui-dynamic-notification pointer-events-none absolute inset-0 -z-1 size-full", className)}
       {...props}
     />
   );
@@ -347,11 +337,6 @@ export function DynamicNotificationPill({ className, children, onClick, ref, ...
     if (pillRef.current) keepFocusInsideIsland(pillRef.current, state, focusReplyOnExpandRef);
   }, [state, pillRef, focusReplyOnExpandRef]);
 
-  function setPillRef(node: HTMLButtonElement | null) {
-    pillRef.current = node;
-    assignRef(ref, node);
-  }
-
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     onClick?.(event);
     if (event.defaultPrevented) return;
@@ -360,7 +345,7 @@ export function DynamicNotificationPill({ className, children, onClick, ref, ...
 
   return (
     <button
-      ref={setPillRef}
+      ref={useMergedRefs(pillRef, ref)}
       type="button"
       aria-expanded={open}
       aria-controls={contentId}
@@ -371,7 +356,7 @@ export function DynamicNotificationPill({ className, children, onClick, ref, ...
       data-slot="pill"
       onClick={handleClick}
       disabled={disabled}
-      className={cn("absolute inset-0 flex items-center justify-center", className)}
+      className={cn("cui-dynamic-notification absolute inset-0 flex items-center justify-center", className)}
       {...props}
     >
       {children}
@@ -389,7 +374,7 @@ export function DynamicNotificationIndicator({ className, ...props }: DynamicNot
       data-control-ui="dynamic-notification"
       data-control-family="dynamic-notification"
       data-slot="indicator"
-      className={cn("shrink-0", className)}
+      className={cn("cui-dynamic-notification shrink-0", className)}
       {...props}
     />
   );
@@ -413,7 +398,7 @@ export function DynamicNotificationContent({ className, id, ...props }: DynamicN
       data-control-ui="dynamic-notification"
       data-control-family="dynamic-notification"
       data-slot="content"
-      className={cn("flex flex-col", className)}
+      className={cn("cui-dynamic-notification flex flex-col", className)}
       {...props}
     />
   );
@@ -427,7 +412,7 @@ export function DynamicNotificationTitle({ className, ...props }: DynamicNotific
       data-control-ui="dynamic-notification"
       data-control-family="dynamic-notification"
       data-slot="title"
-      className={cn("flex-1", className)}
+      className={cn("cui-dynamic-notification flex-1", className)}
       {...props}
     />
   );
@@ -450,7 +435,7 @@ export function DynamicNotificationMessage({ className, children, ...props }: Dy
       data-control-ui="dynamic-notification"
       data-control-family="dynamic-notification"
       data-slot="message"
-      className={className}
+      className={cn("cui-dynamic-notification", className)}
       {...props}
     >
       {/* Per-word spans make screen readers stop at every word, so they hear this copy instead. */}
@@ -469,8 +454,15 @@ function DynamicNotificationWords({ text }: { text: string }) {
     const style: DynamicNotificationWordStyle = { "--_dynamic-notification-word-index": `${wordIndex}` };
     wordIndex += 1;
     return (
-      // biome-ignore lint/suspicious/noArrayIndexKey: a word's split position is its only identity.
-      <span key={position} data-control-ui="dynamic-notification" data-control-family="dynamic-notification" data-slot="word" style={style}>
+      <span
+        // biome-ignore lint/suspicious/noArrayIndexKey: a word's split position is its only identity.
+        key={position}
+        data-control-ui="dynamic-notification"
+        data-control-family="dynamic-notification"
+        className="cui-dynamic-notification"
+        data-slot="word"
+        style={style}
+      >
         {part}
       </span>
     );
@@ -496,7 +488,7 @@ export function DynamicNotificationReply({ className, onSubmit, children, ...pro
       data-control-family="dynamic-notification"
       data-slot="reply"
       onSubmit={handleSubmit}
-      className={cn("flex flex-wrap items-center", className)}
+      className={cn("cui-dynamic-notification flex flex-wrap items-center", className)}
       {...props}
     >
       {children}
@@ -506,7 +498,7 @@ export function DynamicNotificationReply({ className, onSubmit, children, ...pro
           data-control-ui="dynamic-notification"
           data-control-family="dynamic-notification"
           data-slot="reply-error"
-          className="basis-full"
+          className="cui-dynamic-notification basis-full"
         >
           {replyErrorLabel}
         </p>
@@ -520,12 +512,7 @@ export type DynamicNotificationReplyInputProps = ComponentProps<"input"> & { sty
 export function DynamicNotificationReplyInput({ className, onChange, disabled, ref, ...props }: DynamicNotificationReplyInputProps) {
   const { disabled: contextDisabled, state, focusReplyOnExpandRef } = useDynamicNotificationShellContext();
   const { reply, setReply, replyFailed, replyErrorId } = useDynamicNotificationReplyContext();
-  const inputRef = useRef<HTMLInputElement | null>(null);
-
-  function setInputRef(node: HTMLInputElement | null) {
-    inputRef.current = node;
-    assignRef(ref, node);
-  }
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // waits out the "thinking" phase — content is inert until expanded, so focus would be dropped
   useEffect(() => {
@@ -544,7 +531,7 @@ export function DynamicNotificationReplyInput({ className, onChange, disabled, r
 
   return (
     <input
-      ref={setInputRef}
+      ref={useMergedRefs(inputRef, ref)}
       type="text"
       aria-label="Reply"
       aria-describedby={replyFailed ? replyErrorId : undefined}
@@ -554,7 +541,7 @@ export function DynamicNotificationReplyInput({ className, onChange, disabled, r
       value={reply}
       onChange={handleChange}
       disabled={disabled ?? contextDisabled}
-      className={cn("min-w-0 flex-1", className)}
+      className={cn("cui-dynamic-notification min-w-0 flex-1", className)}
       {...props}
     />
   );
@@ -572,6 +559,7 @@ function DynamicNotificationSendIcon(props: SkinIconProps) {
 
 export function DynamicNotificationReplySubmit({ className, disabled, children, ...props }: DynamicNotificationReplySubmitProps) {
   const { canSubmit } = useDynamicNotificationReplyContext();
+  const { disabled: contextDisabled } = useDynamicNotificationShellContext();
   const ArrowUpGlyph = useSkinIcon("arrowUp", DynamicNotificationSendIcon);
 
   return (
@@ -585,7 +573,9 @@ export function DynamicNotificationReplySubmit({ className, disabled, children, 
       iconOnly
       shape="circle"
       aria-label="Send reply"
-      disabled={disabled ?? !canSubmit}
+      disabled={disabled || !canSubmit}
+      // Sending empties the reply, which disables this button under the finger or key that pressed it.
+      focusableWhenDisabled={!(disabled || contextDisabled)}
       className={cn("shrink-0", className)}
       {...props}
     >

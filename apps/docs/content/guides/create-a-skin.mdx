@@ -117,7 +117,7 @@ const skin: ControlUiSkin = { id: "acme", icons };
   When shared tokens cannot express a treatment, re-value the registered `--cui-*` knobs in your CSS.
 
 ```css
-[data-skin="acme"] :where([data-control-family="button"][data-control="true"]) {
+[data-skin="acme"] [data-control-family="button"]:where([data-control="true"]) {
   --cui-button-radius: 999px;
   --cui-button-hover-background: oklch(from var(--primary) l c h / 0.12);
 }

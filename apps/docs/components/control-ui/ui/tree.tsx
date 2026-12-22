@@ -3,12 +3,14 @@
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible";
 import { useRender } from "@base-ui/react/use-render";
 import { ChevronRightIcon } from "lucide-react";
-import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode, Ref } from "react";
-import { Children, createContext, isValidElement, useContext, useEffect, useId, useRef, useState } from "react";
+import type { ComponentProps, CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
+import { Children, createContext, isValidElement, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { RenderProp, SelectionIndicator } from "@/components/control-ui/control-props";
 import { TrackHighlight } from "@/components/control-ui/extensions/track-highlight";
 import type { TreeKnobStyle } from "@/components/control-ui/knob-contracts/tree-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { mergeRefs, useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import { useSkin, useSkinIcon } from "@/components/control-ui/skin-provider";
 
 export type TreeSelectionMode = "none" | "single" | "multiple";
@@ -68,12 +70,18 @@ const TYPEAHEAD_TIMEOUT = 500;
 
 type RegisterTreeItem = (item: RegisteredTreeItem) => () => void;
 
+type TabStop = {
+  get: () => string | null;
+  set: (value: string | null) => void;
+  subscribe: (listener: () => void) => () => void;
+};
+
 type TreeContextValue = {
   selectionMode: TreeSelectionMode;
   indicator: TreeSelectionIndicator;
   selected: ReadonlySet<string>;
   expanded: ReadonlySet<string>;
-  tabStopValue: string | null;
+  tabStop: TabStop;
   registerItem: RegisterTreeItem;
   registerLabel: (value: string, node: HTMLSpanElement | null) => (() => void) | undefined;
   getNavigableItems: () => RegisteredTreeItem[];
@@ -130,11 +138,6 @@ type RegisteredTreeItem = {
   label?: string;
 };
 
-function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
-  if (typeof ref === "function") return ref(value);
-  if (ref) ref.current = value;
-}
-
 function labelOf(item: RegisteredTreeItem, ctx: TreeContextValue): string {
   return item.label ?? ctx.getLabel(item.value);
 }
@@ -159,6 +162,26 @@ function isUnderExpandedAncestors(
 
 function reachableItems(items: ReadonlyMap<string, RegisteredTreeItem>, expanded: ReadonlySet<string>): RegisteredTreeItem[] {
   return [...items.values()].filter((item) => isUnderExpandedAncestors(item, items, expanded)).sort(compareTreeItems);
+}
+
+// Moving focus changes two rows; keeping the tab stop out of the context spares every other row a render.
+function createTabStop(): TabStop {
+  const listeners = new Set<() => void>();
+  let tabStop: string | null = null;
+  return {
+    get: () => tabStop,
+    set(value) {
+      if (value === tabStop) return;
+      tabStop = value;
+      for (const listener of listeners) listener();
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
 }
 
 function resolveTabStop(
@@ -330,21 +353,41 @@ export function Tree({
   const skin = useSkin();
   const [selectedState, setSelectedState] = useState(() => new Set(defaultValue));
   const [expandedState, setExpandedState] = useState(() => new Set(defaultExpandedValue));
-  const [focusedValue, setFocusedValue] = useState<string | null>(null);
   const [items, setItems] = useState<ReadonlyMap<string, RegisteredTreeItem>>(() => new Map());
-  const [registerItem] = useState<RegisterTreeItem>(() => (item: RegisteredTreeItem) => {
-    setItems((current) => new Map(current).set(item.value, item));
-    return () =>
-      setItems((current) => {
-        if (current.get(item.value) !== item) return current;
-        const next = new Map(current);
-        next.delete(item.value);
-        return next;
+  const [registerItem] = useState<RegisterTreeItem>(() => {
+    const registry = new Map<string, RegisteredTreeItem>();
+    let snapshot: ReadonlyMap<string, RegisteredTreeItem> = new Map();
+    let changed = false;
+    // Every row of a mounting tree registers in the same commit: they share one copy of the registry instead of making one each.
+    const publish = () => {
+      changed = true;
+      setItems(() => {
+        if (changed) snapshot = new Map(registry);
+        changed = false;
+        return snapshot;
       });
+    };
+    return (item: RegisteredTreeItem) => {
+      registry.set(item.value, item);
+      publish();
+      return () => {
+        if (registry.get(item.value) !== item) return;
+        registry.delete(item.value);
+        publish();
+      };
+    };
   });
 
   const selected = value ? new Set(value) : selectedState;
   const expanded = expandedValue ? new Set(expandedValue) : expandedState;
+
+  const [tabStop] = useState(createTabStop);
+  const focusedValueRef = useRef<string | null>(null);
+  const setFocusedValue = (itemValue: string) => {
+    focusedValueRef.current = itemValue;
+    tabStop.set(itemValue);
+  };
+  useEffect(() => tabStop.set(resolveTabStop(items, expanded, selected, focusedValueRef.current)));
 
   const typeahead = useRef({ query: "", at: 0 });
   const labelsRef = useRef(new Map<string, HTMLSpanElement>());
@@ -423,7 +466,7 @@ export function Tree({
     indicator: resolvedIndicator,
     selected,
     expanded,
-    tabStopValue: resolveTabStop(items, expanded, selected, focusedValue),
+    tabStop,
     registerItem,
     registerLabel,
     getNavigableItems,
@@ -446,7 +489,7 @@ export function Tree({
       // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: WAI-ARIA treeview requires role="tree" on the <ul> container.
       role="tree"
       aria-multiselectable={selectionMode === "multiple" || undefined}
-      className="flex flex-col"
+      className="cui-tree flex flex-col"
       onKeyDown={(event) => {
         onKeyDown?.(event);
         handleTreeKeyDown(event, contextValue, typeahead);
@@ -467,11 +510,12 @@ export function Tree({
   return (
     <TreeContext.Provider value={contextValue}>
       <div
+        ref={keepRingOnKeyboardFocus}
         data-control-ui="tree"
         data-control-family="tree"
         data-slot="root"
         data-indicator={resolvedIndicator}
-        className={cn(sliding && "relative isolate", className)}
+        className={cn("cui-tree", sliding && "relative isolate", className)}
         style={style}
       >
         {sliding ? (
@@ -516,13 +560,14 @@ export function TreeItem({
 
   const expanded = expandable && tree.expanded.has(value);
   const selected = tree.selected.has(value);
+  const isTabStop = useSyncExternalStore(
+    tree.tabStop.subscribe,
+    () => tree.tabStop.get() === value,
+    () => false,
+  );
   const itemContext: TreeItemContextValue = { value, level, disabled, expandable, expandOnClick, labelId, setLabelled };
-  const itemRef = (node: HTMLElement | null) => {
-    nodeRef.current = node instanceof HTMLLIElement ? node : null;
-    return setRef(ref, nodeRef.current);
-  };
+  const itemRef = useMergedRefs<HTMLElement>(nodeRef, ref);
 
-  const baseClass = cn("list-none", className);
   const itemStyle = { "--_tree-level": level, ...style } satisfies TreeItemStyle;
 
   const shared = {
@@ -539,14 +584,15 @@ export function TreeItem({
     "aria-level": level,
     "aria-selected": tree.selectionMode === "none" ? undefined : selected,
     "aria-disabled": disabled || undefined,
-    tabIndex: tree.tabStopValue === value ? 0 : -1,
+    tabIndex: isTabStop ? 0 : -1,
+    className: cn("cui-tree list-none", className),
     style: itemStyle,
   };
 
   if (!expandable) {
     return (
       <TreeItemContext.Provider value={itemContext}>
-        <li ref={itemRef} {...shared} className={baseClass}>
+        <li ref={itemRef} {...shared}>
           {children}
         </li>
       </TreeItemContext.Provider>
@@ -567,7 +613,7 @@ export function TreeItem({
             aria-expanded={expanded}
             tabIndex={shared.tabIndex}
             data-state={expanded ? "open" : "closed"}
-            className={cn(renderProps.className, baseClass)}
+            className={cn(renderProps.className, shared.className)}
           />
         )}
       >
@@ -623,7 +669,7 @@ export function TreeItemTrigger({ className, children, onClick, render, ...props
         clickItem(event, item, tree);
         focusItem(tree.getItem(item.value), tree);
       },
-      className: cn("flex cursor-pointer select-none items-center", "aria-disabled:pointer-events-none", className),
+      className: cn("cui-tree flex cursor-pointer select-none items-center", "aria-disabled:pointer-events-none", className),
       children,
     },
   });
@@ -641,7 +687,7 @@ export function TreeItemIndicator({ className, children, ...props }: TreeItemInd
         data-control-family="tree"
         data-slot="item-indicator"
         aria-hidden
-        className={cn("inline-flex shrink-0", className)}
+        className={cn("cui-tree inline-flex shrink-0", className)}
         {...props}
       />
     );
@@ -656,7 +702,7 @@ export function TreeItemIndicator({ className, children, ...props }: TreeItemInd
       data-slot="item-indicator"
       data-state={expanded ? "open" : "closed"}
       aria-hidden
-      className={cn("inline-flex shrink-0 items-center justify-center", className)}
+      className={cn("cui-tree inline-flex shrink-0 items-center justify-center", className)}
       {...props}
     >
       {children ?? <ChevronRightGlyph data-icon-dir="inline" className="size-4" />}
@@ -672,16 +718,7 @@ export function TreeItemLabel({ className, children, render, ref, ...props }: Tr
     setLabelled(true);
     return () => setLabelled(false);
   }, [setLabelled]);
-  const labelRef = (node: HTMLSpanElement | null) => {
-    const unregister = tree.registerLabel(item.value, node);
-    const cleanup = setRef(ref, node);
-    if (!node) return;
-    return () => {
-      unregister?.();
-      if (typeof cleanup === "function") cleanup();
-      else setRef(ref, null);
-    };
-  };
+  const labelRef = mergeRefs<HTMLSpanElement>((node) => tree.registerLabel(item.value, node), ref);
 
   return useRender({
     defaultTagName: "span",
@@ -694,7 +731,7 @@ export function TreeItemLabel({ className, children, render, ref, ...props }: Tr
       "data-control-ui": "tree",
       "data-control-family": "tree",
       "data-slot": "item-label",
-      className: cn("min-w-0 flex-1 truncate", className),
+      className: cn("cui-tree min-w-0 flex-1 truncate", className),
       children,
     },
   });
@@ -711,12 +748,18 @@ export function TreeItemContent({ className, children, ...props }: TreeItemConte
           data-control-family="tree"
           data-slot="item-content"
           data-state={state.open ? "open" : "closed"}
-          className={renderProps.className}
+          className={cn("cui-tree", renderProps.className)}
         />
       )}
     >
       {/* biome-ignore lint/a11y/useSemanticElements: WAI-ARIA treeview requires role="group" on the nested child list. */}
-      <ul role="group" data-control-ui="tree" data-control-family="tree" data-slot="item-group" className={cn("flex flex-col", className)}>
+      <ul
+        role="group"
+        data-control-ui="tree"
+        data-control-family="tree"
+        data-slot="item-group"
+        className={cn("cui-tree flex flex-col", className)}
+      >
         {children}
       </ul>
     </CollapsiblePrimitive.Panel>

@@ -1,9 +1,12 @@
 import { FileNotFoundIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import type { Metadata } from "next";
 import { IntentLink } from "@/app/(features)/client/intent-link";
 import { ButtonLink } from "@/components/control-ui/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/control-ui/ui/empty";
 import { Heading } from "@/components/control-ui/ui/typography";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

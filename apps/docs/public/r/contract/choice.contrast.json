@@ -1,6 +1,668 @@
 {
   "version": 1,
   "family": "choice",
-  "anatomies": [],
-  "probes": []
+  "anatomies": [
+    [
+      {
+        "attributes": {
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "item",
+          "data-unchecked": "",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-readonly": "",
+          "data-slot": "root",
+          "data-unchecked": "",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-slot": "root",
+          "data-unchecked": "",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "item",
+          "data-unchecked": "",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "field",
+          "data-control-ui": "field",
+          "data-field-kind": "field",
+          "data-filled": "",
+          "data-focus-ring": "within",
+          "data-slot": "label",
+          "data-variant": "card"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-filled": "",
+          "data-slot": "item",
+          "data-unchecked": "",
+          "role": "radio",
+          "tabindex": "-1"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown-editor",
+          "data-control-ui": "markdown-editor",
+          "data-readonly": "",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-readonly": "",
+          "data-slot": "root",
+          "data-unchecked": "",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown-editor",
+          "data-control-ui": "markdown-editor",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-slot": "root",
+          "data-unchecked": "",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "item",
+          "role": "radio",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-readonly": "",
+          "data-slot": "root",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-slot": "root",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "item",
+          "role": "radio",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-indeterminate": "",
+          "data-slot": "root",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "field",
+          "data-control-ui": "field",
+          "data-field-kind": "field",
+          "data-filled": "",
+          "data-focus-ring": "within",
+          "data-slot": "label",
+          "data-variant": "card"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-filled": "",
+          "data-slot": "item",
+          "role": "radio",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown-editor",
+          "data-control-ui": "markdown-editor",
+          "data-readonly": "",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-readonly": "",
+          "data-slot": "root",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "markdown-editor",
+          "data-control-ui": "markdown-editor",
+          "data-slot": "root"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "checkbox",
+          "data-control-family": "choice",
+          "data-control-ui": "checkbox",
+          "data-slot": "root",
+          "role": "checkbox",
+          "tabindex": "0"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "item",
+          "role": "radio",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "item",
+          "role": "radio",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-slot": "indicator"
+        }
+      }
+    ],
+    [
+      {
+        "attributes": {
+          "data-control-family": "tabs",
+          "data-control-ui": "tabs",
+          "data-slot": "surface",
+          "data-surface": "panel"
+        }
+      },
+      {
+        "attributes": {
+          "data-control-family": "field",
+          "data-control-ui": "field",
+          "data-field-kind": "field",
+          "data-filled": "",
+          "data-focus-ring": "within",
+          "data-slot": "label",
+          "data-variant": "card"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-filled": "",
+          "data-slot": "item",
+          "role": "radio",
+          "tabindex": "0"
+        }
+      },
+      {
+        "attributes": {
+          "data-checked": "",
+          "data-choice-kind": "radio-group",
+          "data-control-family": "choice",
+          "data-control-ui": "radio-group",
+          "data-filled": "",
+          "data-slot": "indicator"
+        }
+      }
+    ]
+  ],
+  "probes": [
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 0,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 1,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 2,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 3,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 4,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 5,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-background"
+      },
+      "anatomy": 6,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 7,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 8,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 9,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 10,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 11,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 12,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 13,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-background"
+      },
+      "anatomy": 14,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 15,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 16,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "fill": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 17,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 7,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 8,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 9,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 10,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 11,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 12,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 13,
+      "rendersText": false,
+      "state": false
+    },
+    {
+      "knobs": {
+        "text": "--cui-choice-checked-foreground"
+      },
+      "anatomy": 14,
+      "rendersText": false,
+      "state": false
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "skeleton",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "skeleton"
   ],
@@ -16,7 +16,7 @@
       "name": "--cui-skeleton-background",
       "syntax": "<color>",
       "initialValue": "transparent",
-      "defaultValue": "var(--muted)"
+      "defaultValue": "oklch(from var(--foreground) l c h / 0.1)"
     },
     {
       "name": "--cui-skeleton-background-image",

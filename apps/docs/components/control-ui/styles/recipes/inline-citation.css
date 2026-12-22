@@ -1,7 +1,8 @@
-@layer components {
-  :where([data-control-family="inline-citation"][data-slot="root"]),
-  :where([data-control-ui="inline-citation"][data-slot="content"]) {
+@layer components.recipes {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="root"]),
+  [data-slot="content"]:where([data-control-ui="inline-citation"]) {
     --cui-inline-citation-favicon-background: var(--muted);
+    --cui-inline-citation-favicon-gap: calc(var(--spacing) * -1);
     --cui-inline-citation-favicon-radius: 9999px;
     --cui-inline-citation-navigation-background: oklch(from var(--muted) l c h / 0.45);
     --cui-inline-citation-quote-background: oklch(from var(--muted) l c h / 0.55);
@@ -14,7 +15,7 @@
     --cui-inline-citation-trigger-hover-foreground: var(--foreground);
     --cui-inline-citation-trigger-radius: 9999px;
   }
-  :where([data-control-family="inline-citation"][data-slot="trigger"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="trigger"]) {
     margin-inline-start: calc(var(--spacing) * 1);
     block-size: var(--target-min);
     max-inline-size: calc(var(--spacing) * 52);
@@ -28,29 +29,29 @@
     font-weight: var(--font-weight-normal);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="trigger"]:disabled) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="trigger"]:disabled) {
     opacity: var(--disabled-opacity);
     cursor: not-allowed;
   }
 
   @media (hover: hover) {
-    :where([data-control-family="inline-citation"][data-slot="trigger"]:not(:disabled):hover) {
+    .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="trigger"]:not(:disabled):hover) {
       background: var(--cui-inline-citation-trigger-hover-background);
       color: var(--cui-inline-citation-trigger-hover-foreground);
     }
   }
 
-  :where([data-control-family="inline-citation"][data-slot="trigger"]:focus-visible) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="trigger"]:focus-visible) {
     background: var(--cui-inline-citation-trigger-hover-background);
     color: var(--cui-inline-citation-trigger-hover-foreground);
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="inline-citation"][data-slot="trigger"]) {
+    .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="trigger"]) {
       position: relative;
     }
 
-    :where([data-control-family="inline-citation"][data-slot="trigger"])::after {
+    .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="trigger"])::after {
       content: "";
       position: absolute;
       inset: 50% auto auto 50%;
@@ -60,7 +61,7 @@
     }
   }
 
-  :where([data-control-ui="inline-citation"][data-slot="favicon"]) {
+  [data-slot="favicon"]:where([data-control-ui="inline-citation"]) {
     inline-size: calc(var(--spacing) * 3.5);
     block-size: calc(var(--spacing) * 3.5);
     border: var(--control-rim-width) solid var(--background);
@@ -68,7 +69,11 @@
     background: var(--cui-inline-citation-favicon-background);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="navigation"]) {
+  [data-slot="favicon"]:where([data-control-ui="inline-citation"]:not(:last-child)) {
+    margin-inline-end: var(--cui-inline-citation-favicon-gap);
+  }
+
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="navigation"]) {
     min-block-size: var(--control-h-lg);
     gap: calc(var(--spacing) * 1);
     padding-inline: calc(var(--spacing) * 2);
@@ -76,7 +81,7 @@
     background: var(--cui-inline-citation-navigation-background);
   }
 
-  :where(
+  .cui-inline-citation:where(
     [data-control-family="inline-citation"]:is(
       [data-slot="position"],
       [data-slot="source-hostname"],
@@ -88,47 +93,47 @@
     font-size: var(--text-caption);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source"]) {
     gap: calc(var(--spacing) * 3);
     padding: calc(var(--spacing) * 4);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source-header"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-header"]) {
     gap: calc(var(--spacing) * 2);
   }
 
-  :where([data-control-ui="inline-citation"][data-slot="source-favicon"]) {
+  [data-slot="source-favicon"]:where([data-control-ui="inline-citation"]) {
     inline-size: calc(var(--spacing) * 5);
     block-size: calc(var(--spacing) * 5);
     border-radius: var(--cui-inline-citation-favicon-radius);
     background: var(--cui-inline-citation-favicon-background);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source-title"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-title"]) {
     gap: calc(var(--spacing) * 2);
     font-size: var(--text-label);
     font-weight: var(--font-weight-medium);
     line-height: calc(var(--spacing) * 5);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source-title"]:focus-visible) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-title"]:focus-visible) {
     text-decoration-line: underline;
   }
 
   @media (hover: hover) {
-    :where([data-control-family="inline-citation"][data-slot="source-title"]:hover) {
+    .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-title"]:hover) {
       text-decoration-line: underline;
     }
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source-external-icon"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-external-icon"]) {
     margin-block-start: calc(var(--spacing) * 0.5);
     inline-size: calc(var(--spacing) * 3.5);
     block-size: calc(var(--spacing) * 3.5);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source-quote"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-quote"]) {
     padding-inline: calc(var(--spacing) * 3);
     padding-block: calc(var(--spacing) * 2);
     border-radius: var(--cui-inline-citation-quote-radius);
@@ -136,17 +141,17 @@
     line-height: calc(var(--spacing) * 5);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="source-description"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="source-description"]) {
     line-height: calc(var(--spacing) * 5);
   }
 
-  :where([data-control-family="inline-citation"][data-slot="position"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="position"]) {
     margin-inline-start: auto;
     padding-inline: calc(var(--spacing) * 1);
     font-variant-numeric: tabular-nums;
   }
 
-  :where([data-control-family="inline-citation"][data-slot="label"]) {
+  .cui-inline-citation:where([data-control-family="inline-citation"][data-slot="label"]) {
     font-variant-numeric: tabular-nums;
   }
 }
@@ -215,6 +220,12 @@
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
+}
+
+@property --cui-inline-citation-favicon-gap {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 @property --cui-inline-citation-favicon-radius {

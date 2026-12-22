@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="table"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-table:where([data-control-family="table"][data-slot="root"]) {
     --cui-table-background: transparent;
     --cui-table-foreground: var(--foreground);
     --cui-table-border-color: var(--border);
@@ -7,7 +7,9 @@
     --cui-table-cell-padding: calc(var(--spacing) * 2);
     --cui-table-head-height: var(--control-h-lg);
     --cui-table-footer-background: oklch(from var(--foreground) l c h / 0.03);
+    --cui-table-header-background: transparent;
     --cui-table-header-foreground: var(--muted-foreground);
+    --cui-table-header-shadow: none;
     --cui-table-row-hover-background: oklch(from var(--foreground) l c h / 0.03);
     --cui-table-row-selected-background: oklch(from var(--foreground) l c h / 0.05);
     --cui-table-header-sticky-background: var(--background);
@@ -18,11 +20,11 @@
     font-size: var(--text-body);
   }
 
-  :where([data-control-family="table"][data-slot="header"] [data-slot="row"]) {
+  :where([data-control-family="table"][data-slot="header"]) [data-slot="row"] {
     border-block-end-color: var(--cui-table-border-color);
   }
 
-  :where([data-control-family="table"][data-slot="footer"]) {
+  .cui-table:where([data-control-family="table"][data-slot="footer"]) {
     border-block-start-color: var(--cui-table-border-color);
     background: var(--cui-table-footer-background);
     border-block-start-style: solid;
@@ -30,111 +32,121 @@
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="table"][data-slot="row"]) {
+  .cui-table:where([data-control-family="table"][data-slot="row"]) {
     border-block-end-color: var(--cui-table-border-color);
     border-block-end-style: solid;
     border-block-end-width: var(--cui-table-border-width);
   }
 
   @media (hover: hover) {
-    :where(
+    .cui-table:where(
         [data-control-family="table"][data-slot="row"]:is(
           [data-interactive],
           [tabindex],
           [role="button"],
           :has(a, button, [role="checkbox"])
-        ):not(:has([data-control-family="table"][data-slot="row-link"]:is(:disabled, [aria-disabled="true"]))):hover
+        ):hover
       ) {
       background: var(--cui-table-row-hover-background);
     }
+
+    .cui-table:where(
+        [data-control-family="table"][data-slot="row"]:hover:has(
+          [data-control-family="table"][data-slot="row-link"]:is(:disabled, [aria-disabled="true"])
+        )
+      ) {
+      background: none;
+    }
   }
 
-  :where([data-control-family="table"][data-slot="row"]:has([data-control-family="table"][data-slot="row-link"])) {
+  .cui-table:where([data-control-family="table"][data-slot="row"]:has([data-control-family="table"][data-slot="row-link"])) {
     position: relative;
   }
 
-  :where([data-control-family="table"][data-slot="row-link"]) {
+  .cui-table:where([data-control-family="table"][data-slot="row-link"]) {
     text-align: start;
     cursor: pointer;
     outline: none;
   }
 
-  :where([data-control-family="table"][data-slot="row-link"]:is(:disabled, [aria-disabled="true"])) {
+  .cui-table:where([data-control-family="table"][data-slot="row-link"]:is(:disabled, [aria-disabled="true"])) {
     cursor: not-allowed;
     opacity: var(--disabled-opacity);
   }
 
-  :where([data-control-family="table"][data-slot="row-link"])::after {
+  .cui-table:where([data-control-family="table"][data-slot="row-link"])::after {
     content: "";
     position: absolute;
     inset: 0;
   }
 
-  :where([data-control-family="table"][data-slot="row-link"]:focus-visible)::after {
+  .cui-table:where([data-control-family="table"][data-slot="row-link"]:focus-visible)::after {
     outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring);
     outline-offset: calc(var(--focus-ring-width) * -1);
   }
 
-  :where([data-control-family="table"][data-slot="row"]:has([data-control-family="table"][data-slot="row-link"])) {
+  .cui-table:where([data-control-family="table"][data-slot="row"]:has([data-control-family="table"][data-slot="row-link"])) {
     --_table-row-link-lift-position: relative;
     --_table-row-link-lift-layer: 1;
   }
 
   @layer stretched-link {
-    :where(
-        [data-control-family="table"][data-slot="row"]
-          :is(a[href], button, summary, input, select, textarea, [role="button"], [role="checkbox"], [role="radio"], [role="switch"]):not(
-            [data-slot="row-link"]
-          )
+    [data-control-family="table"]:where([data-slot="row"])
+      :where(
+        :is(a[href], button, summary, input, select, textarea, [role="button"], [role="checkbox"], [role="radio"], [role="switch"]):not(
+          [data-slot="row-link"]
+        )
       ) {
       position: var(--_table-row-link-lift-position, static);
       z-index: var(--_table-row-link-lift-layer, auto);
     }
   }
 
-  :where([data-control-family="table"][data-slot="row"]:is([data-state="selected"], [aria-selected="true"])) {
+  .cui-table:where([data-control-family="table"][data-slot="row"]:is([data-state="selected"], [aria-selected="true"])) {
     background: var(--cui-table-row-selected-background);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="table"][data-slot="row"]:is([data-state="selected"], [aria-selected="true"])) {
+    .cui-table:where([data-control-family="table"][data-slot="row"]:is([data-state="selected"], [aria-selected="true"])) {
       outline: var(--focus-ring-width) solid Highlight;
       outline-offset: calc(var(--focus-ring-width) * -1);
     }
   }
 
-  :where([data-control-family="table"][data-slot="head"]) {
+  .cui-table:where([data-control-family="table"][data-slot="head"]) {
     block-size: var(--cui-table-head-height);
     padding-inline: var(--cui-table-cell-padding);
+    background: var(--cui-table-header-background);
+    box-shadow: var(--cui-table-header-shadow);
     color: var(--cui-table-header-foreground);
     text-align: start;
     font-weight: var(--font-weight-medium);
   }
 
-  :where([data-control-family="table"][data-slot="caption"]) {
+  .cui-table:where([data-control-family="table"][data-slot="caption"]) {
     margin-block-start: calc(var(--spacing) * 4);
     color: var(--muted-foreground);
     font-size: var(--text-body);
     text-wrap: pretty;
   }
 
-  :where([data-control-family="table"][data-slot="footer"] > tr:last-child) {
+  [data-control-family="table"]:where([data-slot="footer"]) > :where(tr:last-child) {
     border-block-end-style: solid;
     border-block-end-width: 0px;
   }
 
-  :where([data-control-family="table"][data-slot="body"] tr:last-child) {
+  [data-control-family="table"]:where([data-slot="body"]) :where(tr:last-child) {
     border-style: solid;
     border-width: 0px;
   }
 
-  :where([data-control-family="table"][data-slot="header"] tr) {
+  [data-control-family="table"]:where([data-slot="header"]) :where(tr) {
     border-block-end-style: solid;
     border-block-end-width: var(--cui-table-border-width);
   }
 
   /* Collapsed borders stay behind when a cell sticks, so a pinned header draws its own separator. */
-  :where([data-control-family="table"][data-slot="root"][data-sticky-header="true"] [data-slot="head"]) {
+  :where([data-control-family="table"][data-slot="root"][data-sticky-header="true"]) [data-slot="head"] {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
@@ -142,11 +154,11 @@
     box-shadow: var(--cui-table-header-sticky-shadow);
   }
 
-  :where([data-control-family="table"][data-slot="root"][data-sticky-header="true"] [data-slot="header"] tr) {
+  [data-control-family="table"]:where([data-slot="root"][data-sticky-header="true"]) :where([data-slot="header"]) :where(tr) {
     border-block-end-width: 0px;
   }
 
-  :where([data-control-family="table"][data-slot="cell"]) {
+  .cui-table:where([data-control-family="table"][data-slot="cell"]) {
     padding: var(--cui-table-cell-padding);
     font-variant-numeric: tabular-nums;
   }
@@ -210,6 +222,17 @@
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
+}
+
+@property --cui-table-header-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cui-table-header-shadow {
+  syntax: "*";
+  inherits: true;
 }
 
 @property --cui-table-header-sticky-background {

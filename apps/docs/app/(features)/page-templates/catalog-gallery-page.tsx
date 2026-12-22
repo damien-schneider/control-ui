@@ -3,7 +3,7 @@
 import { IntentLink } from "@/app/(features)/client/intent-link";
 import { DeferredPreview } from "@/app/(features)/components/deferred-preview";
 import { PreviewFrame } from "@/app/(features)/components/preview-frame";
-import { CatalogGalleryItemPreview } from "@/app/(features)/components/previews";
+import { GalleryItemPreview } from "@/app/(features)/components/previews";
 import { StatusBadge } from "@/app/(features)/components/status";
 import type { CatalogGalleryGroup, CatalogGalleryItem } from "@/app/(features)/model/catalog-gallery";
 import { useDocsIntegration } from "@/app/(features)/page-templates/integration";
@@ -53,14 +53,14 @@ function CatalogPreviewCard({
   integration,
 }: {
   item: CatalogGalleryItem;
-  integration: Parameters<typeof CatalogGalleryItemPreview>[0]["integration"];
+  integration: Parameters<typeof GalleryItemPreview>[0]["integration"];
 }) {
   return (
     <Card data-gallery-card={item.kind} data-gallery-item-id={item.id} className="min-w-0">
       <CardContent className="grid h-60 min-w-0 place-items-center overflow-hidden">
         <DeferredPreview className={item.previewClassName}>
           <PreviewFrame layout={item.previewLayout}>
-            <CatalogGalleryItemPreview item={item} integration={integration} />
+            <GalleryItemPreview item={item} integration={integration} />
           </PreviewFrame>
         </DeferredPreview>
       </CardContent>

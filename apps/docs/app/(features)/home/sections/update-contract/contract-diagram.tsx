@@ -24,7 +24,7 @@ const skinFiles = [
 ] as const;
 
 const roleTones = {
-  yours: "bg-info text-white",
+  yours: "bg-info-text text-background",
   shared: "border border-b-0 bg-card text-foreground",
   ours: "bg-foreground text-background",
 } as const;

@@ -133,7 +133,7 @@ export function PrimitiveMorphingPanelExample() {
       data-example="settings"
       data-last-open-reason={lastOpenReason}
     >
-      <MorphingPanelTrigger render={<Button variant="quiet" />} aria-label={open ? "Close style settings" : "Open style settings"}>
+      <MorphingPanelTrigger render={<Button variant="quiet" />} aria-label={open ? "Close style settings" : undefined}>
         {open ? (
           <XIcon aria-hidden="true" />
         ) : (
@@ -413,7 +413,7 @@ export function PrimitiveMorphingPanelConfirmationExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `morphing-panel`
   - `body`: `data-padding` (`default` | `none`)
@@ -434,7 +434,7 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-morphing-panel-open-radius`: `var(--radius-panel)`
 - `--cui-morphing-panel-background`: `var(--card)`
 - `--cui-morphing-panel-foreground`: `var(--card-foreground)`
-- `--cui-morphing-panel-border-color`: `oklch(from var(--border) l c h / 0.8)`
+- `--cui-morphing-panel-border-color`: `oklch(from var(--border) l c h / calc(alpha * 0.8))`
 - `--cui-morphing-panel-shadow`: `var(--shadow-md)`
 - `--cui-morphing-panel-open-shadow`: `var(--shadow-pop)`
 - `--cui-morphing-panel-trigger-hover-background`: `var(--hover-fill)`

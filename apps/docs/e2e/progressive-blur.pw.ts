@@ -1,9 +1,29 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
-import { meanScreenshotDifference, waitForReactHydration } from "./browser-test-helpers";
+import { meanScreenshotDifference, scrollAreaAround, waitForReactHydration } from "./browser-test-helpers";
 
 function edgeLayers(viewport: Locator, side: string) {
-  return viewport.locator("..").locator(`[data-control-family="progressive-blur"][data-side="${side}"] > [data-slot="layer"]`);
+  return scrollAreaAround(viewport).locator(`[data-control-family="progressive-blur"][data-side="${side}"] > [data-slot="layer"]`);
+}
+
+/** Whether a screenshot holds what `backdrop-filter` draws. Firefox leaves it out of the photo and draws it on screen. */
+async function photosShowBackdropBlur(page: Page) {
+  await page.evaluate(() => {
+    const stripes = document.createElement("div");
+    stripes.id = "blur-photo-probe";
+    stripes.style.cssText =
+      "position: fixed; inset: 0 auto auto 0; z-index: 9999; inline-size: 64px; block-size: 16px; background: repeating-linear-gradient(to right, white 0px 8px, black 8px 16px)";
+    const blur = document.createElement("div");
+    blur.style.cssText = "position: absolute; inset: 0; backdrop-filter: blur(8px)";
+    stripes.append(blur);
+    document.body.append(stripes);
+  });
+  const probe = page.locator("#blur-photo-probe");
+  const blurred = await probe.screenshot();
+  await probe.locator("div").evaluate((element) => element.remove());
+  const sharp = await probe.screenshot();
+  await probe.evaluate((element) => element.remove());
+  return (await meanScreenshotDifference(page, [blurred, sharp])) > 20;
 }
 
 function standaloneBlur(page: Page) {
@@ -71,7 +91,7 @@ test("effect toggles preserve the viewport and its scroll position", async ({ pa
 
 test("zero-radius blur layers do not darken faded text", async ({ page }) => {
   const viewport = page.getByLabel("Places to explore", { exact: true });
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   const layers = scrollArea.locator('[data-control-family="progressive-blur"][data-slot="layer"]');
   await viewport.evaluate((element) => {
     element.scrollTop = 70;
@@ -96,7 +116,7 @@ test("zero-radius blur layers do not darken faded text", async ({ page }) => {
 test("blur feathers into the clipped edge while still softening content", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const viewport = page.getByLabel("Places to explore", { exact: true });
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   await scrollArea.evaluate((element) => {
     element.style.background = "black";
     element.style.border = "0";
@@ -110,6 +130,17 @@ test("blur feathers into the clipped edge while still softening content", async 
   });
   const layers = edgeLayers(viewport, "top");
   await expect(layers.last()).toHaveCSS("opacity", "1");
+  const paint = await layers.evaluateAll((elements) =>
+    elements.map((element) => {
+      const { backdropFilter, maskImage } = getComputedStyle(element);
+      return { blur: Number.parseFloat(backdropFilter.slice("blur(".length)), maskImage };
+    }),
+  );
+  expect(paint.map(({ blur }) => blur)).toEqual([0.5, 1, 2, 4, 8, 16]);
+  for (const { maskImage } of paint)
+    expect(maskImage).toMatch(/, linear-gradient\(to top, oklch\(0 0 0\) calc\(100% .*8px\)+, oklch\(0 0 0 \/ 0\)\)$/);
+  if (!(await photosShowBackdropBlur(page))) return;
+
   const withBlur = await scrollArea.screenshot();
   await layers.evaluateAll((elements) => {
     for (const element of elements) {
@@ -135,6 +166,7 @@ test("custom viewport anatomy keeps fading and clears effects for keyboard focus
   await viewport.evaluate((element) => {
     element.setAttribute("data-control-ui", "code");
     element.setAttribute("data-control-family", "code");
+    element.classList.add("cui-code");
     element.setAttribute("data-slot", "content");
     element.scrollTop = 70;
   });

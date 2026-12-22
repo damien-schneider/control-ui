@@ -48,6 +48,8 @@ export type InfiniteCanvasCameraOptions = {
   defaultTransform: InfiniteCanvasTransform;
   controlled: boolean;
   paintsGrid?: boolean;
+  /** Distance between grid dots at 100% zoom, in pixels. */
+  gridGap?: number;
   onTransformChange?: (transform: InfiniteCanvasTransform, details: InfiniteCanvasMoveDetails) => void;
 };
 
@@ -79,15 +81,15 @@ const CAMERA_IDLE_MS = 240;
 const DEFAULT_FIT_PADDING_PX = 48;
 const DEFAULT_FIT_MAX_SCALE = 1;
 const DEFAULT_REVEAL_PADDING_PX = 24;
-const MIN_GRID_SPACING_PX = CANVAS_GRID_GAP / 2;
 
 export function infiniteCanvasTransformCss({ x, y, scale }: InfiniteCanvasTransform) {
   return `translate(${x}px, ${y}px) scale(${scale})`;
 }
 
-export function infiniteCanvasGridStyle({ x, y, scale }: InfiniteCanvasTransform) {
-  let spacing = CANVAS_GRID_GAP * (Number.isFinite(scale) && scale > 0 ? scale : 1);
-  while (spacing < MIN_GRID_SPACING_PX) spacing *= 2;
+export function infiniteCanvasGridStyle({ x, y, scale }: InfiniteCanvasTransform, gridGap = CANVAS_GRID_GAP) {
+  const gap = gridGap > 0 ? gridGap : CANVAS_GRID_GAP;
+  let spacing = gap * (Number.isFinite(scale) && scale > 0 ? scale : 1);
+  while (spacing < gap / 2) spacing *= 2;
   return { backgroundPosition: `${x}px ${y}px`, backgroundSize: `${spacing}px ${spacing}px` };
 }
 
@@ -111,7 +113,7 @@ export function createInfiniteCanvasCamera(
       content.style.transform = infiniteCanvasTransformCss(committed);
       content.dataset.scale = String(committed.scale);
     }
-    if (root && options.paintsGrid !== false) Object.assign(root.style, infiniteCanvasGridStyle(committed));
+    if (root && options.paintsGrid !== false) Object.assign(root.style, infiniteCanvasGridStyle(committed, options.gridGap));
   }
 
   function markMotion(eased: boolean) {
@@ -246,7 +248,10 @@ export function createInfiniteCanvasCamera(
     ...camera,
     camera,
     configure(next) {
+      const gridChanged = next.paintsGrid !== options.paintsGrid || next.gridGap !== options.gridGap;
       options = next;
+      // the render that changed the grid painted it at the first camera position
+      if (gridChanged) writeTransform();
     },
     attachRoot(element) {
       root = element;
@@ -277,6 +282,7 @@ export function createInfiniteCanvasCamera(
       if (!sameTransform(bounded, committed)) commit(bounded, echo?.eased ?? false);
     },
     revealElement(element) {
+      flushNow();
       const bounds = element.getBoundingClientRect();
       const origin = toLocalPoint({ clientX: bounds.left, clientY: bounds.top });
       revealScreenBounds({ ...origin, width: bounds.width, height: bounds.height }, { reason: "reveal" });

@@ -10,6 +10,8 @@ export const codeDiffKnobs = [
   "--cui-code-diff-foreground",
   "--cui-code-diff-add-background",
   "--cui-code-diff-del-background",
+  "--cui-code-diff-add-gutter-background",
+  "--cui-code-diff-del-gutter-background",
   "--cui-code-diff-expand-button-radius",
   "--cui-code-diff-expand-button-background",
   "--cui-code-diff-expand-button-foreground",

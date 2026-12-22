@@ -48,11 +48,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <ThemeFavicon />
 
         <ThemeRuntimeProvider>
-          <div data-skin-scope="docs">
-            <DocsShell {...getDocsShellData()} githubStars={githubStars}>
-              {children}
-            </DocsShell>
-          </div>
+          <DocsShell {...getDocsShellData()} githubStars={githubStars}>
+            {children}
+          </DocsShell>
           <SkinRuntimeEffects />
         </ThemeRuntimeProvider>
 

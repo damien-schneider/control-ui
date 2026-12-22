@@ -69,3 +69,19 @@ test("root style stays on the root so it cannot override the computed thumb size
   expect(thumbs).toHaveLength(2);
   for (const thumb of thumbs) expect(thumb).not.toContain("240px");
 });
+
+test("an area that does not scroll leaves its content to the layout around it, in the same elements", () => {
+  const elements = (html: string) => html.replace(/<(\/?\w+)[^>]*>/g, "<$1>");
+  const render = (scrolls: boolean) =>
+    renderToStaticMarkup(
+      <ScrollArea scrolls={scrolls} blur aria-label="Threads" className="flex-1" viewportProps={{ tabIndex: 0 }}>
+        <p>Content</p>
+      </ScrollArea>,
+    );
+  const withoutScrolling = render(false);
+  const upToContent = (html: string) => elements(html).split("Content")[0];
+
+  expect(upToContent(withoutScrolling)).toBe(upToContent(render(true)));
+  expect(withoutScrolling.match(/class="[^"]*\bcontents\b[^"]*"/g)).toHaveLength(3);
+  expect(withoutScrolling).not.toMatch(/data-slot|data-control|data-scroll-area-viewport|tabindex|overflow:scroll|flex-1/);
+});

@@ -63,7 +63,7 @@ export function PrimitiveMorphingPanelExample() {
       data-example="settings"
       data-last-open-reason={lastOpenReason}
     >
-      <MorphingPanelTrigger render={<Button variant="quiet" />} aria-label={open ? "Close style settings" : "Open style settings"}>
+      <MorphingPanelTrigger render={<Button variant="quiet" />} aria-label={open ? "Close style settings" : undefined}>
         {open ? (
           <XIcon aria-hidden="true" />
         ) : (

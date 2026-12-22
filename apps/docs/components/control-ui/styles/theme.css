@@ -126,8 +126,9 @@
   --scale-orange-8: oklch(from var(--scale-orange-seed) var(--scale-lightness-8) calc(c * var(--scale-chroma-8)) h);
   --scale-orange-9: var(--scale-orange-seed);
   --scale-orange-10: oklch(from var(--scale-orange-seed) calc(l - 0.05) c h);
-  --scale-orange-11: oklch(from var(--scale-orange-seed) var(--scale-lightness-11) calc(c * var(--scale-chroma-11)) h);
-  --scale-orange-12: oklch(from var(--scale-orange-seed) var(--scale-lightness-12) calc(c * var(--scale-chroma-12)) h);
+  /* At the shared chroma these two lie outside sRGB, and browsers clip them to red. */
+  --scale-orange-11: oklch(from var(--scale-orange-seed) var(--scale-lightness-11) calc(c * 0.56) h);
+  --scale-orange-12: oklch(from var(--scale-orange-seed) var(--scale-lightness-12) calc(c * 0.42) h);
   --scale-yellow-1: oklch(from var(--scale-yellow-seed) var(--scale-lightness-1) calc(c * var(--scale-chroma-1)) h);
   --scale-yellow-2: oklch(from var(--scale-yellow-seed) var(--scale-lightness-2) calc(c * var(--scale-chroma-2)) h);
   --scale-yellow-3: oklch(from var(--scale-yellow-seed) var(--scale-lightness-3) calc(c * var(--scale-chroma-3)) h);
@@ -391,6 +392,7 @@
 
 /* biome-ignore-start lint/complexity/noImportantStyles: Reduced motion must override skin and inline motion. */
 
+/* A 0ms transition still makes WebKit resolve the element and its pseudo-elements twice, so the property goes too. */
 @media (prefers-reduced-motion: reduce) {
   :where(:root),
   [data-skin] {
@@ -403,6 +405,7 @@
   :where(:not([data-motion-essential], [data-motion-essential] *))::before,
   :where(:not([data-motion-essential], [data-motion-essential] *))::after {
     scroll-behavior: auto !important;
+    transition-property: none !important;
     transition-delay: 0ms !important;
     transition-duration: 0ms !important;
     animation-delay: 0ms !important;
@@ -422,6 +425,7 @@
 :where([data-motion="reduced"], [data-motion="reduced"] *):where(:not([data-motion-essential], [data-motion-essential] *))::before,
 :where([data-motion="reduced"], [data-motion="reduced"] *):where(:not([data-motion-essential], [data-motion-essential] *))::after {
   scroll-behavior: auto !important;
+  transition-property: none !important;
   transition-delay: 0ms !important;
   transition-duration: 0ms !important;
   animation-delay: 0ms !important;
@@ -671,6 +675,7 @@
   }
 
   body {
+    overflow-wrap: break-word;
     font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -704,29 +709,27 @@
   }
 }
 
-@layer components {
-  :where([data-control-family]:not([data-focus-ring="none"])):focus-visible,
-  :where([data-control-family][data-control="true"]:not([data-focus-ring="none"])):has(:focus-visible),
-  :where([data-control-family][data-focus-ring="within"]):has(:focus-visible) {
+@layer components.recipes {
+  [data-control-family]:where(:not([data-focus-ring="none"])):focus-visible,
+  [data-control="true"]:where([data-control-family]:not([data-focus-ring="none"])):has(:focus-visible),
+  [data-focus-ring="within"]:where([data-control-family]):has(:focus-visible) {
     outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring);
     outline-offset: var(--focus-ring-offset);
   }
 
-  :where(
-    [data-control-family][data-control="true"] [data-control-family],
-    [data-control-family][data-focus-ring="within"] [data-control-family],
-    [data-control-family][data-focus-ring="none"] [data-control-family]
-  ):focus-visible {
+  :where([data-control-family][data-control="true"]) [data-control-family]:focus-visible,
+  :where([data-control-family][data-focus-ring="within"]) [data-control-family]:focus-visible,
+  :where([data-control-family][data-focus-ring="none"]) [data-control-family]:focus-visible {
     outline-width: 0;
   }
 
-  :where([data-control-family][data-focus-ring="none"]):focus-visible {
+  [data-focus-ring="none"]:where([data-control-family]):focus-visible {
     outline-style: none;
   }
 
   @media not (forced-colors: active) {
-    :where(
-        [data-control-family]:is(
+    [data-control-family]:where(
+        :is(
           input:not(
             [readonly],
             [type="checkbox"],
@@ -743,8 +746,8 @@
           [contenteditable]:not([contenteditable="false"])
         )
       ):focus-visible,
-    :where(
-        [data-control-family]:has(
+    [data-control-family]:where(
+        :is([data-control="true"], [data-focus-ring="within"]):has(
           :is(
               input:not(
                 [readonly],
@@ -767,58 +770,58 @@
     }
   }
 
-  :where([data-control-family][data-highlighted]):focus-visible {
+  [data-control-family]:where([data-highlighted]):focus-visible {
     outline-offset: calc(var(--focus-ring-width) * -1);
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family]:not([data-focus-ring="none"])):focus-visible,
-    :where([data-control-family][data-control="true"]:not([data-focus-ring="none"])):has(:focus-visible),
-    :where([data-control-family][data-focus-ring="within"]):has(:focus-visible) {
+    [data-control-family]:where(:not([data-focus-ring="none"])):focus-visible,
+    [data-control="true"]:where([data-control-family]:not([data-focus-ring="none"])):has(:focus-visible),
+    [data-focus-ring="within"]:where([data-control-family]):has(:focus-visible) {
       outline-color: Highlight;
     }
   }
 
-  :where([data-icon-dir="inline"]:dir(rtl)) {
+  [data-icon-dir="inline"]:where(:dir(rtl)) {
     scale: -1 1;
   }
 
-  :where([data-slide="panel"]) {
+  [data-slide="panel"] {
     translate: 0 0;
 
     transition: translate var(--duration-slow) var(--ease-emphasized);
   }
 
-  :where([data-slide="panel"][inert]) {
+  [data-slide="panel"]:where([inert]) {
     display: none;
   }
 
-  :where([data-slide="panel"][data-starting-style][data-activation-direction="left"]) {
+  [data-slide="panel"]:where([data-starting-style][data-activation-direction="left"]) {
     translate: -0.35rem 0;
   }
 
-  :where([data-slide="panel"][data-starting-style][data-activation-direction="right"]) {
+  [data-slide="panel"]:where([data-starting-style][data-activation-direction="right"]) {
     translate: 0.35rem 0;
   }
 
-  :where([data-slide="panel"][data-starting-style][data-activation-direction="up"]) {
+  [data-slide="panel"]:where([data-starting-style][data-activation-direction="up"]) {
     translate: 0 -0.35rem;
   }
 
-  :where([data-slide="panel"][data-starting-style][data-activation-direction="down"]) {
+  [data-slide="panel"]:where([data-starting-style][data-activation-direction="down"]) {
     translate: 0 0.35rem;
   }
 
   @supports ((anchor-name: --aui-slide-panel) and (anchor-scope: --aui-slide-panel)) {
-    :where([data-slide="scope"]) {
+    [data-slide="scope"] {
       anchor-scope: --aui-slide-panel;
     }
 
-    :where([data-slide="panel"]:not([inert])) {
+    [data-slide="panel"]:where(:not([inert])) {
       anchor-name: --aui-slide-panel;
     }
 
-    :where([data-slide="panel"][inert][data-ending-style]) {
+    [data-slide="panel"]:where([inert][data-ending-style]) {
       display: block;
       position: absolute;
       position-anchor: --aui-slide-panel;
@@ -827,60 +830,60 @@
       overflow: clip;
     }
 
-    :where([data-slide-viewport]:has(> [data-slide="panel"][data-ending-style])) {
+    [data-slide-viewport]:where(:has(> [data-slide="panel"][data-ending-style])) {
       position: relative;
       overflow: clip;
     }
 
-    :where([data-slide="panel"][inert][data-ending-style][data-activation-direction="left"]) {
+    [data-slide="panel"]:where([inert][data-ending-style][data-activation-direction="left"]) {
       top: anchor(top);
       left: anchor(right);
       animation: cui-slide-exit-hold var(--duration-slow) var(--ease-emphasized) both;
     }
 
-    :where([data-slide="panel"][inert][data-ending-style][data-activation-direction="right"]) {
+    [data-slide="panel"]:where([inert][data-ending-style][data-activation-direction="right"]) {
       top: anchor(top);
       right: anchor(left);
       animation: cui-slide-exit-hold var(--duration-slow) var(--ease-emphasized) both;
     }
 
-    :where([data-slide="panel"][inert][data-ending-style][data-activation-direction="up"]) {
+    [data-slide="panel"]:where([inert][data-ending-style][data-activation-direction="up"]) {
       left: anchor(left);
       top: anchor(bottom);
       animation: cui-slide-exit-hold var(--duration-slow) var(--ease-emphasized) both;
     }
 
-    :where([data-slide="panel"][inert][data-ending-style][data-activation-direction="down"]) {
+    [data-slide="panel"]:where([inert][data-ending-style][data-activation-direction="down"]) {
       left: anchor(left);
       bottom: anchor(top);
       animation: cui-slide-exit-hold var(--duration-slow) var(--ease-emphasized) both;
     }
 
-    :where([data-slide="panel"][data-starting-style][data-activation-direction="left"]) {
+    [data-slide="panel"]:where([data-starting-style][data-activation-direction="left"]) {
       translate: -100% 0;
     }
 
-    :where([data-slide="panel"][data-starting-style][data-activation-direction="right"]) {
+    [data-slide="panel"]:where([data-starting-style][data-activation-direction="right"]) {
       translate: 100% 0;
     }
 
-    :where([data-slide="panel"][data-starting-style][data-activation-direction="up"]) {
+    [data-slide="panel"]:where([data-starting-style][data-activation-direction="up"]) {
       translate: 0 -100%;
     }
 
-    :where([data-slide="panel"][data-starting-style][data-activation-direction="down"]) {
+    [data-slide="panel"]:where([data-starting-style][data-activation-direction="down"]) {
       translate: 0 100%;
     }
 
     @supports (height: calc-size(auto, size)) {
-      :where([data-slide="panel"]:not([inert])) {
+      [data-slide="panel"]:where(:not([inert])) {
         height: calc-size(auto, size);
         transition:
           translate var(--duration-slow) var(--ease-emphasized),
           height var(--duration-slow) var(--ease-emphasized);
       }
 
-      :where([data-slide="panel"][data-starting-style]) {
+      [data-slide="panel"]:where([data-starting-style]) {
         height: var(--aui-slide-prev-height, calc-size(auto, size));
       }
     }

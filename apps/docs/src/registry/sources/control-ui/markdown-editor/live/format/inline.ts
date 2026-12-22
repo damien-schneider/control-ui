@@ -18,7 +18,7 @@ const formats: Record<MarkdownMark, InlineFormat> = {
 export const blockPrefix = /^\s*(?:(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?|>\s?|#{1,6}\s+)*/;
 const codeBlockName = /^(?:FencedCode|CodeBlock)$/;
 const proseBlockName = /^(?:Paragraph|ATXHeading\d|SetextHeading\d|Task|TableCell)$/;
-const sides: readonly (-1 | 1)[] = [1, -1];
+export const sides: readonly (-1 | 1)[] = [1, -1];
 const boldItalicRun = 3;
 
 export function enclosingNode(state: EditorState, span: Span, name: string): SyntaxNode | null {

@@ -22,6 +22,8 @@ import {
   type GradientValue,
   gradientColorAt,
 } from "@/components/control-ui/lib/gradient";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { mergeRefs, useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 import type { SkinIconProps } from "@/components/control-ui/skin";
 import { useSkinIcon } from "@/components/control-ui/skin-provider";
 import { Button } from "@/components/control-ui/ui/button";
@@ -111,8 +113,10 @@ export function GradientEditor({
   readOnly = false,
   className,
   children,
+  ref,
   ...props
 }: GradientEditorProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const value = controlledValue ?? uncontrolledValue;
   const { stops } = value;
@@ -165,12 +169,13 @@ export function GradientEditor({
   return (
     <GradientEditorContext.Provider value={ctx}>
       <div
+        ref={groupRef}
         data-control-ui="gradient-editor"
         data-control-family="gradient-editor"
         data-slot="root"
         data-disabled={disabled ? "true" : undefined}
         data-readonly={readOnly ? "true" : undefined}
-        className={cn("grid", className)}
+        className={cn("cui-gradient-editor grid grid-cols-1", className)}
         {...props}
       >
         {children}
@@ -194,7 +199,7 @@ export function GradientEditorPreview({
       data-slot="preview"
       role="img"
       aria-label={ariaLabel}
-      className={cn("w-full", className)}
+      className={cn("cui-gradient-editor w-full", className)}
       style={imageStyle}
       {...props}
     />
@@ -213,17 +218,14 @@ export function GradientEditorTrack({
   ...props
 }: GradientEditorTrackProps) {
   const { stops, interpolation, trackRef, addStop, disabled, readOnly } = useGradientEditor();
+  const fieldsetRef = useMergedRefs(trackRef, ref);
   const imageStyle: GradientImageStyle = {
     ...style,
     "--_gradient-editor-image": formatGradient({ type: "linear", angle: 90, interpolation, stops }),
   };
   return (
     <fieldset
-      ref={(node) => {
-        trackRef.current = node;
-        if (typeof ref === "function") return ref(node);
-        if (ref) ref.current = node;
-      }}
+      ref={fieldsetRef}
       data-control-ui="gradient-editor"
       data-control-family="gradient-editor"
       data-slot="track"
@@ -231,7 +233,7 @@ export function GradientEditorTrack({
       disabled={disabled}
       aria-label={ariaLabelledBy === undefined ? (ariaLabel ?? "Gradient stops") : ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      className={cn("relative w-full touch-pan-y", className)}
+      className={cn("cui-gradient-editor relative w-full touch-pan-y", className)}
       style={imageStyle}
       onPointerDown={(event) => {
         onPointerDown?.(event);
@@ -263,12 +265,14 @@ export function GradientEditorStop({
   const { stops, selectedStop, canRemoveStop, disabled, readOnly, select, setStopPosition, removeStop, trackRef, stopNodes } =
     useGradientEditor();
   const press = useRef({ grabOffset: 0, starting: false });
+  const pressCount = useRef(0);
   const { onPointerDown: startDrag } = useColorArea<HTMLFieldSetElement>((offset, rect) => {
     if (!press.current.starting) setStopPosition(stop.id, (offset.x - press.current.grabOffset) / rect.width);
   }, trackRef);
 
   function handlePointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
     onPointerDown?.(event);
+    pressCount.current += 1;
     if (event.defaultPrevented || disabled) return;
     select(stop.id);
     event.currentTarget.focus();
@@ -279,15 +283,11 @@ export function GradientEditorStop({
     press.current.starting = false;
   }
 
-  function registerStop(node: HTMLButtonElement) {
+  function registerStop(node: HTMLButtonElement | null) {
+    if (!node) return;
     stopNodes.set(stop.id, node);
-    const cleanup = typeof ref === "function" ? ref(node) : undefined;
-    if (ref && typeof ref === "object") ref.current = node;
     return () => {
       stopNodes.delete(stop.id);
-      if (typeof cleanup === "function") cleanup();
-      else if (typeof ref === "function") ref(null);
-      else if (ref) ref.current = null;
     };
   }
 
@@ -347,7 +347,8 @@ export function GradientEditorStop({
 
   function handleDoubleClick(event: ReactMouseEvent<HTMLButtonElement>) {
     onDoubleClick?.(event);
-    if (!event.defaultPrevented) remove();
+    // the first press of a double click on the bare track adds this stop, and the second must not remove it
+    if (!event.defaultPrevented && pressCount.current > 1) remove();
   }
 
   const percent = Math.round(stop.position * 100);
@@ -355,7 +356,7 @@ export function GradientEditorStop({
 
   return (
     <button
-      ref={registerStop}
+      ref={mergeRefs(registerStop, ref)}
       type="button"
       role="slider"
       data-control-ui="gradient-editor"
@@ -376,7 +377,7 @@ export function GradientEditorStop({
       onFocus={handleFocus}
       onKeyDown={handleKeyDown}
       onDoubleClick={handleDoubleClick}
-      className={cn("-translate-x-1/2 absolute top-1/2 -translate-y-1/2 touch-pan-y", className)}
+      className={cn("cui-gradient-editor -translate-x-1/2 absolute top-1/2 -translate-y-1/2 touch-pan-y", className)}
       style={{ ...style, left: `${stop.position * 100}%`, backgroundColor: stop.color }}
       {...props}
     />

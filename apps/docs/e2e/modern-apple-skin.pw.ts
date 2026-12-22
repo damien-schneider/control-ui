@@ -116,15 +116,16 @@ test.describe("macOS", () => {
     await page.keyboard.press("Enter");
     const notifications = page.getByRole("menuitemcheckbox", { name: "Notifications", exact: true });
     await expect(notifications).toHaveAttribute("aria-checked", "true");
-    const spacing = await notifications.evaluate((element) => {
-      const indicator = element.querySelector("svg");
-      const label = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
-      if (!indicator || !label) throw new Error("Missing menu checkmark or label");
-      const range = document.createRange();
-      range.selectNode(label);
-      return range.getBoundingClientRect().left - indicator.getBoundingClientRect().right;
-    });
-    expect(spacing).toBeGreaterThanOrEqual(3);
+    const spacing = () =>
+      notifications.evaluate((element) => {
+        const indicator = element.querySelector("svg");
+        const label = [...element.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+        if (!indicator || !label) throw new Error("Missing menu checkmark or label");
+        const range = document.createRange();
+        range.selectNode(label);
+        return range.getBoundingClientRect().left - indicator.getBoundingClientRect().right;
+      });
+    await expect.poll(spacing, "The menu scales up as it opens").toBeGreaterThanOrEqual(3);
     await page.keyboard.press("Home");
     await page.keyboard.press("Space");
     await expect(notifications).toHaveAttribute("aria-checked", "false");

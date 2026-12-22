@@ -65,7 +65,7 @@ export function PrimitiveMeterExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `meter`
   - `indicator`: `data-range-kind` (`meter`)
@@ -98,11 +98,16 @@ Registered `--cui-*` custom properties with their recipe defaults. Set them thro
 - `--cui-range-thumb-background`: `var(--background)`
 - `--cui-range-thumb-border-color`: `var(--control-rim)`
 - `--cui-range-thumb-shadow`: `var(--shadow-sm)`
+- `--cui-range-label-foreground`: `var(--foreground)`
+- `--cui-range-value-foreground`: `var(--muted-foreground)`
+- `--cui-range-value-dragging-foreground`: `var(--foreground)`
 - `--cui-range-track-dragging-background`: `var(--active-fill)`
 - `--cui-range-indicator-dragging-background`: `var(--primary)`
 - `--cui-range-thumb-hover-background`: `var(--cui-range-thumb-background)`
 - `--cui-range-thumb-dragging-background`: `var(--cui-range-thumb-background)`
 - `--cui-range-thumb-dragging-shadow`: `var(--shadow-md)`
+- `--cui-range-tick-background`: `oklch(from var(--foreground) l c h / 0.15)`
+- `--cui-range-tick-dragging-background`: `oklch(from var(--foreground) l c h / 0.25)`
 
 ## Links
 

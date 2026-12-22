@@ -16,7 +16,7 @@ describe("skin contract generation", () => {
 
   test("resolves ownership, adornments, and semantic families", () => {
     expect(contract.version).toBe(1);
-    expect(contract.selectorPattern).toBe('[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])');
+    expect(contract.selectorPattern).toBe('[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])');
     expect(contract.scopes.button.parts.root.family).toBe("button");
     expect(contract.scopes["code-diff"].registryItems).toContain("code-diff");
     expect(contract.scopes.button.parts.root.registryItems).toEqual(["button"]);

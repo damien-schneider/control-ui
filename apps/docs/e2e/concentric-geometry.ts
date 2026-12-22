@@ -2,6 +2,7 @@
  * Runs inside the page, so it must stay self-contained. A rounded part whose corner sits inside the corner box of the
  * nearest painted rounded surface must follow that curve: per axis, its radius is the surface radius minus the inset.
  * Circles and capsules are shapes of their own: they may be rounder than the curve, never squarer.
+ * A bar rounded only along the side it shares with its surface claims that surface's corners, so in a square one it leaves notches.
  */
 export function findConcentricOffenders(): string[] {
   const ALPHA_ZERO = /(?:,\s*0|\/\s*0)\)$/;
@@ -33,7 +34,9 @@ export function findConcentricOffenders(): string[] {
     if (boxes.has(element)) return boxes.get(element) ?? null;
     const style = getComputedStyle(element);
     const rect = element.getBoundingClientRect();
-    const scale = element instanceof HTMLElement && element.offsetWidth > 0 ? rect.width / element.offsetWidth : 1;
+    // offsetWidth is a whole number, so a gap of half a pixel is its rounding and not a transform
+    const scaled = element instanceof HTMLElement && element.offsetWidth > 0 && Math.abs(rect.width - element.offsetWidth) > 0.5;
+    const scale = scaled ? rect.width / element.offsetWidth : 1;
     const raw = CORNERS.map((corner): [number, number] => {
       const [x = "0", y = x] = style
         .getPropertyValue(
@@ -117,18 +120,64 @@ export function findConcentricOffenders(): string[] {
   /** Only a corner inside the surface's corner box can poke out of its curve. */
   const inCornerBox = (curve: [number, number], [dx, dy]: [number, number], clips: boolean) => {
     const [curveX, curveY] = curve;
-    if (curveX <= 0.5 || curveY <= 0.5 || dx < -0.5 || dy < -0.5 || dx >= curveX || dy >= curveY) return false;
+    if (curveX <= 0.5 || curveY <= 0.5 || dx < -0.5 || dy < -0.5 || dx >= curveX - 0.5 || dy >= curveY - 0.5) return false;
     return !(clips && (dx < 0.5 || dy < 0.5));
+  };
+
+  const curveAt = ({ radii, border }: Box, corner: number): [number, number] => {
+    const [x, y] = radii[corner] ?? [0, 0];
+    return [x - border, y - border];
+  };
+
+  /** A clipping part that follows the surface's own curve cuts the content flush with it on that same curve. */
+  const cutsOnCurve = (clipper: Element, { element, surface, inner, outer }: Pair, corner: number): boolean => {
+    const clip = box(clipper);
+    if (!clip?.clips || clip.shape !== outer.shape) return false;
+    const [curveX, curveY] = curveAt(outer, corner);
+    const [clipX, clipY] = clip.radii[corner] ?? [0, 0];
+    const [dx, dy] = insetsOf({ element: clipper, surface, inner: clip, outer })[corner] ?? [0, 0];
+    const [flushX, flushY] = insetsOf({ element, surface: clipper, inner, outer: clip })[corner] ?? [0, 0];
+    return Math.max(Math.abs(clipX - (curveX - dx)), Math.abs(clipY - (curveY - dy))) <= 1 && Math.min(flushX, flushY) < 0.5;
+  };
+
+  const cutBetween = (pair: Pair, corner: number): boolean => {
+    for (let node = pair.element.parentElement; node && node !== pair.surface; node = node.parentElement) {
+      if (cutsOnCurve(node, pair, corner)) return true;
+    }
+    return false;
   };
 
   const range = (x: number, y: number) =>
     Math.abs(x - y) < 1 ? x.toFixed(1) : `${Math.min(x, y).toFixed(1)}–${Math.max(x, y).toFixed(1)}`;
 
-  const cornerFinding = ({ element, surface, inner, outer }: Pair, corner: number, [dx, dy]: [number, number]): string | null => {
-    const [outerX, outerY] = outer.radii[corner] ?? [0, 0];
-    const curveX = outerX - outer.border;
-    const curveY = outerY - outer.border;
-    if (!inCornerBox([curveX, curveY], [dx, dy], outer.clips)) return null;
+  const FRAME = 4;
+  const ENDS_OF_SIDES = [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 0],
+  ] as const;
+  /** The bar lies along a whole side of its surface, inside at most a thin frame. Controls, and parts rounded all round, keep their own shape. */
+  const notchFinding = (pair: Pair, insets: [number, number][]): string | null => {
+    const { element, surface, inner, outer } = pair;
+    if (element.matches(INTERACTIVE)) return null;
+    const radiusAt = (corner: number) => Math.min(...(inner.radii[corner] ?? [0, 0]));
+    const notched = (corner: number) => {
+      const [dx, dy] = insets[corner] ?? [0, 0];
+      const framed = dx > -0.5 && dy > -0.5 && dx <= FRAME && dy <= FRAME;
+      return framed && Math.max(...curveAt(outer, corner)) <= 0.5 && radiusAt(corner) > 1;
+    };
+    const side = ENDS_OF_SIDES.find((ends) =>
+      [0, 1, 2, 3].every((corner) => (ends.some((end) => end === corner) ? notched(corner) : radiusAt(corner) <= 0.5)),
+    );
+    if (!side) return null;
+    return `${label(element)} in ${label(surface)}: r=${radiusAt(side[0]).toFixed(1)} leaves a notch in a square corner`;
+  };
+
+  const cornerFinding = (pair: Pair, corner: number, [dx, dy]: [number, number]): string | null => {
+    const { element, surface, inner, outer } = pair;
+    const [curveX, curveY] = curveAt(outer, corner);
+    if (!inCornerBox([curveX, curveY], [dx, dy], outer.clips) || cutBetween(pair, corner)) return null;
     const [innerX, innerY] = inner.radii[corner] ?? [0, 0];
     const wantX = Math.max(0, curveX - dx);
     const wantY = Math.max(0, curveY - dy);
@@ -146,9 +195,9 @@ export function findConcentricOffenders(): string[] {
   for (const element of document.querySelectorAll("body *")) {
     const pair = pairOf(element);
     if (!pair) continue;
-    const finding = insetsOf(pair)
-      .map((inset, corner) => cornerFinding(pair, corner, inset))
-      .find((found) => found !== null);
+    const insets = insetsOf(pair);
+    const finding =
+      insets.map((inset, corner) => cornerFinding(pair, corner, inset)).find((found) => found !== null) ?? notchFinding(pair, insets);
     if (finding) offenders.add(finding);
   }
   return [...offenders].sort();

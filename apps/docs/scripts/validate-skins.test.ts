@@ -25,6 +25,38 @@ describe("skin validator", () => {
     const result = Bun.spawnSync(["bun", "scripts/validate-skins.ts", `--skin=${file}`], { cwd: process.cwd() });
     expect(result.exitCode).toBe(1);
     expect(result.stderr.toString()).toContain("semantic selector is not Control UI scoped");
+  }, 30_000);
+
+  test("rejects a knob re-valued below the element its recipe declares it on, where a caller's root override would stop", () => {
+    const below = validate(
+      '@layer components { [data-skin="test"] :where([data-control-family="tabs"][data-slot="list"]) { --cui-tabs-font-weight: 400; } }',
+    );
+    expect(below.exitCode).toBe(1);
+    expect(below.stderr).toContain("--cui-tabs-font-weight is re-valued on tabs/list");
+
+    const variantBelow = validate(
+      '@layer components { [data-skin="test"] :where([data-control-family="avatar"][data-slot="badge"][data-status="busy"]) { --cui-avatar-badge-foreground: red; } }',
+    );
+    expect(variantBelow.stderr).toContain("--cui-avatar-badge-foreground is re-valued on avatar/badge");
+  });
+
+  test("rejects a knob re-valued on every field part when the recipe declares it on the outermost one only", () => {
+    const parts = '[data-control-family="field"][data-field-kind="field"]';
+    const everyPart = validate(`@layer components { [data-skin="test"] :where(${parts}) { --cui-field-label-font-size: 1rem; } }`);
+    expect(everyPart.stderr).toContain("--cui-field-label-font-size is re-valued on field/");
+    const outermost = `@layer components { [data-skin="test"] :where(${parts}:not(${parts} *)) { --cui-field-label-font-size: 1rem; } }`;
+    expect(validate(outermost).stderr).toBe("");
+  });
+
+  test("accepts a knob re-valued on the element its recipe declares it on, whatever attribute keys that element", () => {
+    const accepted = [
+      '[data-control-family="tabs"][data-slot="root"] { --cui-tabs-font-weight: 400; }',
+      '[data-control-family="popup"][data-popup-kind="toast"][data-slot="root"] { --cui-popup-title-font-weight: 500; }',
+      '[data-control-family="field"][data-field-kind="native-select"][data-slot="wrapper"] { --cui-field-affordance-shadow: 0 0 transparent; }',
+      '[data-control-family="button"][data-control="true"][data-variant="solid"] { --cui-button-radius: 0px; }',
+      '[data-control-family="choice"] { --cui-choice-border-color: red; }',
+    ];
+    for (const rule of accepted) expect(validate(`@layer components { [data-skin="test"] ${rule} }`).stderr).toBe("");
   });
 
   test("accepts scoped contract selectors", () => {
@@ -43,7 +75,7 @@ describe("skin validator", () => {
 
     const utilities = validate('@layer utilities { [data-skin="test"] [data-control-ui="button"][data-slot="content"] { gap: 2px; } }');
     expect(utilities.exitCode).toBe(1);
-    expect(utilities.stderr).toContain("loses to the recipe in @layer components");
+    expect(utilities.stderr).toContain("above the recipes and below utilities");
   });
 
   test("rejects paint that bypasses a knob, and @apply that hides it", () => {
@@ -71,6 +103,14 @@ describe("skin validator", () => {
       validate('@layer components { [data-skin="test"] [data-slot="root"][data-control-family="button"] { @apply shimmer-text; } }')
         .exitCode,
     ).toBe(0);
+  });
+
+  test("reads a family outside :where() and the part inside as one element", () => {
+    const rule = (part: string) =>
+      validate(`@layer components { [data-skin="test"] [data-control-family="button"]:where(${part}) { --cui-button-radius: 0px; } }`);
+    expect(rule('[data-slot="root"]').exitCode).toBe(0);
+    expect(rule('[data-slot="rooot"]').stderr).toContain("unknown part button:rooot");
+    expect(rule('[data-slot="root"][data-variant="solidd"]').exitCode).toBe(1);
   });
 
   test("rejects a part keyed by identity, which no longer selects the family's knobs", () => {

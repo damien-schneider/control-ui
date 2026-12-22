@@ -61,30 +61,37 @@ const cellLanguage = new Language(
 
 const fromTable = Annotation.define<true>();
 
-function oddBackslashesBefore(state: EditorState, pos: number) {
-  let count = 0;
-  while (pos - count > 0 && state.sliceDoc(pos - count - 1, pos - count) === "\\") count++;
-  return count % 2 === 1;
+const endsInEscape = (text: string) => (/\\*$/.exec(text)?.[0].length ?? 0) % 2 === 1;
+
+/** The backslash to put back when an edit would leave the pipe after it unescaped. */
+function missingEscape(before: string, after: string) {
+  const escapes = /^\\*(?=\|)/.exec(after)?.[0];
+  return escapes !== undefined && !endsInEscape(before + escapes) ? "\\" : "";
 }
 
 /** A pipe would end the cell and a newline the row, so typed and pasted ones are escaped or flattened. */
-const cellInput = EditorState.transactionFilter.of((transaction) => {
+export const cellInput = EditorState.transactionFilter.of((transaction) => {
   if (!transaction.docChanged || transaction.annotation(fromTable)) return transaction;
   const { startState } = transaction;
   let rewritten = false;
+  let caret = 0;
+  let added = 0;
   const changes: { from: number; to: number; insert: string }[] = [];
-  transaction.changes.iterChanges((from, to, _fromB, _toB, inserted) => {
+  transaction.changes.iterChanges((from, to, fromB, _toB, inserted) => {
     const text = inserted.toString();
-    const prefix = oddBackslashesBefore(startState, from) ? "\\" : "";
-    const insert = escapeCellText(prefix + text).slice(prefix.length);
+    const before = startState.sliceDoc(0, from);
+    const prefix = endsInEscape(before) ? "\\" : "";
+    const escaped = escapeCellText(prefix + text).slice(prefix.length);
+    const insert = escaped + missingEscape(before + escaped, startState.sliceDoc(to));
     rewritten ||= insert !== text;
+    caret = fromB + added + escaped.length;
+    added += insert.length - text.length;
     changes.push({ from, to, insert });
   });
   if (!rewritten) return transaction;
-  const changeSet = startState.changes(changes);
   return {
-    changes: changeSet,
-    selection: EditorSelection.cursor(changeSet.mapPos(startState.selection.main.to, 1)),
+    changes,
+    selection: EditorSelection.cursor(caret),
     effects: transaction.effects,
     userEvent: transaction.annotation(Transaction.userEvent),
     scrollIntoView: transaction.scrollIntoView,
@@ -94,8 +101,9 @@ const cellInput = EditorState.transactionFilter.of((transaction) => {
 function atVerticalEdge(view: EditorView, forward: boolean) {
   const range = view.state.selection.main;
   if (!range.empty) return false;
-  const moved = view.moveVertically(range, forward);
-  return moved.head === range.head || moved.head === (forward ? view.state.doc.length : 0);
+  const caret = view.coordsAtPos(range.head);
+  const edge = view.coordsAtPos(forward ? view.state.doc.length : 0);
+  return !(caret && edge) || (forward ? edge.top < caret.bottom : edge.bottom > caret.top);
 }
 
 function cellKeymap(cell: CellEditor) {

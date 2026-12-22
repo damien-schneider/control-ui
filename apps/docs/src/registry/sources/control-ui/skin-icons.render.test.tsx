@@ -5,6 +5,7 @@ import type { ControlUiSkin, SkinIconProps } from "@/components/control-ui/skin"
 import { SkinProvider } from "@/components/control-ui/skin-provider";
 import { PopupCloseButton } from "./popup-parts";
 import { Accordion, AccordionItem, AccordionTrigger } from "./ui/accordion";
+import { Checkbox } from "./ui/checkbox";
 import { NumberField, NumberFieldDecrement, NumberFieldGroup, NumberFieldIncrement, NumberFieldInput } from "./ui/number-field";
 import { Select, SelectTrigger, SelectValue } from "./ui/select";
 import { Spinner } from "./ui/spinner";
@@ -15,7 +16,7 @@ function PenGlyph(props: SkinIconProps) {
 
 const skin: ControlUiSkin = {
   id: "pen",
-  icons: { chevronDown: PenGlyph, close: PenGlyph, minus: PenGlyph, plus: PenGlyph, spinner: PenGlyph },
+  icons: { check: PenGlyph, chevronDown: PenGlyph, close: PenGlyph, minus: PenGlyph, plus: PenGlyph, spinner: PenGlyph },
 };
 
 function renderWithSkin(children: ReactNode) {
@@ -24,6 +25,7 @@ function renderWithSkin(children: ReactNode) {
 
 const skinnedCases: { name: string; element: ReactNode }[] = [
   { name: "Spinner", element: <Spinner /> },
+  { name: "Checkbox tick", element: <Checkbox defaultChecked aria-label="Accept" /> },
   { name: "PopupCloseButton", element: <PopupCloseButton label="Close" /> },
   {
     name: "Select chevron",

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "phone-input",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "phone-input"
   ],
@@ -112,9 +112,7 @@
   },
   "adornments": {},
   "uncovered": [
-    "--cui-phone-input-metadata-foreground",
-    "--cui-phone-input-trigger-focus-background",
-    "--cui-phone-input-trigger-hover-background"
+    "--cui-phone-input-metadata-foreground"
   ],
   "contrast": "/r/contract/phone-input.contrast.json"
 }

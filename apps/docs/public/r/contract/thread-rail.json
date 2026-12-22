@@ -1,7 +1,7 @@
 {
   "version": 1,
   "family": "thread-rail",
-  "selectorPattern": "[data-skin=\"{skin}\"] :where([data-slot=\"{part}\"][data-control-family=\"{family}\"])",
+  "selectorPattern": "[data-skin=\"{skin}\"] [data-control-family=\"{family}\"]:where([data-slot=\"{part}\"])",
   "registryItems": [
     "thread-rail"
   ],
@@ -23,6 +23,24 @@
       "syntax": "<length-percentage>",
       "initialValue": "0px",
       "defaultValue": "9999px"
+    },
+    {
+      "name": "--cui-thread-rail-line-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--foreground) l c h / 0.2)"
+    },
+    {
+      "name": "--cui-thread-rail-line-in-view-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "oklch(from var(--foreground) l c h / 0.6)"
+    },
+    {
+      "name": "--cui-thread-rail-line-hover-background",
+      "syntax": "<color>",
+      "initialValue": "transparent",
+      "defaultValue": "var(--foreground)"
     },
     {
       "name": "--cui-thread-rail-popover-radius",

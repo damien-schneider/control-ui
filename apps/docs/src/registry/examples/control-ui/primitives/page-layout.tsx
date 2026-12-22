@@ -22,6 +22,13 @@ const releases = [
   { name: "Retention alerts", detail: "Two accounts crossed the churn threshold." },
 ];
 
+const pageWidthLabels: Record<PageWidth, string> = {
+  prose: "Prose width",
+  content: "Content width",
+  wide: "Wide",
+  full: "Full width",
+};
+
 export function PrimitivePageLayoutExample() {
   const [width, setWidth] = useState<PageWidth>("content");
 
@@ -32,6 +39,8 @@ export function PrimitivePageLayoutExample() {
         <PageDescription>Every survey in this workspace, newest first.</PageDescription>
         <PageActions>
           <NativeSelect
+            size="sm"
+            className="w-auto"
             aria-label="Page width"
             value={width}
             onChange={(event) => {
@@ -41,7 +50,7 @@ export function PrimitivePageLayoutExample() {
           >
             {pageWidths.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {pageWidthLabels[option]}
               </option>
             ))}
           </NativeSelect>

@@ -1,5 +1,5 @@
-@layer components {
-  :where([data-control-family="tree"][data-slot="root"]) {
+@layer components.recipes {
+  .cui-tree:where([data-control-family="tree"][data-slot="root"]) {
     --cui-tree-item-trigger-radius: var(--radius-popup-item);
     --cui-tree-item-trigger-background: transparent;
     --cui-tree-item-trigger-foreground: var(--foreground);
@@ -14,30 +14,30 @@
     --cui-tree-guide-inline-size: 1px;
   }
 
-  :where([data-control-family="tree"][data-slot="list"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="list"]) {
     --_tree-focus-ring-width: var(--focus-ring-width);
   }
 
-  :where([data-control-family="tree"][data-slot="item"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item"]) {
     --focus-ring-width: 0px;
   }
 
-  :where([data-control-family="tree"][data-slot="item"] > *) {
+  [data-control-family="tree"]:where([data-slot="item"]) > * {
     --focus-ring-width: var(--_tree-focus-ring-width);
   }
 
-  :where([data-control-family="tree"][data-slot="item"]:focus-visible > [data-slot="item-trigger"]) {
+  :where([data-control-family="tree"][data-slot="item"]:focus-visible) > [data-slot="item-trigger"] {
     outline: var(--_tree-focus-ring-width) var(--focus-ring-style) var(--focus-ring);
     outline-offset: calc(var(--_tree-focus-ring-width) * -1);
   }
 
-  :where([data-control-family="tree"][data-slot="root"] > [data-control-family="track-highlight"]) {
+  :where([data-control-family="tree"][data-slot="root"]) > .cui-track-highlight:where([data-control-family="track-highlight"]) {
     --cui-track-highlight-radius: var(--cui-tree-item-trigger-radius);
     --cui-track-highlight-background: var(--cui-tree-item-trigger-selected-background);
     --cui-track-highlight-hover-background: var(--cui-tree-item-trigger-hover-background);
   }
 
-  :where([data-control-family="tree"][data-slot="item-trigger"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"]) {
     gap: calc(var(--spacing) * 1.5);
     padding-block: calc(var(--spacing) * 1);
     padding-inline-start: calc(var(--_tree-level, 1) * var(--cui-tree-indent-inset));
@@ -50,78 +50,78 @@
   }
 
   @media (pointer: coarse) {
-    :where([data-control-family="tree"][data-slot="item-trigger"]) {
+    .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"]) {
       min-block-size: var(--touch-target);
     }
   }
 
   @media (hover: hover) {
-    :where([data-control-family="tree"][data-slot="item-trigger"]:hover) {
+    .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"]:hover) {
       background-color: var(--cui-tree-item-trigger-hover-background);
       color: var(--cui-tree-item-trigger-hover-foreground);
     }
   }
 
-  :where([data-control-family="tree"][data-slot="item-trigger"][data-selected]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"][data-selected]) {
     background-color: var(--cui-tree-item-trigger-selected-background);
     color: var(--cui-tree-item-trigger-selected-foreground);
     font-weight: var(--cui-tree-item-trigger-selected-font-weight);
   }
 
-  :where([data-control-family="tree"][data-slot="item-trigger"][aria-disabled="true"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"][aria-disabled="true"]) {
     opacity: var(--disabled-opacity);
   }
 
-  :where([data-control-family="tree"][data-slot="item"][data-disabled]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item"][data-disabled]) {
     cursor: not-allowed;
   }
 
-  :where(
-    [data-control-family="tree"][data-indicator="slide"] [data-control-family="tree"][data-slot="item-trigger"]:is(:hover, [data-selected])
-  ) {
+  :where([data-control-family="tree"][data-indicator="slide"])
+    .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"]:is(:hover, [data-selected])) {
     background-color: transparent;
   }
 
-  :where([data-control-family="tree"][data-slot="root"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="root"]) {
     --_tree-track-selected-foreground: var(--cui-tree-item-trigger-selected-foreground);
   }
 
   /* The sliding highlight follows a focused or hovered row, leaving the selected label on the bare tree. */
-  :where([data-control-family="tree"][data-slot="root"][data-track-hover]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="root"][data-track-hover]) {
     --_tree-track-selected-foreground: var(--cui-tree-item-trigger-foreground);
   }
 
-  :where([data-control-family="tree"][data-indicator="slide"] [data-control-family="tree"][data-slot="item-trigger"][data-selected]) {
+  :where([data-control-family="tree"][data-indicator="slide"])
+    .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"][data-selected]) {
     color: var(--_tree-track-selected-foreground);
   }
 
-  :where([data-control-family="tree"][data-slot="item-indicator"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-indicator"]) {
     inline-size: calc(var(--spacing) * 4);
     block-size: calc(var(--spacing) * 4);
     color: var(--muted-foreground);
   }
 
-  :where([data-control-family="tree"][data-slot="item-indicator"][data-state]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-indicator"][data-state]) {
     transition: rotate var(--duration-base) var(--ease-standard);
   }
 
-  :where([data-control-family="tree"][data-slot="item-indicator"][data-state="open"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-indicator"][data-state="open"]) {
     rotate: 90deg;
   }
 
-  :where([data-control-family="tree"][data-slot="item-indicator"][data-state="open"]:has(> [data-icon-dir="inline"]):dir(rtl)) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-indicator"][data-state="open"]:has(> [data-icon-dir="inline"]):dir(rtl)) {
     rotate: -90deg;
   }
 
   @media (forced-colors: active) {
-    :where([data-control-family="tree"][data-slot="item-trigger"][data-selected]) {
+    .cui-tree:where([data-control-family="tree"][data-slot="item-trigger"][data-selected]) {
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;
     }
   }
 
-  :where([data-control-family="tree"][data-slot="item-content"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-content"]) {
     block-size: var(--collapsible-panel-height);
     opacity: 1;
     transition-property: block-size, opacity;
@@ -129,32 +129,32 @@
     transition-timing-function: var(--ease-emphasized);
   }
 
-  :where([data-control-family="tree"][data-slot="item-content"]:is([data-starting-style], [data-ending-style])) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-content"]:is([data-starting-style], [data-ending-style])) {
     block-size: 0;
     overflow: clip;
     opacity: 0;
   }
 
   @supports (transition-behavior: allow-discrete) {
-    :where([data-control-family="tree"][data-slot="item-content"]) {
+    .cui-tree:where([data-control-family="tree"][data-slot="item-content"]) {
       transition-property: block-size, opacity, overflow;
       transition-timing-function: var(--ease-emphasized), var(--ease-emphasized), step-end;
       transition-behavior: normal, normal, allow-discrete;
     }
 
-    :where([data-control-family="tree"][data-slot="item-content"][data-ending-style]) {
+    .cui-tree:where([data-control-family="tree"][data-slot="item-content"][data-ending-style]) {
       transition-timing-function: var(--ease-emphasized), var(--ease-emphasized), step-start;
     }
   }
 
-  :where([data-control-family="tree"][data-slot="item-group"]) {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-group"]) {
     position: relative;
     cursor: auto;
     translate: 0 0;
     transition: translate var(--duration-base) var(--ease-emphasized);
   }
 
-  :where([data-control-family="tree"][data-slot="item-group"])::before {
+  .cui-tree:where([data-control-family="tree"][data-slot="item-group"])::before {
     content: "";
     position: absolute;
     inset-block: 0;
@@ -172,7 +172,7 @@
     pointer-events: none;
   }
 
-  :where([data-control-family="tree"][data-slot="item-content"]:is([data-starting-style], [data-ending-style]) > [data-slot="item-group"]) {
+  [data-control-family="tree"]:where([data-slot="item-content"]:is([data-starting-style], [data-ending-style])) > :where(ul) {
     translate: 0 calc(var(--spacing) * -1);
   }
 }
@@ -220,7 +220,7 @@
 }
 
 @property --cui-tree-item-trigger-selected-font-weight {
-  syntax: "<number>";
+  syntax: "<number> | normal | bold | bolder | lighter";
   inherits: true;
   initial-value: 400;
 }

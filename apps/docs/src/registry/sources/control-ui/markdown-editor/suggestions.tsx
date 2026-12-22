@@ -19,14 +19,22 @@ import { isComposingKey, type TriggerMenuItemData, useTriggerMenu } from "@/comp
 import { detectTrigger } from "@/components/control-ui/lib/trigger-detect";
 import { SkinIcon, useSkinIcon } from "@/components/control-ui/skin-provider";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
-import { TriggerMenu, TriggerMenuEmpty, TriggerMenuIcon, TriggerMenuItem, TriggerMenuList } from "@/components/control-ui/ui/trigger-menu";
+import {
+  TriggerMenu,
+  TriggerMenuEmpty,
+  TriggerMenuIcon,
+  TriggerMenuItem,
+  TriggerMenuList,
+  type TriggerMenuProps,
+} from "@/components/control-ui/ui/trigger-menu";
 import { type MarkdownEditorLabels, useMarkdownEditor } from "./context";
 import type { MarkdownBlockCommand, MarkdownEditorEngine } from "./engine";
 
 export type MarkdownEditorMention = TriggerMenuItemData & { href: string };
+export type MarkdownEditorCommand = TriggerMenuItemData & { block: MarkdownBlockCommand };
 type EditorSuggestion = TriggerMenuItemData & { href?: string; block?: MarkdownBlockCommand };
 
-function blockCommands(labels: MarkdownEditorLabels): readonly EditorSuggestion[] {
+function blockCommands(labels: MarkdownEditorLabels): readonly MarkdownEditorCommand[] {
   return [
     {
       id: "paragraph",
@@ -114,16 +122,25 @@ function readTrigger(engine: MarkdownEditorEngine) {
   return { ...match, start: before.from + match.start, end: before.to };
 }
 
-export type MarkdownEditorSuggestionsProps = {
+export type MarkdownEditorSuggestionsProps = Omit<TriggerMenuProps, "open" | "onOpenChange" | "anchorRect" | "children"> & {
+  /** Reorders, filters, relabels or extends the slash commands, given the built-in ones. */
+  commands?: (defaults: readonly MarkdownEditorCommand[]) => readonly MarkdownEditorCommand[];
   /** The application supplies people and their persistent profile URLs. */
   mentions?: readonly MarkdownEditorMention[] | ((query: string) => readonly MarkdownEditorMention[]);
   onMentionSelect?: (mention: MarkdownEditorMention) => void;
 };
 
-export function MarkdownEditorSuggestions({ mentions = [], onMentionSelect }: MarkdownEditorSuggestionsProps) {
+export function MarkdownEditorSuggestions({
+  commands: customizeCommands,
+  mentions = [],
+  onMentionSelect,
+  side = "bottom",
+  ...props
+}: MarkdownEditorSuggestionsProps) {
   const { engine, editable: enabled, labels, isUrlAllowed } = useMarkdownEditor();
   const UserGlyph = useSkinIcon("user", UserIcon);
-  const commands = useMemo(() => blockCommands(labels), [labels]);
+  const defaultCommands = useMemo(() => blockCommands(labels), [labels]);
+  const commands = customizeCommands?.(defaultCommands) ?? defaultCommands;
   const controller = useTriggerMenu<EditorSuggestion>({
     triggers: [
       { char: "/", items: commands },
@@ -147,8 +164,8 @@ export function MarkdownEditorSuggestions({ mentions = [], onMentionSelect }: Ma
     controller.report(match, match ? engine.caretRect() : null);
   });
   const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (!engine || !enabled || isComposingKey(event) || event.metaKey || event.ctrlKey || event.altKey || !readTrigger(engine)) return;
-    if (controller.handleKeyDown(event.key)) {
+    if (!engine || !enabled || isComposingKey(event) || !readTrigger(engine)) return;
+    if (controller.handleKeyDown(event)) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
@@ -199,7 +216,7 @@ export function MarkdownEditorSuggestions({ mentions = [], onMentionSelect }: Ma
   return (
     <>
       <LiveStatus message={open ? labels.suggestionCount(controller.items.length, label) : ""} />
-      <TriggerMenu open={open} onOpenChange={controller.setOpen} anchorRect={controller.anchorRect} side="bottom">
+      <TriggerMenu open={open} onOpenChange={controller.setOpen} anchorRect={controller.anchorRect} side={side} {...props}>
         {controller.items.length === 0 ? <TriggerMenuEmpty>{emptyLabel}</TriggerMenuEmpty> : null}
         <TriggerMenuList id={controller.listId} aria-label={label}>
           {controller.items.map((item, index) => (
@@ -218,7 +235,7 @@ export function MarkdownEditorSuggestions({ mentions = [], onMentionSelect }: Ma
                   data-control-ui="markdown-editor"
                   data-control-family="markdown-editor"
                   data-slot="suggestion-description"
-                  className="truncate"
+                  className="cui-markdown-editor truncate"
                 >
                   {item.description}
                 </span>

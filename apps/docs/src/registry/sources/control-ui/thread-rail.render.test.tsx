@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   ThreadRail,
@@ -59,6 +60,45 @@ describe("thread rail", () => {
     expect(inView).toContain('data-in-view="true"');
     expect(inView).not.toContain("data-active");
     expect(active).toContain('data-active="true"');
+  });
+
+  test("turns grouped in fragments keep their place and their popover", () => {
+    const html = renderToStaticMarkup(
+      <ThreadRail>
+        {["first", "second"].map((turn) => (
+          <Fragment key={turn}>
+            <ThreadRailItem>
+              <ThreadRailLine />
+              <ThreadRailPopover>
+                <ThreadRailTitle>{turn}</ThreadRailTitle>
+              </ThreadRailPopover>
+            </ThreadRailItem>
+          </Fragment>
+        ))}
+      </ThreadRail>,
+    );
+    const titles = lineTags(html).map((line) => /aria-labelledby="([^"]+)"/.exec(line)?.[1]);
+
+    expect(new Set(titles).size).toBe(2);
+    for (const title of titles) expect(html).toContain(`id="${title}"`);
+  });
+
+  test("the card carries every prop of the current item's popover", () => {
+    const html = renderToStaticMarkup(
+      <ThreadRail>
+        <ThreadRailItem>
+          <ThreadRailLine />
+          <ThreadRailPopover className="w-96" data-testid="turn-card">
+            <ThreadRailTitle>Rename the hook</ThreadRailTitle>
+          </ThreadRailPopover>
+        </ThreadRailItem>
+      </ThreadRail>,
+    );
+    const card = /<div[^>]*data-slot="popover"[^>]*>/.exec(html)?.[0];
+
+    expect(card).toContain('data-testid="turn-card"');
+    expect(card).toContain("w-96");
+    expect(card).toContain('aria-hidden="true"');
   });
 
   test("a caller's aria-label replaces the default rail name", () => {

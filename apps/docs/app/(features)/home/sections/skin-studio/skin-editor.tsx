@@ -56,7 +56,7 @@ function CodeLine({ file, line }: { file: AcmeFile; line: SourceLine }) {
   }
   return (
     <li className="flex h-6 items-center @md/skin-editor:pr-4">
-      <span aria-hidden="true" className={cn(gutterClassName, "opacity-70")}>
+      <span aria-hidden="true" className={gutterClassName}>
         <Text size="caption" tone="muted" mono numeric>
           {line.number}
         </Text>

@@ -1,4 +1,44 @@
 import { emailEntry } from "./email";
+import {
+  loadActionBarExample,
+  loadActivityExample,
+  loadAudioDeviceSelectExample,
+  loadAudioDeviceSelectStatesExample,
+  loadAudioRecorderExample,
+  loadAudioRecorderLineExample,
+  loadAudioVisualizerBarExample,
+  loadAudioVisualizerExample,
+  loadAudioVisualizerLineExample,
+  loadChatComposerAttachmentExample,
+  loadChatComposerExample,
+  loadChatLayoutExample,
+  loadChatMessageExample,
+  loadChatMessageTeamExample,
+  loadChatThreadPositionExample,
+  loadChatWorkspaceExample,
+  loadContextComposedExample,
+  loadContextExample,
+  loadDynamicNotificationExample,
+  loadDynamicNotificationGlassExample,
+  loadDynamicNotificationSurfaceExample,
+  loadFilterBarExample,
+  loadFilterBarInputExample,
+  loadFilterBarRemoteExample,
+  loadFilterBarSavedViewExample,
+  loadInlineAttachmentExample,
+  loadInlineCitationExample,
+  loadMarkdownBlockExample,
+  loadMarkdownEditorBubbleMenuExample,
+  loadMarkdownEditorExample,
+  loadMarkdownEditorLiveExample,
+  loadMarkdownEditorReadOnlyExample,
+  loadSourceBadgeExample,
+  loadTaskListExample,
+  loadThreadRailExample,
+  loadToolApprovalExample,
+  loadTranscriptDividerExample,
+  loadUserAskExample,
+} from "./preview-loaders";
 import { type CatalogKitAlternative, type CatalogKitVariant, preview, sourceFile } from "./shared";
 
 const chatMessageRecipeFiles = [
@@ -130,7 +170,7 @@ export const kitEntries = [
         ...chatMessageRecipeFiles,
       ],
     },
-    preview: preview(() => import("@/src/registry/examples/chat-message").then((mod) => ({ default: mod.ChatMessageExample }))),
+    preview: preview(loadChatMessageExample),
     previewClassName: "min-h-[280px] items-start",
     additionalPreviews: [
       {
@@ -139,9 +179,7 @@ export const kitEntries = [
         description:
           'People talking to people: layout="flat" keeps everyone on the start edge, continuation folds a burst under one author, and reactions and reply summaries hang off the body.',
         source: sourceFile("Team conversation example", "src/registry/examples/control-ui/chat-message-team.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/chat-message-team").then((mod) => ({ default: mod.ChatMessageTeamExample })),
-        ),
+        preview: preview(loadChatMessageTeamExample),
         previewClassName: "min-h-[280px] items-start",
       },
     ],
@@ -172,9 +210,7 @@ export const kitEntries = [
         sourceFile("One-line recipe", "src/registry/sources/control-ui/recipes/chat-composer-line.css", "recipe-css"),
       ],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/chat-composer").then((mod) => ({ default: mod.ChatComposerExample })),
-    ),
+    preview: preview(loadChatComposerExample),
   },
   {
     id: "chat-composer-attachment",
@@ -192,9 +228,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/chat-composer-attachment.tsx", "component"),
       supportFiles: [chatComposerAttachmentRecipeFile],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/chat-composer-attachment").then((mod) => ({ default: mod.ChatComposerAttachmentExample })),
-    ),
+    preview: preview(loadChatComposerAttachmentExample),
   },
   {
     id: "user-ask",
@@ -213,7 +247,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/user-ask.tsx", "component"),
       supportFiles: [...userAskRecipeFiles],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/user-ask").then((mod) => ({ default: mod.UserAskExample }))),
+    preview: preview(loadUserAskExample),
   },
   {
     id: "tool-approval",
@@ -231,10 +265,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/tool-approval.tsx", "component"),
       supportFiles: [toolApprovalRecipeFile],
     },
-    preview: preview(
-      () => import("@/src/registry/examples/control-ui/tool-approval").then((mod) => ({ default: mod.ToolApprovalExample })),
-      { layout: "centered" },
-    ),
+    preview: preview(loadToolApprovalExample, { layout: "centered" }),
   },
   {
     id: "task-list",
@@ -252,7 +283,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/task-list.tsx", "component"),
       supportFiles: [taskListRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/task-list").then((mod) => ({ default: mod.TaskListExample }))),
+    preview: preview(loadTaskListExample),
   },
   {
     id: "audio-device-select",
@@ -272,9 +303,7 @@ export const kitEntries = [
         sourceFile("Audio device selector recipe", "src/registry/sources/control-ui/recipes/audio-device-select.css", "recipe-css"),
       ],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/audio-device-select").then((mod) => ({ default: mod.AudioDeviceSelectExample })),
-    ),
+    preview: preview(loadAudioDeviceSelectExample),
     additionalPreviews: [
       {
         id: "device-states",
@@ -282,9 +311,7 @@ export const kitEntries = [
         description:
           "Default and optional inputs, disconnected devices, loading, and microphone permission states. Device lists and permission requests are supplied by the host application.",
         source: sourceFile("Device states", "src/registry/examples/control-ui/audio-device-select.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/audio-device-select").then((mod) => ({ default: mod.AudioDeviceSelectStatesExample })),
-        ),
+        preview: preview(loadAudioDeviceSelectStatesExample),
         previewClassName: "min-h-[240px]",
       },
     ],
@@ -309,9 +336,7 @@ export const kitEntries = [
       ],
       source: sourceFile("Component", "src/registry/sources/control-ui/audio-recorder.tsx", "component"),
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/audio-recorder").then((mod) => ({ default: mod.AudioRecorderExample })),
-    ),
+    preview: preview(loadAudioRecorderExample),
     additionalPreviews: [
       {
         id: "line-waveform",
@@ -319,9 +344,7 @@ export const kitEntries = [
         description:
           "Use the line envelope implementation throughout your project by changing the visualizer import in your installed audio-recorder.tsx. This example composes a recorder with the line alternative through useAudioRecorderContext. Install audio-visualizer-line before using it.",
         source: sourceFile("Line waveform recorder", "src/registry/examples/control-ui/audio-recorder-line.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/audio-recorder-line").then((mod) => ({ default: mod.AudioRecorderLineExample })),
-        ),
+        preview: preview(loadAudioRecorderLineExample),
         previewClassName: "min-h-[180px]",
       },
     ],
@@ -344,9 +367,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/audio-visualizer.tsx", "component"),
       supportFiles: [audioVisualizerRecipeFile],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/audio-visualizer").then((mod) => ({ default: mod.AudioVisualizerExample })),
-    ),
+    preview: preview(loadAudioVisualizerExample),
     alternatives: [
       {
         id: "bars",
@@ -362,9 +383,7 @@ export const kitEntries = [
           source: sourceFile("Component", "src/registry/sources/control-ui/audio-visualizer.tsx", "component"),
           supportFiles: [audioVisualizerRecipeFile],
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/audio-visualizer").then((mod) => ({ default: mod.AudioVisualizerExample })),
-        ),
+        preview: preview(loadAudioVisualizerExample),
       },
       {
         id: "line",
@@ -380,9 +399,7 @@ export const kitEntries = [
           source: sourceFile("Component", "src/registry/sources/control-ui/audio-visualizer-line.tsx", "component"),
           supportFiles: [audioVisualizerRecipeFile],
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/audio-visualizer-line").then((mod) => ({ default: mod.AudioVisualizerLineExample })),
-        ),
+        preview: preview(loadAudioVisualizerLineExample),
       },
       {
         id: "bar",
@@ -398,9 +415,7 @@ export const kitEntries = [
           source: sourceFile("Component", "src/registry/sources/control-ui/audio-visualizer-bar.tsx", "component"),
           supportFiles: [audioVisualizerRecipeFile],
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/audio-visualizer-bar").then((mod) => ({ default: mod.AudioVisualizerBarExample })),
-        ),
+        preview: preview(loadAudioVisualizerBarExample),
       },
     ] satisfies readonly CatalogKitAlternative[],
   },
@@ -441,11 +456,7 @@ export const kitEntries = [
         ),
       ],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/dynamic-notification-surface").then((mod) => ({
-        default: mod.DynamicNotificationSurfaceExample,
-      })),
-    ),
+    preview: preview(loadDynamicNotificationSurfaceExample),
     variants: [
       {
         id: "surface",
@@ -458,11 +469,7 @@ export const kitEntries = [
             "ai-sdk": sourceFile("AI SDK usage", "src/registry/usage/components/dynamic-notification.ai-sdk.tsx", "usage"),
           },
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/dynamic-notification-surface").then((mod) => ({
-            default: mod.DynamicNotificationSurfaceExample,
-          })),
-        ),
+        preview: preview(loadDynamicNotificationSurfaceExample),
       },
       {
         id: "glass",
@@ -475,11 +482,7 @@ export const kitEntries = [
             "ai-sdk": sourceFile("AI SDK usage", "src/registry/usage/components/dynamic-notification-glass.ai-sdk.tsx", "usage"),
           },
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/dynamic-notification-glass").then((mod) => ({
-            default: mod.DynamicNotificationGlassExample,
-          })),
-        ),
+        preview: preview(loadDynamicNotificationGlassExample),
       },
       {
         id: "liquid",
@@ -492,9 +495,7 @@ export const kitEntries = [
             "ai-sdk": sourceFile("AI SDK usage", "src/registry/usage/components/dynamic-notification-liquid.ai-sdk.tsx", "usage"),
           },
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/dynamic-notification").then((mod) => ({ default: mod.DynamicNotificationExample })),
-        ),
+        preview: preview(loadDynamicNotificationExample),
       },
     ] satisfies readonly CatalogKitVariant[],
   },
@@ -514,7 +515,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/filter-bar.tsx", "component"),
       supportFiles: [sourceFile("Filter bar recipe", "src/registry/sources/control-ui/recipes/filter-bar.css", "recipe-css")],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/filter-bar").then((mod) => ({ default: mod.FilterBarExample }))),
+    preview: preview(loadFilterBarExample),
     previewClassName: "min-h-[360px] items-start",
     additionalPreviews: [
       {
@@ -523,9 +524,7 @@ export const kitEntries = [
         title: "Inline search",
         description: "Type to build filters directly in the bar. Both entry points use the same editor.",
         source: sourceFile("Inline search example", "src/registry/examples/control-ui/filter-bar.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/filter-bar").then((mod) => ({ default: mod.FilterBarInputExample })),
-        ),
+        preview: preview(loadFilterBarInputExample),
       },
       {
         id: "remote",
@@ -533,9 +532,7 @@ export const kitEntries = [
         title: "Remote value search",
         description: "The host supplies matching values, loading and error states, and keeps selected labels available.",
         source: sourceFile("Remote search example", "src/registry/examples/control-ui/filter-bar-remote.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/filter-bar-remote").then((mod) => ({ default: mod.FilterBarRemoteExample })),
-        ),
+        preview: preview(loadFilterBarRemoteExample),
       },
       {
         id: "saved-view",
@@ -544,9 +541,7 @@ export const kitEntries = [
         description:
           "Uncontrolled: defaultValue seeds the filters and the bar keeps its own state. The labels prop rewords the editor, its placeholders, and the announcements.",
         source: sourceFile("Saved view example", "src/registry/examples/control-ui/filter-bar-saved-view.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/filter-bar-saved-view").then((mod) => ({ default: mod.FilterBarSavedViewExample })),
-        ),
+        preview: preview(loadFilterBarSavedViewExample),
       },
     ],
   },
@@ -566,7 +561,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/activity.tsx", "component"),
       supportFiles: [activityRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/activity").then((mod) => ({ default: mod.ActivityExample }))),
+    preview: preview(loadActivityExample),
   },
   {
     id: "transcript-divider",
@@ -584,9 +579,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/transcript-divider.tsx", "component"),
       supportFiles: [transcriptDividerRecipeFile],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/transcript-divider").then((mod) => ({ default: mod.TranscriptDividerExample })),
-    ),
+    preview: preview(loadTranscriptDividerExample),
   },
   {
     id: "context",
@@ -605,7 +598,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/context.tsx", "component"),
       supportFiles: [sourceFile("Derivation model", "src/registry/sources/control-ui/context-model.ts", "support"), contextRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/context").then((mod) => ({ default: mod.ContextExample }))),
+    preview: preview(loadContextExample),
     additionalPreviews: [
       {
         id: "composed-legend",
@@ -613,9 +606,7 @@ export const kitEntries = [
         description:
           "Compose the header, summary, and graph yourself, and write the legend rows with ContextLegendItem to group segments or name the remaining budget.",
         source: sourceFile("Composed legend example", "src/registry/examples/control-ui/context.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/context").then((mod) => ({ default: mod.ContextComposedExample })),
-        ),
+        preview: preview(loadContextComposedExample),
       },
     ],
   },
@@ -635,9 +626,7 @@ export const kitEntries = [
         "ai-sdk": sourceFile("Usage", "src/registry/usage/components/inline-citation.tsx", "usage"),
       },
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/inline-citation").then((mod) => ({ default: mod.InlineCitationExample })),
-    ),
+    preview: preview(loadInlineCitationExample),
   },
   {
     id: "source-badge",
@@ -655,7 +644,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/source-badge.tsx", "component"),
       supportFiles: [sourceBadgeRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/source-badge").then((mod) => ({ default: mod.SourceBadgeExample }))),
+    preview: preview(loadSourceBadgeExample),
   },
   {
     id: "action-bar",
@@ -673,7 +662,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/action-bar.tsx", "component"),
       supportFiles: [sourceFile("Copy hook", "src/registry/hooks/use-copy-to-clipboard.ts", "hook"), actionBarRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/action-bar").then((mod) => ({ default: mod.ActionBarExample }))),
+    preview: preview(loadActionBarExample),
   },
   {
     id: "inline-attachment",
@@ -692,7 +681,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/inline-attachment.tsx", "component"),
       supportFiles: [inlineAttachmentRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/inline-attachment").then((mod) => ({ default: mod.InlineAttachmentExample }))),
+    preview: preview(loadInlineAttachmentExample),
   },
   {
     id: "markdown-editor",
@@ -712,7 +701,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/markdown-editor.tsx", "component"),
       supportFiles: markdownEditorSupportFiles,
     },
-    preview: preview(() => import("@/src/registry/examples/markdown-editor").then((mod) => ({ default: mod.MarkdownEditorExample }))),
+    preview: preview(loadMarkdownEditorExample),
     alternatives: [
       {
         id: "rich",
@@ -728,7 +717,7 @@ export const kitEntries = [
           source: sourceFile("Component", "src/registry/sources/control-ui/markdown-editor.tsx", "component"),
           supportFiles: markdownEditorSupportFiles,
         },
-        preview: preview(() => import("@/src/registry/examples/markdown-editor").then((mod) => ({ default: mod.MarkdownEditorExample }))),
+        preview: preview(loadMarkdownEditorExample),
       },
       {
         id: "live",
@@ -744,9 +733,7 @@ export const kitEntries = [
           source: sourceFile("Component", "src/registry/sources/control-ui/markdown-editor-live.tsx", "component"),
           supportFiles: markdownEditorSupportFiles,
         },
-        preview: preview(() =>
-          import("@/src/registry/examples/markdown-editor-live").then((mod) => ({ default: mod.MarkdownEditorLiveExample })),
-        ),
+        preview: preview(loadMarkdownEditorLiveExample),
       },
     ] satisfies readonly CatalogKitAlternative[],
     additionalPreviews: [
@@ -756,18 +743,14 @@ export const kitEntries = [
         description:
           "Replace the fixed toolbar with formatting that floats above selected text: text style, bold, italic, strikethrough, inline code, and links.",
         source: sourceFile("Bubble menu example", "src/registry/examples/markdown-editor.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/markdown-editor").then((mod) => ({ default: mod.MarkdownEditorBubbleMenuExample })),
-        ),
+        preview: preview(loadMarkdownEditorBubbleMenuExample),
       },
       {
         id: "read-only",
         title: "Read-only",
         description: "readOnly locks the document, the toolbar, and task checkboxes while the content stays focusable and selectable.",
         source: sourceFile("Read-only example", "src/registry/examples/markdown-editor.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/markdown-editor").then((mod) => ({ default: mod.MarkdownEditorReadOnlyExample })),
-        ),
+        preview: preview(loadMarkdownEditorReadOnlyExample),
       },
     ],
   },
@@ -787,7 +770,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/markdown-block.tsx", "component"),
       supportFiles: [sourceFile("Copy hook", "src/registry/hooks/use-copy-to-clipboard.ts", "hook"), markdownBlockRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/markdown-block").then((mod) => ({ default: mod.MarkdownBlockExample }))),
+    preview: preview(loadMarkdownBlockExample),
   },
   {
     id: "chat-layout",
@@ -805,7 +788,7 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/chat-layout.tsx", "component"),
       supportFiles: [chatLayoutRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/chat-layout").then((mod) => ({ default: mod.ChatLayoutExample }))),
+    preview: preview(loadChatLayoutExample),
     additionalPreviews: [
       {
         id: "thread-position",
@@ -813,9 +796,7 @@ export const kitEntries = [
         description:
           "useChatThread reads whether the thread is at the bottom and scrolls it there, so any control inside ChatThread can replace the built-in scroll button.",
         source: sourceFile("Custom jump control example", "src/registry/examples/control-ui/chat-thread-position.tsx", "example"),
-        preview: preview(() =>
-          import("@/src/registry/examples/control-ui/chat-thread-position").then((mod) => ({ default: mod.ChatThreadPositionExample })),
-        ),
+        preview: preview(loadChatThreadPositionExample),
       },
     ],
   },
@@ -839,9 +820,7 @@ export const kitEntries = [
         chatWorkspaceRecipeFile,
       ],
     },
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/chat-workspace").then((mod) => ({ default: mod.ChatWorkspaceExample })),
-    ),
+    preview: preview(loadChatWorkspaceExample),
   },
   {
     id: "thread-rail",
@@ -859,6 +838,6 @@ export const kitEntries = [
       source: sourceFile("Component", "src/registry/sources/control-ui/thread-rail.tsx", "component"),
       supportFiles: [threadRailRecipeFile],
     },
-    preview: preview(() => import("@/src/registry/examples/control-ui/thread-rail").then((mod) => ({ default: mod.ThreadRailExample }))),
+    preview: preview(loadThreadRailExample),
   },
 ] as const;

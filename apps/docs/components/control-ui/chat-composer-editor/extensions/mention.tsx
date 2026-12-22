@@ -1,7 +1,7 @@
 "use client";
 
 import type { DOMOutputSpec, NodeSpec, Node as ProseMirrorNode } from "prosemirror-model";
-import type { Command } from "prosemirror-state";
+import { type Command, TextSelection } from "prosemirror-state";
 import type { EditorView } from "prosemirror-view";
 import { useEffect } from "react";
 import type { MentionItem } from "@/components/control-ui/hooks/use-chat-composer";
@@ -9,7 +9,14 @@ import type { TriggerConfig, TriggerMenuItemData } from "@/components/control-ui
 import { isComposingKey, useTriggerMenu } from "@/components/control-ui/hooks/use-trigger-menu";
 import { detectTrigger } from "@/components/control-ui/lib/trigger-detect";
 import { LiveStatus } from "@/components/control-ui/ui/live-status";
-import { TriggerMenu, TriggerMenuEmpty, TriggerMenuIcon, TriggerMenuItem, TriggerMenuList } from "@/components/control-ui/ui/trigger-menu";
+import {
+  TriggerMenu,
+  TriggerMenuEmpty,
+  TriggerMenuIcon,
+  TriggerMenuItem,
+  TriggerMenuList,
+  type TriggerMenuProps,
+} from "@/components/control-ui/ui/trigger-menu";
 import { spawnExitGhost } from "../ghost";
 import type { ChatComposerEditorApi, ChatComposerEditorExtension } from "../types";
 
@@ -53,7 +60,7 @@ const mentionNode: NodeSpec = {
     const kind = attrString(node.attrs.kind, "mention");
     const icon = typeof node.attrs.icon === "string" ? node.attrs.icon : null;
     const attrs = {
-      class: "inline-flex items-center align-baseline",
+      class: "cui-chat-composer inline-flex items-center align-baseline",
       "data-control-ui": "chat-composer",
       "data-control-family": "chat-composer",
       "data-slot": "mention",
@@ -65,7 +72,7 @@ const mentionNode: NodeSpec = {
     const labelSpan: DOMOutputSpec = [
       "span",
       {
-        class: "truncate",
+        class: "cui-chat-composer truncate",
         "data-control-ui": "chat-composer",
         "data-control-family": "chat-composer",
         "data-slot": "mention-label",
@@ -86,7 +93,7 @@ const mentionNode: NodeSpec = {
               height: "16",
               loading: "lazy",
               decoding: "async",
-              class: "shrink-0",
+              class: "cui-chat-composer shrink-0",
               "data-control-ui": "chat-composer",
               "data-control-family": "chat-composer",
               "data-slot": "mention-icon",
@@ -145,8 +152,10 @@ function insertMention(view: EditorView, from: number, to: number, attrs: Mentio
     icon: attrs.icon ?? null,
   });
   const transaction = view.state.tr.replaceWith(from, to, node);
-  transaction.insertText(" ");
-  view.dispatch(transaction);
+  const afterMention = from + node.nodeSize;
+  const spaced = /^\s/.test(transaction.doc.resolve(afterMention).nodeAfter?.text ?? "");
+  if (!spaced) transaction.insertText(" ", afterMention);
+  view.dispatch(transaction.setSelection(TextSelection.create(transaction.doc, afterMention + 1)));
   view.focus();
 }
 
@@ -222,11 +231,11 @@ function collectMentions(doc: ProseMirrorNode): MentionItem[] {
   return mentions;
 }
 
-type MentionOverlayProps<Item extends TriggerMenuItemData> = {
+type MentionMenuProps = Omit<TriggerMenuProps, "open" | "onOpenChange" | "anchorRect" | "children">;
+
+type MentionOverlayProps<Item extends TriggerMenuItemData> = MentionMenuProps & {
   editor: ChatComposerEditorApi;
   triggers: readonly TriggerConfig<Item>[];
-  side: "top" | "bottom";
-  align: "start" | "center" | "end";
   emptyLabel: string;
   resultsLabel: (count: number) => string;
 };
@@ -235,10 +244,9 @@ type MentionOverlayProps<Item extends TriggerMenuItemData> = {
 function MentionOverlay<Item extends TriggerMenuItemData>({
   editor,
   triggers,
-  side,
-  align,
   emptyLabel,
   resultsLabel,
+  ...menuProps
 }: MentionOverlayProps<Item>) {
   const chars = triggers.map((trigger) => trigger.char);
 
@@ -285,7 +293,7 @@ function MentionOverlay<Item extends TriggerMenuItemData>({
       const view = editor.getView();
       if (!view) return false;
       if (!readEditorTrigger(view, chars).active) return false;
-      return controller.handleKeyDown(event.key);
+      return controller.handleKeyDown(event);
     });
   }, [editor, controller, chars]);
 
@@ -297,7 +305,7 @@ function MentionOverlay<Item extends TriggerMenuItemData>({
   return (
     <>
       <LiveStatus message={status} />
-      <TriggerMenu open={controller.open} onOpenChange={controller.setOpen} anchorRect={controller.anchorRect} side={side} align={align}>
+      <TriggerMenu open={controller.open} onOpenChange={controller.setOpen} anchorRect={controller.anchorRect} {...menuProps}>
         {isEmpty ? <TriggerMenuEmpty aria-hidden="true">{emptyLabel}</TriggerMenuEmpty> : null}
         <TriggerMenuList id={controller.listId}>
           {controller.items.map((item, index) => (
@@ -318,7 +326,7 @@ function MentionOverlay<Item extends TriggerMenuItemData>({
                   data-control-ui="chat-composer"
                   data-control-family="chat-composer"
                   data-slot="mention-description"
-                  className="truncate"
+                  className="cui-chat-composer truncate"
                   title={item.description}
                 >
                   {item.description}
@@ -332,10 +340,9 @@ function MentionOverlay<Item extends TriggerMenuItemData>({
   );
 }
 
-export type MentionExtensionConfig<Item extends TriggerMenuItemData = TriggerMenuItemData> = {
+/** Every other field places or styles the suggestion menu. */
+export type MentionExtensionConfig<Item extends TriggerMenuItemData = TriggerMenuItemData> = MentionMenuProps & {
   triggers: readonly TriggerConfig<Item>[];
-  side?: "top" | "bottom";
-  align?: "start" | "center" | "end";
   /** Shown and announced when a trigger's query matches nothing. */
   emptyLabel?: string;
   /** Announced while the menu is open, so opening it and narrowing it are heard from the editor. */
@@ -344,10 +351,9 @@ export type MentionExtensionConfig<Item extends TriggerMenuItemData = TriggerMen
 
 export function mentionExtension<Item extends TriggerMenuItemData = TriggerMenuItemData>({
   triggers,
-  side = "top",
-  align = "start",
   emptyLabel = "No matches",
   resultsLabel = (count) => (count === 1 ? "1 suggestion" : `${count} suggestions`),
+  ...menuProps
 }: MentionExtensionConfig<Item>): ChatComposerEditorExtension {
   return {
     name: "mention",
@@ -356,7 +362,7 @@ export function mentionExtension<Item extends TriggerMenuItemData = TriggerMenuI
     submitPayload: (doc) => ({ mentions: collectMentions(doc) }),
     // biome-ignore lint/correctness/noComponentHookFactories: ChatComposerEditor reads extensions once at mount, so each Overlay keeps one identity
     Overlay: ({ editor }) => (
-      <MentionOverlay editor={editor} triggers={triggers} side={side} align={align} emptyLabel={emptyLabel} resultsLabel={resultsLabel} />
+      <MentionOverlay editor={editor} triggers={triggers} emptyLabel={emptyLabel} resultsLabel={resultsLabel} {...menuProps} />
     ),
   };
 }

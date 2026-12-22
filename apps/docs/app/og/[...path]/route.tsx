@@ -1,3 +1,4 @@
+import { catalogCacheControl } from "@/app/(features)/model/cache-control";
 import { renderSocialImage } from "@/app/(features)/seo/metadata-image";
 import { docsSeoForPath } from "@/app/(features)/seo/seo";
 
@@ -15,6 +16,6 @@ export async function GET(_request: Request, { params }: RouteContext) {
     pathname: seo.pathname,
     status: seo.socialImage.status,
   });
-  response.headers.set("Cache-Control", "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800");
+  response.headers.set("Cache-Control", catalogCacheControl);
   return response;
 }

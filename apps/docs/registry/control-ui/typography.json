@@ -6,18 +6,14 @@
   "description": "Heading and Text over the token-driven type scale: level is the document outline, size is the rung, tone is the color role, className stays layout-only. TextLink is the underlined link inside prose. A bare text-* rung is for HTML React doesn't render as components, such as email HTML; MDX maps its tags to Heading and Text.",
   "dependencies": [],
   "registryDependencies": [
-    "core"
+    "core",
+    "merge-refs"
   ],
   "files": [
     {
       "path": "src/registry/docs/typography.md",
       "target": "@components/control-ui/docs/typography.md",
       "type": "registry:file"
-    },
-    {
-      "path": "src/registry/sources/control-ui/ui/markdown-heading.ts",
-      "target": "@components/control-ui/ui/markdown-heading.ts",
-      "type": "registry:ui"
     },
     {
       "path": "src/registry/sources/control-ui/ui/typography.tsx",

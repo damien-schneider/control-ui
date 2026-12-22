@@ -22,6 +22,8 @@ With `@ctrl-ui/react` instead of the registry, import from `@ctrl-ui/react/` whe
 ## Registry dependencies
 
 - `core`
+- `keyboard-focus-ring`
+- `merge-refs`
 - `track-highlight`
 
 ## Exports
@@ -114,7 +116,7 @@ export function PrimitiveTreeExample() {
 
 ## Anatomy
 
-Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] :where([data-slot="{part}"][data-control-family="{family}"])`.
+Scopes, their parts, and the state attributes each part carries. Selector pattern: `[data-skin="{skin}"] [data-control-family="{family}"]:where([data-slot="{part}"])`.
 
 - `tree`
   - `item`: `data-disabled`, `data-label` (any value), `data-selected`, `data-value` (any value)

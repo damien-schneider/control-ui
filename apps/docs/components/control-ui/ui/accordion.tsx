@@ -16,6 +16,10 @@ export type AccordionProps = Omit<ComponentProps<"div">, "defaultValue" | "onCha
   onValueChange?: (value: AccordionValue) => void;
   multiple?: boolean;
   disabled?: boolean;
+  /** Keeps every closed panel in the page. */
+  keepMounted?: boolean;
+  /** Keeps every closed panel searchable: finding its text with the browser opens the item. */
+  hiddenUntilFound?: boolean;
 } & { style?: CSSProperties & AccordionKnobStyle };
 
 export type AccordionItemProps = Omit<
@@ -31,7 +35,11 @@ export type AccordionTriggerProps = Omit<ComponentProps<"button">, "style"> & {
   style?: CSSProperties & AccordionKnobStyle;
 };
 
-export type AccordionPanelProps = Omit<ComponentProps<"div">, "style"> & { style?: CSSProperties & AccordionKnobStyle };
+export type AccordionPanelProps = Omit<ComponentProps<"div">, "style"> & {
+  keepMounted?: boolean;
+  hiddenUntilFound?: boolean;
+  style?: CSSProperties & AccordionKnobStyle;
+};
 
 export function Accordion({ className, ...props }: AccordionProps) {
   return (
@@ -39,7 +47,7 @@ export function Accordion({ className, ...props }: AccordionProps) {
       data-control-ui="accordion"
       data-control-family="accordion"
       data-slot="root"
-      className={className}
+      className={cn("cui-accordion", className)}
       {...props}
     />
   );
@@ -51,7 +59,7 @@ export function AccordionItem({ className, ...props }: AccordionItemProps) {
       data-control-ui="accordion"
       data-control-family="accordion"
       data-slot="item"
-      className={className}
+      className={cn("cui-accordion", className)}
       {...props}
     />
   );
@@ -67,7 +75,7 @@ export function AccordionTrigger({ headingLevel = 3, className, children, ...pro
         data-control-ui="accordion"
         data-control-family="accordion"
         data-slot="trigger"
-        className={cn("group flex flex-1 select-none items-center justify-between", className)}
+        className={cn("cui-accordion group flex flex-1 select-none items-center justify-between", className)}
         {...props}
       >
         {children}
@@ -76,7 +84,7 @@ export function AccordionTrigger({ headingLevel = 3, className, children, ...pro
           data-control-ui="accordion"
           data-control-family="accordion"
           data-slot="icon"
-          className="shrink-0"
+          className="cui-accordion shrink-0"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -85,8 +93,14 @@ export function AccordionTrigger({ headingLevel = 3, className, children, ...pro
 
 export function AccordionPanel({ className, children, ...props }: AccordionPanelProps) {
   return (
-    <AccordionPrimitive.Panel data-control-ui="accordion" data-control-family="accordion" data-slot="panel" {...props}>
-      <div data-control-ui="accordion" data-control-family="accordion" data-slot="panel-content" className={className}>
+    <AccordionPrimitive.Panel
+      data-control-ui="accordion"
+      data-control-family="accordion"
+      data-slot="panel"
+      className="cui-accordion"
+      {...props}
+    >
+      <div data-control-ui="accordion" data-control-family="accordion" data-slot="panel-content" className={cn("cui-accordion", className)}>
         {children}
       </div>
     </AccordionPrimitive.Panel>

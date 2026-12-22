@@ -4,15 +4,19 @@
   "type": "registry:ui",
   "title": "Dockable Panel",
   "description": "Non-modal workspace panel that moves between two explicit edge slots with a mobile Drawer fallback.",
-  "dependencies": [],
+  "dependencies": [
+    "lucide-react@^1.78.0"
+  ],
   "registryDependencies": [
     "button",
     "core",
     "drawer",
     "live-status",
+    "merge-refs",
+    "pointer-capture",
     "scroll-area",
-    "sidebar",
-    "typography"
+    "typography",
+    "use-mobile"
   ],
   "files": [
     {

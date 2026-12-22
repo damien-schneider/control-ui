@@ -2,7 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import { THEME_EDITOR_STORAGE_KEY } from "@/components/theme";
 import { SKIN_META_BY_ID } from "@/components/theme-drawer/presets";
 import type { SkinId } from "@/components/theme-drawer/types";
-import { meanScreenshotDifference, waitForReactHydration } from "./browser-test-helpers";
+import { meanScreenshotDifference, scrollAreaAround, waitForReactHydration } from "./browser-test-helpers";
 
 async function visitWithSkin(page: Page, url: string, skin: SkinId) {
   await page.goto(url);
@@ -40,7 +40,7 @@ async function inspectScrollEdge(page: Page, screenshot: Buffer) {
 }
 
 async function expectUnchangedBackdropAtZeroBlur(page: Page, viewport: Locator) {
-  const scrollArea = viewport.locator("..");
+  const scrollArea = scrollAreaAround(viewport);
   const overlays = scrollArea.locator(':scope > [data-control-family="progressive-blur"]');
   await expect(overlays).not.toHaveCount(0);
   await overlays.evaluateAll((elements) => {
@@ -93,12 +93,12 @@ for (const skinId of ["refined", "modern-apple"] as const) {
         const result = element.querySelectorAll("[cmdk-item]")[30];
         element.scrollTop += result.getBoundingClientRect().top - element.getBoundingClientRect().top - 28;
       });
-      await expect(viewport.locator("..")).toHaveAttribute("data-overflow-y-start", "");
+      await expect(scrollAreaAround(viewport)).toHaveAttribute("data-overflow-y-start", "");
       for (const dark of [false, true]) {
         await page.evaluate((isDark) => document.documentElement.classList.toggle("dark", isDark), dark);
         if (skinId === "modern-apple")
           await expect(dialog.locator('[data-side="top"] [data-slot="layer"]').last()).toHaveCSS("opacity", "1");
-        expect((await inspectScrollEdge(page, await viewport.locator("..").screenshot())).detailedPixels).toBeGreaterThan(100);
+        expect((await inspectScrollEdge(page, await scrollAreaAround(viewport).screenshot())).detailedPixels).toBeGreaterThan(100);
       }
       await expect(search).toBeFocused();
     });
@@ -118,7 +118,7 @@ for (const skinId of ["refined", "modern-apple"] as const) {
       const viewport = page
         .getByRole("tabpanel", { name: "scroll-area.tsx", exact: true })
         .locator('[data-control-family="code"][data-slot="content"][data-scroll-area-viewport]');
-      const scrollArea = viewport.locator("..");
+      const scrollArea = scrollAreaAround(viewport);
       await scrollArea.scrollIntoViewIfNeeded();
       await viewport.evaluate((element) => {
         element.scrollTop = 580;
@@ -146,7 +146,7 @@ for (const skinId of ["refined", "modern-apple"] as const) {
       await countryTrigger.click();
       const popup = page.locator('[data-popup-kind="popover"][data-popup-part="surface"]');
       const viewport = popup.locator("[data-scroll-area-viewport]");
-      const scrollArea = viewport.locator("..");
+      const scrollArea = scrollAreaAround(viewport);
       await viewport.evaluate((element) => {
         element.scrollTop = 600;
       });

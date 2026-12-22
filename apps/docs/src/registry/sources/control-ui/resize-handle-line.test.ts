@@ -12,13 +12,19 @@ function ruleBody(css: string, selector: string): string {
 
 describe("a resize handle line", () => {
   test("is one solid colour along a panel splitter", () => {
-    const line = ruleBody(RESIZABLE_CSS, ':where([data-control-family="resizable"][data-slot="handle"][data-variant="hover"])::before');
+    const line = ruleBody(
+      RESIZABLE_CSS,
+      '.cui-resizable:where([data-control-family="resizable"][data-slot="handle"][data-variant="hover"])::before',
+    );
     expect(RESIZABLE_CSS).not.toContain("gradient");
     expect(line).toContain("background-color");
   });
 
   test("is one solid colour along a resizable sidebar rail", () => {
-    const line = ruleBody(SIDEBAR_PARTS_CSS, ':where([data-control-family="sidebar"][data-slot="rail"][data-resizable])::after');
+    const line = ruleBody(
+      SIDEBAR_PARTS_CSS,
+      '.cui-sidebar:where([data-control-family="sidebar"][data-slot="rail"][data-resizable])::after',
+    );
     expect(line).not.toContain("gradient");
     expect(line).toContain("background-color");
   });

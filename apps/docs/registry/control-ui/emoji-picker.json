@@ -12,6 +12,8 @@
   "registryDependencies": [
     "core",
     "icon-picker",
+    "keyboard-focus-ring",
+    "merge-refs",
     "popover",
     "scroll-area",
     "spinner",

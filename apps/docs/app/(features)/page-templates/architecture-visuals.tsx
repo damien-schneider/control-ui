@@ -75,7 +75,7 @@ export function ArchitectureLayers() {
                 <Text size="label" weight="medium">
                   Skin data
                 </Text>
-                <Text size="micro" tone="primary" mono>
+                <Text size="micro" mono>
                   theme.css · skin.css · skin.config.tsx
                 </Text>
               </div>

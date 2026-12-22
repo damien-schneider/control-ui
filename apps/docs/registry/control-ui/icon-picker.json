@@ -10,6 +10,8 @@
   "registryDependencies": [
     "core",
     "input",
+    "keyboard-focus-ring",
+    "merge-refs",
     "scroll-area"
   ],
   "files": [

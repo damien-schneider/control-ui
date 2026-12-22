@@ -41,7 +41,6 @@ import {
   ToolApprovalStatus,
   ToolApprovalTitle,
 } from "@/components/control-ui/tool-approval";
-import { Button } from "@/components/control-ui/ui/button";
 import { Code, CodeContent } from "@/components/control-ui/ui/code";
 
 function activityState(state: string): ActivityState {
@@ -171,21 +170,17 @@ function MastraChat({ agentId }: { agentId: string }) {
     <ChatComposer
       state={isRunning ? "submitting" : "idle"}
       onSubmit={async ({ value, clear }) => {
-        await sendMessage({ message: value });
         clear();
+        await sendMessage({ message: value });
       }}
     >
       <ChatComposerShell>
         <ChatComposerTextarea placeholder="Ask the agent..." />
         <ChatComposerToolbar>
           <ChatComposerTools>Mastra agent</ChatComposerTools>
-          {isRunning ? (
-            <Button type="button" size="xs" variant="quiet" onClick={cancelRun}>
-              Stop
-            </Button>
-          ) : (
-            <ChatComposerSubmit>Send</ChatComposerSubmit>
-          )}
+          <ChatComposerSubmit onStop={cancelRun} stopLabel="Stop">
+            Send
+          </ChatComposerSubmit>
         </ChatComposerToolbar>
       </ChatComposerShell>
     </ChatComposer>

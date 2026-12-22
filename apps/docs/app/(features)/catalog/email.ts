@@ -1,3 +1,13 @@
+import {
+  loadEmailAnnouncementPreview,
+  loadEmailEditorialPreview,
+  loadEmailInvitationPreview,
+  loadEmailNewsletterPreview,
+  loadEmailReceiptPreview,
+  loadEmailReleaseNotesPreview,
+  loadEmailSummaryPreview,
+  loadEmailVerificationPreview,
+} from "./preview-loaders";
 import { type CatalogNamedPreview, preview, sourceFile } from "./shared";
 
 const harnessModule = "src/registry/examples/control-ui/email/preview.tsx";
@@ -11,9 +21,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     title: "Announcement",
     description: "Centered marketing send: logo masthead, hero image, a three-column highlight row, and a centered footer.",
     source: exampleFile("Announcement email", "announcement"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailAnnouncementPreview })),
-    ),
+    preview: preview(loadEmailAnnouncementPreview),
     previewModule: harnessModule,
   },
   {
@@ -21,9 +29,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     title: "Release notes",
     description: "Versioned changelog bullets plus an EmailMarkdown migration note and a themed EmailCodeBlock snippet.",
     source: exampleFile("Release notes email", "release"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailReleaseNotesPreview })),
-    ),
+    preview: preview(loadEmailReleaseNotesPreview),
     previewModule: harnessModule,
   },
   {
@@ -31,9 +37,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     title: "Image and text",
     description: "Two-column EmailColumns layout with a percentage-width image beside the story.",
     source: exampleFile("Editorial email", "editorial"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailEditorialPreview })),
-    ),
+    preview: preview(loadEmailEditorialPreview),
     previewModule: harnessModule,
   },
   {
@@ -41,9 +45,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     title: "Newsletter",
     description: "Centered masthead over left-aligned articles, with the social, address, and legal block outside the card.",
     source: exampleFile("Newsletter email", "newsletter"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailNewsletterPreview })),
-    ),
+    preview: preview(loadEmailNewsletterPreview),
     previewModule: harnessModule,
   },
   {
@@ -51,9 +53,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     title: "Summary",
     description: "Metric row centered inside a panel, above EmailDetailRow lines for a recurring digest.",
     source: exampleFile("Summary email", "summary"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailSummaryPreview })),
-    ),
+    preview: preview(loadEmailSummaryPreview),
     previewModule: harnessModule,
   },
   {
@@ -62,9 +62,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     description:
       "Centered transactional send: EmailOneTimeCode for the code, and a footer that identifies the sender without an unsubscribe link.",
     source: exampleFile("Verification email", "verification"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailVerificationPreview })),
-    ),
+    preview: preview(loadEmailVerificationPreview),
     previewModule: harnessModule,
   },
   {
@@ -72,9 +70,7 @@ const additionalPreviews: CatalogNamedPreview[] = [
     title: "Receipt",
     description: "Compact heading, an EmailInlineCode order number, and order lines with an emphasized total inside an EmailPanel.",
     source: exampleFile("Receipt email", "receipt"),
-    preview: preview(() =>
-      import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailReceiptPreview })),
-    ),
+    preview: preview(loadEmailReceiptPreview),
     previewModule: harnessModule,
   },
 ];
@@ -105,8 +101,6 @@ export const emailEntry = {
       sourceFile("Email guide", "src/registry/sources/control-ui/email/README.md", "guide"),
     ],
   },
-  preview: preview(() =>
-    import("@/src/registry/examples/control-ui/email/preview").then((mod) => ({ default: mod.EmailInvitationPreview })),
-  ),
+  preview: preview(loadEmailInvitationPreview),
   additionalPreviews,
 } as const;

@@ -23,11 +23,19 @@ export function Spinner({ size = "sm", label = "Loading", className, ...props }:
       data-control-ui="spinner"
       data-control-family="spinner"
       data-slot="root"
+      data-size={size}
       data-motion-essential=""
-      className={cn("inline-flex", className)}
+      className={cn("cui-spinner inline-flex", className)}
       {...props}
     >
-      <SpinnerGlyph aria-hidden="true" data-control-ui="spinner" data-control-family="spinner" data-slot="indicator" data-size={size} />
+      <SpinnerGlyph
+        aria-hidden="true"
+        data-control-ui="spinner"
+        data-control-family="spinner"
+        className="cui-spinner"
+        data-slot="indicator"
+        data-size={size}
+      />
       <span className="sr-only">{label}</span>
     </span>
   );

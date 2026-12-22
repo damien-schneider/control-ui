@@ -2,6 +2,12 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ChatComposerAttachment } from "./chat-composer-attachment";
 
+test("an image preview loads before it is scrolled to, because its box takes its width from the image", () => {
+  const html = renderToStaticMarkup(<ChatComposerAttachment name="photo.png" previewUrl="/photo.png" />);
+  expect(html).toContain('src="/photo.png"');
+  expect(html).not.toContain('loading="lazy"');
+});
+
 describe("attachment upload progress", () => {
   test("reports known progress and reveals the uploaded portion of the content", () => {
     const html = renderToStaticMarkup(<ChatComposerAttachment name="report.pdf" status="uploading" progress={64} />);

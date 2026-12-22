@@ -102,7 +102,7 @@ function DocsShellContent({
   const [sidebarRootPathname, setSidebarRootPathname] = useState<string | null>(null);
   if (sidebarRootPathname !== null && sidebarRootPathname !== pathname) setSidebarRootPathname(null);
   const skinScroll = usePageScroll();
-  // Page and inset scroll mount different PageLayout trees; home pins one so a skin switch keeps its place and state.
+  // Home scrolls as a page under every skin.
   const scroll = normalizePathname(pathname) === "/" ? "page" : skinScroll;
   const scrollsPage = scroll === "page";
   const activePage = activePageForPathname(pathname, searchItems);

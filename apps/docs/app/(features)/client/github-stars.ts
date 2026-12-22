@@ -9,10 +9,7 @@ function stargazersCountFrom(value: unknown) {
   return typeof stargazersCount === "number" ? stargazersCount : null;
 }
 
-export async function getControlUiGitHubStars(): Promise<number | null> {
-  "use cache";
-  cacheLife("max");
-
+async function fetchGitHubStars(): Promise<number | null> {
   try {
     const response = await fetch(controlUiRepositoryApiUrl, {
       headers: {
@@ -28,4 +25,12 @@ export async function getControlUiGitHubStars(): Promise<number | null> {
   } catch {
     return null;
   }
+}
+
+export async function getControlUiGitHubStars(): Promise<number | null> {
+  "use cache";
+  const stars = await fetchGitHubStars();
+  if (stars === null) cacheLife("hours");
+  else cacheLife("max");
+  return stars;
 }

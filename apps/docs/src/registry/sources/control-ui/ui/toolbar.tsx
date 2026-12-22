@@ -4,6 +4,8 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import type { ComponentProps, CSSProperties } from "react";
 import type { ToolbarKnobStyle } from "@/components/control-ui/knob-contracts/toolbar-knobs";
 import { cn } from "@/components/control-ui/lib/cn";
+import { keepRingOnKeyboardFocus } from "@/components/control-ui/lib/keyboard-focus-ring";
+import { useMergedRefs } from "@/components/control-ui/lib/merge-refs";
 
 export type ToolbarVariant = "default" | "inverse" | "floating";
 export type ToolbarChrome = "standalone" | "embedded";
@@ -19,16 +21,18 @@ export type ToolbarProps = Omit<ComponentProps<"div">, "style"> & {
   style?: CSSProperties & ToolbarKnobStyle;
 };
 
-export type ToolbarButtonProps = Omit<ComponentProps<"button">, "style"> & {
-  iconOnly?: boolean;
-  style?: CSSProperties & ToolbarKnobStyle;
-};
+export type ToolbarButtonProps = Omit<ComponentProps<"button">, "style"> &
+  Pick<ComponentProps<typeof ToolbarPrimitive.Button>, "render" | "nativeButton" | "focusableWhenDisabled"> & {
+    iconOnly?: boolean;
+    style?: CSSProperties & ToolbarKnobStyle;
+  };
 
-export type ToolbarLinkProps = Omit<ComponentProps<"a">, "style"> & {
-  variant?: ToolbarLinkVariant;
-  active?: boolean;
-  style?: CSSProperties & ToolbarKnobStyle;
-};
+export type ToolbarLinkProps = Omit<ComponentProps<"a">, "style"> &
+  Pick<ComponentProps<typeof ToolbarPrimitive.Link>, "render"> & {
+    variant?: ToolbarLinkVariant;
+    active?: boolean;
+    style?: CSSProperties & ToolbarKnobStyle;
+  };
 
 export type ToolbarGroupProps = ComponentProps<"div"> & { disabled?: boolean; style?: CSSProperties & ToolbarKnobStyle };
 
@@ -37,9 +41,10 @@ export type ToolbarSeparatorProps = Omit<ComponentProps<"div">, "style"> & {
   style?: CSSProperties & ToolbarKnobStyle;
 };
 
-export type ToolbarInputProps = Omit<ComponentProps<"input">, "style"> & {
-  style?: CSSProperties & ToolbarKnobStyle;
-};
+export type ToolbarInputProps = Omit<ComponentProps<"input">, "style"> &
+  Pick<ComponentProps<typeof ToolbarPrimitive.Input>, "render"> & {
+    style?: CSSProperties & ToolbarKnobStyle;
+  };
 
 export function Toolbar({
   orientation = "horizontal",
@@ -47,17 +52,24 @@ export function Toolbar({
   chrome = "standalone",
   className,
   children,
+  ref,
   ...props
 }: ToolbarProps) {
+  const groupRef = useMergedRefs(keepRingOnKeyboardFocus, ref);
   return (
     <ToolbarPrimitive.Root
+      ref={groupRef}
       orientation={orientation}
       data-control-ui="toolbar"
       data-control-family="toolbar"
       data-slot="root"
       data-variant={variant}
       data-chrome={chrome}
-      className={cn("group/toolbar inline-flex", orientation === "vertical" ? "flex-col items-stretch" : "items-center", className)}
+      className={cn(
+        "cui-toolbar group/toolbar inline-flex",
+        orientation === "vertical" ? "flex-col items-stretch" : "items-center",
+        className,
+      )}
       {...props}
     >
       {variant === "floating" && (
@@ -70,7 +82,7 @@ export function Toolbar({
           data-popup-static=""
           data-surface="floating"
           data-slot="surface"
-          className="pointer-events-none absolute inset-0 -z-1"
+          className="cui-popup pointer-events-none absolute inset-0 -z-1"
         />
       )}
       {children}
@@ -78,9 +90,7 @@ export function Toolbar({
   );
 }
 
-type RefinedToolbarButtonProps = ToolbarButtonProps & Pick<ComponentProps<typeof ToolbarPrimitive.Button>, "render">;
-
-export function ToolbarButton({ iconOnly = false, className, ...props }: RefinedToolbarButtonProps) {
+export function ToolbarButton({ iconOnly = false, className, ...props }: ToolbarButtonProps) {
   return (
     <ToolbarPrimitive.Button
       data-control-ui="toolbar"
@@ -90,7 +100,7 @@ export function ToolbarButton({ iconOnly = false, className, ...props }: Refined
       data-size="sm"
       data-icon-only={iconOnly ? "true" : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center select-none data-[disabled]:pointer-events-none [&_svg]:block [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cui-toolbar inline-flex shrink-0 items-center justify-center select-none data-[disabled]:pointer-events-none [&_svg]:block [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       {...props}
@@ -98,9 +108,7 @@ export function ToolbarButton({ iconOnly = false, className, ...props }: Refined
   );
 }
 
-type RefinedToolbarLinkProps = ToolbarLinkProps & Pick<ComponentProps<typeof ToolbarPrimitive.Link>, "render">;
-
-export function ToolbarLink({ variant = "default", active = false, className, ...props }: RefinedToolbarLinkProps) {
+export function ToolbarLink({ variant = "default", active = false, className, ...props }: ToolbarLinkProps) {
   return (
     <ToolbarPrimitive.Link
       data-control-ui="toolbar"
@@ -112,7 +120,7 @@ export function ToolbarLink({ variant = "default", active = false, className, ..
       data-active={active || undefined}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center [&_svg]:block [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cui-toolbar inline-flex shrink-0 items-center justify-center [&_svg]:block [&_svg]:pointer-events-none [&_svg]:shrink-0",
         variant === "track" && "relative z-[2]",
         className,
       )}
@@ -127,7 +135,10 @@ export function ToolbarGroup({ className, ...props }: ToolbarGroupProps) {
       data-control-ui="toolbar"
       data-control-family="toolbar"
       data-slot="group"
-      className={cn("inline-flex items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch", className)}
+      className={cn(
+        "cui-toolbar inline-flex items-center data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+        className,
+      )}
       {...props}
     />
   );
@@ -140,15 +151,13 @@ export function ToolbarSeparator({ orientation, className, ...props }: ToolbarSe
       data-control-ui="toolbar"
       data-control-family="toolbar"
       data-slot="separator"
-      className={cn("shrink-0 self-stretch", className)}
+      className={cn("cui-toolbar shrink-0 self-stretch", className)}
       {...props}
     />
   );
 }
 
-type RefinedToolbarInputProps = ToolbarInputProps & Pick<ComponentProps<typeof ToolbarPrimitive.Input>, "render">;
-
-export function ToolbarInput({ className, ...props }: RefinedToolbarInputProps) {
+export function ToolbarInput({ className, ...props }: ToolbarInputProps) {
   return (
     <ToolbarPrimitive.Input
       data-control-ui="toolbar"
@@ -156,7 +165,7 @@ export function ToolbarInput({ className, ...props }: RefinedToolbarInputProps) 
       data-slot="input"
       data-control="true"
       data-size="sm"
-      className={cn("min-w-0", className)}
+      className={cn("cui-toolbar min-w-0", className)}
       {...props}
     />
   );

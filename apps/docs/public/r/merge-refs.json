@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "merge-refs",
+  "type": "registry:item",
+  "title": "Merge refs",
+  "description": "Attaches several refs to one element and honours each callback ref's own cleanup.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://control-ui.dev/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/lib/merge-refs.ts",
+      "target": "@components/control-ui/lib/merge-refs.ts",
+      "type": "registry:lib",
+      "content": "import type { Ref } from \"react\";\nimport { useMemo } from \"react\";\n\ntype MaybeRef<T> = Ref<T> | undefined;\n\nfunction attachRef<T>(ref: MaybeRef<T>, node: T) {\n  if (typeof ref === \"function\") {\n    const cleanup = ref(node);\n    return typeof cleanup === \"function\" ? cleanup : () => ref(null);\n  }\n  if (!ref) return () => {};\n  ref.current = node;\n  return () => {\n    ref.current = null;\n  };\n}\n\n/** One callback ref for several, each detached the way it asked for: its own cleanup, or a call with `null`. */\nexport function mergeRefs<T>(...refs: MaybeRef<T>[]) {\n  return (node: T | null) => {\n    if (node === null) return;\n    const cleanups = refs.map((ref) => attachRef(ref, node));\n    return () => {\n      for (const cleanup of cleanups) cleanup();\n    };\n  };\n}\n\n/** `mergeRefs` with a stable identity, so a caller's ref re-attaches only when one of the refs changes, not on every render. */\nexport function useMergedRefs<T>(first: MaybeRef<T>, second: MaybeRef<T>, third?: MaybeRef<T>) {\n  return useMemo(() => mergeRefs(first, second, third), [first, second, third]);\n}\n"
+    }
+  ],
+  "meta": {
+    "internal": true
+  }
+}
