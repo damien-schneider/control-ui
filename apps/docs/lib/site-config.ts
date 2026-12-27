@@ -29,6 +29,11 @@ export const siteConfig = {
     githubRepo: "damien-schneider/control-ui",
   },
   author: { name: "Damien Schneider", href: "https://x.com/damien_schneid" },
+  publisher: {
+    status: "sole trader in France (entrepreneur individuel)",
+    siret: "979 931 888 00023",
+    address: "200 rue de la Croix Nivert, 75015 Paris, France",
+  },
   npmPackage: "@ctrl-ui/react",
 } as const;
 

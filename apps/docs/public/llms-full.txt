@@ -233,6 +233,7 @@
 - `best-react-component-libraries-for-ai-interfaces` (Best React component libraries for AI interfaces) — Eight production options compared by ownership model, theming system, and agent-specific surfaces — from shadcn/ui and AI Elements to MUI to Control UI.
 - `components-missing-from-shadcn-ui` (Components missing from shadcn/ui) — Color picker, tree view, file explorer, phone input, code diff: React components shadcn/ui does not ship, installed with the shadcn CLI.
 - `reference` (Reference) — Theme guides, the maintenance workflow, and the reasoning behind Control UI — everything beyond the install path.
+- `legal` (Legal) — Who publishes Control UI, who hosts it, and what this site does with your data.
 
 ## Practice rules (how to build well)
 

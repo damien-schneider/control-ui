@@ -1,0 +1,61 @@
+import { siteConfig } from "@/lib/site-config";
+
+<GuideSection id="publisher" title="Publisher">
+  {siteConfig.author.name}, {siteConfig.publisher.status}, SIRET {siteConfig.publisher.siret}, {siteConfig.publisher.address}, also the publication director.
+
+  To get in touch, [open an issue on GitHub](https://github.com/damien-schneider/control-ui/issues/new/choose). Issues are
+  public, so keep personal details out of them. For a private request, write to the postal address above.
+</GuideSection>
+
+<GuideSection id="host" title="Host">
+  Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States, phone +1 559 288 7060.
+</GuideSection>
+
+<GuideSection id="data" title="Your data">
+  {siteConfig.author.name} is responsible for the data described here. The site has no accounts, no ads and no visitor
+  analytics.
+
+  ### Loading a page or a registry file
+
+  Vercel receives your IP address and the technical details your browser or command-line tool sends. They are needed to
+  deliver the site and keep it secure, which is a legitimate interest (GDPR article 6(1)(f)). Vercel is in the United
+  States and is certified under the EU-US Data Privacy Framework. [Vercel's privacy
+  notice](https://vercel.com/legal/privacy-policy) covers how long it keeps this data.
+
+  ### Theme generator
+
+  Your text, your image and your earlier requests in the same conversation go through this site's server to DeepSeek,
+  which runs the AI model. The server does not save them, and DeepSeek does not get your IP address. This is how the
+  site makes the theme you asked for (GDPR article 6(1)(b)).
+
+  DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.) is in China. The EU has not recognised China's data
+  protection as equal to its own, and no specific safeguard covers this transfer. Leave personal data out of your text
+  and images.
+
+  ### Demos
+
+  The chat demo sends your text to this site's server, which answers with a fixed reply.
+
+  Some demos and generated themes load files from another company. That company then sees your IP address and may process
+  it outside Europe:
+
+  - jsDelivr, for the emoji list in the emoji picker, including on the home page
+  - Unsplash, for the photos in the avatar and email demos
+  - Google Fonts, for a generated theme that uses one of its fonts
+
+  ### In your browser
+
+  Your display settings, your generated themes and the text you typed to make them are saved in your browser. Two
+  cookies are set when you use the feature they belong to. `sidebar_state` remembers for 7 days whether the sidebar is
+  open. `cui-theme-generations` counts your generated themes for up to 24 hours. Clearing this site's data in your
+  browser removes all of it.
+</GuideSection>
+
+<GuideSection id="rights" title="Your rights">
+  You can ask for a copy of your data, its correction or its deletion. You can also ask to limit its use, object to it,
+  or take your data elsewhere. Use [the contact above](#publisher).
+
+  You can complain to the [CNIL](https://www.cnil.fr/fr/adresser-une-plainte), the French data protection authority.
+
+  Last updated December 27, 2026.
+</GuideSection>

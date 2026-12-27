@@ -38,6 +38,12 @@ export const referenceOverview = {
   summary: "Theme guides, the maintenance workflow, and the reasoning behind Control UI — everything beyond the install path.",
 } as const;
 
+export const legalPage = {
+  id: "legal",
+  name: "Legal",
+  summary: "Who publishes Control UI, who hosts it, and what this site does with your data.",
+} as const;
+
 export type GuideGroupId = (typeof guideGroups)[number]["id"];
 
 export const guideEntries = [

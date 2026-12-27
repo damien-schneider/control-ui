@@ -1,7 +1,7 @@
 {
   "type": "index",
   "data": {
-    "count": 199,
+    "count": 200,
     "contracts": {
       "skin": "https://control-ui.dev/r/contract/index.json",
       "theme": "https://control-ui.dev/r/theme-contract.json"
@@ -260,6 +260,13 @@
         "kind": "Guide",
         "summary": "Theme guides, the maintenance workflow, and the reasoning behind Control UI — everything beyond the install path.",
         "href": "/reference"
+      },
+      {
+        "id": "legal",
+        "name": "Legal",
+        "kind": "Guide",
+        "summary": "Who publishes Control UI, who hosts it, and what this site does with your data.",
+        "href": "/legal"
       },
       {
         "id": "skins",

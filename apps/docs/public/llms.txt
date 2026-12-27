@@ -26,6 +26,7 @@ Control UI installs editable React source through the shadcn CLI. The catalog be
 - [Best React component libraries for AI interfaces](https://control-ui.dev/best-react-component-libraries-for-ai-interfaces): Eight production options compared by ownership model, theming system, and agent-specific surfaces — from shadcn/ui and AI Elements to MUI to Control UI.
 - [Components missing from shadcn/ui](https://control-ui.dev/components-missing-from-shadcn-ui): Color picker, tree view, file explorer, phone input, code diff: React components shadcn/ui does not ship, installed with the shadcn CLI.
 - [Reference](https://control-ui.dev/reference): Theme guides, the maintenance workflow, and the reasoning behind Control UI — everything beyond the install path.
+- [Legal](https://control-ui.dev/legal): Who publishes Control UI, who hosts it, and what this site does with your data.
 
 ## Components
 

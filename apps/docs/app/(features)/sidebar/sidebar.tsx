@@ -132,7 +132,7 @@ export function DocsSidebarContent({
             <DocsBylineLink />
           </div>
           <div className="flex items-center gap-1">
-            <DocsResourceLinks />
+            <DocsResourceLinks onNavigate={closeSidebar} />
           </div>
         </SidebarFooter>
       ) : null}

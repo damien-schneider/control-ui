@@ -1,10 +1,12 @@
 "use client";
 
 import { PaperclipIcon } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 import {
   ChatComposer,
+  ChatComposerFooter,
   ChatComposerShell,
   ChatComposerSubmit,
   ChatComposerTextarea,
@@ -148,6 +150,14 @@ function ThemePromptArea({ attachment, isRunning, onGenerate, onStop }: ThemePro
           </ChatComposerToolbar>
           <DropzoneOverlay>Drop a screenshot to match</DropzoneOverlay>
         </ChatComposerShell>
+        <ChatComposerFooter>
+          <span>
+            Sent to DeepSeek in China. No personal data.{" "}
+            <Link href="/legal#data" target="_blank" className="underline underline-offset-4">
+              Details
+            </Link>
+          </span>
+        </ChatComposerFooter>
       </ChatComposer>
     </DropzoneArea>
   );

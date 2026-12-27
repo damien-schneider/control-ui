@@ -1,3 +1,5 @@
+import { legalPage } from "@/app/(features)/catalog/guides";
+import { IntentLink } from "@/app/(features)/client/intent-link";
 import { ButtonLink } from "@/components/control-ui/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
@@ -9,7 +11,7 @@ export function DocsBylineLink({ className }: { className?: string }) {
   );
 }
 
-export function DocsResourceLinks() {
+export function DocsResourceLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
       <ButtonLink href="/llms.txt" variant="quiet" size="xs">
@@ -23,6 +25,9 @@ export function DocsResourceLinks() {
         size="xs"
       >
         MIT license
+      </ButtonLink>
+      <ButtonLink render={<IntentLink href={`/${legalPage.id}`} onClick={onNavigate} />} variant="quiet" size="xs">
+        {legalPage.name}
       </ButtonLink>
     </>
   );

@@ -1,0 +1,10 @@
+name: Question
+description: Ask something that is neither a bug nor a proposal.
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Issues are public. Leave personal details out.
+    validations:
+      required: true
