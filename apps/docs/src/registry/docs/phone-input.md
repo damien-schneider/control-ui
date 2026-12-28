@@ -98,7 +98,7 @@ export function PrimitivePhoneInputExample() {
             <PhoneInput
               defaultCountry="FR"
               required
-              placeholder="7 50 32 67 15"
+              placeholder="1 99 00 12 34"
               countrySearchPlaceholder="Search country or calling code…"
             />
           }

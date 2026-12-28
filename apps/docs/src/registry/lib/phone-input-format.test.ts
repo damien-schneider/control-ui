@@ -26,7 +26,7 @@ describe("phone input formatting", () => {
   });
 
   test("keeps significant zeroes while removing national trunk prefixes", () => {
-    expect(normalizePhoneInputText("+33 07 50 32 67 15", "FR")).toBe("+33 7 50 32 67 15");
+    expect(normalizePhoneInputText("+33 01 99 00 12 34", "FR")).toBe("+33 1 99 00 12 34");
     expect(normalizePhoneInputText("+44 020 7946 0018", "GB")).toBe("+44 20 7946 0018");
     expect(normalizePhoneInputText("+49 01512 3456789", "DE")).toBe("+49 1512 3456789");
     expect(normalizePhoneInputText("+39 02 1234 5678", "IT")).toBe("+39 02 1234 5678");
